@@ -103490,88 +103490,88 @@ data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_p
 2026-11-30,atacadao,P090,C25,,,nao,Laranja-pera Quilo,,2026-11-30T09:22:50-0300
 2026-11-30,atacadao,P097,C25,,,nao,Alface Crespa un,,2026-11-30T09:22:54-0300
 2026-11-30,atacadao,P098,C25,,,nao,Mamão Formosa Quilo,,2026-11-30T09:22:57-0300
-2026-11-30,carrefour,P001,,21.19,un,sim,Arroz Branco Camil Tipo 1 5kg,5kg,2026-11-30T13:53:37-0300
-2026-11-30,carrefour,P002,,25.49,un,sim,Arroz Branco Longo-fino Tipo 1 Tio João 5 Kg,5 Kg,2026-11-30T13:53:43-0300
-2026-11-30,carrefour,P003,,7.99,un,sim,Feijão Carioca Camil 1kg,1kg,2026-11-30T13:53:47-0300
-2026-11-30,carrefour,P005,,6.99,un,sim,Óleo de Soja Soya 900ml,900ml,2026-11-30T13:53:52-0300
-2026-11-30,carrefour,P006,,31.69,un,sim,Azeite Português Extra Virgem Tradicional Gallo 500ml,500ml,2026-11-30T13:53:55-0300
-2026-11-30,carrefour,P007,,3.39,un,sim,Açúcar Refinado União 1kg,1kg,2026-11-30T13:53:59-0300
-2026-11-30,carrefour,P008,,3.48,un,sim,Açúcar Cristal União 1Kg,1Kg,2026-11-30T13:54:03-0300
-2026-11-30,carrefour,P009,,37.29,un,sim,Café Torrado e Moído Extraforte Pilão Pacote 500g,500g,2026-11-30T13:54:07-0300
-2026-11-30,carrefour,P010,,23.90,un,sim,Café em Pó Tradicional 3 Corações 500g,500g,2026-11-30T13:54:11-0300
-2026-11-30,carrefour,P011,,5.39,un,sim,Farinha de Trigo Tradicional Dona Benta 1kg,1kg,2026-11-30T13:54:15-0300
-2026-11-30,carrefour,P012,,8.89,un,sim,Farinha de Mandioca Tipo 1 Fina Yoki Pacote 500g,500g,2026-11-30T13:54:19-0300
-2026-11-30,carrefour,P013,,4.19,un,sim,Macarrão Espaguete Renata com Ovos Nº 9 500g,500g,2026-11-30T13:54:23-0300
-2026-11-30,carrefour,P015,,3.09,un,sim,Molho de Tomate Tradicional Pomarola Sachê 300g,300g,2026-11-30T13:54:27-0300
-2026-11-30,carrefour,P016,,7.99,un,sim,Extrato de Tomate Tradicional Elefante Pote 300g,300g,2026-11-30T13:54:32-0300
-2026-11-30,carrefour,P019,,14.69,un,sim,Aveia em Flocos Regulares Quaker Embalagem Econômica 450g,450g,2026-11-30T13:54:36-0300
-2026-11-30,carrefour,P020,,12.61,un,sim,Achocolatado em Pó Nescau 350g,350g,2026-11-30T13:54:40-0300
-2026-11-30,carrefour,P021,,8.09,un,sim,Biscoito Cream Cracker Amanteigado Vitarella 350g,350g,2026-11-30T13:54:43-0300
-2026-11-30,carrefour,P022,,3.42,un,sim,Biscoito Passatempo Recheado Chocolate 130g,130g,2026-11-30T13:54:48-0300
-2026-11-30,carrefour,P023,,8.98,un,sim,Pão de Forma Pullman 480g,480g,2026-11-30T13:54:51-0300
-2026-11-30,carrefour,P024,,9.19,un,sim,Margarina Cremosa com Sal Qualy 500g,500g,2026-11-30T13:54:55-0300
-2026-11-30,carrefour,P025,,13.18,un,sim,Maionese Hellmann's Tradicional 500g,500g,2026-11-30T13:54:59-0300
-2026-11-30,carrefour,P026,,14.09,un,sim,Ketchup Heinz Tradicional 397g,397g,2026-11-30T13:55:02-0300
-2026-11-30,carrefour,P028,,10.99,un,sim,Atum Ralado em Óleo Gomes da Costa 170g,170g,2026-11-30T13:55:05-0300
-2026-11-30,carrefour,P029,,3.79,un,sim,Milho Verde Quero Lata 170g,170g,2026-11-30T13:55:09-0300
-2026-11-30,carrefour,P030,,5.19,un,sim,Ervilha Quero Lata 170g,170g,2026-11-30T13:55:12-0300
-2026-11-30,carrefour,P031,,5.39,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-11-30T13:55:16-0300
-2026-11-30,carrefour,P032,,7.39,un,sim,Tempero Pronto para Frango com Sal Sazon 60g,60g,2026-11-30T13:55:21-0300
-2026-11-30,carrefour,P033,,3.91,un,sim,Caldo Knorr Galinha 57g 6 cubos,57g,2026-11-30T13:55:24-0300
-2026-11-30,carrefour,P034,,7.98,un,sim,Leite Condensado Moça Tradicional Lata Abre Fácil 395g,395g,2026-11-30T13:55:28-0300
-2026-11-30,carrefour,P035,,4.59,un,sim,Creme de Leite NESTLÉ 200g,200g,2026-11-30T13:55:32-0300
+2026-11-30,carrefour,P001,,21.19,un,sim,Arroz Branco Camil Tipo 1 5kg,5kg,2026-11-30T18:22:57-0300
+2026-11-30,carrefour,P002,,25.49,un,sim,Arroz Branco Longo-fino Tipo 1 Tio João 5 Kg,5 Kg,2026-11-30T18:23:01-0300
+2026-11-30,carrefour,P003,,7.99,un,sim,Feijão Carioca Camil 1kg,1kg,2026-11-30T18:23:04-0300
+2026-11-30,carrefour,P005,,6.99,un,sim,Óleo de Soja Soya 900ml,900ml,2026-11-30T18:23:09-0300
+2026-11-30,carrefour,P006,,31.69,un,sim,Azeite Português Extra Virgem Tradicional Gallo 500ml,500ml,2026-11-30T18:23:13-0300
+2026-11-30,carrefour,P007,,3.39,un,sim,Açúcar Refinado União 1kg,1kg,2026-11-30T18:23:17-0300
+2026-11-30,carrefour,P008,,3.48,un,sim,Açúcar Cristal União 1Kg,1Kg,2026-11-30T18:23:20-0300
+2026-11-30,carrefour,P009,,37.29,un,sim,Café Torrado e Moído Extraforte Pilão Pacote 500g,500g,2026-11-30T18:23:26-0300
+2026-11-30,carrefour,P010,,23.90,un,sim,Café em Pó Tradicional 3 Corações 500g,500g,2026-11-30T18:23:30-0300
+2026-11-30,carrefour,P011,,5.39,un,sim,Farinha de Trigo Tradicional Dona Benta 1kg,1kg,2026-11-30T18:23:34-0300
+2026-11-30,carrefour,P012,,8.89,un,sim,Farinha de Mandioca Tipo 1 Fina Yoki Pacote 500g,500g,2026-11-30T18:23:39-0300
+2026-11-30,carrefour,P013,,4.19,un,sim,Macarrão Espaguete Renata com Ovos Nº 9 500g,500g,2026-11-30T18:23:43-0300
+2026-11-30,carrefour,P015,,3.09,un,sim,Molho de Tomate Tradicional Pomarola Sachê 300g,300g,2026-11-30T18:23:46-0300
+2026-11-30,carrefour,P016,,7.99,un,sim,Extrato de Tomate Tradicional Elefante Pote 300g,300g,2026-11-30T18:23:51-0300
+2026-11-30,carrefour,P019,,14.69,un,sim,Aveia em Flocos Regulares Quaker Embalagem Econômica 450g,450g,2026-11-30T18:23:55-0300
+2026-11-30,carrefour,P020,,12.61,un,sim,Achocolatado em Pó Nescau 350g,350g,2026-11-30T18:24:00-0300
+2026-11-30,carrefour,P021,,8.09,un,sim,Biscoito Cream Cracker Amanteigado Vitarella 350g,350g,2026-11-30T18:24:04-0300
+2026-11-30,carrefour,P022,,3.42,un,sim,Biscoito Passatempo Recheado Chocolate 130g,130g,2026-11-30T18:24:08-0300
+2026-11-30,carrefour,P023,,8.98,un,sim,Pão de Forma Pullman 480g,480g,2026-11-30T18:24:11-0300
+2026-11-30,carrefour,P024,,9.19,un,sim,Margarina Cremosa com Sal Qualy 500g,500g,2026-11-30T18:24:16-0300
+2026-11-30,carrefour,P025,,13.18,un,sim,Maionese Hellmann's Tradicional 500g,500g,2026-11-30T18:24:20-0300
+2026-11-30,carrefour,P026,,14.09,un,sim,Ketchup Heinz Tradicional 397g,397g,2026-11-30T18:24:24-0300
+2026-11-30,carrefour,P028,,10.99,un,sim,Atum Ralado em Óleo Gomes da Costa 170g,170g,2026-11-30T18:24:28-0300
+2026-11-30,carrefour,P029,,3.79,un,sim,Milho Verde Quero Lata 170g,170g,2026-11-30T18:24:31-0300
+2026-11-30,carrefour,P030,,5.19,un,sim,Ervilha Quero Lata 170g,170g,2026-11-30T18:24:35-0300
+2026-11-30,carrefour,P031,,5.39,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-11-30T18:24:39-0300
+2026-11-30,carrefour,P032,,7.39,un,sim,Tempero Pronto para Frango com Sal Sazon 60g,60g,2026-11-30T18:24:43-0300
+2026-11-30,carrefour,P033,,3.91,un,sim,Caldo Knorr Galinha 57g 6 cubos,57g,2026-11-30T18:24:48-0300
+2026-11-30,carrefour,P034,,7.98,un,sim,Leite Condensado Moça Tradicional Lata Abre Fácil 395g,395g,2026-11-30T18:24:51-0300
+2026-11-30,carrefour,P035,,4.59,un,sim,Creme de Leite NESTLÉ 200g,200g,2026-11-30T18:24:55-0300
 2026-11-30,carrefour,P036,,12.59,un,sim,Mistura para Bolo de Chocolate Dona Benta 450g,450g,2026-11-30T02:19:31-0300
-2026-11-30,carrefour,P037,,3.78,un,sim,"Água Mineral Crystal Sem Gás 1,5L","1,5L",2026-11-30T13:55:44-0300
-2026-11-30,carrefour,P038,,11.99,un,sim,Refrigerante Coca-Cola Garrafa 2 L,2 L,2026-11-30T13:55:47-0300
-2026-11-30,carrefour,P039,,4.87,un,sim,Leite Integral UHT Italac 1 Litro,,2026-11-30T13:55:51-0300
-2026-11-30,carrefour,P040,,4.79,un,sim,Leite Integral Piracanjuba 1 Litro,,2026-11-30T13:55:55-0300
-2026-11-30,carrefour,P041,,4.79,un,sim,Leite Desnatado Piracanjuba 1 Litro,,2026-11-30T13:55:59-0300
-2026-11-30,carrefour,P042,,22.89,un,sim,Leite em Pó Ninho Integral Lata 380g,380g,2026-11-30T13:56:02-0300
-2026-11-30,carrefour,P043,,12.29,un,sim,Manteiga com Sal Aviação 200g,200g,2026-11-30T13:56:06-0300
-2026-11-30,carrefour,P044,,14.59,un,sim,Queijo Muçarela Fatiada Tirolez 150g,150g,2026-11-30T13:56:11-0300
-2026-11-30,carrefour,P045,,17.29,un,sim,Queijo Muçarela Fatiada Light sem Lactose Tirolez 150g,150g,2026-11-30T13:56:14-0300
-2026-11-30,carrefour,P046,,7.99,un,sim,Requeijão Cremoso Vigor 200g,200g,2026-11-30T13:56:19-0300
-2026-11-30,carrefour,P047,,3.59,un,sim,Iogurte Integral Nestlé Tradicional 170g,170g,2026-11-30T13:56:23-0300
-2026-11-30,carrefour,P048,,18.49,un,sim,"Iogurte Parcialmente Desnatado Morango Batavo Probio2 Garrafa 1,15kg Embalagem Econômica","1,15kg",2026-11-30T13:56:27-0300
-2026-11-30,carrefour,P049,,15.09,un,sim,Presunto Cozido Fatiado Soltíssimo Sadia 200 g,200 g,2026-11-30T13:56:30-0300
-2026-11-30,carrefour,P052,,11.89,un,sim,Ovos Vermelhos Carrefour 20 Unidades,20 Unidades,2026-11-30T13:56:43-0300
-2026-11-30,carrefour,P053,,33.99,un,sim,Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30 Metros Leve 12 Pague 11 Unidades,11 Unidades,2026-11-30T13:56:47-0300
-2026-11-30,carrefour,P055,,3.49,un,sim,Sabonete em Barra Dove Original 90g,90g,2026-11-30T13:56:51-0300
-2026-11-30,carrefour,P056,,1.69,un,sim,Sabonete em Barra Corporal Lux Botanicals Lavanda 85g,85g,2026-11-30T13:56:55-0300
-2026-11-30,carrefour,P057,,13.59,un,sim,Creme Dental Original Mint Colgate Total Prevenção Ativa Caixa 90g,90g,2026-11-30T13:56:58-0300
-2026-11-30,carrefour,P058,,5.39,un,sim,Creme Dental Colgate Máxima Proteção Anticáries 90g,90g,2026-11-30T13:57:03-0300
-2026-11-30,carrefour,P060,,12.90,un,sim,Shampoo Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-11-30T13:57:15-0300
-2026-11-30,carrefour,P061,,17.19,un,sim,Condicionador Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-11-30T13:57:19-0300
-2026-11-30,carrefour,P062,,21.90,un,sim,Desodorante Antitranspirante Aerosol Rexona Clinical Invisible 96h 150ml,150ml,2026-11-30T13:57:22-0300
-2026-11-30,carrefour,P063,,19.79,un,sim,Fio Dental Oral-B Essential Floss Sabor Menta 50m,50m,2026-11-30T13:57:26-0300
-2026-11-30,carrefour,P064,,5.89,un,sim,Absorvente Always Dia Ultra Suave com Abas 8 Unidades,8 Unidades,2026-11-30T13:57:31-0300
-2026-11-30,carrefour,P065,,59.90,un,sim,"Fralda Descartável Infantil Huggies Máxima Proteção M 5,5 a 9,5kg Pacote 66 Unidades Leve Mais Pague Menos",66 Unidades,2026-11-30T13:57:34-0300
-2026-11-30,carrefour,P067,,51.49,un,sim,Lava-Roupas Líquido Omo Lavagem Perfeita Galão 3L,3L,2026-11-30T13:57:39-0300
-2026-11-30,carrefour,P068,,13.69,un,sim,Amaciante Concentrado Comfort Frescor Intenso 500 ml,500 ml,2026-11-30T13:57:43-0300
-2026-11-30,carrefour,P069,,2.79,un,sim,Detergente Ypê Clear 500ml,500ml,2026-11-30T13:57:46-0300
-2026-11-30,carrefour,P070,,7.09,un,sim,Água Sanitária Super Candida 2L,2L,2026-11-30T13:57:50-0300
-2026-11-30,carrefour,P071,,8.89,un,sim,Desinfetante Pinho Sol Original Refil Leve 500ml Pague 450ml,500ml Pague 450ml,2026-11-30T13:57:53-0300
-2026-11-30,carrefour,P072,,6.29,un,sim,Limpador Multiuso Veja O Original Clássico 500ml Oferta,500ml,2026-11-30T13:57:56-0300
-2026-11-30,carrefour,P074,,39.99,un,sim,Saco de Lixo Dover Roll Super Forte Azul com 20 Unidades de 50 Litros,20 Unidades,2026-11-30T13:58:01-0300
-2026-11-30,carrefour,P077,,15.99,un,sim,Álcool Coperalcool Bacfree 1 Litro,,2026-11-30T13:58:06-0300
-2026-11-30,carrefour,P078,,22.79,un,sim,Inseticida Multi Insetos SBP Aerosol Ultra 360ml,360ml,2026-11-30T13:58:10-0300
-2026-11-30,carrefour,P079,,21.19,un,sim,Filé de Frango Peito Congelado sem Osso Sadia 1Kg,1Kg,2026-11-30T13:58:13-0300
-2026-11-30,carrefour,P080,,15.19,un,sim,Pedaços de Sobrecoxa de Frango Congelado Sadia 1Kg,1Kg,2026-11-30T13:58:22-0300
-2026-11-30,carrefour,P082,,55.90,un,sim,Carne Moída de Patinho Swift 1Kg,1Kg,2026-11-30T13:58:35-0300
-2026-11-30,carrefour,P083,,44.09,un,sim,Acém Bovina Carrefour Aproximadamente 900 g,900 g,2026-11-30T13:58:39-0300
-2026-11-30,carrefour,P086,,14.59,un,sim,Salsicha Tradicional Perdigão Hot Dog 500 g,500 g,2026-11-30T13:58:50-0300
-2026-11-30,carrefour,P087,,26.88,un,sim,Filé De Tilápia Sem Pele Congelado Carrefour Classic 400g,400g,2026-11-30T13:58:54-0300
-2026-11-30,carrefour,P088,,5.45,un,sim,Banana Prata Carrefour  600g,600g,2026-11-30T13:58:59-0300
-2026-11-30,carrefour,P089,,10.99,un,sim,Maca Gala Carrefour Mercado 1kg,1kg,2026-11-30T13:59:02-0300
-2026-11-30,carrefour,P090,,2.39,un,sim,Laranja Pêra Carrefour Aprox. 600g,600g,2026-11-30T13:59:07-0300
-2026-11-30,carrefour,P091,,12.00,un,sim,Limão Tahiti Único 700g,700g,2026-11-30T13:59:10-0300
-2026-11-30,carrefour,P092,,15.29,un,sim,Tomate Salada Único 1Kg,1Kg,2026-11-30T13:59:14-0300
-2026-11-30,carrefour,P093,,6.79,un,sim,Cebola Único Carrefour 1Kg,1Kg,2026-11-30T13:59:19-0300
-2026-11-30,carrefour,P094,,,,nao,Alho Granel Carrefour Aprox. 75g,75g,2026-11-30T13:59:22-0300
-2026-11-30,carrefour,P095,,4.79,un,sim,Batata Lavada Único Carrefour 1Kg,1Kg,2026-11-30T13:59:28-0300
-2026-11-30,carrefour,P096,,4.00,un,sim,Cenoura Único 1Kg,1Kg,2026-11-30T13:59:30-0300
-2026-11-30,carrefour,P097,,4.99,un,sim,Alface Crespa Carrefour Mercado Em Unidade,,2026-11-30T13:59:35-0300
-2026-11-30,carrefour,P098,,23.34,un,sim,"Mamão Formosa Garantia de Origem Aprox. 1,6 Kg","1,6 Kg",2026-11-30T13:59:38-0300
+2026-11-30,carrefour,P037,,3.78,un,sim,"Água Mineral Crystal Sem Gás 1,5L","1,5L",2026-11-30T18:25:07-0300
+2026-11-30,carrefour,P038,,11.99,un,sim,Refrigerante Coca-Cola Garrafa 2 L,2 L,2026-11-30T18:25:11-0300
+2026-11-30,carrefour,P039,,4.87,un,sim,Leite Integral UHT Italac 1 Litro,,2026-11-30T18:25:15-0300
+2026-11-30,carrefour,P040,,4.79,un,sim,Leite Integral Piracanjuba 1 Litro,,2026-11-30T18:25:19-0300
+2026-11-30,carrefour,P041,,4.79,un,sim,Leite Desnatado Piracanjuba 1 Litro,,2026-11-30T18:25:22-0300
+2026-11-30,carrefour,P042,,22.89,un,sim,Leite em Pó Ninho Integral Lata 380g,380g,2026-11-30T18:25:25-0300
+2026-11-30,carrefour,P043,,12.29,un,sim,Manteiga com Sal Aviação 200g,200g,2026-11-30T18:25:29-0300
+2026-11-30,carrefour,P044,,14.59,un,sim,Queijo Muçarela Fatiada Tirolez 150g,150g,2026-11-30T18:25:32-0300
+2026-11-30,carrefour,P045,,17.29,un,sim,Queijo Muçarela Fatiada Light sem Lactose Tirolez 150g,150g,2026-11-30T18:25:36-0300
+2026-11-30,carrefour,P046,,7.99,un,sim,Requeijão Cremoso Vigor 200g,200g,2026-11-30T18:25:40-0300
+2026-11-30,carrefour,P047,,3.59,un,sim,Iogurte Integral Nestlé Tradicional 170g,170g,2026-11-30T18:25:44-0300
+2026-11-30,carrefour,P048,,18.49,un,sim,"Iogurte Parcialmente Desnatado Morango Batavo Probio2 Garrafa 1,15kg Embalagem Econômica","1,15kg",2026-11-30T18:25:48-0300
+2026-11-30,carrefour,P049,,15.09,un,sim,Presunto Cozido Fatiado Soltíssimo Sadia 200 g,200 g,2026-11-30T18:25:58-0300
+2026-11-30,carrefour,P052,,11.89,un,sim,Ovos Vermelhos Carrefour 20 Unidades,20 Unidades,2026-11-30T18:26:10-0300
+2026-11-30,carrefour,P053,,33.99,un,sim,Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30 Metros Leve 12 Pague 11 Unidades,11 Unidades,2026-11-30T18:26:14-0300
+2026-11-30,carrefour,P055,,3.49,un,sim,Sabonete em Barra Dove Original 90g,90g,2026-11-30T18:26:17-0300
+2026-11-30,carrefour,P056,,1.69,un,sim,Sabonete em Barra Corporal Lux Botanicals Lavanda 85g,85g,2026-11-30T18:26:22-0300
+2026-11-30,carrefour,P057,,13.59,un,sim,Creme Dental Original Mint Colgate Total Prevenção Ativa Caixa 90g,90g,2026-11-30T18:26:25-0300
+2026-11-30,carrefour,P058,,5.39,un,sim,Creme Dental Colgate Máxima Proteção Anticáries 90g,90g,2026-11-30T18:26:29-0300
+2026-11-30,carrefour,P060,,12.90,un,sim,Shampoo Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-11-30T18:26:40-0300
+2026-11-30,carrefour,P061,,17.19,un,sim,Condicionador Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-11-30T18:26:45-0300
+2026-11-30,carrefour,P062,,21.90,un,sim,Desodorante Antitranspirante Aerosol Rexona Clinical Invisible 96h 150ml,150ml,2026-11-30T18:26:48-0300
+2026-11-30,carrefour,P063,,19.79,un,sim,Fio Dental Oral-B Essential Floss Sabor Menta 50m,50m,2026-11-30T18:26:53-0300
+2026-11-30,carrefour,P064,,5.89,un,sim,Absorvente Always Dia Ultra Suave com Abas 8 Unidades,8 Unidades,2026-11-30T18:26:57-0300
+2026-11-30,carrefour,P065,,59.90,un,sim,"Fralda Descartável Infantil Huggies Máxima Proteção M 5,5 a 9,5kg Pacote 66 Unidades Leve Mais Pague Menos",66 Unidades,2026-11-30T18:27:00-0300
+2026-11-30,carrefour,P067,,51.49,un,sim,Lava-Roupas Líquido Omo Lavagem Perfeita Galão 3L,3L,2026-11-30T18:27:03-0300
+2026-11-30,carrefour,P068,,13.69,un,sim,Amaciante Concentrado Comfort Frescor Intenso 500 ml,500 ml,2026-11-30T18:27:07-0300
+2026-11-30,carrefour,P069,,2.79,un,sim,Detergente Ypê Clear 500ml,500ml,2026-11-30T18:27:10-0300
+2026-11-30,carrefour,P070,,7.09,un,sim,Água Sanitária Super Candida 2L,2L,2026-11-30T18:27:14-0300
+2026-11-30,carrefour,P071,,8.89,un,sim,Desinfetante Pinho Sol Original Refil Leve 500ml Pague 450ml,500ml Pague 450ml,2026-11-30T18:27:18-0300
+2026-11-30,carrefour,P072,,6.29,un,sim,Limpador Multiuso Veja O Original Clássico 500ml Oferta,500ml,2026-11-30T18:27:22-0300
+2026-11-30,carrefour,P074,,39.99,un,sim,Saco de Lixo Dover Roll Super Forte Azul com 20 Unidades de 50 Litros,20 Unidades,2026-11-30T18:27:26-0300
+2026-11-30,carrefour,P077,,15.99,un,sim,Álcool Coperalcool Bacfree 1 Litro,,2026-11-30T18:27:30-0300
+2026-11-30,carrefour,P078,,22.79,un,sim,Inseticida Multi Insetos SBP Aerosol Ultra 360ml,360ml,2026-11-30T18:27:35-0300
+2026-11-30,carrefour,P079,,21.19,un,sim,Filé de Frango Peito Congelado sem Osso Sadia 1Kg,1Kg,2026-11-30T18:27:39-0300
+2026-11-30,carrefour,P080,,15.19,un,sim,Pedaços de Sobrecoxa de Frango Congelado Sadia 1Kg,1Kg,2026-11-30T18:27:43-0300
+2026-11-30,carrefour,P082,,55.90,un,sim,Carne Moída de Patinho Swift 1Kg,1Kg,2026-11-30T18:27:55-0300
+2026-11-30,carrefour,P083,,44.09,un,sim,Acém Bovina Carrefour Aproximadamente 900 g,900 g,2026-11-30T18:27:58-0300
+2026-11-30,carrefour,P086,,14.59,un,sim,Salsicha Tradicional Perdigão Hot Dog 500 g,500 g,2026-11-30T18:28:11-0300
+2026-11-30,carrefour,P087,,26.88,un,sim,Filé De Tilápia Sem Pele Congelado Carrefour Classic 400g,400g,2026-11-30T18:28:16-0300
+2026-11-30,carrefour,P088,,5.21,un,sim,Banana Prata Carrefour  600g,600g,2026-11-30T18:28:20-0300
+2026-11-30,carrefour,P089,,10.99,un,sim,Maca Gala Carrefour Mercado 1kg,1kg,2026-11-30T18:28:24-0300
+2026-11-30,carrefour,P090,,2.39,un,sim,Laranja Pêra Carrefour Aprox. 600g,600g,2026-11-30T18:28:28-0300
+2026-11-30,carrefour,P091,,12.00,un,sim,Limão Tahiti Único 700g,700g,2026-11-30T18:28:31-0300
+2026-11-30,carrefour,P092,,15.29,un,sim,Tomate Salada Único 1Kg,1Kg,2026-11-30T18:28:35-0300
+2026-11-30,carrefour,P093,,6.79,un,sim,Cebola Único Carrefour 1Kg,1Kg,2026-11-30T18:28:38-0300
+2026-11-30,carrefour,P094,,,,nao,Alho Granel Carrefour Aprox. 75g,75g,2026-11-30T18:28:43-0300
+2026-11-30,carrefour,P095,,4.79,un,sim,Batata Lavada Único Carrefour 1Kg,1Kg,2026-11-30T18:28:46-0300
+2026-11-30,carrefour,P096,,4.00,un,sim,Cenoura Único 1Kg,1Kg,2026-11-30T18:28:50-0300
+2026-11-30,carrefour,P097,,4.99,un,sim,Alface Crespa Carrefour Mercado Em Unidade,,2026-11-30T18:28:54-0300
+2026-11-30,carrefour,P098,,23.34,un,sim,"Mamão Formosa Garantia de Origem Aprox. 1,6 Kg","1,6 Kg",2026-11-30T18:28:58-0300
 2026-11-30,carrefour,P099,,2.63,un,sim,Abobrinha Italiana Carrefour Aprox. 400g,400g,2026-11-30T13:59:41-0300
 2026-11-30,carrefour,P100,,3.89,un,sim,Pimentão Verde Carrefour Aprox. 250g,250g,2026-11-30T13:59:45-0300
 2026-11-30,hirota,P001,C01,28.98,un,sim,Arroz Camil Tipo 1 5kg,5kg,2026-11-30T13:53:36-0300
