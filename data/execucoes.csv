@@ -1285,10 +1285,12 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-11-30,atacadao,C23,81,81,ok,mesma loja do C22: precos repetidos,Vila Maria
 2026-11-30,atacadao,C24,81,81,ok,,Taipas
 2026-11-30,atacadao,C25,81,81,ok,mesma loja do C24: precos repetidos,Taipas
-2026-11-30,carrefour,,88,84,parcial,P051: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; P084: HTTP Error 404: Not Found,preco unico do site
-2026-11-30,hirota,C01,70,0,falha,a primeira pagina falhou: P001: Locator.click: Timeout 30000ms exceeded.,
-2026-11-30,hirota,C02,70,0,falha,a primeira pagina falhou: P001: Locator.click: Timeout 30000ms exceeded.,
-2026-11-30,hirota,C03,70,0,falha,a primeira pagina falhou: P001: Locator.click: Timeout 30000ms exceeded.,
+2026-11-30,carrefour,,88,83,parcial,P036: HTTP Error 404: Not Found; P051: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; P084: HTTP Error 404: Not Found,preco unico do site
+2026-11-30,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-11-30,hirota,C02,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-11-30,hirota,C03,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-11-30,hirota,C04,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-11-30,hirota,C05,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-11-30,hirota,C06,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-11-30,hirota,C07,70,70,ok,mesma loja do C06: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-11-30,hirota,C08,70,70,ok,,Morumbi (Av. Dr. Guilherme Dumont Vilares; 1450)
@@ -1309,7 +1311,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-11-30,hirota,C23,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-11-30,hirota,C24,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-11-30,hirota,C25,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
-2026-11-30,mambo,,94,93,parcial,P099: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
+2026-11-30,mambo,,94,94,ok,,preco unico do site
 2026-11-30,nagumo,C01,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-11-30,nagumo,C02,97,97,ok,,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
 2026-11-30,nagumo,C03,97,97,ok,mesma loja do C02: precos repetidos,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
@@ -1325,11 +1327,11 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-11-30,nagumo,C13,97,97,ok,mesma loja do C12: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-11-30,nagumo,C14,97,97,ok,,026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre)
 2026-11-30,nagumo,C15,97,97,ok,mesma loja do C12: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
-2026-11-30,nagumo,C16,97,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 15000ms exceeded.,
+2026-11-30,nagumo,C16,97,97,ok,,016-RAGUEB (João Maciel; 2500; São Paulo)
 2026-11-30,nagumo,C17,97,97,ok,,050-CAMILOPO (Rua Leonilda; 265; Santo Andre)
 2026-11-30,nagumo,C18,97,97,ok,,017-PIRES RIO (Avenida Pires Do Rio; 4342; Sao Paulo)
 2026-11-30,nagumo,C19,97,97,ok,mesma loja do C18: precos repetidos,017-PIRES RIO (Avenida Pires Do Rio; 4342; Sao Paulo)
-2026-11-30,nagumo,C20,97,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 15000ms exceeded.,
+2026-11-30,nagumo,C20,97,97,ok,,050-CAMILOPO (Rua Leonilda; 265; Santo Andre)
 2026-11-30,nagumo,C21,97,97,ok,,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
 2026-11-30,nagumo,C22,97,97,ok,,057-ANELVIAR (Av Pres Humberto De A. Castelo Bran; 3413; Guarulhos)
 2026-11-30,nagumo,C23,97,97,ok,mesma loja do C21: precos repetidos,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
