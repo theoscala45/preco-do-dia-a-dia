@@ -1581,10 +1581,10 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-03,atacadao,C03,81,73,parcial,mesma loja do C01: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Pacaembu
 2026-12-03,atacadao,C04,81,73,parcial,mesma loja do C01: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Pacaembu
 2026-12-03,atacadao,C05,81,73,parcial,mesma loja do C01: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Pacaembu
-2026-12-03,atacadao,C06,81,74,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); e mais 1,Villa Lobos
-2026-12-03,atacadao,C07,81,74,parcial,mesma loja do C06: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); e mais 1,Villa Lobos
+2026-12-03,atacadao,C06,81,75,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); P098: pagina nao existe mais (404),Villa Lobos
+2026-12-03,atacadao,C07,81,75,parcial,mesma loja do C06: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); P098: pagina nao existe mais (404),Villa Lobos
 2026-12-03,atacadao,C08,81,73,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Cotia Raposo Km 21
-2026-12-03,atacadao,C09,81,74,parcial,mesma loja do C06: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); e mais 1,Villa Lobos
+2026-12-03,atacadao,C09,81,75,parcial,mesma loja do C06: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); P098: pagina nao existe mais (404),Villa Lobos
 2026-12-03,atacadao,C10,81,73,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Pirituba
 2026-12-03,atacadao,C11,81,73,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Anchieta
 2026-12-03,atacadao,C12,81,73,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Interlagos
@@ -1601,10 +1601,12 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-03,atacadao,C23,81,77,parcial,mesma loja do C22: precos repetidos; P081: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); P098: pagina nao existe mais (404),Vila Maria
 2026-12-03,atacadao,C24,81,73,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Taipas
 2026-12-03,atacadao,C25,81,73,parcial,mesma loja do C24: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Taipas
-2026-12-03,carrefour,,88,84,parcial,P036: HTTP Error 404: Not Found; P051: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found,preco unico do site
-2026-12-03,hirota,C01,70,0,falha,a primeira pagina falhou: P001: Locator.click: Timeout 30000ms exceeded.,
-2026-12-03,hirota,C02,70,0,falha,a primeira pagina falhou: P001: Locator.click: Timeout 30000ms exceeded.,
-2026-12-03,hirota,C03,70,0,falha,a primeira pagina falhou: P001: Locator.click: Timeout 30000ms exceeded.,
+2026-12-03,carrefour,,88,80,parcial,P031: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; P092: HTTP Error 404: Not Found; P095: HTTP Error 404: Not Found; e mais 2,preco unico do site
+2026-12-03,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-12-03,hirota,C02,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-12-03,hirota,C03,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-12-03,hirota,C04,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
+2026-12-03,hirota,C05,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-03,hirota,C06,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-03,hirota,C07,70,70,ok,mesma loja do C06: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-03,hirota,C08,70,70,ok,,Morumbi (Av. Dr. Guilherme Dumont Vilares; 1450)
@@ -1625,12 +1627,12 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-03,hirota,C23,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-03,hirota,C24,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-03,hirota,C25,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
-2026-12-03,mambo,,94,93,parcial,P099: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
+2026-12-03,mambo,,94,94,ok,,preco unico do site
 2026-12-03,nagumo,C01,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
-2026-12-03,nagumo,C02,97,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 15000ms exceeded.,
-2026-12-03,nagumo,C03,97,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 15000ms exceeded.,
+2026-12-03,nagumo,C02,97,97,ok,,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
+2026-12-03,nagumo,C03,97,97,ok,mesma loja do C02: precos repetidos,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
 2026-12-03,nagumo,C04,97,97,ok,,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
-2026-12-03,nagumo,C05,97,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 15000ms exceeded.,
+2026-12-03,nagumo,C05,97,97,ok,,050-CAMILOPO (Rua Leonilda; 265; Santo Andre)
 2026-12-03,nagumo,C06,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-03,nagumo,C07,97,97,ok,mesma loja do C06: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-03,nagumo,C08,97,97,ok,mesma loja do C06: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
