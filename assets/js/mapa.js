@@ -42,7 +42,16 @@ export function novoMapa(el, extra = {}) {
   // no celular todo mapa começa só para olhar: o dedo rola a página por cima dele. Só o mapa do resultado do CEP liga os gestos (ver gestos)
   if (pequeno) ['dragPan', 'touchZoomRotate', 'doubleClickZoom', 'keyboard', 'boxZoom', 'scrollZoom'].forEach(h => mapa[h]?.disable());
   if (espera !== false) { const fim = aguardar(el, { texto: 'Carregando o mapa', ...espera }); mapa.once('idle', fim); mapa.once('error', fim); }
-  mapa.addControl(new ml.AttributionControl({ compact: true }), 'bottom-right');
+  // créditos do mapa (OpenFreeMap, OpenStreetMap): só o ⓘ aparece; o texto abre ao clicar nele.
+  // O MapLibre abre o texto sozinho quando os créditos chegam; aqui ele nasce fechado.
+  const creditos = new ml.AttributionControl({ compact: true });
+  const compacto = creditos._updateCompact;
+  if (compacto) creditos._updateCompact = () => {
+    const c = creditos._container, antes = c?.classList.contains('maplibregl-compact');
+    compacto();
+    if (c && !antes && c.classList.contains('maplibregl-compact')) c.classList.remove('maplibregl-compact-show');
+  };
+  mapa.addControl(creditos, 'bottom-right');
   if (!toque) mapa.addControl(new ml.NavigationControl({ showCompass: false }), 'bottom-right');
   mapa.touchZoomRotate.disableRotation();
   // a rodinha sozinha rola a página (o mapa fica atrás do texto); com Ctrl ou ⌘ apertado, ou com a pinça do touchpad, ela aproxima só o mapa.
