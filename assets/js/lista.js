@@ -44,7 +44,7 @@ try {
 function desenhar() {
   const tem = lista.itens.length > 0, pt = geo.pontos[estado.ponto];
   $('contagem').textContent = tem ? plural(lista.itens.length, 'item', 'itens') : '';
-  $('ptRotulo').textContent = `bairro ${curto(pt.bairro)}`;
+  $('ptRotulo').textContent = curto(pt.bairro);
   $('cestaPonto').textContent = estado.cepDado
     ? `Preços do bairro ${curto(pt.bairro)}.`
     : `Sem CEP, a conta usa ${curto(pt.bairro)}. Digite seu CEP para ver os preços do seu bairro.`;
