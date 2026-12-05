@@ -139,12 +139,12 @@ export function iniciar(dados) {
     $('aviso').hidden = false;
     document.documentElement.style.setProperty('--aviso-h', $('aviso').offsetHeight + 'px');
   }
-  // A cesta do logo dá um pulinho: uma vez ao abrir o site (por visita) e ao clicar em "Preço Aberto" (a página troca logo depois)
+  // A cesta do logo dá um pulinho ao clicar em "Preço Aberto" (a página troca logo depois)
   const marca = document.querySelector('.topo .marca');
   if (marca && !calmo) {
     const pular = () => { marca.classList.remove('pula'); void marca.offsetWidth; marca.classList.add('pula'); };
     marca.addEventListener('animationend', () => marca.classList.remove('pula'));
-    try { if (!sessionStorage.getItem('pdd:cesta')) { sessionStorage.setItem('pdd:cesta', '1'); setTimeout(pular, 450); } } catch { /* sem armazenamento: não pula ao abrir */ }
+    // a abertura do logo (ao abrir o site, uma vez por visita) é só CSS: o script do <head> põe a classe logo-intro no <html>
     marca.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault(); pular();

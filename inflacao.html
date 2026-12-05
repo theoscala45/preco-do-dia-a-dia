@@ -24,9 +24,9 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
 <link rel="stylesheet" href="assets/css/estilo.css?v=20261124w6">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205c">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205d">
 <link rel="stylesheet" href="assets/css/celular.css?v=20261126e" media="(max-width:860px)">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{if(!sessionStorage.getItem('pdd:cesta')){sessionStorage.setItem('pdd:cesta','1');document.documentElement.classList.add('logo-intro')}}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inflacao">
 <!-- espera: anel girando em volta da cesta; só aparece se a página demorar mais de 0,8 s para ficar pronta (ver assets/js/espera.js) -->
@@ -35,7 +35,7 @@
 <p class="aviso" id="aviso" role="note" hidden><b>Dados de exemplo.</b> Os preços reais começam quando o coletor estiver rodando.</p>
 
 <header class="topo">
-  <a class="marca" href="index.html">Preço Aberto</a>
+  <a class="marca" href="index.html"><span class="marca-cesta" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path class="marca-alca" d="M20 26V18a12 12 0 0 1 24 0v8" stroke="#16161A" stroke-width="5" stroke-linecap="round"/><path d="M4 26H60L52 58H12Z" fill="#F26A0F" stroke="#F26A0F" stroke-width="3" stroke-linejoin="round"/><path d="M21 33V51M32 33V51M43 33V51" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="marca-nome">Preço Aberto</span></a>
   <button type="button" class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Páginas">
     <a href="index.html">Início</a>
@@ -143,6 +143,6 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/vendor/maplibre-gl.js" defer></script>
-<script type="module" src="assets/js/inflacao.js?v=20261205a"></script>
+<script type="module" src="assets/js/inflacao.js?v=20261205d"></script>
 </body>
 </html>

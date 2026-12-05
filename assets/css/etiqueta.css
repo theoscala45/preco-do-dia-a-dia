@@ -24,14 +24,15 @@ h3{font-weight:800}
 .abre .titulo{max-width:8.6em}
 @media (min-width:861px){.com-resultado .abre .titulo{font-size:clamp(34px,3.4vw,46px);max-width:none}}
 
-/* ---------- marca: a cesta (logo) no lugar da bolinha ---------- */
-.marca::before{
-  width:26px;height:26px;border-radius:0;box-shadow:none;margin-right:-2px;
-  background:url(../logo/cesta.svg) center/contain no-repeat;
-}
-/* o pulinho da cesta (ao abrir o site e ao clicar no logo): sobe inclinada, cai, achata e balança até parar */
-.marca::before{transform-origin:50% 90%}
-.marca.pula::before{animation:cesta-pula .72s cubic-bezier(.3,0,.3,1)}
+/* ---------- marca: a cesta do logo (svg no HTML, em partes: a alça mexe sozinha) ---------- */
+.marca::before{content:none}
+.marca{gap:8px}
+.marca-cesta{position:relative;display:block;flex:none;width:26px;height:26px;transform-origin:50% 90%}
+.marca-cesta svg{display:block;width:100%;height:100%;overflow:visible}
+.marca-alca{transform-box:fill-box;transform-origin:50% 100%}
+.marca-nome{display:inline-block}
+/* pulinho ao clicar no logo: sobe inclinada, cai, achata e balança até parar */
+.marca.pula .marca-cesta{animation:cesta-pula .72s cubic-bezier(.3,0,.3,1)}
 @keyframes cesta-pula{
   0%{transform:none}
   22%{transform:translateY(-8px) rotate(-12deg)}
@@ -40,6 +41,15 @@ h3{font-weight:800}
   74%{transform:rotate(2deg)}
   100%{transform:none}
 }
+/* abertura ao entrar no site (opção B, escolha do Theo em 05/12/2026): a cesta surge crescendo, a alça balança como um pêndulo
+   e o nome aparece da esquerda para a direita. Uma vez por visita (classe logo-intro, posta no <head>). */
+.logo-intro .marca-cesta{animation:logo-surge .55s cubic-bezier(.3,1.6,.5,1) .15s both}
+.logo-intro .marca-alca{animation:logo-balanca 1.8s cubic-bezier(.4,0,.3,1) .6s both}
+.logo-intro .marca-nome{animation:logo-nome .6s ease-out .65s both}
+@keyframes logo-surge{from{transform:scale(.2);opacity:0}60%{opacity:1}to{transform:none}}
+@keyframes logo-balanca{0%{transform:rotate(0)}12%{transform:rotate(-38deg)}30%{transform:rotate(30deg)}48%{transform:rotate(-20deg)}64%{transform:rotate(12deg)}80%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+@keyframes logo-nome{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.logo-intro .marca-cesta,.logo-intro .marca-alca,.logo-intro .marca-nome,.marca.pula .marca-cesta{animation:none}}
 
 /* ---------- régua de prateleira no lugar do risco fino entre as seções ---------- */
 [data-risco]::before{
