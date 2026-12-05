@@ -974,3 +974,12 @@ html.pronto .espera-tela{display:none}
 .vencedor .preco.grande{margin-bottom:18px}   /* o respiro entre o preço e o aviso fica fora da barra laranja */
 .vencedor .aviso-preco{margin-top:auto;max-width:30em}
 @media (max-width:860px){.vencedor > div:first-child{padding:0}.vencedor .aviso-preco{margin-top:0}}
+
+/* Página inicial no computador: os nomes do mapa (bairros, cidades) apareciam atrás da frase da abertura e confundiam a leitura.
+   O véu branco do lado do texto vai mais longe, e as frases da abertura ganham um contorno branco suave. */
+@media (min-width:861px){
+  .palco::after{background:
+    linear-gradient(90deg,var(--fundo) 0,var(--fundo) 34%,rgba(255,255,255,.9) 46%,rgba(255,255,255,.5) 58%,rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,rgba(255,255,255,.96) 0,rgba(255,255,255,.9) 9%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 84%,rgba(255,255,255,.8) 100%)}
+  .abre .lide,.abre .sobre,.abre .cep-form label{text-shadow:0 0 6px #fff,0 0 2px #fff,0 0 1px #fff}
+}
