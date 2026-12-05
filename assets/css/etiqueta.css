@@ -1034,3 +1034,7 @@ html.pronto .espera-tela{display:none}
 .contato-perguntas .abre-lista .prosa{padding:0 20px 18px}
 .contato-perguntas .abre-lista .prosa p{margin:0}
 @media (max-width:860px){.contato-duas{grid-template-columns:1fr;gap:40px}}
+/* o card do formulário um pouco mais alto (pedido do Theo em 05/12/2026): mais respiro e caixa de mensagem maior */
+.pg-contato .contato-form{padding:36px;gap:26px}
+.pg-contato .contato-form textarea{min-height:240px}
+@media (max-width:860px){.pg-contato .contato-form{padding:22px;gap:22px}.pg-contato .contato-form textarea{min-height:200px}}
