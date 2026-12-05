@@ -454,7 +454,7 @@ a.seta.volta:hover::before{transform:translateX(-5px)}
 .abas.elastico[data-held],.abas.elastico[data-held] .aba{cursor:grabbing}
 .abas.elastico .aba[aria-pressed=true]{cursor:grab}
 .elastico-polegar{position:absolute;inset:3px;display:grid;grid-auto-flow:column;background:var(--azul);color:#fff;pointer-events:none}
-.elastico-polegar .aba-copia{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:transparent;color:#fff;cursor:default;height:36px;padding:0 16px;font:500 14px/1 var(--corpo)}
+.elastico-polegar .aba-copia{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:transparent;color:#fff;cursor:default;height:36px;padding:0 16px;font:500 14px/1 var(--corpo);letter-spacing:-.005em}   /* mesmo espaçamento de letras do botão: senão o texto branco escorrega para a direita */
 @media (max-width:860px){.elastico-polegar .aba-copia{padding:0 12px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.abas.elastico .aba{transition:none}}
 

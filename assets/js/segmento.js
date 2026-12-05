@@ -88,6 +88,8 @@ export function segmentoElastico(trilho, { aoMudar } = {}) {
     const dentro = trilho.clientLeft;
     casas = botoes.map(b => { const r = b.getBoundingClientRect(); return { l: r.left - caixa.left - dentro - inset, r: r.right - caixa.left - dentro - inset }; });
     largura = trilho.clientWidth - inset * 2;
+    // cada texto branco fica exatamente em cima do seu botão (mesma largura), para ficar centralizado na bolinha azul
+    polegar.style.gridTemplateColumns = botoes.map(b => b.getBoundingClientRect().width + 'px').join(' ');
     pular(bL, casas[comprometido].l); pular(bR, casas[comprometido].r); desenhar();
   };
   const ro = new ResizeObserver(medir); ro.observe(trilho);
