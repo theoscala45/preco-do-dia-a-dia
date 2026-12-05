@@ -1,6 +1,6 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
 import { aoAparecer } from './aparecer.js';
-import { $, carregar, iniciar, reais, guarda, semAcento, PREVIA } from './base.js?v=20261126a';
+import { $, carregar, iniciar, reais, guarda, semAcento, PREVIA } from './base.js?v=20261205a';
 import { criarLista, precosDoProduto } from './cesta.js';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -78,7 +78,7 @@ if (k < 0) {
   const botao = $('prodAddBotao'), ver = $('prodVerLista');
   const mostrar = () => {
     const dentro = lista.tem(k);
-    botao.textContent = dentro ? 'Tirar da minha lista' : 'Adicionar à minha lista';
+    botao.textContent = dentro ? 'Tirar da sua lista' : 'Adicionar à sua lista';
     ver.hidden = !lista.itens.length;
     ver.textContent = lista.itens.length ? `Ver a lista (${lista.itens.length} ${lista.itens.length === 1 ? 'item' : 'itens'})` : '';
     ver.href = 'lista.html' + (PREVIA ? '?previa' : '');

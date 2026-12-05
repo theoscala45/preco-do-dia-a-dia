@@ -139,6 +139,19 @@ export function iniciar(dados) {
     $('aviso').hidden = false;
     document.documentElement.style.setProperty('--aviso-h', $('aviso').offsetHeight + 'px');
   }
+  // A cesta do logo dá um pulinho: uma vez ao abrir o site (por visita) e ao clicar em "Preço Aberto" (a página troca logo depois)
+  const marca = document.querySelector('.topo .marca');
+  if (marca && !calmo) {
+    const pular = () => { marca.classList.remove('pula'); void marca.offsetWidth; marca.classList.add('pula'); };
+    marca.addEventListener('animationend', () => marca.classList.remove('pula'));
+    try { if (!sessionStorage.getItem('pdd:cesta')) { sessionStorage.setItem('pdd:cesta', '1'); setTimeout(pular, 450); } } catch { /* sem armazenamento: não pula ao abrir */ }
+    marca.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); pular();
+      setTimeout(() => { location.href = marca.href; }, 520);
+    });
+  }
+
   // marca a página atual no menu (a página de um produto conta como "Produtos")
   const aqui0 = location.pathname.split('/').pop() || 'index.html';
   const aqui = aqui0 === 'produto.html' ? 'produtos.html' : aqui0;

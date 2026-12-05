@@ -1,5 +1,5 @@
-// Página "Minha lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261126a';
+// Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261205a';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261127d';
 import { aoAparecer } from './aparecer.js';
@@ -19,7 +19,7 @@ const lista = criarLista(dados);
   if (recebidos.length) {
     const n = lista.somar(recebidos);
     url.searchParams.delete('l'); history.replaceState(null, '', url);
-    setTimeout(() => toast(n ? `${plural(n, 'item entrou', 'itens entraram')} na minha lista, vindos do link` : 'Esses itens já estavam na minha lista'), 600);
+    setTimeout(() => toast(n ? `${plural(n, 'item entrou', 'itens entraram')} na sua lista, vindos do link` : 'Esses itens já estavam na sua lista'), 600);
   }
 }
 const nomes = dados.redes.map(r => r.nome.replace(' Atacado', ''));

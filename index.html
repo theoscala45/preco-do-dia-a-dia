@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
 <link rel="stylesheet" href="assets/css/estilo.css?v=20261124w6">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261127o">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205a">
 <link rel="stylesheet" href="assets/css/celular.css?v=20261126e" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
@@ -40,7 +40,7 @@
   <nav id="menu" aria-label="Páginas">
     <a href="index.html">Início</a>
     <a href="produtos.html">Produtos</a>
-    <a href="lista.html">Minha lista</a>
+    <a href="lista.html">Sua lista</a>
     <a href="inflacao.html">Inflação por bairro</a>
     <a href="metodo.html">Método e fontes</a>
   </nav>
@@ -60,7 +60,7 @@
       <section class="abre">
         <p class="sobre" data-surge>São Paulo <i></i> 25 bairros <i></i> 10 supermercados</p>
         <h1 class="titulo" data-titulo data-junto>Quanto custa a mesma compra em cada bairro de São Paulo?</h1>
-        <p class="lide" id="lide" data-subtitulo>Digite seu CEP e veja qual supermercado sai mais barato perto de você.</p>
+        <p class="lide" id="lide" data-subtitulo>Digite seu CEP e veja onde a sua lista de compras sai mais barata, perto de você.</p>
 
         <form class="cep-form" id="cepForm" novalidate data-surge>
           <label for="cep">Seu CEP</label>
@@ -164,7 +164,7 @@
   <section class="cesta" id="cesta" data-risco>
     <div class="cesta-texto">
       <p class="passo" data-surge>Comparador</p>
-      <h2 data-titulo>Monte minha lista</h2>
+      <h2 data-titulo>Monte sua lista</h2>
       <p data-surge>Escolha os produtos e veja onde a lista sai mais barata.</p>
 
       <div data-surge>
@@ -176,7 +176,7 @@
       </div>
 
       <div class="rank-redes" id="rankRedes" hidden>
-        <h3>Minha lista em cada supermercado</h3>
+        <h3>Sua lista em cada supermercado</h3>
         <ol id="rankLista"></ol>
         <p class="nota" id="rankNota"></p>
       </div>
@@ -185,7 +185,7 @@
     <div class="cupom-mesa" data-surge data-desliza="28">
       <article class="cupom" id="cupom" aria-live="polite">
         <header>
-          <strong>Minha lista</strong>
+          <strong>Sua lista</strong>
           <span id="cupomData"></span>
         </header>
         <ul class="cupom-itens" id="cupomItens"></ul>
@@ -237,6 +237,6 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/vendor/maplibre-gl.js" defer></script>
-<script type="module" src="assets/js/main.js?v=20261127l"></script>
+<script type="module" src="assets/js/main.js?v=20261205a"></script>
 </body>
 </html>

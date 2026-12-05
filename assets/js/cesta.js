@@ -1,11 +1,11 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, semAcento, PREVIA } from './base.js?v=20261126a';
+import { guarda, semAcento, PREVIA } from './base.js?v=20261205a';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 export const ECONOMIA_MINIMA = 2;
 // Produtos da cesta que fazem o mesmo papel (o mesmo item de outra marca, ou a variação comum dele). Usados pelas
-// "trocas que baixam a conta" da Minha lista. Só entra aqui o que uma pessoa trocaria sem pensar duas vezes.
+// "trocas que baixam a conta" da Sua lista. Só entra aqui o que uma pessoa trocaria sem pensar duas vezes.
 export const PARECIDOS = [
   ['P001', 'P002'],   // arroz branco tipo 1, 5 kg
   ['P003', 'P004'],   // feijão carioca e preto, 1 kg
