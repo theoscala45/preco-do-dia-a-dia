@@ -993,3 +993,10 @@ html.pronto .espera-tela{display:none}
     linear-gradient(180deg,rgba(255,255,255,.96) 0,rgba(255,255,255,.9) 9%,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 84%,rgba(255,255,255,.8) 100%)}
   .abre .lide,.abre .sobre,.abre .cep-form label{text-shadow:0 0 6px #fff,0 0 2px #fff,0 0 1px #fff}
 }
+
+/* Capítulos no computador: o véu branco que protege o texto da abertura fica mais fraco (os cartões já são opacos),
+   então o mapa aparece mais atrás deles. Volta ao forte ao subir para a abertura. */
+@media (min-width:861px){
+  .palco::after{transition:opacity .7s ease}
+  .nos-capitulos .palco::after{opacity:.45}
+}

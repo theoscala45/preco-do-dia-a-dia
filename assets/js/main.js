@@ -192,7 +192,8 @@ mapa?.aoMudar(({ fase }) => {
 
 // ---------- o scroll troca a cena do mapa
 const passos = [...document.querySelectorAll('#trilha li')];
-const cena = c => { mapa?.cena(c); passos.forEach((li, k) => li.classList.toggle('on', k === c - 1)); };
+// nos capítulos (cartões sobre o mapa) o véu branco fica mais fraco: o mapa aparece mais atrás dos cartões (ver etiqueta.css)
+const cena = c => { mapa?.cena(c); passos.forEach((li, k) => li.classList.toggle('on', k === c - 1)); document.documentElement.classList.toggle('nos-capitulos', c > 0); };
 ScrollTrigger.create({ trigger: '.abre', start: 'top bottom', end: 'bottom 50%', onToggle: s => s.isActive && cena(0) });
 gsap.utils.toArray('.cap').forEach((cap, k) => {
   ScrollTrigger.create({ trigger: cap, start: 'top 50%', end: 'bottom 50%', onToggle: s => s.isActive && cena(k + 1) });
