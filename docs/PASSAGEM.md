@@ -378,3 +378,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 05/12/2026: Contato: título "Fale com o projeto" virou "Fale com a gente" (escolha do Theo); card do formulário mais alto (padding 44px, caixa de mensagem com 320px; 240px no celular).
 - 05/12/2026: Contato: título do card voltou a "Mande uma mensagem" (escolha do Theo).
 - 05/12/2026: Contato: os dois textos de cima ficaram mais curtos (1 parágrafo cada; saíram a frase do link do produto e a da coleta devagar).
+- 05/12/2026: Contato, perguntas comuns trocadas (escolha do Theo): o preço é o mesmo da loja?; por que falta um produto num mercado?; posso sugerir um produto ou um mercado?; meu e-mail fica guardado?
