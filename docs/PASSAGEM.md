@@ -367,3 +367,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 05/12/2026: Créditos do mapa (OpenFreeMap © OpenMapTiles, OpenStreetMap): agora nascem fechados, só o ⓘ aparece; o texto abre e fecha ao clicar nele. Vale para todos os mapas (`novoMapa` em mapa.js). Os créditos continuam no mapa, só ficam recolhidos.
 - 05/12/2026: Seletor azul (Produtos e Inflação): o texto branco escorregava para a direita (até 20 px de um lado e 11 do outro) porque a cópia branca não tinha o `letter-spacing:-.005em` dos botões. Agora tem, e `segmento.js` dá a cada coluna do destaque a largura exata do seu botão. Margem igual dos dois lados.
 - 05/12/2026: Faixa do topo (cabeçalho) no computador, ao rolar: fundo branco mais opaco, de .38 para .66 (o desfoque continua). No celular ela já era branca sólida.
+- 05/12/2026: Produtos: título "Os 100 produtos da cesta" virou "Os 100 produtos" (escolha do Theo). A descrição para o Google continua igual.
