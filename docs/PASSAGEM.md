@@ -379,3 +379,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 05/12/2026: Contato: título do card voltou a "Mande uma mensagem" (escolha do Theo).
 - 05/12/2026: Contato: os dois textos de cima ficaram mais curtos (1 parágrafo cada; saíram a frase do link do produto e a da coleta devagar).
 - 05/12/2026: Contato, perguntas comuns trocadas (escolha do Theo): o preço é o mesmo da loja?; por que falta um produto num mercado?; posso sugerir um produto ou um mercado?; meu e-mail fica guardado?
+- 05/12/2026: Contato: +3 perguntas comuns (de quanto em quanto tempo os preços mudam?; como o site escolhe o mais barato?; por que só 100 produtos?). Total 7.
