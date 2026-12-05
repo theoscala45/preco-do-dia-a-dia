@@ -1023,3 +1023,16 @@ html.pronto .espera-tela{display:none}
 .contato-estado[data-tipo=erro]{color:#C8371D}
 .contato-form button:disabled{opacity:.6;cursor:progress}
 @media (max-width:860px){.contato-form{padding:20px}.contato-fim button{width:100%}}
+/* Contato no computador (opção A, escolha do Theo em 05/12/2026): textos à esquerda, card do formulário à direita,
+   já visível ao abrir a página e acompanhando a rolagem. No celular fica um embaixo do outro (textos e depois o card). */
+@media (min-width:861px){
+  .pg-contato .pg-topo,.pg-contato .texto{max-width:1120px}
+  .pg-contato .texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);grid-template-rows:auto 1fr;column-gap:clamp(40px,5vw,80px);align-items:start}
+  .pg-contato .texto > .bloco{grid-column:1}
+  .pg-contato .texto > .bloco + .bloco{margin-top:48px}
+  .pg-contato .texto > .bloco.bloco-form{grid-column:2;grid-row:1 / span 2;align-self:start;margin-top:0;position:sticky;top:calc(var(--aviso-h) + 110px)}
+  .pg-contato .bloco-form h2{font-size:clamp(24px,2.2vw,32px)}
+  .pg-contato .contato-fim{flex-direction:column;align-items:stretch}
+  .pg-contato .contato-fim button{width:100%}
+  .pg-contato .contato-nota{flex:none}
+}
