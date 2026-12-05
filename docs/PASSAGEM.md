@@ -370,3 +370,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 05/12/2026: Produtos: título "Os 100 produtos da cesta" virou "Os 100 produtos" (escolha do Theo). A descrição para o Google continua igual.
 - 05/12/2026: Sua lista: a etiqueta do topo era "Comparador · bairro Santo Amaro"; agora é "Comparador · Santo Amaro" (sem a palavra "bairro", pedido do Theo).
 - 05/12/2026: Caixa "Preços do bairro X." (Sua lista e resultado do Início): com CEP ela some (pedido do Theo). Sem CEP continua o aviso "Sem CEP, a conta usa X. Digite seu CEP...".
+- 05/12/2026: A caixa do bairro (`#cestaPonto`) saiu de vez, com e sem CEP (Sua lista e Início). O bairro continua na etiqueta do topo de Sua lista.

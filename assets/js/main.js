@@ -486,9 +486,6 @@ function desenharCupom() {
   const tem = lista.itens.length > 0, pt = geo.pontos[estado.ponto];
   $('cupomVazio').hidden = tem;
   $('cupomTotal').hidden = !tem;
-  // com CEP o bairro já aparece em outros lugares: a caixa some. Sem CEP ela avisa qual bairro a conta usa.
-  $('cestaPonto').hidden = estado.cepDado;
-  $('cestaPonto').textContent = estado.cepDado ? '' : `Sem CEP, a conta usa ${curto(pt.bairro)}. Digite seu CEP no topo para trocar.`;
   $('rankRedes').hidden = !tem;
   if (!tem) { calc = null; return; }
   calc = calcular(dados, lista.itens, estado.ponto);
