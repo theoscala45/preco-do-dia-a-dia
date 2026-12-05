@@ -1003,3 +1003,23 @@ html.pronto .espera-tela{display:none}
   .palco::after{transition:opacity .7s ease}
   .nos-capitulos .palco::after{opacity:.45}
 }
+
+/* ---------- Contato: formulário que manda a mensagem por e-mail (Web3Forms) ---------- */
+.contato-form{display:flex;flex-direction:column;gap:20px;padding:28px}
+.contato-form input,.contato-form textarea{width:100%;background:var(--fundo)}
+.contato-form textarea{display:block;min-height:150px;resize:vertical;border:1px solid var(--linha-2);border-radius:10px;padding:14px 18px;
+  font:400 16px/1.5 var(--corpo);color:var(--texto);transition:border-color .18s,box-shadow .18s}
+.contato-form textarea:hover{border-color:rgba(22,22,26,.28)}
+.contato-form textarea:focus{outline:0;border-color:var(--laranja);box-shadow:0 0 0 4px var(--laranja-fundo);background:var(--sup-2)}
+.contato-form textarea::placeholder{color:var(--texto-3)}
+.contato-form [aria-invalid]{border-color:#C8371D}
+.contato-isca{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.contato-fim{display:flex;align-items:center;gap:16px 20px;flex-wrap:wrap}
+.contato-fim button{flex:none}
+.contato-nota{flex:1 1 220px;margin:0;font:400 13.5px/1.45 var(--corpo);color:var(--texto-2)}
+.contato-estado{margin:0;font:500 15px/1.45 var(--corpo)}
+.contato-estado:empty{display:none}
+.contato-estado[data-tipo=ok]{color:#1E7A46}
+.contato-estado[data-tipo=erro]{color:#C8371D}
+.contato-form button:disabled{opacity:.6;cursor:progress}
+@media (max-width:860px){.contato-form{padding:20px}.contato-fim button{width:100%}}

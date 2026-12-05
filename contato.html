@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/estilo.css?v=20261124w6">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205j">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205n">
 <link rel="stylesheet" href="assets/css/celular.css?v=20261126e" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
@@ -52,29 +52,37 @@
   </header>
   <div class="texto">
     <section class="bloco" data-surge>
-      <h2>Por e-mail</h2>
-      <div class="prosa">
-        <p><a class="email" data-u="theoscala45" data-d="gmail.com" href="contato.html">theoscala45 (arroba) gmail.com</a></p>
-        <p>Escrevo de volta assim que der. Não mande dados pessoais além do necessário para a resposta.</p>
-      </div>
-    </section>
-    <section class="bloco" data-surge>
-      <h2>Pelo GitHub</h2>
-      <div class="prosa">
-        <p>Abra uma conversa em <a href="https://github.com/theoscala45/preco-do-dia-a-dia/issues">github.com/theoscala45/preco-do-dia-a-dia/issues</a>. É preciso ter uma conta no GitHub, e o que você escrever fica público, então não coloque dados pessoais.</p>
-      </div>
-    </section>
-    <section class="bloco" data-surge>
       <h2>Achou um preço errado?</h2>
       <div class="prosa">
-        <p>Diga a rede, o produto, o bairro e o dia. Com isso dá para conferir a página que a coleta leu.</p>
+        <p>Diga a rede, o produto, o bairro e o dia. Com isso dá para conferir a página que a coleta leu. Se tiver o link da página do produto no site do mercado, mande junto: ajuda a achar o erro mais rápido.</p>
+        <p>Quando a leitura estiver errada, a coleta é corrigida e o preço certo aparece a partir da noite seguinte.</p>
       </div>
     </section>
     <section class="bloco" data-surge>
       <h2>Você é de um supermercado?</h2>
       <div class="prosa">
-        <p>Para corrigir uma informação, autorizar a leitura ou tirar a sua rede do site, escreva por e-mail ou pelo GitHub. Pedidos para sair são atendidos no mesmo dia.</p>
+        <p>Para corrigir uma informação, autorizar a leitura ou tirar a sua rede do site, escreva pelo formulário abaixo. Pedidos para sair são atendidos no mesmo dia.</p>
+        <p>A coleta lê só as páginas normais de produto, devagar, e segue as regras de cada site. Nenhuma rede paga, patrocina ou escolhe o que aparece aqui.</p>
       </div>
+    </section>
+    <section class="bloco" data-surge>
+      <h2>Mande uma mensagem</h2>
+      <form class="cartao contato-form" id="contatoForm" novalidate>
+        <div class="campo">
+          <label for="cEmail">Seu e-mail</label>
+          <input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required>
+        </div>
+        <div class="campo">
+          <label for="cMsg">Mensagem</label>
+          <textarea id="cMsg" name="message" rows="6" maxlength="4000" placeholder="Escreva aqui a sua dúvida, o preço errado ou o pedido." required></textarea>
+        </div>
+        <input class="contato-isca" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contato-fim">
+          <button type="submit" id="cEnviar">Enviar mensagem</button>
+          <p class="contato-nota">O e-mail serve só para a resposta. Não mande dados pessoais além do necessário.</p>
+        </div>
+        <p class="contato-estado" id="cEstado" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </div>
 </main>
@@ -98,6 +106,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/texto.js?v=20261205d"></script>
+<script type="module" src="assets/js/texto.js?v=20261205n"></script>
 </body>
 </html>
