@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/estilo.css?v=20261124w6">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205p">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205q">
 <link rel="stylesheet" href="assets/css/celular.css?v=20261126e" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
@@ -51,20 +51,22 @@
     <p class="lide" data-subtitulo>Dúvida, preço errado, sugestão ou pedido de uma rede.</p>
   </header>
   <div class="texto">
-    <section class="bloco" data-surge>
-      <h2>Achou um preço errado?</h2>
-      <div class="prosa">
-        <p>Diga a rede, o produto, o bairro e o dia. Com isso dá para conferir a página que a coleta leu. Se tiver o link da página do produto no site do mercado, mande junto: ajuda a achar o erro mais rápido.</p>
-        <p>Quando a leitura estiver errada, a coleta é corrigida e o preço certo aparece a partir da noite seguinte.</p>
-      </div>
-    </section>
-    <section class="bloco" data-surge>
-      <h2>Você é de um supermercado?</h2>
-      <div class="prosa">
-        <p>Para corrigir uma informação, autorizar a leitura ou tirar a sua rede do site, escreva pelo formulário desta página. Pedidos para sair são atendidos no mesmo dia.</p>
-        <p>A coleta lê só as páginas normais de produto, devagar, e segue as regras de cada site. Nenhuma rede paga, patrocina ou escolhe o que aparece aqui.</p>
-      </div>
-    </section>
+    <div class="contato-duas">
+      <section class="bloco" data-surge>
+        <h2>Achou um preço errado?</h2>
+        <div class="prosa">
+          <p>Diga a rede, o produto, o bairro e o dia. Com isso dá para conferir a página que a coleta leu. Se tiver o link da página do produto no site do mercado, mande junto: ajuda a achar o erro mais rápido.</p>
+          <p>Quando a leitura estiver errada, a coleta é corrigida e o preço certo aparece a partir da noite seguinte.</p>
+        </div>
+      </section>
+      <section class="bloco" data-surge>
+        <h2>Você é de um supermercado?</h2>
+        <div class="prosa">
+          <p>Para corrigir uma informação, autorizar a leitura ou tirar a sua rede do site, escreva pelo formulário abaixo. Pedidos para sair são atendidos no mesmo dia.</p>
+          <p>A coleta lê só as páginas normais de produto, devagar, e segue as regras de cada site. Nenhuma rede paga, patrocina ou escolhe o que aparece aqui.</p>
+        </div>
+      </section>
+    </div>
     <section class="bloco bloco-form" data-surge>
       <h2>Mande uma mensagem para nós</h2>
       <form class="cartao contato-form" id="contatoForm" novalidate>
@@ -83,6 +85,25 @@
         </div>
         <p class="contato-estado" id="cEstado" role="status" aria-live="polite"></p>
       </form>
+    </section>
+    <section class="bloco contato-perguntas" data-surge>
+      <h2>Perguntas comuns</h2>
+      <details class="abre-lista">
+        <summary>Posso sugerir um produto para a cesta?</summary>
+        <div class="prosa"><p>Pode. Um produto só entra se estiver à venda, da mesma marca, em quase todos os mercados, para a comparação ser justa.</p></div>
+      </details>
+      <details class="abre-lista">
+        <summary>Posso pedir um mercado ou um bairro novo?</summary>
+        <div class="prosa"><p>Pode. Um mercado só entra se vender pela internet e deixar a página do produto ser lida.</p></div>
+      </details>
+      <details class="abre-lista">
+        <summary>Quando chega a resposta?</summary>
+        <div class="prosa"><p>No e-mail que você colocar, assim que possível. Pedidos de supermercado para sair do site são atendidos no mesmo dia.</p></div>
+      </details>
+      <details class="abre-lista">
+        <summary>O que acontece com o meu e-mail?</summary>
+        <div class="prosa"><p>Serve só para a resposta. Ele não é publicado nem passado a ninguém. Veja a <a href="privacidade.html">Privacidade</a>.</p></div>
+      </details>
     </section>
   </div>
 </main>
