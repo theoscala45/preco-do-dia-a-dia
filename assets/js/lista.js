@@ -45,9 +45,9 @@ function desenhar() {
   const tem = lista.itens.length > 0, pt = geo.pontos[estado.ponto];
   $('contagem').textContent = tem ? plural(lista.itens.length, 'item', 'itens') : '';
   $('ptRotulo').textContent = curto(pt.bairro);
-  $('cestaPonto').textContent = estado.cepDado
-    ? `Preços do bairro ${curto(pt.bairro)}.`
-    : `Sem CEP, a conta usa ${curto(pt.bairro)}. Digite seu CEP para ver os preços do seu bairro.`;
+  // com CEP o bairro já aparece em outros lugares: a caixa some. Sem CEP ela avisa qual bairro a conta usa.
+  $('cestaPonto').hidden = estado.cepDado;
+  $('cestaPonto').textContent = estado.cepDado ? '' : `Sem CEP, a conta usa ${curto(pt.bairro)}. Digite seu CEP para ver os preços do seu bairro.`;
   $('vazio').hidden = tem;
   $('cheio').hidden = !tem;
   $('limpar').hidden = !tem;
