@@ -377,3 +377,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 05/12/2026: Contato trocou para a opção C1 (Theo não gostou da A): os dois textos em cima, lado a lado (`.contato-duas`); o card do formulário embaixo; no fim, "Perguntas comuns" com 4 perguntas que abrem (sugerir produto, pedir mercado ou bairro, quando chega a resposta, o que acontece com o e-mail). Largura 960px. No celular tudo empilhado.
 - 05/12/2026: Contato: título "Fale com o projeto" virou "Fale com a gente" (escolha do Theo); card do formulário mais alto (padding 36px, caixa de mensagem com 240px).
 - 05/12/2026: Contato: título do card voltou a "Mande uma mensagem" (escolha do Theo).
+- 05/12/2026: Contato: os dois textos de cima ficaram mais curtos (1 parágrafo cada; saíram a frase do link do produto e a da coleta devagar).
