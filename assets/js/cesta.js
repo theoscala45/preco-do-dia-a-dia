@@ -119,8 +119,19 @@ export function precosDoProduto(dados, k, ponto = -1) {
     let v;
     if (r.por_cep) v = ponto >= 0 ? t[ponto][k] : (() => { const a = t.map(x => x[k]).filter(x => x != null); return a.length ? mediana(a) : null; })();
     else v = t[k];
-    return { j, nome: r.nome.replace(' Atacado', ''), v, variaPorBairro: !!r.por_cep };
+    // rede que só vende outro tamanho: v já vem convertido para o tamanho da cesta; na loja o pacote custa v x fator
+    const [outro, fator] = dados.tamanhos?.[r.id]?.[k] ?? [];
+    return { j, nome: r.nome.replace(' Atacado', ''), v, variaPorBairro: !!r.por_cep, outro, fator };
   });
+}
+
+// "R$ 50,00 o kg" de um pacote: preço na loja dividido pelo tamanho (g e ml viram kg e litro; rolos e unidades, um a um)
+export function porMedida(preco, tamCesta, fator, reais) {
+  const q = quantidade(tamCesta);
+  if (!q) return '';
+  const n = q.n * fator;
+  if (q.u === 'un') return `${reais(preco / n)} ${/rolo/.test(tamCesta) ? 'o rolo' : 'a unidade'}`;
+  return `${reais(preco / (n / 1000))} ${q.u === 'g' ? 'o kg' : 'o litro'}`;
 }
 
 // quantidade de um tamanho ("5 kg", "900 ml", "1,5 L", "20 unidades", "12 rolos") na unidade base: g, ml ou unidade

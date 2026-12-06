@@ -177,8 +177,8 @@ está com `dados=exemplo`: o site mostra preços inventados com a faixa "Dados d
    - Trocar os produtos fracos. Pelo `data/links.csv` (achado, variante ou tamanho diferente), 24 produtos estão em
      menos de 8 das 10 redes. Refazer essa conta com as leituras reais de `data/precos/` antes de trocar; a conta
      antiga, com as leituras, dava 53.
-   - Fazer a comparação por tamanho (preço por kg, litro ou unidade) com o tamanho de cada mercado à mostra no site.
-     Itens do Mambo marcados `tamanho_diferente` para rever depois disso: P015, P053, P054, P058 e P059.
+   - Comparação por tamanho: feita em 06/12/2026 (ver o fim deste documento). Conferir na prévia, depois da primeira
+     coleta com os links `tamanho_diferente`, se os tamanhos lidos dos nomes saíram certos.
 3. **11ª rede:**
    - O Barbosa não tem página por produto. A ideia em estudo é ler as páginas de categoria do próprio site (cartões com
      o EAN) e escolher a loja, que começa em "Taboão".
@@ -383,3 +383,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 05/12/2026: Contato, animação ao enviar (escolha do Theo depois de 5 versões em vídeo, em `docs/enviar/`): botão com rodinha "Enviando"; deu certo, fica verde com ✓ "Enviada" (0,7 s); os campos somem, um envelope pequeno aparece e voa; a confirmação "Mensagem enviada" toma o card (a linha "A resposta vai para (e-mail)" saiu em 06/12/2026, pedido do Theo), com botão "Escrever outra mensagem". Erro: volta o botão e mostra o aviso. Classes `enviando`, `enviada`, `foi` no form (texto.js + fim do etiqueta.css, keyframes `ct-*`). Menos movimento: sem voo. Testado com resposta simulada do Web3Forms (nenhum e-mail real enviado).
 - 06/12/2026: Contato: botão "Enviar mensagem" da largura do card, com o aviso do e-mail centralizado embaixo dele (computador e celular).
 - 06/12/2026: Contato aceita mensagem de qualquer tamanho (só bloqueia vazia); antes pedia 5 letras.
+- 06/12/2026: comparação por tamanho. O coletor passa a ler os links `tamanho_diferente`; `tools/montar_site.py` converte o preço para o tamanho da cesta (preço do kg, litro ou unidade, com o tamanho tirado do nome da página) e grava `tamanhos` no JSON. Produto e lista mostram o tamanho de cada mercado; Método explica. P021 no Pão de Açúcar (integral) virou `nao_achado`.

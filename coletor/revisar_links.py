@@ -4,7 +4,7 @@ Uso: python3 coletor/revisar_links.py [dias]   (padrao: os ultimos 7 dias com co
 Nao abre nenhum site: le data/precos/*.csv e data/execucoes.csv. Escreve coletor/revisar.md e sai com codigo 1
 se algum link precisa de revisao (o fluxo semanal do GitHub usa isso para abrir a issue "Links para revisar").
 
-O que ele aponta, para cada link que entra na coleta (achado ou variante):
+O que ele aponta, para cada link que entra na coleta (achado, variante ou tamanho_diferente):
 - falhando: a pagina deu erro em pelo menos 3 dias (pode ter saido do ar ou mudado de endereco);
 - outro produto: o nome que a pagina mostra mudou muito desde o primeiro dia da janela;
 - sem estoque: o produto apareceu como indisponivel em todos os dias e em todos os CEPs;
@@ -30,7 +30,7 @@ def parecido(a, b):
     return not pa or not pb or len(pa & pb) / len(pa | pb) >= 0.5
 
 
-links = [l for l in ler(os.path.join(RAIZ, "data", "links.csv")) if l["status"] in ("achado", "variante") and l["url"]]
+links = [l for l in ler(os.path.join(RAIZ, "data", "links.csv")) if l["status"] in ("achado", "variante", "tamanho_diferente") and l["url"]]
 execs = ler(os.path.join(RAIZ, "data", "execucoes.csv"))
 datas = sorted({e["data"] for e in execs})[-DIAS:]
 execs = [e for e in execs if e["data"] in datas]

@@ -1,7 +1,7 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
 import { aoAparecer } from './aparecer.js';
 import { $, carregar, iniciar, reais, guarda, semAcento, PREVIA } from './base.js?v=20261205d';
-import { criarLista, precosDoProduto } from './cesta.js';
+import { criarLista, precosDoProduto, porMedida } from './cesta.js?v=20261206c';
 
 const [dados, geo] = await carregar('dados', 'geo');
 
@@ -48,9 +48,13 @@ if (k < 0) {
     $('tagCaro').textContent = reais(caro.v); $('tagCaroRede').textContent = `mais caro, no ${caro.nome}`;
     $('tagDif').textContent = reais(dif); $('tagDifTxt').textContent = tem.length > 1 ? `de diferença entre os dois, ${pct}% a mais` : 'só uma rede com preço';
     const maior = caro.v;
-    $('prodRank').innerHTML = tem.map((l, pos) => `<li${pos ? '' : ' class="melhor"'}><span>${l.nome}</span><span class="barra"><i style="--v:${(l.v / maior).toFixed(3)}"></i></span><span class="v">${reais(l.v)}<small>${pos ? '+ ' + reais(l.v - barato.v) : 'mais barato'}</small></span></li>`).join('');
+    $('prodRank').innerHTML = tem.map((l, pos) => `<li${pos ? '' : ' class="melhor"'}><span>${l.nome}${l.outro ? `<small class="outro-tam">vende ${l.outro}</small>` : ''}</span><span class="barra"><i style="--v:${(l.v / maior).toFixed(3)}"></i></span><span class="v">${reais(l.v)}<small>${pos ? '+ ' + reais(l.v - barato.v) : 'mais barato'}</small></span></li>`).join('');
     const variam = linhas.filter(l => l.variaPorBairro).map(l => l.nome);
+    // quem vende outro tamanho: o preço de verdade do pacote e a conta que deixa a comparação justa
+    const outros = tem.filter(l => l.outro);
     $('prodRankNota').textContent = [
+      ...outros.map(l => `${l.nome} vende ${l.outro} por ${reais(l.v * l.fator)} (${porMedida(l.v * l.fator, p.tam, l.fator, reais)}).`),
+      outros.length ? `Para comparar, os preços acima são todos de ${p.tam}: ${outros.length > 1 ? 'os' : 'o'} do ${outros.map(l => l.nome).join(' e do ')} ${outros.length > 1 ? 'foram convertidos' : 'foi convertido'} pelo preço ${/rolo/.test(p.tam) ? 'do rolo' : /unidade/.test(p.tam) ? 'da unidade' : /\d\s*(ml|l)\b/i.test(p.tam) ? 'do litro' : 'do kg'}.` : '',
       sem.length ? `Sem preço lido: ${sem.map(l => l.nome).join(', ')}.` : '',
       variam.length ? (bairro ? `${variam.join(', ')} mudam de preço com o bairro: aqui vale o de ${bairro}.` : `${variam.join(', ')} mudam de preço com o bairro: aqui vale a mediana dos ${geo.pontos.length} bairros. Digite seu CEP no início para ver o do seu bairro.`) : '',
     ].filter(Boolean).join(' ');
