@@ -49,7 +49,6 @@ if (form) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.success) throw new Error(j.message || r.status);
       // deu certo: botão verde por um instante, depois o envelope voa e a confirmação toma o card
-      form.querySelector('#cOkEmail').textContent = email.value.trim();
       fase('enviada'); botao.setAttribute('aria-label', 'Enviada');
       await espera(700);
       ok.hidden = false; fase('enviada foi');
