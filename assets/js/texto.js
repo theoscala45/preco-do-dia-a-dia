@@ -26,7 +26,7 @@ if (form) {
   [email, msg].forEach(c => c.addEventListener('input', () => marcar(c, false)));
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const emailRuim = !email.value.trim() || !email.checkValidity(), msgRuim = msg.value.trim().length < 5;
+    const emailRuim = !email.value.trim() || !email.checkValidity(), msgRuim = !msg.value.trim();
     marcar(email, emailRuim); marcar(msg, msgRuim);
     if (emailRuim) { dizer(email.value.trim() ? 'Confira o e-mail: ele precisa ter o formato nome@exemplo.com.' : 'Escreva o seu e-mail, para receber a resposta.', 'erro'); email.focus(); return; }
     if (msgRuim) { dizer('Escreva a mensagem antes de enviar.', 'erro'); msg.focus(); return; }
