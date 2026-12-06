@@ -384,3 +384,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 06/12/2026: Contato: botão "Enviar mensagem" da largura do card, com o aviso do e-mail centralizado embaixo dele (computador e celular).
 - 06/12/2026: Contato aceita mensagem de qualquer tamanho (só bloqueia vazia); antes pedia 5 letras.
 - 06/12/2026: comparação por tamanho. O coletor passa a ler os links `tamanho_diferente`; `tools/montar_site.py` converte o preço para o tamanho da cesta (preço do kg, litro ou unidade, com o tamanho tirado do nome da página) e grava `tamanhos` no JSON. Produto e lista mostram o tamanho de cada mercado; Método explica. P021 no Pão de Açúcar (integral) virou `nao_achado`.
+- 06/12/2026: página do produto mostra o preço do kg, do litro, do rolo ou da unidade embaixo de cada mercado (some quando a cesta já é 1 kg, 1 L ou 1 unidade).
