@@ -1082,3 +1082,7 @@ html.pronto .espera-tela{display:none}
   .bt-roda{animation-duration:1.6s}
 }
 @media (max-width:860px){.contato-form.foi{overflow:hidden}}   /* no celular o envelope some dentro do card: não cria rolagem para o lado */
+/* Contato: botão da largura do card e o aviso do e-mail embaixo dele (pedido do Theo em 06/12/2026) */
+.pg-contato .contato-fim{flex-direction:column;align-items:stretch;gap:12px}
+.pg-contato .contato-fim button{width:100%}
+.pg-contato .contato-nota{flex:none;text-align:center}
