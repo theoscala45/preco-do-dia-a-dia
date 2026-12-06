@@ -1087,6 +1087,5 @@ html.pronto .espera-tela{display:none}
 .pg-contato .contato-fim button{width:100%}
 .pg-contato .contato-nota{flex:none;text-align:center}
 
-/* Tamanho diferente: a rede só vende outro tamanho e o preço foi convertido (pedido do Theo em 06/12/2026) */
-.outro-tam{display:block;margin-top:3px;font:500 11px/1.2 var(--mono);color:var(--texto-3);white-space:nowrap}
-.tabela td .outro-tam{font-weight:500}
+/* Preço do kg, do litro ou da unidade embaixo de cada mercado, na página do produto (pedido do Theo em 06/12/2026) */
+.por-medida{display:block;margin-top:3px;font:500 11px/1.2 var(--mono);color:var(--texto-3);white-space:nowrap}

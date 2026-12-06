@@ -49,36 +49,6 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
     kg = peso_kg(l.get("tamanho_na_pagina")) or peso_kg(l.get("nome_na_pagina"))
     return round(v / kg, 2) if kg else None
 
-def quantidade(texto, base):
-    """Quantidade de um tamanho na unidade base do tamanho da cesta: "g" (peso), "ml" (volume) ou "un" (rolos,
-    unidades, cubos). Em "leve 18 pague 16" vale o que vem no pacote (18). None se o texto nao disser."""
-    t = (texto or "").lower().replace(",", ".")
-    if base == "un":
-        m = (re.search(r"leve\s*(\d+)", t) or re.search(r"(\d+)\s*(?:rolos?|unidades?|unid|un|cubos?)\b", t)
-             or re.search(r"(?:pacote|caixa|kit)\s*(?:com|de|c/)\s*(\d+)", t))
-        return float(m.group(1)) if m else None
-    unid = r"(kg|g|gr)" if base == "g" else r"(ml|l|lt|litros?)"
-    leve = re.search(r"leve\s*(\d+(?:\.\d+)?)\s*" + unid + r"\b", t)
-    achados = [leve.groups()] if leve else re.findall(r"(\d+(?:\.\d+)?)\s*" + unid + r"\b", t)
-    if not achados: return None
-    n, u = achados[-1]
-    return float(n) * (1000 if u in ("kg", "l", "lt", "litro", "litros") else 1)
-
-def base_do_tamanho(tam):
-    """A unidade base de um tamanho da cesta ("200 g" -> g, "1,5 L" -> ml, "12 rolos" -> un)."""
-    t = (tam or "").lower()
-    if re.search(r"\d\s*(kg|g)\b", t): return "g"
-    if re.search(r"\d\s*(ml|l)\b", t): return "ml"
-    if re.search(r"\d\s*(rolos?|unidades?)\b", t): return "un"
-    return None
-
-def mostrar_tamanho(q, base, palavra="unidades"):
-    """1800 g -> "1,8 kg"; 180 g -> "180 g"; 18 un -> "18 rolos" ou "18 unidades" (para o site)."""
-    if base == "un": return f"{q:g} {palavra}"
-    grande, pequena = ("kg", "g") if base == "g" else ("L", "ml")
-    if q >= 1000: return f"{q / 1000:g}".replace(".", ",") + f" {grande}"
-    return f"{q:g}".replace(".", ",") + f" {pequena}"
-
 def config():
     """Le data/site.txt (linhas chave=valor; # comeca comentario)."""
     c = {}
@@ -109,24 +79,10 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     tab = {}
     por_kg = {p["produto_id"] for p in produtos if "kg" in p["compara_por"].lower()}
     tam_cesta = {p["produto_id"]: p["tamanho"] for p in produtos}
-    # Rede que so vende outro tamanho (links.csv, status tamanho_diferente): o preco vira o do tamanho da cesta pela
-    # conta do kg, litro ou unidade (presunto de 180 g a R$ 9,00 -> R$ 10,00 os 200 g). O tamanho sai do nome que a
-    # pagina mostra; se o nome nao disser, o preco fica de fora. O site mostra o tamanho e o preco de verdade.
-    outro_tam = {(l["rede_id"], l["produto_id"]) for l in ler("data/links.csv") if l["status"] == "tamanho_diferente"}
-    tamanhos = {}   # tamanhos[rede][produto] = (texto do tamanho, fator) da ultima leitura
-    fora = sem_tam = 0
+    fora = 0
     for l in precos:
         v = preco_comparavel(l, l["produto_id"] in por_kg, tam_cesta.get(l["produto_id"], "")) if modo != "exemplo" else float(l["preco_reais"])
         if v is None: fora += 1; continue
-        if (l["rede_id"], l["produto_id"]) in outro_tam and l["produto_id"] not in por_kg and l.get("unidade_de_venda") != "kg":
-            base = base_do_tamanho(tam_cesta[l["produto_id"]])
-            qc = quantidade(tam_cesta[l["produto_id"]], base) if base else None
-            qr = quantidade(l.get("nome_na_pagina"), base) or quantidade(l.get("tamanho_na_pagina"), base) if base else None
-            if not qc or not qr: sem_tam += 1; continue
-            fator = qr / qc
-            if abs(fator - 1) > 0.005:
-                v = round(v / fator, 4)
-                tamanhos.setdefault(l["rede_id"], {})[l["produto_id"]] = (l["data"], mostrar_tamanho(qr, base, "rolos" if "rolo" in tam_cesta[l["produto_id"]] else "unidades"), round(fator, 4))
         tab.setdefault(l["data"], {}).setdefault(l["rede_id"], {}).setdefault(l["cep_id"], {})[l["produto_id"]] = v
     def no_ponto(data, rede, cep, prod):
         r = tab[data].get(rede, {})
@@ -179,12 +135,9 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
                            "cat": p["categoria"], "indice": p["entra_no_indice"] == "sim",
                            "peso": round(pesos.get(p["produto_id"], medio), 4)} for p in produtos],
              "redes": [{"id": r, "nome": nomes.get(r, r), "por_cep": isinstance(ult[r][0], list)} for r in redes],
-             "precos": ult,
-             # rede que vende outro tamanho: {rede: {indice do produto: [tamanho, fator]}}; preco na loja = preco x fator
-             "tamanhos": {r: {pid[p]: [t, f] for p, (d, t, f) in ps.items() if d == ultima and p in pid} for r, ps in tamanhos.items()}}
+             "precos": ult}
     json.dump(saida, open(os.path.join(RAIZ, arquivo_saida), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if fora: print(f"aviso: {fora} precos por kg ficaram de fora (sem peso no nome da pagina)")
-    if sem_tam: print(f"aviso: {sem_tam} precos de tamanho diferente ficaram de fora (o nome da pagina nao diz o tamanho)")
     c = [p["cesta"] for p in pontos]
     print(f"ok: {len(datas)} datas, {len(redes)} redes, cesta de {len(completos)} itens, de R$ {min(c):.2f} a R$ {max(c):.2f}")
     sem = [p["produto_id"] for p in produtos if p["produto_id"] in do_indice and p["produto_id"] not in completos]

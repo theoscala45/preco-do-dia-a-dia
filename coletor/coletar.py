@@ -27,7 +27,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SP = ZoneInfo("America/Sao_Paulo")
 COLUNAS = ["data", "rede_id", "produto_id", "cep_id", "preco_reais", "unidade_de_venda", "disponivel", "nome_na_pagina", "tamanho_na_pagina", "lido_em"]
 COLUNAS_EXEC = ["data", "rede_id", "cep_id", "produtos_tentados", "produtos_lidos", "resultado", "erro", "loja"]
-LINKS_QUE_ENTRAM = {"achado", "variante", "tamanho_diferente"}   # status de data/links.csv que o coletor le (o site converte o tamanho)
+LINKS_QUE_ENTRAM = {"achado", "variante"}      # status de data/links.csv que o coletor le
 PAUSA = (2.0, 3.5)                             # segundos entre uma pagina e a proxima
 TAMANHO = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:kg|g|gr|ml|l|lt|un|unid|unidades|rolos|m)\b(?:\s?pague\s?\d+\s?\w+)?)", re.I)
 

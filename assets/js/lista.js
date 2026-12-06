@@ -1,7 +1,7 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
 import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261205d';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261206c';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261127d';
 import { aoAparecer } from './aparecer.js';
 import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261127c';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [];
@@ -89,8 +89,7 @@ function desenhar() {
   const ordem = porRede.map(r => r.k);
   const linhas = lista.itens.map((i, q) => {
     const p = dados.produtos[i], v = ordem.map(k => porRede.find(r => r.k === k).v[q]), menor = Math.min(...v.filter(x => x != null));
-    const outro = c => dados.tamanhos?.[dados.redes[ordem[c]].id]?.[i]?.[0];   // a rede só vende outro tamanho
-    return `<tr><th scope="row"><a class="nome-link" href="produto.html?p=${p.id}${PREVIA ? '&previa' : ''}">${p.nome}</a><small>${p.marca}, ${p.tam}</small></th>${v.map((x, c) => (x == null ? '<td class="sem" title="indisponível nesta rede">—<span class="so-leitor">indisponível nesta rede</span></td>' : `<td${x === menor ? ' class="menor"' : ''}>${reais(x).replace('R$', '').trim()}${outro(c) ? `<small class="outro-tam">${outro(c)}</small>` : ''}</td>`)).join('')}</tr>`;
+    return `<tr><th scope="row"><a class="nome-link" href="produto.html?p=${p.id}${PREVIA ? '&previa' : ''}">${p.nome}</a><small>${p.marca}, ${p.tam}</small></th>${v.map(x => (x == null ? '<td class="sem" title="indisponível nesta rede">—<span class="so-leitor">indisponível nesta rede</span></td>' : `<td${x === menor ? ' class="menor"' : ''}>${reais(x).replace('R$', '').trim()}</td>`)).join('')}</tr>`;
   }).join('');
   $('tabela').innerHTML = `<thead><tr><th scope="col">Produto</th>${ordem.map((k, c) => `<th scope="col"${c ? '' : ' class="menor"'}>${nomes[k]}</th>`).join('')}</tr></thead><tbody>${linhas}</tbody>
     <tfoot><tr><th scope="row">Total</th>${porRede.map((r, c) => `<td${c ? '' : ' class="menor"'}>${reais(r.total).replace('R$', '').trim()}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</td>`).join('')}</tr></tfoot>`;

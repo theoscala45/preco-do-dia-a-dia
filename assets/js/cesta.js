@@ -119,13 +119,11 @@ export function precosDoProduto(dados, k, ponto = -1) {
     let v;
     if (r.por_cep) v = ponto >= 0 ? t[ponto][k] : (() => { const a = t.map(x => x[k]).filter(x => x != null); return a.length ? mediana(a) : null; })();
     else v = t[k];
-    // rede que só vende outro tamanho: v já vem convertido para o tamanho da cesta; na loja o pacote custa v x fator
-    const [outro, fator] = dados.tamanhos?.[r.id]?.[k] ?? [];
-    return { j, nome: r.nome.replace(' Atacado', ''), v, variaPorBairro: !!r.por_cep, outro, fator };
+    return { j, nome: r.nome.replace(' Atacado', ''), v, variaPorBairro: !!r.por_cep };
   });
 }
 
-// "R$ 50,00 o kg" de um pacote: preço na loja dividido pelo tamanho (g e ml viram kg e litro; rolos e unidades, um a um)
+// "R$ 50,00 o kg": preço dividido pelo tamanho (g e ml viram kg e litro; rolos e unidades, um a um)
 export function porMedida(preco, tamCesta, fator, reais) {
   const q = quantidade(tamCesta);
   if (!q) return '';

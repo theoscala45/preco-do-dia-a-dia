@@ -177,8 +177,9 @@ está com `dados=exemplo`: o site mostra preços inventados com a faixa "Dados d
    - Trocar os produtos fracos. Pelo `data/links.csv` (achado, variante ou tamanho diferente), 24 produtos estão em
      menos de 8 das 10 redes. Refazer essa conta com as leituras reais de `data/precos/` antes de trocar; a conta
      antiga, com as leituras, dava 53.
-   - Comparação por tamanho: feita em 06/12/2026 (ver o fim deste documento). Conferir na prévia, depois da primeira
-     coleta com os links `tamanho_diferente`, se os tamanhos lidos dos nomes saíram certos.
+   - Comparação por tamanho: feita e desfeita em 06/12/2026, a pedido do Theo (ele não gostou do "vende 180 g" no site).
+     Os links `tamanho_diferente` continuam fora da coleta. Itens do Mambo marcados `tamanho_diferente`: P015, P053,
+     P054, P058 e P059. Se voltar ao assunto, perguntar antes como mostrar o tamanho.
 3. **11ª rede:**
    - O Barbosa não tem página por produto. A ideia em estudo é ler as páginas de categoria do próprio site (cartões com
      o EAN) e escolher a loja, que começa em "Taboão".
@@ -385,3 +386,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 06/12/2026: Contato aceita mensagem de qualquer tamanho (só bloqueia vazia); antes pedia 5 letras.
 - 06/12/2026: comparação por tamanho. O coletor passa a ler os links `tamanho_diferente`; `tools/montar_site.py` converte o preço para o tamanho da cesta (preço do kg, litro ou unidade, com o tamanho tirado do nome da página) e grava `tamanhos` no JSON. Produto e lista mostram o tamanho de cada mercado; Método explica. P021 no Pão de Açúcar (integral) virou `nao_achado`.
 - 06/12/2026: página do produto mostra o preço do kg, do litro, do rolo ou da unidade embaixo de cada mercado (some quando a cesta já é 1 kg, 1 L ou 1 unidade).
+- 06/12/2026: comparação por tamanho desfeita a pedido do Theo (coletor, montar_site, links, Método e lista voltaram como antes). Ficou só o preço do kg, litro ou unidade embaixo de cada mercado na página do produto (classe `.por-medida`).
