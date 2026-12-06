@@ -1038,3 +1038,47 @@ html.pronto .espera-tela{display:none}
 .pg-contato .contato-form{padding:36px;gap:26px}
 .pg-contato .contato-form textarea{min-height:240px}
 @media (max-width:860px){.pg-contato .contato-form{padding:22px;gap:22px}.pg-contato .contato-form textarea{min-height:200px}}
+
+/* ---------- Contato: animação ao enviar (escolha do Theo em 05/12/2026: botão verde + envelope pequeno que voa) ----------
+   enviando: rodinha no botão. enviada: botão verde com ✓ "Enviada". foi: os campos somem, um envelope aparece e voa, e a
+   confirmação toma o card. Quem pede menos movimento vê só a troca, sem o voo. */
+.contato-form{position:relative}
+.contato-campos{display:flex;flex-direction:column;gap:inherit}
+#cEnviar{position:relative;overflow:hidden;min-width:200px;transition:background .25s ease,box-shadow .25s ease}
+#cEnviar .bt-2,#cEnviar .bt-3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;opacity:0}
+#cEnviar .bt-3 svg{width:20px;height:20px}
+#cEnviar .bt-3 path{stroke-dasharray:24;stroke-dashoffset:24}
+.bt-roda{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:ct-gira .7s linear infinite}
+.contato-form.enviando #cEnviar .bt-1,.contato-form.enviada #cEnviar .bt-1{opacity:0}
+.contato-form.enviando #cEnviar .bt-2{opacity:1;transition:opacity .15s ease-out}
+.contato-form.enviada #cEnviar{background:#1E7A46;box-shadow:0 4px 0 #145733}
+.contato-form.enviada #cEnviar .bt-3{opacity:1;transition:opacity .2s ease-out}
+.contato-form.enviada #cEnviar .bt-3 path{animation:ct-desenha .35s cubic-bezier(.23,1,.32,1) .05s forwards}
+.contato-form.enviando #cEnviar:disabled,.contato-form.enviada #cEnviar:disabled{opacity:1;cursor:default}
+.contato-campos{transition:opacity .25s ease-out}
+.contato-form.foi .contato-campos{opacity:0;visibility:hidden;transition:opacity .25s ease-out,visibility 0s linear .25s}
+.contato-envelope{position:absolute;left:50%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;opacity:0;pointer-events:none}
+.contato-envelope svg{width:100%;height:100%}
+.contato-form.foi .contato-envelope{animation:ct-env-chega .22s cubic-bezier(.23,1,.32,1) .12s forwards, ct-env-voa .5s cubic-bezier(.55,0,.75,.4) .42s forwards}
+.contato-ok{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px;opacity:0}
+.contato-ok[hidden]{display:none}
+.contato-form.foi .contato-ok{animation:ct-ok .35s cubic-bezier(.23,1,.32,1) .82s forwards}
+.contato-ok-selo{width:64px;height:64px;border-radius:50%;background:rgba(30,122,70,.12);display:grid;place-items:center;margin-bottom:6px}
+.contato-ok-selo svg{width:34px;height:34px}
+.contato-ok-selo path{stroke-dasharray:30;stroke-dashoffset:30}
+.contato-form.foi .contato-ok-selo path{animation:ct-desenha .35s cubic-bezier(.23,1,.32,1) .97s forwards}
+.contato-ok h3{font:700 22px/1.2 var(--corpo);margin:0;outline:0}
+.contato-ok p{margin:0;color:var(--texto-2);font:400 15px/1.5 var(--corpo);overflow-wrap:anywhere}
+.contato-ok .quieto{margin-top:12px}
+@keyframes ct-gira{to{transform:rotate(360deg)}}
+@keyframes ct-desenha{to{stroke-dashoffset:0}}
+@keyframes ct-env-chega{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes ct-env-voa{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translate(220px,-170px) rotate(-14deg) scale(.7)}}
+@keyframes ct-ok{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .contato-form.foi .contato-envelope{animation:none}
+  .contato-form.foi .contato-ok{animation:none;opacity:1}
+  .contato-form .contato-ok-selo path{stroke-dashoffset:0}
+  .bt-roda{animation-duration:1.6s}
+}
+@media (max-width:860px){.contato-form.foi{overflow:hidden}}   /* no celular o envelope some dentro do card: não cria rolagem para o lado */

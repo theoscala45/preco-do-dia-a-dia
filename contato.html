@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/estilo.css?v=20261124w6">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205t">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261205w">
 <link rel="stylesheet" href="assets/css/celular.css?v=20261126e" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
@@ -68,20 +68,29 @@
     <section class="bloco bloco-form" data-surge>
       <h2>Mande uma mensagem</h2>
       <form class="cartao contato-form" id="contatoForm" novalidate>
-        <div class="campo">
-          <label for="cEmail">Seu e-mail</label>
-          <input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required>
+        <div class="contato-campos">
+          <div class="campo">
+            <label for="cEmail">Seu e-mail</label>
+            <input id="cEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com" required>
+          </div>
+          <div class="campo">
+            <label for="cMsg">Mensagem</label>
+            <textarea id="cMsg" name="message" rows="9" maxlength="4000" placeholder="Escreva aqui a sua dúvida, o preço errado ou o pedido." required></textarea>
+          </div>
+          <input class="contato-isca" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="contato-fim">
+            <button type="submit" id="cEnviar"><span class="bt-1">Enviar mensagem</span><span class="bt-2" aria-hidden="true"><span class="bt-roda"></span>Enviando</span><span class="bt-3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Enviada</span></button>
+            <p class="contato-nota">O e-mail serve só para a resposta. Não mande dados pessoais além do necessário.</p>
+          </div>
+          <p class="contato-estado" id="cEstado" role="status" aria-live="polite"></p>
         </div>
-        <div class="campo">
-          <label for="cMsg">Mensagem</label>
-          <textarea id="cMsg" name="message" rows="9" maxlength="4000" placeholder="Escreva aqui a sua dúvida, o preço errado ou o pedido." required></textarea>
+        <div class="contato-envelope" aria-hidden="true"><svg viewBox="0 0 120 84" fill="none"><rect x="2" y="2" width="116" height="80" rx="10" fill="#fff" stroke="#F26A0F" stroke-width="5"/><path d="M6 76L46 42M114 76L74 42" stroke="#F26A0F" stroke-width="4.5" stroke-linecap="round"/><path d="M6 8L60 48L114 8" stroke="#F26A0F" stroke-width="5" stroke-linejoin="round" fill="#FFF3EA"/></svg></div>
+        <div class="contato-ok" id="cOk" hidden>
+          <div class="contato-ok-selo"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#1E7A46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 tabindex="-1" id="cOkTitulo">Mensagem enviada</h3>
+          <p>A resposta vai para <span id="cOkEmail"></span>.</p>
+          <button type="button" class="quieto" id="cOutra">Escrever outra mensagem</button>
         </div>
-        <input class="contato-isca" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="contato-fim">
-          <button type="submit" id="cEnviar">Enviar mensagem</button>
-          <p class="contato-nota">O e-mail serve só para a resposta. Não mande dados pessoais além do necessário.</p>
-        </div>
-        <p class="contato-estado" id="cEstado" role="status" aria-live="polite"></p>
       </form>
     </section>
     <section class="bloco contato-perguntas" data-surge>
@@ -137,6 +146,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/texto.js?v=20261205n"></script>
+<script type="module" src="assets/js/texto.js?v=20261205u"></script>
 </body>
 </html>

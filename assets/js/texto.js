@@ -17,6 +17,10 @@ const CHAVE_WEB3FORMS = 'b4e59720-1924-4e34-bd8f-0c77019f2b10';
 const form = document.getElementById('contatoForm');
 if (form) {
   const email = form.querySelector('#cEmail'), msg = form.querySelector('#cMsg'), botao = form.querySelector('#cEnviar'), estado = form.querySelector('#cEstado');
+  const ok = form.querySelector('#cOk'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = ms => new Promise(r => setTimeout(r, calmo ? 0 : ms));
+  // estados do botão (classe no form): enviando = rodinha; enviada = verde com ✓; foi = os campos somem, o envelope voa e vem a confirmação
+  const fase = f => { form.classList.remove('enviando', 'enviada', 'foi'); if (f) form.classList.add(...f.split(' ')); };
   const dizer = (texto, tipo = '') => { estado.textContent = texto; estado.dataset.tipo = tipo; };
   const marcar = (campo, ruim) => campo.toggleAttribute('aria-invalid', ruim);
   [email, msg].forEach(c => c.addEventListener('input', () => marcar(c, false)));
@@ -27,7 +31,7 @@ if (form) {
     if (emailRuim) { dizer(email.value.trim() ? 'Confira o e-mail: ele precisa ter o formato nome@exemplo.com.' : 'Escreva o seu e-mail, para receber a resposta.', 'erro'); email.focus(); return; }
     if (msgRuim) { dizer('Escreva a mensagem antes de enviar.', 'erro'); msg.focus(); return; }
     if (!CHAVE_WEB3FORMS) { dizer('O formulário ainda não está ligado.', 'erro'); return; }
-    botao.disabled = true; botao.textContent = 'Enviando…'; dizer('');
+    botao.disabled = true; botao.setAttribute('aria-label', 'Enviando'); dizer(''); fase('enviando');
     try {
       const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -44,13 +48,21 @@ if (form) {
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.success) throw new Error(j.message || r.status);
-      form.reset();
-      dizer('Mensagem enviada. A resposta vai para o e-mail que você colocou.', 'ok');
+      // deu certo: botão verde por um instante, depois o envelope voa e a confirmação toma o card
+      form.querySelector('#cOkEmail').textContent = email.value.trim();
+      fase('enviada'); botao.setAttribute('aria-label', 'Enviada');
+      await espera(700);
+      ok.hidden = false; fase('enviada foi');
+      await espera(1100);
+      form.reset(); form.querySelector('#cOkTitulo').focus({ preventScroll: true });
     } catch (erro) {
       console.warn('Contato: envio falhou.', erro);
+      fase('');
       dizer('A mensagem não foi enviada. Confira a internet e tente de novo em alguns minutos.', 'erro');
     } finally {
-      botao.disabled = false; botao.textContent = 'Enviar mensagem';
+      botao.disabled = false; botao.removeAttribute('aria-label');
     }
   });
+  // "Escrever outra mensagem": volta o formulário vazio
+  form.querySelector('#cOutra').addEventListener('click', () => { fase(''); ok.hidden = true; dizer(''); email.focus(); });
 }
