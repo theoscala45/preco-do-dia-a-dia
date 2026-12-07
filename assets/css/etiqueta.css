@@ -1089,3 +1089,19 @@ html.pronto .espera-tela{display:none}
 
 /* Preço do kg, do litro ou da unidade embaixo de cada mercado, na página do produto (pedido do Theo em 06/12/2026) */
 .por-medida{display:block;margin-top:3px;font:500 11px/1.2 var(--mono);color:var(--texto-3);white-space:nowrap}
+
+/* Busca do mais barato, etiquetas riscadas (ideia B, escolhida pelo Theo em 06/12/2026): na disputa cada loja mostra o
+   preço; a loja eliminada leva um traço vermelho e apaga. Ao passar o ponteiro na lista, a loja volta inteira. */
+.marca-loja.disputa i{display:inline}
+.marca-loja > span::before{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2.5px;margin-top:-1.25px;border-radius:2px;background:#D7262E;transform:scaleX(0);transform-origin:0 50%;transition:transform .16s ease-out;pointer-events:none}
+.marca-loja.riscada > span::before{transform:scaleX(1)}
+.marca-loja.disputa{z-index:2}
+.marca-loja.riscada{z-index:1}
+.marca-loja.por-cima{z-index:3}
+.marca-loja.riscada > span{opacity:.25;transition:opacity .32s ease-out .14s,background .3s,translate .3s var(--curva)}
+/* etiqueta afastada para não cobrir outra: a caixa anda e o ponto da loja fica onde está */
+.marca-loja > span{translate:var(--dx,0px) var(--dy,0px);transition:transform .45s var(--curva),background .3s,opacity .3s,translate .3s var(--curva)}
+.marca-loja > span::after{translate:calc(var(--dx,0px) * -1) calc(var(--dy,0px) * -1);transition:translate .3s var(--curva)}
+.marca-loja.sem-lugar > span{opacity:0}
+.marca-loja.riscada.ativo > span{opacity:1;transform:none}
+.marca-loja.riscada.ativo > span::before{transform:scaleX(0)}
