@@ -2025,7 +2025,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-07,atacadao,C23,81,77,parcial,mesma loja do C22: precos repetidos; P081: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); P098: pagina nao existe mais (404),Vila Maria
 2026-12-07,atacadao,C24,81,73,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Taipas
 2026-12-07,atacadao,C25,81,73,parcial,mesma loja do C24: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Taipas
-2026-12-07,carrefour,,88,79,parcial,P030: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P051: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; e mais 3,preco unico do site
+2026-12-07,carrefour,,88,76,parcial,P030: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P051: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; e mais 6,preco unico do site
 2026-12-07,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-07,hirota,C02,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-07,hirota,C03,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
