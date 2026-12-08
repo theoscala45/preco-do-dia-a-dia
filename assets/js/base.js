@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261209a';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261209b';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,7 +12,7 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261209a';
+import { aoAparecer } from './aparecer.js?v=20261209b';
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 
@@ -75,9 +75,9 @@ export function ligarCep(geo, form, campo, msg, aoEscolher) {
     const bruto = campo.dataset.caixas ?? campo.value, buraco = /\d\s+\d|^\s/.test(bruto.trimEnd());
     const d = bruto.replace(/\D/g, '');
     msg.className = 'cep-msg erro';
-    // seja liberal no que aceita: CEP de São Paulo digitado sem o zero do começo (5422-000) também vale,
-    // mas só se com o zero ele cair na capital (senão é um número que faltou, como 04533-05_)
-    const comZero = d.length === 7 && !buraco && pontoDoCep(geo, '0' + d) >= 0;
+    // seja liberal no que aceita: CEP de São Paulo colado ou preenchido sem o zero do começo (5422-000) também vale,
+    // se com o zero ele cair na capital. Nas caixinhas não: lá a caixinha vazia está à vista e o que falta é um número (2000-000_)
+    const comZero = d.length === 7 && campo.dataset.caixas == null && pontoDoCep(geo, '0' + d) >= 0;
     const cep8 = comZero ? '0' + d : d;
     if (!d.length) { msg.textContent = 'Digite o seu CEP. São 8 números.'; return; }
     if (buraco) { msg.textContent = 'Ficou uma caixinha vazia no CEP. Preencha os 8 números.'; return; }
