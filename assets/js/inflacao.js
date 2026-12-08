@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208t';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208u';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -168,7 +168,7 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208t');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208u');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -231,7 +231,9 @@ try {
       dedo = null;
     });
     mapa.on('click', e => { if (performance.now() - ultimoToque > 800) escolherEm(e.point.x, e.point.y); });
-    mapa.on('mousemove', 'distritos', e => { mapa.getCanvas().style.cursor = 'pointer'; mostrarDica(e); if (matchMedia('(hover: hover)').matches) destacar(e.features[0].properties.nome); });
+    // só com mouse de verdade: depois de um toque o iPhone manda um "mousemove" falso, que abriria a dica por cima do mapa
+    const comMouse = matchMedia('(hover: hover) and (pointer: fine)');
+    mapa.on('mousemove', 'distritos', e => { if (!comMouse.matches) return; mapa.getCanvas().style.cursor = 'pointer'; mostrarDica(e); destacar(e.features[0].properties.nome); });
     mapa.on('mouseleave', 'distritos', () => { mapa.getCanvas().style.cursor = ''; nomeDica.classList.remove('on'); destacar(null); });
     mapaPronto = true;
   });
