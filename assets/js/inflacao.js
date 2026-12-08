@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js';
+import { aoAparecer } from './aparecer.js?v=20261208v';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208u';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208v';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -79,8 +79,9 @@ function desenharGrafico(animar = true) {
     + (estado.vista === 'zona' ? ' Cada zona é a média dos seus 5 bairros.' : estado.vista === 'perfil' ? ' Renda do distrito pelo Censo 2022 (IBGE).' : '');
 
   if (animar && !calmo && visto) {
-    gsap.fromTo('#corteR', { attr: { width: 0 } }, { attr: { width: W }, duration: primeira ? 1.8 : 1.1, ease: 'power2.inOut' });
-    gsap.fromTo('#graf .pontas', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, delay: primeira ? 1.6 : 0.95 });
+    const r = matchMedia('(max-width: 860px)').matches ? 0.65 : 1;   // no celular o desenho é mais curto (pedido do Theo em 08/12/2026)
+    gsap.fromTo('#corteR', { attr: { width: 0 } }, { attr: { width: W }, duration: (primeira ? 1.8 : 1.1) * r, ease: 'power2.inOut' });
+    gsap.fromTo('#graf .pontas', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, delay: (primeira ? 1.6 : 0.95) * r });
     primeira = false;
   } else if (!visto && !calmo) gsap.set(['#corteR'], { attr: { width: 0 } }), gsap.set('#graf .pontas', { autoAlpha: 0 });
 }
@@ -168,7 +169,7 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208u');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208v');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).

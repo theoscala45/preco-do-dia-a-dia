@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208u';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208v';
 import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js';
-import { pulo } from './cards.js?v=20261208u';
+import { pulo } from './cards.js?v=20261208v';
 import { caixasDoCep, espera } from './cep-caixas.js?v=20261124z';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js';
+import { aoAparecer } from './aparecer.js?v=20261208v';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -132,7 +132,7 @@ const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.rede
 // ---------- mapa
 let mapa = null;
 try {
-  const { criarMapa } = await import('./mapa.js?v=20261208u');
+  const { criarMapa } = await import('./mapa.js?v=20261208v');
   mapa = criarMapa($('mapa'), geo, rotas, {
     redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
     var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -259,7 +259,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     etiquetas.forEach((el, k) => {
       const rotulo = el.querySelector('span');
       const limpar = () => { gsap.set([el, rotulo], { clearProps: 'all' }); el.classList.remove('pousou'); if (--faltam === 0) faixa.classList.remove('entrando'); };
-      const tl = gsap.timeline({ delay: 0.15 + k * 0.16, onComplete: limpar });
+      const tl = gsap.timeline({ delay: leve ? 0.05 + k * 0.1 : 0.15 + k * 0.16, onComplete: limpar });
+      if (leve) tl.timeScale(1.35);   // no celular a queda é mais curta (pedido do Theo em 08/12/2026)
       linhasDoTempo.push(tl);
       tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'power1.out' }, 0)
         .fromTo(el, { y: -110 }, { y: 0, duration: 1.15, ease: 'bounce.out' }, 0)                                   // a queda: acelera e quica
