@@ -80,7 +80,10 @@ label{display:block;font:600 13px/1 var(--corpo);color:var(--texto-2);margin:0 0
 .cep-linha{display:flex;gap:10px;flex-wrap:wrap}
 #cep{width:11ch;min-width:158px}
 .cep-msg{font:500 14px/1.45 var(--corpo);min-height:1.45em;margin:10px 0 0 2px;color:var(--texto-2);max-width:32em}
-.cep-msg.erro{color:var(--erro)}
+.cep-msg.erro:not(:empty){display:flex;gap:10px;align-items:flex-start;margin:14px 0 20px;padding:12px 14px;border-radius:12px;background:#FBEAE6;border:1px solid rgba(200,64,42,.28);color:#9E2F1C;font-weight:600;text-wrap:pretty;animation:cep-erro .22s cubic-bezier(.23,1,.32,1)}
+.cep-msg.erro:not(:empty)::before{content:"!";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--erro);color:#fff;font:700 13px/20px var(--corpo);text-align:center}
+@keyframes cep-erro{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.cep-msg.erro:not(:empty){animation:none}}
 
 /* tipografia comum */
 .sobre,.passo{font:500 12.5px/1.3 var(--mono);letter-spacing:.02em;color:var(--texto-2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}

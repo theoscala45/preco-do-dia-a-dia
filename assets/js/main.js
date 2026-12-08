@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208z';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261209a';
 import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js';
-import { pulo } from './cards.js?v=20261208z';
-import { caixasDoCep, espera } from './cep-caixas.js?v=20261124z';
+import { pulo } from './cards.js?v=20261209a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261208z';
+import { aoAparecer } from './aparecer.js?v=20261209a';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -146,7 +146,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261208z').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -334,20 +334,7 @@ const efeitoBotao = {};   // preenchido logo abaixo: ok() = salto, anel e faísc
     if (calmo) return;
     faiscas();
   };
-  efeitoBotao.erro = () => {   // CEP inválido: nada de festa, o botão chacoalha forte dizendo "não" (em todo clique)
-    if (!botaoCep || calmo) return;
-    gsap.killTweensOf(botaoCep);
-    gsap.set(botaoCep, { scale: 1, x: 0, rotation: 0 });
-    gsap.timeline({ onComplete: () => gsap.set(botaoCep, { clearProps: 'transform' }) })
-      .to(botaoCep, { x: -16, rotation: -2.5, duration: 0.06, ease: 'sine.out' })
-      .to(botaoCep, { x: 16, rotation: 2.5, duration: 0.1, ease: 'sine.inOut' })
-      .to(botaoCep, { x: -13, rotation: -2, duration: 0.1, ease: 'sine.inOut' })
-      .to(botaoCep, { x: 13, rotation: 2, duration: 0.1, ease: 'sine.inOut' })
-      .to(botaoCep, { x: -8, rotation: -1, duration: 0.09, ease: 'sine.inOut' })
-      .to(botaoCep, { x: 8, rotation: 1, duration: 0.09, ease: 'sine.inOut' })
-      .to(botaoCep, { x: -3, rotation: 0, duration: 0.08, ease: 'sine.inOut' })
-      .to(botaoCep, { x: 0, duration: 0.07, ease: 'sine.out' });
-  };
+  efeitoBotao.erro = () => chacoalhar(botaoCep);   // CEP inválido: nada de festa, o botão chacoalha dizendo "não" (em todo clique)
   botaoCep?.addEventListener('click', () => {   // aperta e volta com mola (só quando a espera de 10 s acabou)
     if (calmo || !espera.livre()) return;
     gsap.fromTo(botaoCep, { scale: 0.93 }, { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.35)', clearProps: 'transform' });

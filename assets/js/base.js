@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261208z';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261209a';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,7 +12,7 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261208z';
+import { aoAparecer } from './aparecer.js?v=20261209a';
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 
@@ -71,15 +71,21 @@ export function ligarCep(geo, form, campo, msg, aoEscolher) {
   });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    const d = campo.value.replace(/\D/g, '');
+    // com as 8 caixinhas (cep-caixas.js), data-caixas guarda o que está nelas, com espaço no lugar de caixa vazia no meio
+    const bruto = campo.dataset.caixas ?? campo.value, buraco = /\d\s+\d|^\s/.test(bruto.trimEnd());
+    const d = bruto.replace(/\D/g, '');
     msg.className = 'cep-msg erro';
-    // seja liberal no que aceita: CEP de São Paulo digitado sem o zero do começo (5422-000) também vale
-    const cep8 = d.length === 7 ? '0' + d : d;
-    if (cep8.length !== 8) { msg.textContent = 'O CEP tem 8 números. Confira e tente de novo.'; return; }
+    // seja liberal no que aceita: CEP de São Paulo digitado sem o zero do começo (5422-000) também vale,
+    // mas só se com o zero ele cair na capital (senão é um número que faltou, como 04533-05_)
+    const comZero = d.length === 7 && !buraco && pontoDoCep(geo, '0' + d) >= 0;
+    const cep8 = comZero ? '0' + d : d;
+    if (!d.length) { msg.textContent = 'Digite o seu CEP. São 8 números.'; return; }
+    if (buraco) { msg.textContent = 'Ficou uma caixinha vazia no CEP. Preencha os 8 números.'; return; }
+    if (cep8.length < 8) { const f = 8 - cep8.length; msg.textContent = f === 1 ? 'Falta 1 número no CEP. Complete e tente de novo.' : `Faltam ${f} números no CEP. Complete e tente de novo.`; return; }
     const i = pontoDoCep(geo, cep8);
-    if (i < 0) { msg.textContent = 'Esse CEP fica fora da capital. Por enquanto o site cobre só a cidade de São Paulo.'; return; }
+    if (i < 0) { msg.textContent = 'Esse CEP fica fora da cidade de São Paulo.'; return; }
     msg.className = 'cep-msg'; msg.textContent = '';
-    if (d.length === 7) campo.value = cep8.slice(0, 5) + '-' + cep8.slice(5);
+    if (comZero) campo.value = cep8.slice(0, 5) + '-' + cep8.slice(5);
     guarda.gravar('cep', campo.value); guarda.gravar('ponto', i);
     aoEscolher(i, campo.value);
   });

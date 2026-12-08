@@ -1,6 +1,7 @@
 // Liga o campo de CEP de uma página às 8 caixinhas (codigo.js). O campo de texto de verdade (#cep) continua na página, escondido,
 // e guarda o valor: assim ligarCep, o CEP salvo e o preenchimento automático funcionam como antes.
 import { criarCodigo } from './codigo.js?v=20261124t';
+import { gsap, calmo } from './base.js?v=20261209a';
 
 // Depois da festa do CEP certo (faíscas, anel, ✓), a próxima só vem 10 segundos depois. Dá para clicar quantas vezes quiser:
 // o CEP é conferido sempre. O balanço do CEP errado não espera: acontece em todo clique.
@@ -10,7 +11,23 @@ export const espera = {
   marcar() { this.ultimo = performance.now(); },
 };
 
-export function caixasDoCep({ form, campo, msg, aoAcertar, aoErrar }) {
+// CEP inválido: o botão chacoalha forte de um lado para o outro dizendo "não" (em todo clique). Usado nas três páginas com CEP
+export function chacoalhar(botao) {
+  if (!botao || calmo) return;
+  gsap.killTweensOf(botao);
+  gsap.set(botao, { scale: 1, x: 0, rotation: 0 });
+  gsap.timeline({ onComplete: () => gsap.set(botao, { clearProps: 'transform' }) })
+    .to(botao, { x: -16, rotation: -2.5, duration: 0.06, ease: 'sine.out' })
+    .to(botao, { x: 16, rotation: 2.5, duration: 0.1, ease: 'sine.inOut' })
+    .to(botao, { x: -13, rotation: -2, duration: 0.1, ease: 'sine.inOut' })
+    .to(botao, { x: 13, rotation: 2, duration: 0.1, ease: 'sine.inOut' })
+    .to(botao, { x: -8, rotation: -1, duration: 0.09, ease: 'sine.inOut' })
+    .to(botao, { x: 8, rotation: 1, duration: 0.09, ease: 'sine.inOut' })
+    .to(botao, { x: -3, rotation: 0, duration: 0.08, ease: 'sine.inOut' })
+    .to(botao, { x: 0, duration: 0.07, ease: 'sine.out' });
+}
+
+export function caixasDoCep({ form, campo, msg, aoAcertar, aoErrar = () => chacoalhar(form.querySelector('button[type="submit"]')) }) {
   let sinc = false;
   const host = document.createElement('div');
   form.querySelector('.cep-linha').prepend(host);
@@ -18,7 +35,7 @@ export function caixasDoCep({ form, campo, msg, aoAcertar, aoErrar }) {
   const cod = criarCodigo(host, {
     length: 8, separador: 5, rotulo: 'Seu CEP, 8 números',
     aoMudar: c => {
-      sinc = true;
+      sinc = true; campo.dataset.caixas = c;
       campo.value = c.includes(' ') ? '' : (c.length > 5 ? c.slice(0, 5) + '-' + c.slice(5) : c);   // com buraco no meio o CEP vale como incompleto
       campo.dispatchEvent(new Event('input', { bubbles: true }));
       sinc = false;
@@ -26,7 +43,7 @@ export function caixasDoCep({ form, campo, msg, aoAcertar, aoErrar }) {
       cod.status('idle');
     },
   });
-  campo.addEventListener('input', () => { if (!sinc) cod.definir(campo.value); });
+  campo.addEventListener('input', () => { if (!sinc) { delete campo.dataset.caixas; cod.definir(campo.value); } });
   campo.addEventListener('focus', () => cod.foco());
   form.addEventListener('submit', () => {   // roda depois da checagem de ligarCep (que escreve a mensagem de erro)
     if (msg.classList.contains('erro')) {
