@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA } from './base.js?v=20261209c';
+import { guarda, buscar, PREVIA } from './base.js?v=20261209e';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 export const ECONOMIA_MINIMA = 2;
@@ -69,10 +69,11 @@ export function calcular(dados, itens, ponto) {
 // campo de busca com sugestões dos 100 produtos
 export function ligarBusca(dados, lista, campo, ul) {
   function sugerir() {
-    if (!campo.value.trim()) { ul.innerHTML = ''; return; }
-    const todos = buscar(dados.produtos, campo.value), achados = todos.filter(i => !lista.tem(i)).slice(0, 6);
+    const todos = buscar(dados.produtos, campo.value);
+    if (!todos) { ul.innerHTML = ''; return; }   // vazio ou 1 letra só
+    const achados = todos.filter(i => !lista.tem(i)).slice(0, 6);
     ul.innerHTML = achados.length
-      ? achados.map(i => { const p = dados.produtos[i]; return `<li><button type="button" data-i="${i}"><span>${p.nome}, ${p.marca}</span><small>${p.tam}</small></button></li>`; }).join('')
+      ? (todos.parcial ? '<li class="nada parecidos">Não achamos exatamente isso. Estes são parecidos:</li>' : '') + achados.map(i => { const p = dados.produtos[i]; return `<li><button type="button" data-i="${i}"><span>${p.nome}, ${p.marca}</span><small>${p.tam}</small></button></li>`; }).join('')
       : `<li class="nada">${todos.length ? (todos.length > 1 ? 'Esses produtos já estão na sua lista.' : 'Esse produto já está na sua lista.') : 'Não achamos esse produto. Confira como escreveu ou tente outra palavra.'}</li>`;
   }
   campo.addEventListener('input', sugerir);
@@ -81,6 +82,24 @@ export function ligarBusca(dados, lista, campo, ul) {
     lista.adicionar(+b.dataset.i); campo.value = ''; sugerir(); campo.focus();
   });
   lista.aoMudar(sugerir);
+  ligarSetas(campo, ul);
+}
+
+// teclado nas sugestões: Enter no campo escolhe a primeira; seta para baixo entra na lista, setas andam, Esc volta ao campo
+export function ligarSetas(campo, ul) {
+  const botoes = () => [...ul.querySelectorAll('button')];
+  campo.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    const b = botoes()[0]; if (!b) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); b.focus(); }
+    else if (e.key === 'Enter') { e.preventDefault(); b.click(); }
+  });
+  ul.addEventListener('keydown', e => {
+    const bs = botoes(), k = bs.indexOf(document.activeElement); if (k < 0) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); bs[Math.min(k + 1, bs.length - 1)].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (k ? bs[k - 1] : campo).focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); campo.focus(); }
+  });
 }
 
 // a lista na tela: uma linha por item, com botão de tirar. preencher(li, indiceDoProduto, posicao) escreve o preço.

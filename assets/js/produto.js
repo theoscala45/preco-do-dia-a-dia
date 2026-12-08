@@ -1,7 +1,7 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
-import { aoAparecer } from './aparecer.js?v=20261209c';
-import { $, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261209c';
-import { criarLista, precosDoProduto, porMedida, quantidade } from './cesta.js?v=20261209c';
+import { aoAparecer } from './aparecer.js?v=20261209e';
+import { $, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261209e';
+import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261209e';
 
 const [dados, geo] = await carregar('dados', 'geo');
 
@@ -15,13 +15,15 @@ function ligarBusca() {
   const campo = $('prodBusca'), ul = $('prodSug');
   if (!campo) return;
   campo.addEventListener('input', () => {
-    if (!campo.value.trim()) { ul.innerHTML = ''; return; }
-    const achados = buscar(dados.produtos, campo.value).slice(0, 6).map(i => dados.produtos[i]);
+    const todos = buscar(dados.produtos, campo.value);
+    if (!todos) { ul.innerHTML = ''; return; }   // vazio ou 1 letra só
+    const achados = todos.slice(0, 6).map(i => dados.produtos[i]);
     ul.innerHTML = achados.length
-      ? achados.map(p => `<li><button type="button" data-id="${p.id}"><span>${p.nome}, ${p.marca}</span><small>${p.tam}</small></button></li>`).join('')
+      ? (todos.parcial ? '<li class="nada parecidos">Não achamos exatamente isso. Estes são parecidos:</li>' : '') + achados.map(p => `<li><button type="button" data-id="${p.id}"><span>${p.nome}, ${p.marca}</span><small>${p.tam}</small></button></li>`).join('')
       : '<li class="nada">Não achamos esse produto. Confira como escreveu ou tente outra palavra.</li>';
   });
   ul.addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.href = href(b.dataset.id); });
+  ligarSetas(campo, ul);
 }
 
 if (k < 0) {

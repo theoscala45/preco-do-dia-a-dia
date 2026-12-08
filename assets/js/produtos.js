@@ -1,7 +1,7 @@
 // Página "Produtos": os 100 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261209c';
+import { $, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261209e';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js?v=20261209c';
+import { precosDoProduto } from './cesta.js?v=20261209e';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';
@@ -19,8 +19,8 @@ const POR_GRUPO = 5;   // quantos produtos de cada grupo aparecem em "Todos"
 
 $('pGrupos').innerHTML = grupos.map(g => `<button type="button" class="aba" data-g="${g}" aria-pressed="${g === 'Todos'}">${g}</button>`).join('');
 function desenhar() {
-  const t = termo.trim();
-  const ver = (t ? buscar(dados.produtos, t).map(k => itens[k]) : itens).filter(i => grupo === 'Todos' || i.p.cat === grupo);   // com busca, os mais certeiros primeiro
+  const achados = buscar(dados.produtos, termo), t = !!achados;   // null: campo vazio ou 1 letra só (não filtra)
+  const ver = (t ? achados.map(k => itens[k]) : itens).filter(i => grupo === 'Todos' || i.p.cat === grupo);   // com busca, os mais certeiros primeiro
   const linha = ({ p, barato }) => `<li><a href="produto.html?p=${p.id}${q}">
     <span class="p-nome">${p.nome}<small>${p.marca}, ${p.tam}</small></span>
     <span class="p-preco">${barato ? `<b>${reais(barato.v)}</b><small>mais barato no ${barato.nome}</small>` : '<small>sem preço lido</small>'}</span>
@@ -42,7 +42,7 @@ function desenhar() {
     $('pLista').innerHTML = ver.map(linha).join('');
   }
   $('pVazio').hidden = ver.length > 0;
-  $('pContagem').textContent = `${mostrados < ver.length ? `${mostrados} de ${itens.length} produtos. Escolha um grupo para ver todos` : `${ver.length} de ${itens.length} produtos`}${pontoValido >= 0 ? `. Preços do bairro ${geo.pontos[pontoValido].bairro.split(' (')[0]}` : ''}.`;
+  $('pContagem').textContent = `${t && achados.parcial && ver.length ? 'Não achamos exatamente isso. Estes são parecidos. ' : ''}${mostrados < ver.length ? `${mostrados} de ${itens.length} produtos. Escolha um grupo para ver todos` : `${ver.length} de ${itens.length} produtos`}${pontoValido >= 0 ? `. Preços do bairro ${geo.pontos[pontoValido].bairro.split(' (')[0]}` : ''}.`;
 }
 $('pLista').addEventListener('click', e => {   // "Ver os N produtos de ..." escolhe o grupo no seletor
   const b = e.target.closest('.prods-mais button'); if (!b) return;
@@ -50,6 +50,11 @@ $('pLista').addEventListener('click', e => {   // "Ver os N produtos de ..." esc
   scrollTo({ top: Math.max(0, $('pGrupos').getBoundingClientRect().top + scrollY - 120), behavior: 'smooth' });
 });
 $('pBusca').addEventListener('input', e => { termo = e.target.value; desenhar(); });
+$('pBusca').addEventListener('keydown', e => {   // Enter fecha o teclado do celular para ver a lista; seta para baixo vai ao primeiro produto
+  if (e.isComposing) return;
+  if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+  else if (e.key === 'ArrowDown') { const a = $('pLista').querySelector('a'); if (a) { e.preventDefault(); a.focus(); } }
+});
 segmentoElastico($('pGrupos'));   // o destaque azul estica até o grupo escolhido (e dá para arrastar)
 $('pGrupos').addEventListener('segmento', e => {
   grupo = e.detail.botao.dataset.g;
