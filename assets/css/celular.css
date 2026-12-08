@@ -54,6 +54,9 @@
    Só o mapa do resultado do CEP, no início, recebe o toque (arrastar e pinça). */
 .maplibregl-map{pointer-events:none}
 .com-resultado #mapa{pointer-events:auto}
+/* o mapa da Inflação recebe o toque para escolher um bairro (pedido do Theo em 08/12/2026); arrastar e pinça continuam
+   desligados nele, então o dedo que arrasta ainda rola a página */
+#mapaInfl{pointer-events:auto}
 
 /* fotos do mapa (celular): a rolagem só troca uma imagem por outra; o mapa ao vivo fica escondido até o resultado do CEP */
 #mapa.so-foto .maplibregl-canvas-container,#mapa.so-foto .maplibregl-marker{visibility:hidden}
