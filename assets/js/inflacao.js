@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208p';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208r';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -9,7 +9,7 @@ iniciar(dados);
 
 const N = dados.datas.length, ipca = dados.ipca, ipcaVar = ipca.at(-1) - 100;
 const series = dados.pontos.map(p => p.serie), vars = dados.pontos.map(p => p.var);
-const estado = { ponto: 0, vista: 'ponto' };
+const estado = { ponto: 0, vista: 'ponto', distrito: null };   // distrito: o distrito do mapa escolhido (nome em maiúsculas, como no geo)
 const salvo = guarda.ler('ponto', -1);
 estado.ponto = salvo >= 0 && salvo < geo.pontos.length ? salvo : vars.indexOf(Math.max(...vars));
 $('cep').value = guarda.ler('cep', '');
@@ -40,7 +40,7 @@ function linhasDaVista() {
   const i = estado.ponto;
   if (estado.vista === 'zona') return ZONAS.map((z, k) => ({ nome: 'Zona ' + z.nome.toLowerCase(), serie: z.serie, cor: CORES[k], larg: 2.6 }));
   if (estado.vista === 'perfil') return PERFIS.map((z, k) => ({ nome: z.nome, serie: z.serie, cor: [CORES[0], CORES[1], CORES[4]][k] || CORES[k], larg: 2.6 }));
-  return [{ nome: curto(geo.pontos[i].bairro), serie: series[i], cor: CORES[0], larg: 3.4 }];
+  return [{ nome: nomeAqui(), serie: series[i], cor: CORES[0], larg: 3.4 }];
 }
 
 function desenharGrafico(animar = true) {
@@ -168,7 +168,7 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208p');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208r');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -185,7 +185,7 @@ try {
     geo.distritos.features.forEach(f => { f.properties.v = (vars[f.properties.ponto] - mn) / (mx - mn || 1); });
     mapa.addSource('distritos', { type: 'geojson', data: geo.distritos });
     mapa.addLayer({ id: 'distritos', type: 'fill', source: 'distritos', paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'v'], 0, '#F1ECE6', 0.5, '#F7B27A', 1, LARANJA], 'fill-opacity': 0.9 } }, antes);
-    mapa.addLayer({ id: 'escolhido', type: 'line', source: 'distritos', filter: ['==', ['get', 'ponto'], estado.ponto], paint: { 'line-color': '#16161A', 'line-width': 2 } });
+    mapa.addLayer({ id: 'escolhido', type: 'line', source: 'distritos', filter: filtroEscolhido(), paint: { 'line-color': '#16161A', 'line-width': 2.4 } });
     // Destaque ao passar o mouse (computador; ideia 1 escolhida pelo Theo em 08/12/2026): o distrito sob o cursor ganha
     // uma borda branca com um fio escuro por dentro e fica um pouco mais escuro. No celular não existe "passar o mouse".
     const NENHUM = ['==', ['get', 'nome'], ''];
@@ -217,7 +217,7 @@ try {
       let fs = mapa.queryRenderedFeatures([x, y], { layers: ['distritos'] });
       if (!fs.length) fs = mapa.queryRenderedFeatures([[x - 10, y - 10], [x + 10, y + 10]], { layers: ['distritos'] });
       if (!fs.length) return false;
-      escolher(fs[0].properties.ponto);
+      escolher(fs[0].properties.ponto, true, fs[0].properties.nome);
       if (matchMedia('(hover: none)').matches) {
         mostrarDica({ point: { x, y }, features: fs });
         clearTimeout(someDica); someDica = setTimeout(() => nomeDica.classList.remove('on'), 3500);
@@ -242,20 +242,33 @@ try {
 }
 
 // ---------- escolher um ponto atualiza tudo
-function escolher(i, guardar = true) {
+// Escolher um lugar (pedido do Theo em 08/12/2026: dá para escolher um distrito só, no computador e no celular).
+// Cada distrito usa os preços de um dos 25 bairros da coleta. Tocar ou clicar num distrito marca só ele no mapa; escolher
+// pela lista, pelo CEP ou pelo ranking marca o distrito do próprio bairro (Jardim Íris fica em Pirituba, Planalto
+// Paulista em Moema).
+function semAc(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim(); }
+function distritoDe(i) {
+  const b = geo.pontos[i].bairro, nomes = new Set(geo.distritos.features.map(f => f.properties.nome));
+  return [b.split(' (')[0], (b.match(/\(([^)]+)\)/) || [])[1]].filter(Boolean).map(semAc).find(n => nomes.has(n)) || null;
+}
+// o nome do lugar escolhido: o do bairro da coleta, ou o do distrito tocado quando ele é outro
+function nomeAqui() { return estado.distrito && estado.distrito !== distritoDe(estado.ponto) ? bonito(estado.distrito) : curto(geo.pontos[estado.ponto].bairro); }
+function filtroEscolhido() { return estado.distrito ? ['==', ['get', 'nome'], estado.distrito] : ['==', ['get', 'ponto'], estado.ponto]; }
+function escolher(i, guardar = true, distrito = null) {
   estado.ponto = i;
+  estado.distrito = distrito || distritoDe(i);
   if (guardar) guarda.gravar('ponto', i);
-  const p = geo.pontos[i], dif = vars[i] - ipcaVar;
+  const p = geo.pontos[i], dif = vars[i] - ipcaVar, outro = estado.distrito && estado.distrito !== distritoDe(i);
   $('ponto').value = i;
-  $('nRotulo').textContent = `Cesta em ${curto(p.bairro)}, 12 meses`;
+  $('nRotulo').textContent = `Cesta em ${nomeAqui()}, 12 meses`;
   contar($('nLocal'), vars[i], v => sinal(v));
   contar($('nIpca'), ipcaVar, v => sinal(v));
   contar($('nDif'), dif, v => sinal(v));
-  $('nCesta').textContent = `Hoje a cesta custa ${reais(dados.pontos[i].cesta)} aqui.`;
+  $('nCesta').textContent = `Hoje a cesta custa ${reais(dados.pontos[i].cesta)} aqui.` + (outro ? ` Preços de ${curto(p.bairro)}.` : '');
   $('nDifNota').textContent = Math.abs(dif) < 0.05 ? 'A cesta acompanhou o índice oficial.' : dif > 0 ? 'A cesta subiu mais que o índice oficial.' : 'A cesta subiu menos que o índice oficial.';
   document.querySelectorAll('#rankInfl button').forEach(b => b.classList.toggle('ativo', +b.dataset.i === i));
-  if (mapaPronto) mapa.setFilter('escolhido', ['==', ['get', 'ponto'], i]);
-  else mapa?.once('load', () => mapa.setFilter('escolhido', ['==', ['get', 'ponto'], estado.ponto]));
+  if (mapaPronto) mapa.setFilter('escolhido', filtroEscolhido());
+  else mapa?.once('load', () => mapa.setFilter('escolhido', filtroEscolhido()));
   desenharGrafico();
 }
 escolher(estado.ponto, false);
