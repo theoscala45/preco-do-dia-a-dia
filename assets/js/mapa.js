@@ -17,6 +17,34 @@ export function abrir(txt) {
   while (i < txt.length) { lat += prox(); lon += prox(); pts.push([lon / 1e5, lat / 1e5]); }
   return pts;
 }
+// A rota da rua começa e termina num ponto da rua que nem sempre é o mais perto, e às vezes passa um pouco e volta.
+// ligar() acha, nos primeiros e nos últimos 400 m, o lugar da rua mais perto do ponto de saída e do ponto da loja (e pula
+// o vaivém de rua que vai e volta perto do ponto), corta a rota ali e emenda um trecho reto até cada ponto: a linha encosta nos dois, sem ganchinho (pedido do Theo em 08/12/2026).
+function ligar(linha, de, loja) {
+  if (linha.length < 2) return linha;
+  const KX = 102000, KY = 111000;   // metros por grau, aproximado para São Paulo
+  const corte = (pts, alvo) => {   // [índice do trecho, ponto da rua onde emendar]
+    let melhor = [0, pts[0]], dist = Infinity, andou = 0;
+    for (let k = 1; k < pts.length && andou < 400; k++) {
+      const [ax, ay] = pts[k - 1], [bx, by] = pts[k];
+      const dx = (bx - ax) * KX, dy = (by - ay) * KY, tam = dx * dx + dy * dy;
+      const t = tam ? Math.max(0, Math.min(1, (((alvo[0] - ax) * KX) * dx + ((alvo[1] - ay) * KY) * dy) / tam)) : 0;
+      const q = [ax + (bx - ax) * t, ay + (by - ay) * t], d = Math.hypot((q[0] - alvo[0]) * KX, (q[1] - alvo[1]) * KY);
+      const custo = d - 0.6 * (andou + t * Math.sqrt(tam));   // rota que vai e volta perto do ponto: corta o vaivém
+      if (d <= 90 && custo < dist) { dist = custo; melhor = [k, q]; }
+      andou += Math.sqrt(tam);
+    }
+    return melhor;
+  };
+  let [k, q] = corte(linha, de);
+  let l = [de, q, ...linha.slice(k)];
+  if (loja) {
+    const fim = [loja.lon, loja.lat], r = l.slice().reverse();
+    [k, q] = corte(r, fim);
+    l = [fim, q, ...r.slice(k)].reverse();
+  }
+  return l;
+}
 export const caixaDe = linhas => {
   const c = [[180, 90], [-180, -90]];
   for (const l of linhas) for (const [x, y] of l) { c[0][0] = Math.min(c[0][0], x); c[0][1] = Math.min(c[0][1], y); c[1][0] = Math.max(c[1][0], x); c[1][1] = Math.max(c[1][1], y); }
@@ -100,11 +128,13 @@ export function camadasDeRota(mapa, id) {
   mapa.addLayer({ id: id + '-pulso', type: 'line', source: id, layout: fio, paint: { 'line-width': 3, 'line-gradient': NADA } });
 }
 export const tracar = (mapa, id, linha) => mapa.getSource(id).setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: linha || [[0, 0], [0, 0.001]] } });
-export const degrade = (mapa, id, cor, ate) => mapa.setPaintProperty(id, 'line-gradient', ate <= 0 ? NADA : ['step', ['line-progress'], cor, Math.min(0.9999, ate), NADA]);
+// parada em 2 (depois do fim) quando é a rota inteira: com 0.9999 o último pedacinho da textura do degradê ficava vazio
+// e a linha parecia não chegar no ponto da loja (08/12/2026)
+export const degrade = (mapa, id, cor, ate) => mapa.setPaintProperty(id, 'line-gradient', ate <= 0 ? NADA : ['step', ['line-progress'], cor, ate >= 1 ? 2 : ate, NADA]);
 export function acender(mapa, id) {
   degrade(mapa, id, LARANJA, 1);
   mapa.setPaintProperty(id, 'line-opacity', 1); mapa.setPaintProperty(id, 'line-width', 5);
-  mapa.setPaintProperty(id + '-brilho', 'line-gradient', ['step', ['line-progress'], LARANJA, 0.9999, NADA]);
+  mapa.setPaintProperty(id + '-brilho', 'line-gradient', ['step', ['line-progress'], LARANJA, 2, NADA]);
   mapa.setPaintProperty(id + '-brilho', 'line-opacity', 0.55);
   mapa.moveLayer(id + '-brilho'); mapa.moveLayer(id); mapa.moveLayer(id + '-pulso');
 }
@@ -157,7 +187,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
   const porPonto = geo.pontos.map(p => {
     const r = rotas.pontos.find(q => q.id === p.id) || { redes: {} };
     return {
-      linhas: redes.map(rd => (r.redes[rd.id] ? abrir(r.redes[rd.id].linha) : null)),
+      linhas: redes.map(rd => (r.redes[rd.id] ? ligar(abrir(r.redes[rd.id].linha), [p.lon, p.lat], rotas.lojas[r.redes[rd.id].loja]) : null)),
       lojas: redes.map(rd => (r.redes[rd.id] ? rotas.lojas[r.redes[rd.id].loja] : null)),
       km: redes.map(rd => r.redes[rd.id]?.km ?? Infinity),
     };
@@ -387,9 +417,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
   // O caminho laranja (ideia 4 do Theo, 07/12/2026): a laranja vai pintando por cima da rota cinza da loja mais barata,
   // a mesma que apareceu no começo, enquanto a câmera enquadra. Depois o mapa gira devagar, como uma câmera passeando.
   function pintar(id, p) {
-    mapa.setPaintProperty(id, 'line-gradient', p >= 1 ? ['step', ['line-progress'], LARANJA, 0.9999, NADA]
+    mapa.setPaintProperty(id, 'line-gradient', p >= 1 ? ['step', ['line-progress'], LARANJA, 2, NADA]
       : ['step', ['line-progress'], LARANJA, Math.max(0.0001, p), CLARO]);   // à frente da ponta, a rota cinza continua
-    mapa.setPaintProperty(id + '-brilho', 'line-gradient', p <= 0 ? NADA : ['step', ['line-progress'], LARANJA, Math.min(0.9999, p), NADA]);
+    mapa.setPaintProperty(id + '-brilho', 'line-gradient', p <= 0 ? NADA : ['step', ['line-progress'], LARANJA, p >= 1 ? 2 : p, NADA]);
     mapa.setPaintProperty(id + '-pulso', 'line-gradient', p < 0.08 || p > 0.995 ? NADA
       : ['interpolate', ['linear'], ['line-progress'], p - 0.07, NADA, p - 0.004, '#FFF3E6', p, '#FFFFFF', Math.min(0.9999, p + 0.006), NADA]);
   }
