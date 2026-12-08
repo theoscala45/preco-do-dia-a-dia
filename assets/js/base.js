@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards } from './cards.js?v=20261124xj';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261208e';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -282,8 +282,9 @@ export function iniciar(dados) {
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Celular (até 860 px): a rolagem tem de ser lisa (pedido do Theo, 25/11/2026). Lá nada entra animado ao rolar: títulos,
-    // blocos, cartões, linhas e números já estão no lugar. Fica só a entrada da abertura (título e frase), que toca uma vez no topo.
+    // Celular (até 860 px): a rolagem tem de ser lisa (pedido do Theo, 25/11/2026). Lá quase nada entra animado ao rolar: títulos,
+    // blocos, cartões, linhas e números já estão no lugar. Fica a entrada da abertura (título e frase), que toca uma vez no topo,
+    // e as etiquetas de números (pedido do Theo em 08/12/2026), que entram uma vez quando aparecem.
     const leve = matchMedia('(max-width: 860px)').matches;
     desfocarJunto(gsap, calmo);    // o título da página inicial entra inteiro, com todas as palavras juntas (data-junto)
     document.querySelectorAll('[data-junto] .junto').forEach(el => proximidade(el));   // e muda de peso perto do mouse
@@ -299,6 +300,7 @@ export function iniciar(dados) {
     const some = lote => gsap.set(lote, { autoAlpha: 0, y: 26, overwrite: true });
     const entraFila = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05, overwrite: true });
     const saiFila = lote => gsap.set(lote, { autoAlpha: 0, y: 16, overwrite: true });
+    if (leve) ligarCards({ alvos: ETIQUETAS, umaVez: true });   // no celular, só as etiquetas de números entram, uma vez
     if (!leve) {
       ligarCards();   // os cards têm entrada própria (em arco, com mola); o resto sobe em lote
       const blocos = gsap.utils.toArray('[data-surge]');

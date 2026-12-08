@@ -43,12 +43,15 @@ function zerar(c) {
 // Liga os cards da página. Pode ser chamada de novo: só liga os que ainda não foram ligados.
 // Quem decide quando o card entra e sai é o observador de tela (aparecer.js), que também vê os cards que começam escondidos
 // (como o resultado da lista, antes de ter produtos) e aparecem depois.
-export function ligarCards() {
-  const cards = [...document.querySelectorAll(ALVOS)].filter(c => !ligados.has(c));
+// No celular (pedido do Theo em 08/12/2026) só as etiquetas de números entram (as de preço do produto, as da inflação e
+// a do 404), e uma vez só: depois de entrar, o card fica no lugar, para a rolagem continuar lisa.
+export const ETIQUETAS = '.resumo .cartao[data-surge], .numeros .cartao[data-surge]';
+export function ligarCards({ alvos = ALVOS, umaVez = false } = {}) {
+  const cards = [...document.querySelectorAll(alvos)].filter(c => !ligados.has(c));
   if (!cards.length) return;
   cards.forEach(c => { ligados.add(c); c.removeAttribute('data-surge'); c.setAttribute('data-card', ''); });
   gsap.set(cards, { autoAlpha: 0 });
-  aoAparecer(cards, lote => lote.forEach(entrar), lote => lote.forEach(zerar));
+  const io = aoAparecer(cards, lote => { lote.forEach(entrar); if (umaVez) lote.forEach(c => io?.unobserve(c)); }, lote => { if (!umaVez) lote.forEach(zerar); });
 }
 
 // um "pulo" de feedback: o elemento cresce de repente e volta com mola. Serve para totais que mudam e botões que confirmam.

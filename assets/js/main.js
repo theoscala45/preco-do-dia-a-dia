@@ -1,7 +1,7 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261205d';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208e';
 import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js';
-import { pulo } from './cards.js?v=20261124f';
+import { pulo } from './cards.js?v=20261208e';
 import { caixasDoCep, espera } from './cep-caixas.js?v=20261124z';
 import { criarPlacar } from './placar.js?v=20261124v';
 import { aoAparecer } from './aparecer.js';
@@ -132,7 +132,7 @@ const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.rede
 // ---------- mapa
 let mapa = null;
 try {
-  const { criarMapa } = await import('./mapa.js?v=20261208d');
+  const { criarMapa } = await import('./mapa.js?v=20261208e');
   mapa = criarMapa($('mapa'), geo, rotas, {
     redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
     var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -243,7 +243,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   // as quatro etiquetas de números caem uma depois da outra: queda com quique, achatam ao bater (squash), o furo "estoura" e o texto chega depois.
   // Só vertical, sem girar. Acontece toda vez que a faixa entra na tela (ao abrir a página e ao rolar de volta até ela).
   const etiquetas = gsap.utils.toArray('.faixa-numeros > div');
-  if (!leve) gsap.set(etiquetas, { autoAlpha: 0 });
+  gsap.set(etiquetas, { autoAlpha: 0 });
   const faixa = document.querySelector('.faixa-numeros');
   const linhasDoTempo = [];
   const zerarFaixa = () => {
@@ -252,7 +252,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.set(etiquetas, { autoAlpha: 0 });
     faixa.classList.add('entrando');
   };
-  if (!leve) zerarFaixa();
+  zerarFaixa();
   const tocarFaixa = () => {
     zerarFaixa();
     let faltam = etiquetas.length;
@@ -269,7 +269,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
         .to(el, { scaleY: 1, scaleX: 1, duration: 0.65, ease: 'elastic.out(1, 0.4)' }, 0.47);                         // e volta com mola
     });
   };
-  if (!leve) aoAparecer(faixa, tocarFaixa, zerarFaixa, { margem: '0px 0px -12% 0px' });   // no celular as etiquetas já estão no lugar
+  // no celular (pedido do Theo em 08/12/2026) elas também caem, mas uma vez só: depois ficam no lugar e a rolagem segue lisa
+  const io = aoAparecer(faixa, () => { tocarFaixa(); if (leve) io?.disconnect(); }, () => { if (!leve) zerarFaixa(); }, { margem: '0px 0px -12% 0px' });
   // as linhas do gráfico se desenham com o scroll
   if (!leve) gsap.timeline({ scrollTrigger: { trigger: '#inflacao', start: 'top 55%', end: 'center 42%', scrub: 0.7 } })
     .fromTo('#grafico .tr', { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', duration: 1, stagger: 0.012 })
