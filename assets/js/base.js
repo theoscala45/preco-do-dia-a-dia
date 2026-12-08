@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261208e';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261208f';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -294,6 +294,9 @@ export function iniciar(dados) {
       if (leve && !el.closest('.abre, .pg-topo')) return;
       subirTitulo(el, { atraso: el.getBoundingClientRect().top < innerHeight * 0.95 ? 0.3 : 0, duracao: 0.85, passo: 0.08 });
     });
+    // o aviso do topo (data-depois) chega logo depois do subtítulo, em vez de aparecer antes de tudo (pedido do Theo, 08/12/2026)
+    gsap.utils.toArray('[data-depois]').forEach(el => gsap.fromTo(el, { autoAlpha: 0, y: 12 },
+      { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.8, ease: 'power3.out', clearProps: 'transform' }));
     // Revelações ao rolar: o elemento sobe quando aparece na tela e volta a ficar escondido quando sai dela, então toca toda vez.
     // O observador (aparecer.js) também vê o que começa escondido (hidden) e aparece depois, como o resultado da lista.
     const sobe = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, overwrite: true });
