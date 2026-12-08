@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208k';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208n';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -168,7 +168,7 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208k');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208n');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -186,6 +186,19 @@ try {
     mapa.addSource('distritos', { type: 'geojson', data: geo.distritos });
     mapa.addLayer({ id: 'distritos', type: 'fill', source: 'distritos', paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'v'], 0, '#F1ECE6', 0.5, '#F7B27A', 1, LARANJA], 'fill-opacity': 0.9 } }, antes);
     mapa.addLayer({ id: 'escolhido', type: 'line', source: 'distritos', filter: ['==', ['get', 'ponto'], estado.ponto], paint: { 'line-color': '#16161A', 'line-width': 2 } });
+    // Destaque ao passar o mouse (computador; ideia 1 escolhida pelo Theo em 08/12/2026): o distrito sob o cursor ganha
+    // uma borda branca com um fio escuro por dentro e fica um pouco mais escuro. No celular não existe "passar o mouse".
+    const NENHUM = ['==', ['get', 'nome'], ''];
+    mapa.addLayer({ id: 'sob-mouse', type: 'fill', source: 'distritos', filter: NENHUM, paint: { 'fill-color': '#16161A', 'fill-opacity': 0.12 } });
+    mapa.addLayer({ id: 'sob-mouse-borda', type: 'line', source: 'distritos', filter: NENHUM, paint: { 'line-color': '#FFFFFF', 'line-width': 3.5 } });
+    mapa.addLayer({ id: 'sob-mouse-fio', type: 'line', source: 'distritos', filter: NENHUM, paint: { 'line-color': '#16161A', 'line-width': 1.2 } });
+    let emCima = null;
+    const destacar = nome => {
+      if (nome === emCima) return;
+      emCima = nome;
+      const f = nome == null ? NENHUM : ['==', ['get', 'nome'], nome];
+      ['sob-mouse', 'sob-mouse-borda', 'sob-mouse-fio'].forEach(l => mapa.setFilter(l, f));
+    };
     // passar o mouse num distrito mostra o nome dele, o bairro de onde vem o preço e a alta
     const nomeDica = $('mapaDica');
     let someDica = null;
@@ -219,8 +232,8 @@ try {
       dedo = null;
     });
     mapa.on('click', e => { if (performance.now() - ultimoToque > 800) escolherEm(e.point.x, e.point.y); });
-    mapa.on('mousemove', 'distritos', e => { mapa.getCanvas().style.cursor = 'pointer'; mostrarDica(e); });
-    mapa.on('mouseleave', 'distritos', () => { mapa.getCanvas().style.cursor = ''; nomeDica.classList.remove('on'); });
+    mapa.on('mousemove', 'distritos', e => { mapa.getCanvas().style.cursor = 'pointer'; mostrarDica(e); if (matchMedia('(hover: hover)').matches) destacar(e.features[0].properties.nome); });
+    mapa.on('mouseleave', 'distritos', () => { mapa.getCanvas().style.cursor = ''; nomeDica.classList.remove('on'); destacar(null); });
     mapaPronto = true;
   });
 } catch (erro) {
