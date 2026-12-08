@@ -2131,13 +2131,13 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-08,atacadao,C23,81,77,parcial,mesma loja do C22: precos repetidos; P081: pagina nao existe mais (404); P085: pagina nao existe mais (404); P090: pagina nao existe mais (404); P098: pagina nao existe mais (404),Vila Maria
 2026-12-08,atacadao,C24,81,73,parcial,P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Taipas
 2026-12-08,atacadao,C25,81,73,parcial,mesma loja do C24: precos repetidos; P080: pagina nao existe mais (404); P081: pagina nao existe mais (404); P082: pagina nao existe mais (404); P083: pagina nao existe mais (404); P084: pagina nao existe mais (404); P085: pagina nao existe mais (404); e mais 2,Taipas
-2026-12-08,carrefour,,88,82,parcial,P030: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P051: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found,preco unico do site
+2026-12-08,carrefour,,88,79,parcial,P036: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; P093: HTTP Error 404: Not Found; P095: HTTP Error 404: Not Found; e mais 3,preco unico do site
 2026-12-08,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C02,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C03,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C04,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C05,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
-2026-12-08,hirota,C06,70,0,falha,a primeira pagina falhou: P001: Locator.click: Timeout 30000ms exceeded.,
+2026-12-08,hirota,C06,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C07,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C08,70,70,ok,,Morumbi (Av. Dr. Guilherme Dumont Vilares; 1450)
 2026-12-08,hirota,C09,70,70,ok,mesma loja do C08: precos repetidos,Morumbi (Av. Dr. Guilherme Dumont Vilares; 1450)
@@ -2157,7 +2157,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-08,hirota,C23,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C24,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-08,hirota,C25,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
-2026-12-08,mambo,,94,91,parcial,P066: pagina nao existe mais (404); P097: Locator.wait_for: Timeout 30000ms exceeded.; P099: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
+2026-12-08,mambo,,94,91,parcial,P066: pagina nao existe mais (404); P097: Locator.wait_for: Timeout 30000ms exceeded.; P098: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
 2026-12-08,nagumo,C01,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-08,nagumo,C02,97,97,ok,,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
 2026-12-08,nagumo,C03,97,97,ok,mesma loja do C02: precos repetidos,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
@@ -2183,11 +2183,11 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-08,nagumo,C23,97,97,ok,mesma loja do C21: precos repetidos,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
 2026-12-08,nagumo,C24,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-08,nagumo,C25,97,97,ok,mesma loja do C24: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
-2026-12-08,pao-de-acucar,,91,90,parcial,P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
+2026-12-08,pao-de-acucar,,91,81,parcial,P005: Locator.wait_for: Timeout 25000ms exceeded.; P051: Locator.wait_for: Timeout 25000ms exceeded.; P057: Locator.wait_for: Timeout 25000ms exceeded.; P060: Locator.wait_for: Timeout 25000ms exceeded.; P066: Locator.wait_for: Timeout 25000ms exceeded.; P069: Locator.wait_for: Timeout 25000ms excee,preco unico do site
 2026-12-08,santa-luzia,,46,44,parcial,P013: pagina sem dados de produto; P049: pagina sem dados de produto,preco unico do site
 2026-12-08,sonda,,74,74,ok,,preco unico do site
 2026-12-08,st-marche,,85,85,ok,,preco unico do site
-2026-12-08,tenda,C01,80,79,parcial,P037: Locator.wait_for: Timeout 15000ms exceeded.,
+2026-12-08,tenda,C01,80,80,ok,,
 2026-12-08,tenda,C02,80,80,ok,,
 2026-12-08,tenda,C03,80,80,ok,,
 2026-12-08,tenda,C04,80,0,falha,a primeira pagina falhou: P001: a pagina nao aceitou o CEP,
@@ -2208,7 +2208,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-08,tenda,C19,80,80,ok,,
 2026-12-08,tenda,C20,80,80,ok,,
 2026-12-08,tenda,C21,80,80,ok,,
-2026-12-08,tenda,C22,80,79,parcial,P053: Locator.wait_for: Timeout 15000ms exceeded.,
+2026-12-08,tenda,C22,80,80,ok,,
 2026-12-08,tenda,C23,80,80,ok,,
 2026-12-08,tenda,C24,80,80,ok,,
 2026-12-08,tenda,C25,80,80,ok,,
