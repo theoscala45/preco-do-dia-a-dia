@@ -1,7 +1,7 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208f';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208g';
 import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js';
-import { pulo } from './cards.js?v=20261208f';
+import { pulo } from './cards.js?v=20261208g';
 import { caixasDoCep, espera } from './cep-caixas.js?v=20261124z';
 import { criarPlacar } from './placar.js?v=20261124v';
 import { aoAparecer } from './aparecer.js';
@@ -132,7 +132,7 @@ const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.rede
 // ---------- mapa
 let mapa = null;
 try {
-  const { criarMapa } = await import('./mapa.js?v=20261208f');
+  const { criarMapa } = await import('./mapa.js?v=20261208g');
   mapa = criarMapa($('mapa'), geo, rotas, {
     redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
     var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),

@@ -395,6 +395,8 @@ h3{font:700 19px/1.25 var(--titulo);letter-spacing:-.01em}
 .graf-caixa .base{stroke:rgba(22,22,26,.22);stroke-width:1}
 .graf-caixa .fundo{fill:none;stroke:#F26A0F;stroke-opacity:.16;stroke-width:1.4;stroke-linejoin:round}
 .graf-caixa .guia{stroke:rgba(22,22,26,.3);stroke-width:1}
+.graf-caixa .guia-mes{font:600 12px var(--mono);fill:var(--texto);paint-order:stroke;stroke:#F4F4F2;stroke-width:4px;stroke-linejoin:round}
+.legenda.no-mes b{color:var(--azul)}
 .graf-dica{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .15s;background:rgba(255,255,255,.96);border:1px solid var(--linha-2);border-radius:12px;padding:10px 14px;font:400 13px/1.5 var(--corpo);white-space:nowrap;min-width:190px;z-index:2}
 .graf-dica.on{opacity:1}
 .graf-dica b{display:block;font:500 12px/1.4 var(--mono);color:var(--texto-2);margin-bottom:4px}

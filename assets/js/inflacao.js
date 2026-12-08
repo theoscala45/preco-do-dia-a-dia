@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208f';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208g';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -51,7 +51,7 @@ function desenharGrafico(animar = true) {
   const y0 = Math.floor(Math.min(...tudo) - 0.2), y1 = Math.ceil(Math.max(...tudo) + 0.2);
   const X = t => L + (W - L - R) * t / Math.max(1, N - 1), Y = v => H - B - (H - B - T) * (v - y0) / (y1 - y0);
   const caminho = s => s.map((v, t) => `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
-  geom = { W, H, L, R, T, B, X, Y };
+  geom = { W, H, L, R, T, B, X, Y, largo };
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
 
   let g = `<defs><clipPath id="corte"><rect id="corteR" x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>`;
@@ -70,9 +70,10 @@ function desenharGrafico(animar = true) {
     g += `<circle cx="${X(N - 1)}" cy="${Y(l.serie.at(-1))}" r="4.5" fill="${l.cor}" stroke="#FFFFFF" stroke-width="2"/>`;
     if (largo) g += `<text class="rot" x="${X(N - 1) + 12}" y="${p.y + 4.5}" fill="${l.cor}">${l.nome}</text>`;
   }
-  g += `</g><g id="guia" visibility="hidden"><line y1="${T}" y2="${H - B}" class="guia"/>${linhas.map(l => `<circle r="4.5" fill="${l.cor}" stroke="#FFFFFF" stroke-width="2"/>`).join('')}</g>`;
+  g += `</g><g id="guia" visibility="hidden"><line y1="${T}" y2="${H - B}" class="guia"/>${linhas.map(l => `<circle r="4.5" fill="${l.cor}" stroke="#FFFFFF" stroke-width="2"/>`).join('')}<text class="guia-mes" y="${T - 4}"></text></g>`;
   svg.innerHTML = g;
 
+  $('legenda').classList.remove('no-mes');
   $('legenda').innerHTML = linhas.map(l => `<li><i style="background:${l.cor}"></i>${l.nome}<b>${sinal(l.serie.at(-1) - 100)}%</b></li>`).join('');
   $('grafNota').textContent = `Começa em 100 em ${mesLongo(dados.datas[0])}.`
     + (estado.vista === 'zona' ? ' Cada zona é a média dos seus 5 bairros.' : estado.vista === 'perfil' ? ' Renda do distrito pelo Censo 2022 (IBGE).' : '');
@@ -89,21 +90,46 @@ const desenhaNaEntrada = () => { visto = true; primeira = true; desenharGrafico(
 const esvaziaNaSaida = () => { visto = false; desenharGrafico(); };
 aoAparecer(caixa, desenhaNaEntrada, esvaziaNaSaida, { margem: '0px 0px -22% 0px' });
 
-// passar o ponteiro: valores do mês
-caixa.addEventListener('pointermove', e => {
+// passar o ponteiro: valores do mês.
+// Computador (gráfico largo): uma caixa flutuante ao lado da linha-guia. Celular e gráfico estreito (pedido do Theo em
+// 08/12/2026): nada cobre o gráfico. Tocar ou arrastar o dedo mostra a linha-guia com o mês no alto, e a legenda de baixo
+// passa a mostrar quanto cada linha subiu até aquele mês. Tocar fora do gráfico volta ao último mês.
+function mostrarMes(e) {
   if (!geom) return;
-  const r = svg.getBoundingClientRect(), { X, Y, L, R, W } = geom;
+  const r = svg.getBoundingClientRect(), { X, Y, L, R, W, T, largo } = geom;
   const t = Math.round(Math.min(1, Math.max(0, (e.clientX - r.left - L) / (W - L - R))) * (N - 1));
   const guia = svg.querySelector('#guia');
   guia.setAttribute('visibility', 'visible');
   guia.querySelector('line').setAttribute('x1', X(t)); guia.querySelector('line').setAttribute('x2', X(t));
   guia.querySelectorAll('circle').forEach((c, k) => { c.setAttribute('cx', X(t)); c.setAttribute('cy', Y(linhas[k].serie[t])); });
-  dica.innerHTML = `<b>${mesLongo(dados.datas[t])}</b>` + [...linhas].sort((a, b) => b.serie[t] - a.serie[t]).map(l => `<span><i style="background:${l.cor}"></i>${l.nome}<em>${pct(l.serie[t], 2)}</em></span>`).join('');
-  dica.classList.add('on');
-  const dx = X(t) > W * 0.6 ? -dica.offsetWidth - 16 : 16;
-  dica.style.transform = `translate(${X(t) + dx}px,${Math.max(8, Math.min(geom.H - dica.offsetHeight - 40, e.clientY - r.top - 30))}px)`;
-});
-caixa.addEventListener('pointerleave', () => { dica.classList.remove('on'); svg.querySelector('#guia')?.setAttribute('visibility', 'hidden'); });
+  const mes = guia.querySelector('.guia-mes');
+  if (largo) {
+    mes.textContent = '';
+    dica.innerHTML = `<b>${mesLongo(dados.datas[t])}</b>` + [...linhas].sort((a, b) => b.serie[t] - a.serie[t]).map(l => `<span><i style="background:${l.cor}"></i>${l.nome}<em>${pct(l.serie[t], 2)}</em></span>`).join('');
+    dica.classList.add('on');
+    const dx = X(t) > W * 0.6 ? -dica.offsetWidth - 16 : 16;
+    dica.style.transform = `translate(${X(t) + dx}px,${Math.max(8, Math.min(geom.H - dica.offsetHeight - 40, e.clientY - r.top - 30))}px)`;
+    return;
+  }
+  dica.classList.remove('on');
+  mes.textContent = mesLongo(dados.datas[t]);
+  mes.setAttribute('x', X(t));
+  mes.setAttribute('text-anchor', X(t) < L + 70 ? 'start' : X(t) > W - R - 70 ? 'end' : 'middle');
+  const bs = $('legenda').querySelectorAll('b');
+  linhas.forEach((l, k) => { if (bs[k]) bs[k].textContent = sinal(l.serie[t] - 100) + '%'; });
+  $('legenda').classList.add('no-mes');
+}
+function esconderMes() {
+  dica.classList.remove('on');
+  svg.querySelector('#guia')?.setAttribute('visibility', 'hidden');
+  const bs = $('legenda').querySelectorAll('b');
+  linhas.forEach((l, k) => { if (bs[k]) bs[k].textContent = sinal(l.serie.at(-1) - 100) + '%'; });
+  $('legenda').classList.remove('no-mes');
+}
+caixa.addEventListener('pointerdown', mostrarMes);
+caixa.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons || e.pressure) mostrarMes(e); });
+caixa.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') esconderMes(); });
+document.addEventListener('pointerdown', e => { if (!caixa.contains(e.target)) esconderMes(); });
 
 const abasGraf = document.querySelector('.graf-grande .abas');
 abasGraf.addEventListener('segmento', e => {
