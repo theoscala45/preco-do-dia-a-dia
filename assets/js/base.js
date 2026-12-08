@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261208x';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261208z';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,7 +12,7 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261208x';
+import { aoAparecer } from './aparecer.js?v=20261208z';
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 
@@ -27,7 +27,24 @@ export const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLower
 
 // ?previa no endereço: a página carrega assets/dados-previa.json (preços reais, ainda fora do site oficial)
 export const PREVIA = new URLSearchParams(location.search).has('previa');
-export const carregar = (...nomes) => Promise.all(nomes.map(n => fetch(`assets/${n === 'dados' && PREVIA ? 'dados-previa' : n}.json`).then(r => r.json())));
+// Se os arquivos não chegam (sem internet, servidor fora ou mais de 25 s esperando), a tela de espera vira um aviso com um botão
+// para tentar de novo, em vez de sumir e deixar a página vazia (pedido do Theo em 08/12/2026). A página para aí.
+export const carregar = (...nomes) => Promise.all(nomes.map(n => fetch(`assets/${n === 'dados' && PREVIA ? 'dados-previa' : n}.json`, { signal: AbortSignal.timeout?.(25000) })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })))
+  .catch(erro => { naoCarregou(erro); return new Promise(() => {}); });
+function naoCarregou(erro) {
+  console.warn('Os preços não carregaram.', erro);
+  const tela = document.querySelector('.espera-tela');
+  if (!tela || tela.querySelector('.espera-de-novo')) return;
+  document.documentElement.classList.add('falhou');
+  tela.removeAttribute('aria-hidden'); tela.setAttribute('role', 'alert');
+  tela.querySelector('.espera-texto').innerHTML = '<b>Não conseguimos carregar os preços.</b>Confira a internet e tente de novo.';
+  const botao = document.createElement('button');
+  botao.type = 'button'; botao.className = 'botao espera-de-novo'; botao.textContent = 'Tentar de novo';
+  botao.addEventListener('click', () => location.reload());
+  tela.append(botao);
+  botao.focus({ preventScroll: true });
+}
 
 // CEP, ponto de coleta e lista ficam só no navegador da pessoa
 export const guarda = {

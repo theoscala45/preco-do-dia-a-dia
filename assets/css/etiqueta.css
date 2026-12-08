@@ -928,6 +928,11 @@ button,.quieto,.botao,.menu-botao,.topo nav a,.aba,summary{-webkit-user-select:n
 .espera-tela{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   background:var(--fundo);opacity:0;visibility:hidden;pointer-events:none;animation:espera-entra .3s ease .8s forwards,espera-sai .3s ease 30s forwards}
 html.pronto .espera-tela{display:none}
+/* os preços não carregaram (base.js, naoCarregou): a tela fica, o anel para e vira um aviso com o botão de tentar de novo */
+html.falhou .espera-tela{display:flex;animation:none;opacity:1;visibility:visible;pointer-events:auto;padding:24px;text-align:center}
+html.falhou .espera-anel::before{animation:none;border-color:rgba(22,22,26,.12)}
+html.falhou .espera-texto{max-width:320px;line-height:1.45}
+html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;font:700 18px/1.3 var(--corpo);color:var(--texto)}
 @keyframes espera-entra{from{opacity:0;visibility:visible}to{opacity:1;visibility:visible}}
 @keyframes espera-sai{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 .espera-texto{margin:0;font:500 15px/1.3 var(--corpo);color:var(--texto-2);letter-spacing:.01em}
