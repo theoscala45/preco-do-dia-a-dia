@@ -1,8 +1,8 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261208w';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261208x';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261127d';
-import { aoAparecer } from './aparecer.js?v=20261208w';
+import { aoAparecer } from './aparecer.js?v=20261208x';
 import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261127c';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [];
 
@@ -32,13 +32,21 @@ const rotaDe = k => rotas.pontos.find(p => p.id === geo.pontos[estado.ponto].id)
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 // ---------- mapa da rota até a loja (aparece quando o cartão entra na tela)
-let mapaRota = null;
-try {
-  const { criarMapaDeRota } = await import('./mapa-rota.js?v=20261205g');
-  mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
-} catch (erro) {
-  console.warn('Mapa indisponível neste navegador.', erro);
-  document.querySelector('.mapa-cartao').hidden = true;
+// O mapa (e a biblioteca MapLibre) só é baixado quando o cartão dele chega perto da tela (pedido do Theo em 08/12/2026:
+// site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
+let mapaRota = null, pedirMapa = () => {};
+function abrirMapaRota() {
+  import('./mapa-rota.js?v=20261208x').then(({ criarMapaDeRota }) => {
+    mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
+    pedirMapa();
+  }).catch(erro => {
+    console.warn('Mapa indisponível neste navegador.', erro);
+    document.querySelector('.mapa-cartao').hidden = true;
+  });
+}
+{
+  const vigia = aoAparecer($('mapaRota'), () => { vigia?.disconnect(); abrirMapaRota(); }, () => {}, { margem: '0px 0px 100% 0px' });
+  if (!vigia) abrirMapaRota();
 }
 
 function desenhar() {
@@ -95,13 +103,15 @@ function desenhar() {
     <tfoot><tr><th scope="row">Total</th>${porRede.map((r, c) => `<td${c ? '' : ' class="menor"'}>${reais(r.total).replace('R$', '').trim()}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</td>`).join('')}</tr></tfoot>`;
 
   // mapa: o caminho até a loja única mais barata
-  if (mapaRota) {
+  pedirMapa = () => {
+    if (!mapaRota) return;
     const mostra = [{ k: melhor.k, nome: nomes[melhor.k] }];
     const feitas = mapaRota.mostrar(estado.ponto, mostra.map(m => ({ ...m, id: dados.redes[m.k].id })));
     $('mapaNota').textContent = feitas
       ? `Caminho de carro do bairro até a loja mais perto ${mostra.length > 1 ? 'de cada rede. Em laranja, a loja única mais barata' : `do ${melhor.rede.nome}`}.`
       : 'Não há loja dessa rede no mapa perto deste bairro.';
-  }
+  };
+  pedirMapa();
   if (!matchMedia('(max-width: 860px)').matches || scrollY < 2) ScrollTrigger.refresh();   // no celular, remedir no meio da rolagem fazia a página parar
 }
 

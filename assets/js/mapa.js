@@ -2,6 +2,19 @@
 // desce até o ponto de coleta e desenha o caminho de carro até a loja mais próxima de cada rede (ver DESIGN.md, "Mapa").
 // A sequência das rotas é uma linha do tempo do GSAP.
 import { aguardar } from './espera.js?v=20261127l';
+// A biblioteca do mapa (MapLibre, uns 270 KB pela rede e 1 MB para o navegador ler) não vem mais no começo da página:
+// ela é baixada aqui, quando algum mapa vai ser usado (pedido do Theo em 08/12/2026: site mais leve e rápido).
+// O CSS dela entra antes do CSS do site, como antes, para o site continuar mandando nas regras.
+if (!window.maplibregl) await new Promise((ok, erro) => {
+  if (!document.querySelector('link[href$="maplibre-gl.css"]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = 'assets/vendor/maplibre-gl.css';
+    document.head.insertBefore(css, document.querySelector('link[rel="stylesheet"]'));
+  }
+  const js = document.createElement('script');
+  js.src = 'assets/vendor/maplibre-gl.js'; js.onload = ok; js.onerror = erro;
+  document.head.append(js);
+});
 const { gsap } = window;
 export const LARANJA = '#F26A0F', CLARO = '#7A7A82', NADA = 'rgba(0,0,0,0)';
 export const ESTILO = 'assets/mapa-estilo.json';
@@ -281,6 +294,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
       'circle-opacity': ['coalesce', ['feature-state', 'o'], 0], 'circle-stroke-opacity': ['coalesce', ['feature-state', 'o'], 0],
     } });
     est.pronto = true;
+    if (FOTO && est.sel >= 0) aoVivo(true);   // um CEP chegou antes do mapa: agora ele aparece
     aplicar(true);
     aoPronto();
     if (FOTO) fotografar();
@@ -552,7 +566,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     selecionar(i) {
       if (FOTO && caixaFotos) {
         est.sel = i; est.cena = 0;
-        if (i >= 0) { aoVivo(true); aplicar(); }
+        if (i >= 0) { if (est.pronto) aoVivo(true); aplicar(); }   // antes de o mapa ficar pronto, a foto da cidade fica no lugar
         else { aplicar(); aoVivo(false); mostrarFoto(cenaFoto); }
         if (est.pronto) mapa.setPaintProperty('distritos', 'fill-extrusion-color', corDistritos());
         return;

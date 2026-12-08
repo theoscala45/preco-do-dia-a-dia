@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261208w';
+import { aoAparecer } from './aparecer.js?v=20261208x';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208w';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208x';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -167,9 +167,12 @@ const ACENTOS = { AGUA: 'Água', ANGELA: 'Ângela', BELEM: 'Belém', BONIFACIO: 
 const bonito = nome => nome.split(' ').map((w, k) => ACENTOS[w] ?? (k && ['DE', 'DO', 'DA', 'DOS', 'DAS'].includes(w) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase())).join(' ');
 const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
+// O mapa (e a biblioteca MapLibre) só é baixado quando a pessoa chega perto dele, uma tela antes de ele aparecer
+// (pedido do Theo em 08/12/2026: site mais leve e rápido). Assim o resto da página não espera por ele.
 let mapa = null, mapaPronto = false;
+async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208w');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208x');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -241,6 +244,11 @@ try {
 } catch (erro) {
   console.warn('Mapa indisponível neste navegador.', erro);
   document.querySelector('.infl-dupla .mapa-cartao').hidden = true;
+}
+}
+{
+  const vigia = aoAparecer($('mapaInfl'), () => { vigia?.disconnect(); abrirMapa(); }, () => {}, { margem: '0px 0px 100% 0px' });
+  if (!vigia) abrirMapa();
 }
 
 // ---------- escolher um ponto atualiza tudo

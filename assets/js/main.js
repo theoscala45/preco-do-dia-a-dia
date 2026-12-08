@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208w';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208x';
 import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js';
-import { pulo } from './cards.js?v=20261208w';
+import { pulo } from './cards.js?v=20261208x';
 import { caixasDoCep, espera } from './cep-caixas.js?v=20261124z';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261208w';
+import { aoAparecer } from './aparecer.js?v=20261208x';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -130,41 +130,64 @@ const redesNoPonto = dados.pontos.map((pt, i) => {
 const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.redes[dados.redes[k].id];
 
 // ---------- mapa
-let mapa = null;
-try {
-  const { criarMapa } = await import('./mapa.js?v=20261208w');
-  mapa = criarMapa($('mapa'), geo, rotas, {
-    redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
-    var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
-  }, { calmo });
-} catch (erro) {
-  console.warn('Mapa indisponível neste navegador.', erro);
-  document.documentElement.classList.add('sem-mapa');
+// O mapa ao vivo (a biblioteca MapLibre, as ruas e as rotas) é a parte mais pesada da página. Ele não segura mais o resto
+// (pedido do Theo em 08/12/2026: site mais leve e rápido). No computador ele começa a baixar logo, em paralelo com o resto.
+// No celular a abertura é uma foto da cidade, então o mapa ao vivo só é baixado quando a pessoa toca no campo do CEP
+// (para já estar pronto quando o CEP for aceito) ou quando um bairro é escolhido.
+// "mapa" guarda o que foi pedido antes de o mapa chegar (cena, CEP escolhido, gestos) e repassa quando ele chega.
+let vivo = null, buscando = null;
+const ultimo = { cena: 0, ativo: true, sel: -1, gestos: false };
+const mapa = {
+  cena(c) { ultimo.cena = c; vivo?.cena(c); },
+  ativo(v) { ultimo.ativo = v; vivo?.ativo(v); },
+  selecionar(i) { ultimo.sel = i; if (i >= 0) abrirMapa(); vivo?.selecionar(i); },
+  gestos(v) { ultimo.gestos = v; vivo?.gestos(v); },
+  destacar(k) { vivo?.destacar(k); },
+};
+const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
+function abrirMapa() {
+  buscando ??= import('./mapa.js?v=20261208x').then(({ criarMapa }) => {
+    vivo = criarMapa($('mapa'), geo, rotas, {
+      redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
+      var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
+    }, { calmo });
+    ligarMapa(vivo);
+    vivo.ativo(ultimo.ativo);
+    if (ultimo.cena) vivo.cena(ultimo.cena);
+    if (ultimo.sel >= 0) vivo.selecionar(ultimo.sel);
+    if (ultimo.gestos) vivo.gestos(true);
+  }).catch(erro => {
+    console.warn('Mapa indisponível neste navegador.', erro);
+    document.documentElement.classList.add('sem-mapa');
+  });
+  return buscando;
 }
-mapa?.aoPronto(() => {
-  if (calmo) gsap.set('#mapa', { autoAlpha: 1 });
-  else gsap.fromTo('#mapa', { autoAlpha: 0, scale: 1.05 }, { autoAlpha: 1, scale: 1, duration: 1.8, ease: 'power2.out', clearProps: 'transform' });
-});
-
-const dica = $('dica');
-let dicaDe = -2;
-mapa?.aoPassar((hover, pt) => {
-  if (hover !== dicaDe) {
-    dicaDe = hover;
-    dica.classList.toggle('on', hover >= 0);
-    if (hover >= 0) {
-      const p = geo.pontos[hover], d = dados.pontos[hover];
-      const r = redesNoPonto[hover], k = r.melhor;
-      dica.innerHTML = `<b>${curto(p.bairro)}</b>${k == null ? '' : `Mais barato: <strong>${nomes[k]}</strong> ${reais(r.totais[k])}<br>`}<small>Clique para ver todos</small>`;
+function ligarMapa(m) {
+  m.aoPronto(() => {
+    if (calmo) gsap.set('#mapa', { autoAlpha: 1 });
+    else gsap.fromTo('#mapa', { autoAlpha: 0, scale: 1.05 }, { autoAlpha: 1, scale: 1, duration: 1.8, ease: 'power2.out', clearProps: 'transform' });
+  });
+  const dica = $('dica');
+  let dicaDe = -2;
+  m.aoPassar((hover, pt) => {
+    if (hover !== dicaDe) {
+      dicaDe = hover;
+      dica.classList.toggle('on', hover >= 0);
+      if (hover >= 0) {
+        const p = geo.pontos[hover], r = redesNoPonto[hover], k = r.melhor;
+        dica.innerHTML = `<b>${curto(p.bairro)}</b>${k == null ? '' : `Mais barato: <strong>${nomes[k]}</strong> ${reais(r.totais[k])}<br>`}<small>Clique para ver todos</small>`;
+      }
     }
-  }
-  if (hover >= 0 && pt) dica.style.transform = `translate(${pt.x + 16}px,calc(${pt.y - 14}px - 100%))`;
-});
-// quando o mapa decide a rede mais barata, a linha dela na lista responde
-mapa?.aoMudar(({ fase }) => {
-  if (fase !== 'veredito' || calmo || $('resultado').hidden) return;
-  gsap.fromTo('#redesLista .melhor .val', { scale: 1 }, { scale: 1.12, duration: 0.25, ease: 'power2.out', yoyo: true, repeat: 1, transformOrigin: '100% 50%' });
-});
+    if (hover >= 0 && pt) dica.style.transform = `translate(${pt.x + 16}px,calc(${pt.y - 14}px - 100%))`;
+  });
+  // quando o mapa decide a rede mais barata, a linha dela na lista responde
+  m.aoMudar(({ fase }) => {
+    if (fase !== 'veredito' || calmo || $('resultado').hidden) return;
+    gsap.fromTo('#redesLista .melhor .val', { scale: 1 }, { scale: 1.12, duration: 0.25, ease: 'power2.out', yoyo: true, repeat: 1, transformOrigin: '100% 50%' });
+  });
+}
+if (!soFoto) abrirMapa();
+else ['pointerdown', 'focusin', 'input'].forEach(tipo => $('cepForm').addEventListener(tipo, abrirMapa, { once: true }));
 
 // ---------- o primeiro capítulo sobe só pelo espaço vazio que sobra no fim da abertura (nunca cobre o que está lá)
 {
