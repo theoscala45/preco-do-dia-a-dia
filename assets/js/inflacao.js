@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208o';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208p';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -168,7 +168,7 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208o');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208p');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -219,10 +219,8 @@ try {
       if (!fs.length) return false;
       escolher(fs[0].properties.ponto);
       if (matchMedia('(hover: none)').matches) {
-        // no celular o distrito tocado ganha o mesmo destaque do mouse no computador, enquanto a dica está na tela
         mostrarDica({ point: { x, y }, features: fs });
-        destacar(fs[0].properties.nome);
-        clearTimeout(someDica); someDica = setTimeout(() => { nomeDica.classList.remove('on'); destacar(null); }, 3500);
+        clearTimeout(someDica); someDica = setTimeout(() => nomeDica.classList.remove('on'), 3500);
       }
       return true;
     };
