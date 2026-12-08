@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208j';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208k';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -168,9 +168,9 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208j');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208k');
   const cid = geo.cidade;
-  mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 } });
+  mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
   // Girar continua desligado. A página rola tocando fora do mapa.
   if (matchMedia('(max-width: 860px)').matches) {
@@ -197,10 +197,28 @@ try {
       nomeDica.style.transform = `translate(${Math.max(8, e.point.x + dx)}px,calc(${Math.max(nomeDica.offsetHeight + 8, e.point.y - 12)}px - 100%))`;
     };
     // tocar (ou clicar) num distrito escolhe o bairro; no celular a dica fica uns segundos, porque lá não existe "passar o mouse"
-    mapa.on('click', 'distritos', e => {
-      escolher(e.features[0].properties.ponto);
-      if (matchMedia('(hover: none)').matches) { mostrarDica(e); clearTimeout(someDica); someDica = setTimeout(() => nomeDica.classList.remove('on'), 3500); }
+    // Escolher pelo toque sem falhar (pedido do Theo em 08/12/2026): o toque vale mesmo com o dedo tremendo um pouco
+    // (até 14 px) e mesmo caindo na borda entre dois distritos (procura num quadradinho em volta do dedo). O toque é
+    // reconhecido aqui mesmo, sem esperar o "clique" que o navegador às vezes não manda depois que o mapa passou a se arrastar.
+    const escolherEm = (x, y) => {
+      let fs = mapa.queryRenderedFeatures([x, y], { layers: ['distritos'] });
+      if (!fs.length) fs = mapa.queryRenderedFeatures([[x - 10, y - 10], [x + 10, y + 10]], { layers: ['distritos'] });
+      if (!fs.length) return false;
+      escolher(fs[0].properties.ponto);
+      if (matchMedia('(hover: none)').matches) {
+        mostrarDica({ point: { x, y }, features: fs });
+        clearTimeout(someDica); someDica = setTimeout(() => nomeDica.classList.remove('on'), 3500);
+      }
+      return true;
+    };
+    let dedo = null, ultimoToque = 0;
+    mapa.on('touchstart', e => { dedo = e.points.length === 1 ? { x: e.point.x, y: e.point.y, t: performance.now() } : null; });
+    mapa.on('touchmove', e => { if (dedo && (e.points.length > 1 || Math.hypot(e.point.x - dedo.x, e.point.y - dedo.y) > 14)) dedo = null; });
+    mapa.on('touchend', () => {
+      if (dedo && performance.now() - dedo.t < 650 && escolherEm(dedo.x, dedo.y)) ultimoToque = performance.now();
+      dedo = null;
     });
+    mapa.on('click', e => { if (performance.now() - ultimoToque > 800) escolherEm(e.point.x, e.point.y); });
     mapa.on('mousemove', 'distritos', e => { mapa.getCanvas().style.cursor = 'pointer'; mostrarDica(e); });
     mapa.on('mouseleave', 'distritos', () => { mapa.getCanvas().style.cursor = ''; nomeDica.classList.remove('on'); });
     mapaPronto = true;
