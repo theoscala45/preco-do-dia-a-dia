@@ -54,8 +54,8 @@
    Só o mapa do resultado do CEP, no início, recebe o toque (arrastar e pinça). */
 .maplibregl-map{pointer-events:none}
 .com-resultado #mapa{pointer-events:auto}
-/* o mapa da Inflação recebe o toque para escolher um bairro (pedido do Theo em 08/12/2026); arrastar e pinça continuam
-   desligados nele, então o dedo que arrasta ainda rola a página */
+/* o mapa da Inflação recebe o toque (pedido do Theo em 08/12/2026): tocar escolhe o bairro, arrastar move o mapa e
+   dois dedos aproximam (ligados em inflacao.js). A página rola tocando fora dele. */
 #mapaInfl{pointer-events:auto}
 
 /* fotos do mapa (celular): a rolagem só troca uma imagem por outra; o mapa ao vivo fica escondido até o resultado do CEP */

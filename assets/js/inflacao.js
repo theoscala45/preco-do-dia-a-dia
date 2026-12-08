@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208h';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208j';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -168,9 +168,16 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208h');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208j');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 } });
+  // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
+  // Girar continua desligado. A página rola tocando fora do mapa.
+  if (matchMedia('(max-width: 860px)').matches) {
+    mapa.dragPan.enable(); mapa.touchZoomRotate.enable(); mapa.touchZoomRotate.disableRotation();
+    const fx = (cid.leste - cid.oeste) * 0.35, fy = (cid.norte - cid.sul) * 0.15;   // a cidade nunca sai de vista: dá para arrastar só um pouco além dela
+    mapa.setMaxBounds([[cid.oeste - fx, cid.sul - fy], [cid.leste + fx, cid.norte + fy]]);
+  }
   mapa.on('load', () => {
     ruasSoDePerto(mapa);
     // a cor dos distritos fica por cima das ruas e por baixo dos nomes
