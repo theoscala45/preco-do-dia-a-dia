@@ -23,9 +23,9 @@
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261208s">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261208s">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261208s" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261208t">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261208t">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261208t" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inflacao">
@@ -97,6 +97,7 @@
     <div class="cartao mapa-cartao" data-surge>
       <h2>Onde a cesta mais subiu</h2>
       <div class="mapa-caixa"><div id="mapaInfl"></div><div class="dica" id="mapaDica"></div></div>
+      <p class="mapa-toque" id="mapaToque" aria-live="polite"></p>
       <div class="escala"><span id="escMin"></span><i></i><span id="escMax"></span></div>
       <p class="nota"><span class="so-mouse">Passe o mouse para ver o nome; clique para escolher.</span><span class="so-toque">Arraste para mover o mapa, use dois dedos para aproximar e toque num bairro para escolher.</span></p>
       <details class="abre-lista">
@@ -143,6 +144,6 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/vendor/maplibre-gl.js" defer></script>
-<script type="module" src="assets/js/inflacao.js?v=20261208s"></script>
+<script type="module" src="assets/js/inflacao.js?v=20261208t"></script>
 </body>
 </html>

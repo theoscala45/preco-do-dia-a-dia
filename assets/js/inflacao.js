@@ -1,7 +1,7 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
 import { aoAparecer } from './aparecer.js';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208s';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261208t';
 import { caixasDoCep } from './cep-caixas.js?v=20261124z';
 
 const [dados, geo] = await carregar('dados', 'geo');
@@ -168,7 +168,7 @@ const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 let mapa = null, mapaPronto = false;
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208s');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261208t');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -201,7 +201,6 @@ try {
     };
     // passar o mouse num distrito mostra o nome dele, o bairro de onde vem o preço e a alta
     const nomeDica = $('mapaDica');
-    let someDica = null;
     const mostrarDica = e => {
       const f = e.features[0].properties, pt = geo.pontos[f.ponto], w = mapa.getContainer().clientWidth;
       nomeDica.innerHTML = `<b>${bonito(f.nome)}</b>${sinal(vars[f.ponto])}% em 12 meses<small>Preços de ${curto(pt.bairro)}</small>`;
@@ -219,8 +218,8 @@ try {
       if (!fs.length) return false;
       escolher(fs[0].properties.ponto, true, fs[0].properties.nome);
       if (matchMedia('(hover: none)').matches) {
-        mostrarDica({ point: { x, y }, features: fs });
-        clearTimeout(someDica); someDica = setTimeout(() => nomeDica.classList.remove('on'), 3500);
+        // no celular a dica não flutua mais sobre o mapa: o lugar escolhido aparece logo abaixo dele (ver escolher)
+        nomeDica.classList.remove('on');
       }
       return true;
     };
@@ -267,6 +266,9 @@ function escolher(i, guardar = true, distrito = null) {
   $('nCesta').textContent = `Hoje a cesta custa ${reais(dados.pontos[i].cesta)} aqui.` + (outro ? ` Preços de ${curto(p.bairro)}.` : '');
   $('nDifNota').textContent = Math.abs(dif) < 0.05 ? 'A cesta acompanhou o índice oficial.' : dif > 0 ? 'A cesta subiu mais que o índice oficial.' : 'A cesta subiu menos que o índice oficial.';
   document.querySelectorAll('#rankInfl button').forEach(b => b.classList.toggle('ativo', +b.dataset.i === i));
+  const toque = $('mapaToque');
+  toque.innerHTML = `<b>${nomeAqui()}</b>${sinal(vars[i])}% em 12 meses<small>Preços de ${curto(p.bairro)}</small>`;
+  toque.classList.remove('novo'); void toque.offsetWidth; toque.classList.add('novo');
   if (mapaPronto) mapa.setFilter('escolhido', filtroEscolhido());
   else mapa?.once('load', () => mapa.setFilter('escolhido', filtroEscolhido()));
   desenharGrafico();
