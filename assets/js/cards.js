@@ -7,7 +7,7 @@
 //  - Snappy timing e Doherty: o card fica visível em 0,3 s; nada de interação espera a animação acabar.
 //  - A entrada completa acontece toda vez que o card entra na tela (ao abrir a página e ao rolar de volta até ele).
 //  - Reduzir movimento: tudo isto só roda para quem não pediu menos movimento (ver base.js).
-import { aoAparecer } from './aparecer.js?v=20261209e';
+import { aoAparecer } from './aparecer.js?v=20261209f';
 const gsap = window.gsap;
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
