@@ -310,7 +310,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
       tracar(mapa, 'rota' + k, tem(k) ? D.linhas[k] : null);
       apagar(mapa, 'rota' + k);
       const m = marcas[k], e = m.getElement();
-      e.classList.remove('on', 'melhor', 'resto', 'ativo', 'disputa', 'eliminada');
+      e.classList.remove('on', 'melhor', 'resto', 'ativo', 'disputa', 'eliminada', 'chegou');
       e.classList.toggle('por-cima', k === melhor);   // a mais barata nunca fica escondida atrás de outra etiqueta
       if (tem(k)) { m.setLngLat([D.lojas[k].lon, D.lojas[k].lat]).addTo(mapa); e.querySelector('i').textContent = valores.preco(i, k); } else m.remove();
     });
@@ -393,13 +393,22 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     mapa.setPaintProperty(id + '-pulso', 'line-gradient', p < 0.08 || p > 0.995 ? NADA
       : ['interpolate', ['linear'], ['line-progress'], p - 0.07, NADA, p - 0.004, '#FFF3E6', p, '#FFFFFF', Math.min(0.9999, p + 0.006), NADA]);
   }
+  // quando a linha chega na loja: um anel e faíscas saem do ponto da loja e a etiqueta laranja dá um pulinho (uma vez por busca)
+  function chegada() {
+    const m = marcas[melhor].getElement();
+    m.querySelector('.chegada-brilho')?.remove();
+    const e = marcar('chegada-brilho', '<b></b>' + '<i></i>'.repeat(7));
+    m.prepend(e);   // antes da etiqueta: fica atrás dela
+    m.classList.remove('chegou'); void m.offsetWidth; m.classList.add('chegou');
+    setTimeout(() => e.remove(), 1000);
+  }
   function caminho(id, enquadrar, luzSempre) {
     const cel = celular(), h = { p: 0 };
     const km = porPonto[est.foco].km[melhor] || 5, dur = Math.min(3.4, Math.max(2, 1.6 + km * 0.18));
     pintar(id, 0);
     enquadrar(cel ? 900 : 2200);
     tl = gsap.to(h, { p: 1, duration: dur, ease: 'power1.inOut', onUpdate: () => pintar(id, h.p), onComplete: () => {
-      pintar(id, 1); setTimeout(ajustarVencedora, 350); luzSempre();
+      pintar(id, 1); chegada(); setTimeout(ajustarVencedora, 350); luzSempre();
       mapa.easeTo({ bearing: mapa.getBearing() + (cel ? 18 : 28), duration: 9000, easing: t => t, essential: true });
     } });
   }
@@ -410,7 +419,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     est.fase = 'geral';
     desarrumar();
     mapa.setPaintProperty('distritos', 'fill-extrusion-opacity', OPACO);
-    redes.forEach((_, k) => { apagar(mapa, 'rota' + k); marcas[k].getElement().classList.remove('on', 'melhor', 'resto', 'ativo', 'disputa', 'eliminada', 'por-cima'); });
+    redes.forEach((_, k) => { apagar(mapa, 'rota' + k); marcas[k].getElement().classList.remove('on', 'melhor', 'resto', 'ativo', 'disputa', 'eliminada', 'por-cima', 'chegou'); });
     origem.getElement().classList.remove('on');
     aoMudar({ fase: 'geral', foco: -1, melhor: -1 });
   }
