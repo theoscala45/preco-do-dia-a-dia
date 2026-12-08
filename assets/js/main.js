@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261209b';
-import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js';
-import { pulo } from './cards.js?v=20261209b';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209b';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261209c';
+import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209c';
+import { pulo } from './cards.js?v=20261209c';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209c';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261209b';
+import { aoAparecer } from './aparecer.js?v=20261209c';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -146,7 +146,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261209b').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209c').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),

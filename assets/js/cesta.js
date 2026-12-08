@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, semAcento, PREVIA } from './base.js?v=20261209b';
+import { guarda, buscar, PREVIA } from './base.js?v=20261209c';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 export const ECONOMIA_MINIMA = 2;
@@ -69,12 +69,11 @@ export function calcular(dados, itens, ponto) {
 // campo de busca com sugestões dos 100 produtos
 export function ligarBusca(dados, lista, campo, ul) {
   function sugerir() {
-    const q = semAcento(campo.value.trim());
-    if (!q) { ul.innerHTML = ''; return; }
-    const achados = dados.produtos.map((p, i) => ({ p, i })).filter(({ p, i }) => !lista.tem(i) && semAcento(`${p.nome} ${p.marca}`).includes(q)).slice(0, 6);
+    if (!campo.value.trim()) { ul.innerHTML = ''; return; }
+    const todos = buscar(dados.produtos, campo.value), achados = todos.filter(i => !lista.tem(i)).slice(0, 6);
     ul.innerHTML = achados.length
-      ? achados.map(({ p, i }) => `<li><button type="button" data-i="${i}"><span>${p.nome}, ${p.marca}</span><small>${p.tam}</small></button></li>`).join('')
-      : `<li class="nada">Esse produto não está entre os 100 da lista. Tente outro nome.</li>`;
+      ? achados.map(i => { const p = dados.produtos[i]; return `<li><button type="button" data-i="${i}"><span>${p.nome}, ${p.marca}</span><small>${p.tam}</small></button></li>`; }).join('')
+      : `<li class="nada">${todos.length ? (todos.length > 1 ? 'Esses produtos já estão na sua lista.' : 'Esse produto já está na sua lista.') : 'Não achamos esse produto. Confira como escreveu ou tente outra palavra.'}</li>`;
   }
   campo.addEventListener('input', sugerir);
   ul.addEventListener('click', e => {

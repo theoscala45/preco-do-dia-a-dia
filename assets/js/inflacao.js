@@ -1,8 +1,8 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261209b';
+import { aoAparecer } from './aparecer.js?v=20261209c';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261209b';
-import { caixasDoCep } from './cep-caixas.js?v=20261209b';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261209c';
+import { caixasDoCep } from './cep-caixas.js?v=20261209c';
 
 const [dados, geo] = await carregar('dados', 'geo');
 iniciar(dados);
@@ -172,7 +172,7 @@ $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) +
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261209b');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261209c');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).

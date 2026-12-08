@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261209b';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261209c';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,7 +12,7 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261209b';
+import { aoAparecer } from './aparecer.js?v=20261209c';
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 
@@ -24,6 +24,71 @@ export const partes = v => { const [i, c] = v.toFixed(2).split('.'); return [Num
 export const pct = (v, casas = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
 export const curto = bairro => bairro.split(' (')[0];
 export const semAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+// ---------- busca de produtos (Início, Lista, Produtos e Produto)
+// Procura palavra por palavra, em qualquer ordem, no nome, na marca e no tamanho. Aceita começo de palavra (refri), hífen como
+// espaço (coca cola), espaço a mais, "5 kg" igual a "5kg", alguns outros nomes (bolacha, massa, pasta de dente) e um erro pequeno
+// de digitação (arros, refrigerente). Devolve os índices dos produtos, os mais certeiros primeiro: se alguma coisa casa sem erro de
+// digitação, só essas aparecem (assim "milho" não traz "molho"). Só se nada casar, a busca olha também o grupo (limpeza, carnes).
+const PEQUENAS = new Set(['de', 'da', 'do', 'das', 'dos', 'em', 'com', 'e', 'a', 'o', 'para', 'sem']);
+const OUTROS_NOMES = [[/\b(pasta|creme) (de )?dente\b|\bpasta dental\b/g, 'creme dental'], [/\bbolachas?\b/g, 'biscoito'], [/\bmassas?\b/g, 'macarrao'],
+  [/\b(xampu|shampu)\b/g, 'shampoo'], [/\b(mussarela|muzarela|mozarela|mozzarella)\b/g, 'mucarela'], [/\bcarioquinha\b/g, 'carioca'],
+  [/\b(candida|qboa)\b/g, 'agua sanitaria'], [/\bpapel (de )?cozinha\b/g, 'papel toalha'], [/\bdesodorantes?\b/g, 'desodorante']];
+const limpar = t => semAcento(t).replace(/(\d),(\d)/g, '$1.$2').replace(/[^a-z0-9.]+/g, ' ').replace(/(\d)\s+(?=[a-z])/g, '$1').trim();
+function distancia(a, b, max) {   // letras trocadas, a mais, a menos ou invertidas; para quando passa de max
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let ant2 = null, ant = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let menor = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(ant[j] + 1, cur[j - 1] + 1, ant[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (ant2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, ant2[j - 2] + 1);
+      cur.push(v); menor = Math.min(menor, v);
+    }
+    if (menor > max) return max + 1;
+    ant2 = ant; ant = cur;
+  }
+  return ant[b.length];
+}
+const indices = new WeakMap();
+function indice(p) {
+  let x = indices.get(p);
+  if (!x) {
+    const t = limpar(`${p.nome} ${p.marca} ${p.tam}`);
+    x = { palavras: t.split(' '), junto: t.replace(/ /g, ''), grupo: limpar(p.cat || '').split(' ') };
+    indices.set(p, x);
+  }
+  return x;
+}
+// quanto custa casar a palavra t com o produto: 0 = casa certo, 1 = com um erro pequeno, 2 = erro no começo da palavra, null = não casa
+function casar(t, palavras, junto) {
+  if (palavras.some(w => w.startsWith(t)) || (t.length >= 4 && junto.includes(t))) return 0;
+  if (/\d/.test(t) || t.length < 4) return null;
+  const max = t.length >= 8 ? 2 : 1;
+  if (palavras.some(w => distancia(t, w, max) <= max)) return 1;
+  if (t.length >= 5 && palavras.some(w => w.length > t.length && distancia(t, w.slice(0, t.length), max) <= max)) return 2;
+  return null;
+}
+export function buscar(produtos, consulta) {
+  let q = limpar(consulta);
+  for (const [de, para] of OUTROS_NOMES) q = q.replace(de, para);
+  let termos = q.split(' ').filter(t => /[a-z0-9]/.test(t));
+  if (termos.some(t => !PEQUENAS.has(t))) termos = termos.filter(t => !PEQUENAS.has(t));
+  if (!termos.length) return [];
+  const rodar = comGrupo => {
+    const achados = [];
+    produtos.forEach((p, i) => {
+      const x = indice(p), palavras = comGrupo ? x.palavras.concat(x.grupo) : x.palavras;
+      let erros = 0;
+      for (const t of termos) { const c = casar(t, palavras, x.junto); if (c == null) return; erros += c; }
+      achados.push({ i, erros, comeca: palavras[0].startsWith(termos[0]) ? 0 : 1 });
+    });
+    const menor = Math.min(...achados.map(a => a.erros));
+    return achados.filter(a => a.erros === menor).sort((a, b) => a.comeca - b.comeca || a.i - b.i).map(a => a.i);
+  };
+  const r = rodar(false);
+  return r.length ? r : rodar(true);
+}
 
 // ?previa no endereço: a página carrega assets/dados-previa.json (preços reais, ainda fora do site oficial)
 export const PREVIA = new URLSearchParams(location.search).has('previa');

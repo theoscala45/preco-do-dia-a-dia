@@ -1,7 +1,7 @@
 // Página "Produtos": os 100 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, carregar, iniciar, reais, guarda, semAcento, PREVIA } from './base.js?v=20261209b';
+import { $, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261209c';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js';
+import { precosDoProduto } from './cesta.js?v=20261209c';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';
@@ -11,7 +11,7 @@ const pontoValido = ponto >= 0 && ponto < geo.pontos.length ? ponto : -1;
 // o mais barato de cada produto (com o bairro da pessoa, se ela já deu o CEP)
 const itens = dados.produtos.map((p, k) => {
   const tem = precosDoProduto(dados, k, pontoValido).filter(l => l.v != null).sort((a, b) => a.v - b.v);
-  return { p, barato: tem[0] || null, redes: tem.length, busca: semAcento(`${p.nome} ${p.marca} ${p.cat}`) };
+  return { p, barato: tem[0] || null, redes: tem.length };
 });
 const grupos = ['Todos', ...new Set(dados.produtos.map(p => p.cat))];
 let grupo = 'Todos', termo = '';
@@ -19,8 +19,8 @@ const POR_GRUPO = 5;   // quantos produtos de cada grupo aparecem em "Todos"
 
 $('pGrupos').innerHTML = grupos.map(g => `<button type="button" class="aba" data-g="${g}" aria-pressed="${g === 'Todos'}">${g}</button>`).join('');
 function desenhar() {
-  const t = semAcento(termo.trim());
-  const ver = itens.filter(i => (grupo === 'Todos' || i.p.cat === grupo) && (!t || i.busca.includes(t)));
+  const t = termo.trim();
+  const ver = (t ? buscar(dados.produtos, t).map(k => itens[k]) : itens).filter(i => grupo === 'Todos' || i.p.cat === grupo);   // com busca, os mais certeiros primeiro
   const linha = ({ p, barato }) => `<li><a href="produto.html?p=${p.id}${q}">
     <span class="p-nome">${p.nome}<small>${p.marca}, ${p.tam}</small></span>
     <span class="p-preco">${barato ? `<b>${reais(barato.v)}</b><small>mais barato no ${barato.nome}</small>` : '<small>sem preço lido</small>'}</span>
