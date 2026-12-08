@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261208v';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261208w';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,7 +12,7 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261208v';
+import { aoAparecer } from './aparecer.js?v=20261208w';
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 
@@ -76,6 +76,13 @@ export function rolar(elInt, elCent, alvo) {
   const pinta = () => { const [i, c] = partes(o.v); elInt.textContent = i; if (elCent) elCent.textContent = c; };
   if (calmo) { gsap.killTweensOf(o); o.v = alvo; pinta(); return; }
   gsap.to(o, { v: alvo, duration: 0.9, ease: 'power4.out', overwrite: true, onUpdate: pinta, onComplete: pinta });
+}
+
+// volta um preço que rola para o zero (para ele rolar de novo do zero quando reaparecer na tela)
+export function zerarRolagem(elInt, elCent) {
+  const o = rolando.get(elInt);
+  if (o) { gsap.killTweensOf(o); o.v = 0; }
+  elInt.textContent = '0'; if (elCent) elCent.textContent = ',00';
 }
 
 // um número qualquer que conta até o alvo. formato(v) devolve o texto

@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208v';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261208w';
 import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js';
-import { pulo } from './cards.js?v=20261208v';
+import { pulo } from './cards.js?v=20261208w';
 import { caixasDoCep, espera } from './cep-caixas.js?v=20261124z';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261208v';
+import { aoAparecer } from './aparecer.js?v=20261208w';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -39,7 +39,7 @@ $('maxNome').textContent = curto(geo.pontos[iMax].bairro); $('maxVal').textConte
     tl?.kill();
     gsap.set([tag, legenda], { clearProps: 'all' });
     tag.classList.remove('pousou');
-    if (!calmo) { gsap.set(tag, { autoAlpha: 0 }); $('etqInt').textContent = '0'; $('etqCent').textContent = ',00'; }
+    if (!calmo) { gsap.set(tag, { autoAlpha: 0 }); zerarRolagem($('etqInt'), $('etqCent')); }
   };
   const tocarTag = () => {
     if (document.documentElement.classList.contains('com-resultado')) return;   // na tela do resultado a etiqueta nem aparece
@@ -49,8 +49,8 @@ $('maxNome').textContent = curto(geo.pontos[iMax].bairro); $('maxVal').textConte
     tl.fromTo(tag, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25, ease: 'power1.out' }, 0)
       .fromTo(tag, { y: -80 }, { y: 0, duration: 0.8, ease: 'back.out(1.1)' }, 0)                                     // cai e passa só um pouco do ponto
       .add(() => tag.classList.add('pousou'), 0.4)                                                                   // o furo estoura e o brilho cruza
-      .fromTo(legenda, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.5)       // o texto chega depois
-      .add(() => rolar($('etqInt'), $('etqCent'), media), 0.5)                                                       // o preço rola
+      .fromTo(legenda, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.3)       // o texto chega depois
+      .add(() => rolar($('etqInt'), $('etqCent'), media), 0.15)                                                      // o preço já rola enquanto ela cai (antes esperava 0,5 s)
       .fromTo(tag, { rotation: 0, transformOrigin: 'calc(100% - 16px) 16px' }, { keyframes: [                         // um balanço curto no furo, que para logo
         { rotation: -4, duration: 0.24, ease: 'power2.out' }, { rotation: 2.2, duration: 0.28, ease: 'sine.inOut' },
         { rotation: -0.8, duration: 0.26, ease: 'sine.inOut' }, { rotation: 0, duration: 0.24, ease: 'sine.out' }] }, 0.5);
@@ -132,7 +132,7 @@ const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.rede
 // ---------- mapa
 let mapa = null;
 try {
-  const { criarMapa } = await import('./mapa.js?v=20261208v');
+  const { criarMapa } = await import('./mapa.js?v=20261208w');
   mapa = criarMapa($('mapa'), geo, rotas, {
     redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
     var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
