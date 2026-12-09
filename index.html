@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261209h">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261209h">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261209h" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261209i">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261209i">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261209i" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inicio">
@@ -83,7 +83,7 @@
             </div>
             <button type="button" class="quieto" id="voltar">Ver a cidade toda</button>
           </header>
-          <ol class="redes" id="redesLista"></ol>
+          <div id="redesLista"></div>
           <div class="acoes-resultado">
             <button type="button" class="quieto" id="resCompartilhar">Compartilhar</button>
             <button type="button" class="quieto" id="resFoto">Salvar como foto</button>
@@ -97,7 +97,7 @@
         <div class="cap-caixa">
           <p class="passo">01</p>
           <h2>25 bairros, a mesma lista</h2>
-          <p><span class="so-largo">Cada ponto laranja é um bairro. <span class="so-mouse">Passe o mouse para ver o supermercado mais barato; clique para ver os 10.</span><span class="so-toque">Digite seu CEP no início da página para ver os 10 supermercados do seu bairro.</span></span><span class="so-estreito">A mesma cesta, somada em cada um dos 25 bairros. Digite seu CEP no início da página para ver os 10 supermercados do seu bairro.</span></p>
+          <p><span class="so-largo">Cada ponto laranja é um bairro. <span class="so-mouse">Passe o mouse para ver os mais baratos; clique para ver os 10.</span><span class="so-toque">Digite seu CEP no início da página para ver os 10 supermercados do seu bairro.</span></span><span class="so-estreito">A mesma cesta, somada em cada um dos 25 bairros. Digite seu CEP no início da página para ver os 10 supermercados do seu bairro.</span></p>
           <dl class="extremos">
             <div><dt>Cesta mais barata</dt><dd><span id="minNome"></span> <b id="minVal"></b></dd></div>
             <div><dt>Cesta mais cara</dt><dd><span id="maxNome"></span> <b id="maxVal"></b></dd></div>
@@ -234,6 +234,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/main.js?v=20261209h"></script>
+<script type="module" src="assets/js/main.js?v=20261209i"></script>
 </body>
 </html>

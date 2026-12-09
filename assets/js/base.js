@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261209h';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261209i';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,7 +12,7 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261209h';
+import { aoAparecer } from './aparecer.js?v=20261209i';
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 
@@ -127,6 +127,11 @@ export function buscar(produtos, consulta) {
 
 // ?previa no endereço: a página carrega assets/dados-previa.json (preços reais, ainda fora do site oficial)
 export const PREVIA = new URLSearchParams(location.search).has('previa');
+// Atacarejos (atacado e varejo): vendem em volume, com menos marcas e menos atendimento, e quase sempre saem mais baratos.
+// O site compara cada tipo à parte, para quem prefere supermercado também ter o seu mais barato (decisão do Theo, 09/12/2026).
+export const ATACAREJOS = ['atacadao', 'tenda'];
+export const tipoDe = rede => (ATACAREJOS.includes(rede.id) ? 'atacarejo' : 'supermercado');
+export const GRUPOS = [['supermercado', 'Supermercados'], ['atacarejo', 'Atacarejos']];
 // Se os arquivos não chegam (sem internet, servidor fora ou mais de 25 s esperando), a tela de espera vira um aviso com um botão
 // para tentar de novo, em vez de sumir e deixar a página vazia (pedido do Theo em 08/12/2026). A página para aí.
 export const carregar = (...nomes) => Promise.all(nomes.map(n => fetch(`assets/${n === 'dados' && PREVIA ? 'dados-previa' : n}.json`, { signal: AbortSignal.timeout?.(25000) })
