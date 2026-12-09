@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209l';
-import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209l';
-import { pulo } from './cards.js?v=20261209l';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209l';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209m';
+import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209m';
+import { pulo } from './cards.js?v=20261209m';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209m';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261209l';
+import { aoAparecer } from './aparecer.js?v=20261209m';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -153,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261209l').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209m').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -510,11 +510,13 @@ $('mapa').addEventListener('ponto', e => escolher(e.detail, false));
 function desenharRanking() {
   // as redes que têm pelo menos metade da lista, do total menor ao maior (a conta justa de cesta.js); as outras ficam embaixo, à parte
   const redes = calc.porRede.filter(r => r.faltam < lista.itens.length), maior = Math.max(...redes.map(r => r.total));
-  const linha = r => `<li${r.entra ? '' : ' class="incompleta"'}><span>${nomes[r.k]}</span><span class="barra"><i style="--v:${(r.total / maior).toFixed(3)}"></i></span><span class="v">${reais(r.total)}${r.faltam ? `<small>sem ${r.faltam} ${r.faltam > 1 ? 'itens' : 'item'}</small>` : ''}</span></li>`;
+  // embaixo do preço, quanto custa a mais que o mais barato do grupo; os itens que faltam vão embaixo do nome
+  const linha = min => (r, pos) => `<li${r.entra ? '' : ' class="incompleta"'}><span>${nomes[r.k]}${r.faltam ? `<small>sem ${r.faltam} ${r.faltam > 1 ? 'itens' : 'item'}</small>` : ''}</span><span class="barra"><i style="--v:${(r.total / maior).toFixed(3)}"></i></span><span class="v">${reais(r.total)}<small>${r.entra && pos === 0 ? 'mais barato' : '+ ' + reais(r.total - min)}</small></span></li>`;
   // em dois grupos, supermercados e atacarejos, cada um com o seu mais barato em laranja
   $('rankLista').innerHTML = GRUPOS.map(([tipo, titulo]) => {
     const doTipo = redes.filter(r => tipoDe(r.rede) === tipo), entram = doTipo.filter(r => r.entra), fora = doTipo.filter(r => !r.entra);
-    return doTipo.length ? `<h4 class="grupo-titulo">${titulo}</h4><ol>${entram.map(linha).join('')}${fora.length ? `<li class="divisa">Têm menos da metade da lista</li>${fora.map(linha).join('')}` : ''}</ol>` : '';
+    const min = (entram[0] ?? doTipo[0]).total, l = linha(min);
+    return doTipo.length ? `<h4 class="grupo-titulo">${titulo}</h4><ol>${entram.map(l).join('')}${fora.length ? `<li class="divisa">Têm menos da metade da lista</li>${fora.map((r, i) => l(r, i + 1)).join('')}` : ''}</ol>` : '';
   }).join('');
   $('rankNota').textContent = '';
   const barras = gsap.utils.toArray('#rankLista i'), v = (k, el) => +el.style.getPropertyValue('--v');

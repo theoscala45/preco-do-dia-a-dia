@@ -1,8 +1,8 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209l';
-import { caixasDoCep } from './cep-caixas.js?v=20261209l';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209l';
-import { aoAparecer } from './aparecer.js?v=20261209l';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209m';
+import { caixasDoCep } from './cep-caixas.js?v=20261209m';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209m';
+import { aoAparecer } from './aparecer.js?v=20261209m';
 import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261127c';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [];
 
@@ -37,7 +37,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261209l').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261209m').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -88,9 +88,10 @@ function desenhar() {
   // em dois grupos, supermercados e atacarejos; a barra é medida pelo mais caro de todos, para os dois grupos se compararem
   const maior = Math.max(...porRede.map(r => r.total));
   $('ranking').innerHTML = GRUPOS.map(([tipo, titulo]) => {
-    const redes = porRede.filter(r => tipoDe(r.rede) === tipo);
-    return redes.length ? `<h3 class="grupo-titulo">${titulo}</h3><ol class="ranking">${redes.map(r =>
-      `<li${r.entra ? '' : ' class="parcial"'}><span>${r.rede.nome}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span></li>`).join('')}</ol>` : '';
+    const redes = porRede.filter(r => tipoDe(r.rede) === tipo), min = (redes.find(r => r.entra) ?? redes[0])?.total;
+    // embaixo do preço, quanto custa a mais que o mais barato do grupo; os itens que faltam vão embaixo do nome
+    return redes.length ? `<h3 class="grupo-titulo">${titulo}</h3><ol class="ranking">${redes.map((r, pos) =>
+      `<li${r.entra ? '' : ' class="parcial"'}><span>${r.rede.nome}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}<small>${r.entra && pos === 0 ? 'mais barato' : '+ ' + reais(r.total - min)}</small></span></li>`).join('')}</ol>` : '';
   }).join('');
   const barras = gsap.utils.toArray('#ranking i');
   if (calmo) gsap.set(barras, { scaleX: (k, el) => +el.dataset.v });
