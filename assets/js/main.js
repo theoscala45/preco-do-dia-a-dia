@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209m';
-import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209m';
-import { pulo } from './cards.js?v=20261209m';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209m';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209p';
+import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209p';
+import { pulo } from './cards.js?v=20261209p';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209p';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261209m';
+import { aoAparecer } from './aparecer.js?v=20261209p';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -153,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261209m').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209p').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -518,7 +518,8 @@ function desenharRanking() {
     const min = (entram[0] ?? doTipo[0]).total, l = linha(min);
     return doTipo.length ? `<h4 class="grupo-titulo">${titulo}</h4><ol>${entram.map(l).join('')}${fora.length ? `<li class="divisa">Têm menos da metade da lista</li>${fora.map((r, i) => l(r, i + 1)).join('')}` : ''}</ol>` : '';
   }).join('');
-  $('rankNota').textContent = '';
+  // "Como calculamos" embaixo das barras, leva para a página Método (pedido do Theo); só aparece se falta algo em algum mercado
+  $('rankNota').hidden = !redes.some(r => r.entra && r.faltam);
   const barras = gsap.utils.toArray('#rankLista i'), v = (k, el) => +el.style.getPropertyValue('--v');
   if (calmo) gsap.set(barras, { scaleX: v });
   else gsap.fromTo(barras, { scaleX: 0 }, { scaleX: v, duration: 0.8, ease: 'power3.out', stagger: 0.04 });
@@ -542,7 +543,7 @@ function desenharCupom() {
   $('totLoja').textContent = melhor.rede.nome;
   rolar($('totInt'), $('totCent'), melhor.total);
   pulo($('totInt').parentElement);   // o total "pula" quando a conta muda: feedback que mostra o que mudou
-  $('totFalta').textContent = melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '';
+  $('totFalta').innerHTML = (melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '');
   $('totFalta').hidden = !melhor.faltam;   // no mesmo card de aviso da Lista
   $('totDuas').hidden = !vale;
   desenharRanking();

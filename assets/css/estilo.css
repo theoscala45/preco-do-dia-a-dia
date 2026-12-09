@@ -150,12 +150,18 @@ h3{font:700 19px/1.25 var(--titulo);letter-spacing:-.01em}
 /* rankings da lista: "+ R$" embaixo do preço e os itens que faltam embaixo do nome */
 .rank-redes li > span:first-child small{display:block;font:500 11px/1.2 var(--mono);color:var(--texto-3);margin-top:2px}
 .rank-redes li:first-child:not(.incompleta) .v small,.ranking li:first-child:not(.parcial) .val small{color:var(--laranja-2)}
+/* "Como calculamos os itens que faltam": link embaixo dos rankings, leva para metodo.html#itens-que-faltam */
+#rankNota{margin-top:14px}
+.abre-lista > .como-linha.dentro{padding-top:0;padding-bottom:12px}
+.como{font:600 14px/1.45 var(--corpo);color:var(--azul);text-decoration:underline;text-underline-offset:3px}
+.como:hover{color:var(--azul-2)}
+.como:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:3px}
 /* resultado do CEP em dois grupos: supermercados e atacarejos, cada um com o seu mais barato */
 .grupo-redes + .grupo-redes{margin-top:14px}
 .grupo-redes h3{display:flex;align-items:center;gap:6px;margin:2px 0 4px;font:700 13px/1.2 var(--corpo);color:var(--texto-2)}
 .ajuda{width:24px;height:24px;border-radius:50%;border:1px solid var(--linha-2);background:transparent;color:var(--azul);font:700 12px/1 var(--corpo);cursor:pointer;display:grid;place-items:center;padding:0;transition:background .15s,border-color .15s}
 .ajuda[aria-expanded="true"]{background:var(--azul-fundo);border-color:var(--azul-linha)}
-@media (hover:hover) and (pointer:fine){.ajuda:hover{background:var(--azul-fundo)}}
+@media (hover:hover) and (pointer:fine){button.ajuda:hover{background:var(--azul-fundo);color:var(--azul)}}
 .ajuda:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 .ajuda-texto{margin:2px 0 6px;padding:8px 11px;border-radius:10px;background:var(--sup);font:400 12.5px/1.45 var(--corpo);color:var(--texto-2);text-wrap:pretty}
 .dica .dica-rot{display:block;margin-top:2px;font:500 11px/1.3 var(--mono);color:var(--texto-3)}
@@ -500,6 +506,10 @@ code{font:500 .92em var(--mono);background:var(--sup-2);padding:2px 6px;border-r
 .texto{max-width:860px;min-width:0}
 .pagina .bloco + .bloco{margin-top:clamp(64px,8vw,112px)}
 .bloco{scroll-margin-top:calc(var(--aviso-h) + 96px)}
+.sub-bloco{scroll-margin-top:calc(var(--aviso-h) + 96px);margin:28px 0 10px;font:700 20px/1.25 var(--titulo)}
+.exemplo-conta{list-style:decimal;margin:20px 0;padding:16px 20px 16px 40px;border-radius:14px;background:var(--azul-fundo);max-width:40em;display:grid;gap:8px;font:400 16px/1.5 var(--corpo);color:var(--texto-1)}
+.exemplo-conta li::marker{font-weight:700;color:var(--azul)}
+.exemplo-conta li:last-child{font-weight:700;color:var(--texto)}
 .bloco h2{font-size:clamp(28px,3vw,42px);margin-bottom:20px}
 .prosa p{color:var(--texto-1);max-width:40em;font-size:17.5px;line-height:1.65}
 .prosa p + p{margin-top:14px}

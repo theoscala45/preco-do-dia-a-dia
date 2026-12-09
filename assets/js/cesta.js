@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA, tipoDe, GRUPOS } from './base.js?v=20261209m';
+import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais } from './base.js?v=20261209p';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 export const ECONOMIA_MINIMA = 2;
@@ -83,8 +83,9 @@ export function calcular(dados, itens, ponto) {
   const vale = !!dupla && dupla.na > 0 && dupla.nb > 0 && melhor.total - dupla.total >= ECONOMIA_MINIMA;
   // o mais barato de cada tipo (supermercado e atacarejo), entre as redes que entram na disputa
   const melhorPor = Object.fromEntries(GRUPOS.map(([tipo]) => [tipo, disputa.find(r => tipoDe(r.rede) === tipo)]));
-  return { porRede, melhor, pior, completas, dupla, vale, melhorPor };
+  return { porRede, melhor, pior, completas, dupla, vale, melhorPor, meio };
 }
+
 
 // campo de busca com sugestões dos 100 produtos
 export function ligarBusca(dados, lista, campo, ul) {

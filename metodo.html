@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261209m">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261209p">
 <link rel="stylesheet" href="assets/css/etiqueta.css?v=20261206b">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261209m" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261209p" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-metodo">
@@ -68,6 +68,7 @@
         <li><a href="#redes">As redes e as regras de cada uma</a></li>
         <li><a href="#coleta">Como os preços são lidos</a></li>
         <li><a href="#contas">Como as contas são feitas</a></li>
+        <li><a href="#comparar">Como os mercados são comparados</a></li>
         <li><a href="#mapa-e-rotas">O mapa, as lojas e as rotas</a></li>
         <li><a href="#limites">O que o site não sabe</a></li>
         <li><a href="#fontes">Fontes e licenças</a></li>
@@ -197,8 +198,29 @@
         </details>
       </section>
 
-      <section id="mapa-e-rotas" class="bloco">
+      <section id="comparar" class="bloco">
         <p class="passo" data-surge>06</p>
+        <h2 data-titulo>Como os mercados são comparados</h2>
+        <div class="prosa" data-surge>
+          <p>Na sua lista, cada mercado recebe um total, e vence o menor. Supermercados são comparados com supermercados, e atacarejos (Atacadão e Tenda) com atacarejos.</p>
+        </div>
+        <h3 class="sub-bloco" id="itens-que-faltam" data-surge>Quando um mercado não tem um produto</h3>
+        <div class="prosa" data-surge>
+          <p>Nem todo mercado vende todos os produtos pela internet. Se o site somasse só o que cada um tem, o mercado com menos produtos pareceria mais barato. Por isso, quando falta um produto, o site estima quanto ele custaria naquele mercado.</p>
+        </div>
+        <ol class="exemplo-conta" data-fila>
+          <li>O mercado A não tem o macarrão da sua lista.</li>
+          <li>Nos mercados que vendem esse macarrão, o preço do meio é R$ 5,00.</li>
+          <li>Nos produtos que tem, o mercado A cobra 10% a menos que o preço do meio de cada um.</li>
+          <li>Então o macarrão entra no total do mercado A por R$ 4,50.</li>
+        </ol>
+        <div class="prosa" data-surge>
+          <p>O preço do meio é a mediana: metade dos mercados cobra mais, metade cobra menos. Para medir se um mercado é mais caro ou mais barato, só contam os produtos que pelo menos três mercados vendem. Mercado com menos da metade da lista fica de fora da disputa. No resultado, embaixo do nome de cada mercado, aparece quantos itens faltam nele.</p>
+        </div>
+      </section>
+
+      <section id="mapa-e-rotas" class="bloco">
+        <p class="passo" data-surge>07</p>
         <h2 data-titulo>O mapa, as lojas e as rotas</h2>
         <div class="prosa" data-surge>
           <p>O mapa, as ruas e os endereços das lojas vêm do OpenStreetMap, um mapa do mundo feito por voluntários. O site achou <span id="nLojas">212</span> lojas das redes na Grande São Paulo. As rotas são caminhos de carro, calculados do ponto de coleta até a loja mais próxima de cada rede.</p>
@@ -208,7 +230,7 @@
       </section>
 
       <section id="limites" class="bloco">
-        <p class="passo" data-surge>07</p>
+        <p class="passo" data-surge>08</p>
         <h2 data-titulo>O que o site não sabe</h2>
         <ul class="lista-limites" data-fila>
           <li><b>O preço da prateleira.</b> O site lê o preço da internet. A loja física pode cobrar outro valor.</li>
@@ -223,7 +245,7 @@
       </section>
 
       <section id="fontes" class="bloco">
-        <p class="passo" data-surge>08</p>
+        <p class="passo" data-surge>09</p>
         <h2 data-titulo>Fontes e licenças</h2>
         <ul class="fontes" data-fila>
           <li><b>Preços.</b> Sites das redes de supermercado, lidos pelo coletor do projeto.</li>
@@ -261,6 +283,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/metodo.js?v=20261209m"></script>
+<script type="module" src="assets/js/metodo.js?v=20261209p"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209m';
-import { caixasDoCep } from './cep-caixas.js?v=20261209m';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209m';
-import { aoAparecer } from './aparecer.js?v=20261209m';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209p';
+import { caixasDoCep } from './cep-caixas.js?v=20261209p';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209p';
+import { aoAparecer } from './aparecer.js?v=20261209p';
 import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261127c';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [];
 
@@ -37,7 +37,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261209m').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261209p').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -74,6 +74,8 @@ function desenhar() {
   // itens que faltam: dentro do card de aviso, antes da data (pedido do Theo)
   const falta = melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '';
   $('vAviso').innerHTML = (falta ? `<span class="aviso-linha">${falta}</span>` : '') + `<span class="aviso-linha">${avisoData}</span>`;
+  // "Como calculamos" fica embaixo do total em cada rede e leva para a página Método (pedido do Theo); só aparece se falta algo em algum mercado
+  $('vComoLinha').hidden = !porRede.some(r => r.entra && r.faltam);
   $('vEco').innerHTML = completas.length > 1 && pior.total > melhor.total
     ? `<b>${reais(pior.total - melhor.total)} a menos</b><span>${pior.rede.nome} cobra ${reais(pior.total)}</span>`
     : '<span>Nenhuma outra rede tem os mesmos itens para comparar</span>';
