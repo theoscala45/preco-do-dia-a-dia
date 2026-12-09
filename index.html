@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261209i">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261209i">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261209i" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261209k">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261209k">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261209k" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inicio">
@@ -141,9 +141,9 @@
     <div class="placar" id="placar" data-surge aria-label="Preço da cesta em cada bairro" role="group"></div>
     <div class="hoje-grade">
       <article class="hoje-bloco" data-surge>
-        <h3>Supermercados</h3>
-        <ol class="hoje-lista" id="hojeRedes"></ol>
-        <p class="nota">Preço comparado com a mediana das redes, em média nos 25 bairros. Abaixo do nome da rede vem em quantos bairros ela é a mais barata.</p>
+        <h3>Mercados</h3>
+        <div id="hojeRedes"></div>
+        <p class="nota">Preço comparado com a mediana das redes, em média nos 25 bairros. Embaixo, em quantos bairros a rede é a mais barata do seu grupo.</p>
       </article>
       <article class="hoje-bloco" data-surge>
         <h3>Bairros</h3>
@@ -174,8 +174,8 @@
       </div>
 
       <div class="rank-redes" id="rankRedes" hidden>
-        <h3>Sua lista em cada supermercado</h3>
-        <ol id="rankLista"></ol>
+        <h3>Sua lista em cada mercado</h3>
+        <div id="rankLista"></div>
         <p class="nota" id="rankNota"></p>
       </div>
     </div>
@@ -189,9 +189,10 @@
         <ul class="cupom-itens" id="cupomItens"></ul>
         <p class="cupom-vazio" id="cupomVazio">A lista está vazia. Adicione um produto ou use a lista básica.</p>
         <div class="cupom-total" id="cupomTotal" hidden>
-          <div class="tot-linha"><span>Mercado mais barato</span><b id="totLoja"></b></div>
+          <div class="tot-linha"><span id="totRotulo">Supermercado mais barato</span><b id="totLoja"></b></div>
           <div class="tot-grande preco"><small>R$</small><b id="totInt">0</b><sup id="totCent">,00</sup></div>
           <p class="tot-falta" id="totFalta"></p>
+          <p class="outro-tipo" id="totAtac" hidden></p>
           <p class="tot-duas" id="totDuas" hidden></p>
           <a class="botao" href="lista.html">Ver o resultado completo</a>
         </div>
@@ -234,6 +235,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/main.js?v=20261209i"></script>
+<script type="module" src="assets/js/main.js?v=20261209k"></script>
 </body>
 </html>

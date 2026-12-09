@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261209i">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261209i">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261209i" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261209k">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261209k">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261209k" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-lista">
@@ -86,14 +86,15 @@
       <div id="cheio" hidden>
         <section class="cartao vencedor" data-surge>
           <div>
-            <p class="passo">Mercado mais barato</p>
+            <p class="passo" id="vRotulo">Supermercado mais barato</p>
             <h2 id="vNome"></h2>
             <div class="preco grande"><small>R$</small><b id="vInt">0</b><sup id="vCent">,00</sup></div>
             <p class="tot-falta" id="vFalta"></p>
+            <p class="outro-tipo" id="vAtac" hidden></p>
             <p class="aviso-preco" id="vAviso"></p>
           </div>
           <dl class="fatos">
-            <div><dt>Contra a rede mais cara</dt><dd id="vEco"></dd></div>
+            <div><dt>Contra o supermercado mais caro</dt><dd id="vEco"></dd></div>
             <div><dt>Loja mais próxima</dt><dd id="vLoja"></dd></div>
             <div><dt>Bairro</dt><dd id="vPonto"></dd></div>
           </dl>
@@ -120,7 +121,7 @@
 
         <details class="abre-lista" data-surge>
           <summary>Total em cada rede</summary>
-          <ol class="ranking dentro" id="ranking" aria-label="Total da lista em cada rede"></ol>
+          <div class="dentro" id="ranking"></div>
         </details>
 
         <details class="abre-lista" data-surge>
@@ -154,6 +155,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/lista.js?v=20261209i"></script>
+<script type="module" src="assets/js/lista.js?v=20261209k"></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209i';
-import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209i';
-import { pulo } from './cards.js?v=20261209i';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209i';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209k';
+import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209k';
+import { pulo } from './cards.js?v=20261209k';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209k';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261209i';
+import { aoAparecer } from './aparecer.js?v=20261209k';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -90,10 +90,15 @@ const redesNoPonto = dados.pontos.map((pt, i) => {
   const sinal = f => { const d = Math.round((f - 1) * 100); return d === 0 ? '0%' : `${d > 0 ? '+' : '−'}${Math.abs(d)}%`; };
   const porRede = dados.redes.map((r, j) => {
     const f = redesNoPonto.map(x => x.fatores[j]).filter(x => x != null);
-    return { j, f: f.length ? mediaDe(f) : null, bairros: redesNoPonto.filter(x => x.melhor === j).length };
+    // bairros: em quantos ela é a mais barata do seu tipo (supermercado ou atacarejo)
+    const tipo = tipoDe(dados.redes[j]);
+    return { j, tipo, f: f.length ? mediaDe(f) : null, bairros: redesNoPonto.filter(x => x.melhorPor[tipo] === j).length };
   }).filter(r => r.f != null).sort((a, b) => a.f - b.f);
   const maiorF = Math.max(...porRede.map(r => r.f));
-  $('hojeRedes').innerHTML = porRede.map((r, pos) => `<li${pos ? '' : ' class="melhor"'}><span>${nomes[r.j]}</span>${barra(r.f / maiorF)}<span class="v">${sinal(r.f)}${r.bairros ? `<small>${r.bairros} ${r.bairros === 1 ? 'bairro' : 'bairros'}</small>` : ''}</span></li>`).join('');
+  $('hojeRedes').innerHTML = GRUPOS.map(([tipo, titulo]) => {
+    const doTipo = porRede.filter(r => r.tipo === tipo);
+    return doTipo.length ? `<h4 class="grupo-titulo">${titulo}</h4><ol class="hoje-lista">${doTipo.map((r, pos) => `<li${pos ? '' : ' class="melhor"'}><span>${nomes[r.j]}</span>${barra(r.f / maiorF)}<span class="v">${sinal(r.f)}${r.bairros ? `<small>${r.bairros} ${r.bairros === 1 ? 'bairro' : 'bairros'}</small>` : ''}</span></li>`).join('')}</ol>` : '';
+  }).join('');
 
   const porBairro = cestas.map((v, i) => ({ i, v })).sort((a, b) => a.v - b.v);
   const linhaBairro = ({ i, v }) => `<li><span>${curto(geo.pontos[i].bairro)}<small>${geo.pontos[i].zona}</small></span><span class="v">${reais(v)}</span></li>`;
@@ -148,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261209i').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209k').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -506,8 +511,11 @@ function desenharRanking() {
   // as redes que têm pelo menos metade da lista, do total menor ao maior (a conta justa de cesta.js); as outras ficam embaixo, à parte
   const redes = calc.porRede.filter(r => r.faltam < lista.itens.length), maior = Math.max(...redes.map(r => r.total));
   const linha = r => `<li${r.entra ? '' : ' class="incompleta"'}><span>${nomes[r.k]}</span><span class="barra"><i style="--v:${(r.total / maior).toFixed(3)}"></i></span><span class="v">${reais(r.total)}${r.faltam ? `<small>sem ${r.faltam} ${r.faltam > 1 ? 'itens' : 'item'}</small>` : ''}</span></li>`;
-  const entram = redes.filter(r => r.entra), fora = redes.filter(r => !r.entra);
-  $('rankLista').innerHTML = entram.map(linha).join('') + (fora.length ? `<li class="divisa">Têm menos da metade da lista</li>${fora.map(linha).join('')}` : '');
+  // em dois grupos, supermercados e atacarejos, cada um com o seu mais barato em laranja
+  $('rankLista').innerHTML = GRUPOS.map(([tipo, titulo]) => {
+    const doTipo = redes.filter(r => tipoDe(r.rede) === tipo), entram = doTipo.filter(r => r.entra), fora = doTipo.filter(r => !r.entra);
+    return doTipo.length ? `<h4 class="grupo-titulo">${titulo}</h4><ol>${entram.map(linha).join('')}${fora.length ? `<li class="divisa">Têm menos da metade da lista</li>${fora.map(linha).join('')}` : ''}</ol>` : '';
+  }).join('');
   $('rankNota').textContent = '';
   const barras = gsap.utils.toArray('#rankLista i'), v = (k, el) => +el.style.getPropertyValue('--v');
   if (calmo) gsap.set(barras, { scaleX: v });
@@ -522,7 +530,13 @@ function desenharCupom() {
   $('rankRedes').hidden = !tem;
   if (!tem) { calc = null; return; }
   calc = calcular(dados, lista.itens, estado.ponto);
-  const { melhor, dupla, vale } = calc;
+  // o total grande é o do supermercado mais barato; o atacarejo mais barato vem numa linha embaixo
+  calc.loja = calc.melhorPor.supermercado ?? calc.melhor;
+  const { loja: melhor, dupla } = calc, atac = calc.melhorPor.atacarejo;
+  const vale = calc.vale && melhor.total - dupla.total >= 2;
+  $('totRotulo').textContent = calc.melhorPor.supermercado ? 'Supermercado mais barato' : 'Mercado mais barato';
+  $('totAtac').innerHTML = atac && atac !== melhor ? `Atacarejo mais barato: <b>${atac.rede.nome}</b>, ${reais(atac.total)}` : '';
+  $('totAtac').hidden = !$('totAtac').innerHTML;
   $('totLoja').textContent = melhor.rede.nome;
   rolar($('totInt'), $('totCent'), melhor.total);
   pulo($('totInt').parentElement);   // o total "pula" quando a conta muda: feedback que mostra o que mudou
@@ -534,8 +548,9 @@ function desenharCupom() {
 ligarBusca(dados, lista, $('busca'), $('sugestoes'));
 lista.aoMudar(desenharCupom);
 const desenharItens = ligarItens(dados, lista, $('cupomItens'), (li, i, k) => {
-  const el = li.querySelector('.preco-item'), v = calc?.melhor.v[k];
-  el.textContent = v == null ? 'indisponível nesta rede' : reais(v);
+  const el = li.querySelector('.preco-item'), v = calc?.loja.v[k];
+  // sem preço nesse mercado: só um traço (o Theo não quer o texto "indisponível" na lista); o leitor de tela ouve o motivo
+  if (v == null) el.innerHTML = '—<span class="so-leitor">sem preço neste mercado</span>'; else el.textContent = reais(v);
   el.classList.toggle('sem', v == null);
 });
 const atualizarCupom = () => { desenharCupom(); desenharItens(); };

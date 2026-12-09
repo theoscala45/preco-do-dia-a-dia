@@ -1,8 +1,8 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261209i';
-import { caixasDoCep } from './cep-caixas.js?v=20261209i';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209i';
-import { aoAparecer } from './aparecer.js?v=20261209i';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209k';
+import { caixasDoCep } from './cep-caixas.js?v=20261209k';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209k';
+import { aoAparecer } from './aparecer.js?v=20261209k';
 import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261127c';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [];
 
@@ -36,7 +36,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261209i').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261209k').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -58,11 +58,17 @@ function desenhar() {
   $('limpar').hidden = !tem;
   if (!tem) return;
 
-  const { porRede, melhor, pior, completas } = calcular(dados, lista.itens, estado.ponto);
+  // o cartão de cima mostra o supermercado mais barato; o atacarejo mais barato vem numa linha embaixo do preço
+  const calc = calcular(dados, lista.itens, estado.ponto), { porRede } = calc;
+  const melhor = calc.melhorPor.supermercado ?? calc.melhor, atac = calc.melhorPor.atacarejo;
+  const completas = calc.completas.filter(r => tipoDe(r.rede) === tipoDe(melhor.rede)), pior = completas.at(-1);
   ultimo = { porRede, melhor, itens: lista.itens.length, bairro: curto(pt.bairro), produtos: lista.itens.map((i, n) => ({ nome: dados.produtos[i].nome, tam: `${dados.produtos[i].marca}, ${dados.produtos[i].tam}`, v: melhor.v[n] })) };   // o que os botões de compartilhar usam
 
   // loja única
+  $('vRotulo').textContent = calc.melhorPor.supermercado ? 'Supermercado mais barato' : 'Mercado mais barato';
   $('vNome').textContent = melhor.rede.nome;
+  $('vAtac').innerHTML = atac && atac !== melhor ? `Atacarejo mais barato: <b>${atac.rede.nome}</b>, ${reais(atac.total)}` : '';
+  $('vAtac').hidden = !$('vAtac').innerHTML;
   rolar($('vInt'), $('vCent'), melhor.total);
   $('vFalta').textContent = melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '';
   $('vEco').innerHTML = completas.length > 1 && pior.total > melhor.total
@@ -76,9 +82,12 @@ function desenhar() {
   desenharTrocas(melhor);
 
   // total em cada rede
+  // em dois grupos, supermercados e atacarejos; a barra é medida pelo mais caro de todos, para os dois grupos se compararem
   const maior = Math.max(...porRede.map(r => r.total));
-  $('ranking').innerHTML = porRede.map(r => {
-    return `<li${r.entra ? '' : ' class="parcial"'}><span>${r.rede.nome}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span></li>`;
+  $('ranking').innerHTML = GRUPOS.map(([tipo, titulo]) => {
+    const redes = porRede.filter(r => tipoDe(r.rede) === tipo);
+    return redes.length ? `<h3 class="grupo-titulo">${titulo}</h3><ol class="ranking">${redes.map(r =>
+      `<li${r.entra ? '' : ' class="parcial"'}><span>${r.rede.nome}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span></li>`).join('')}</ol>` : '';
   }).join('');
   const barras = gsap.utils.toArray('#ranking i');
   if (calmo) gsap.set(barras, { scaleX: (k, el) => +el.dataset.v });

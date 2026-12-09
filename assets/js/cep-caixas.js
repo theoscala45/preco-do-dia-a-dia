@@ -1,7 +1,7 @@
 // Liga o campo de CEP de uma página às 8 caixinhas (codigo.js). O campo de texto de verdade (#cep) continua na página, escondido,
 // e guarda o valor: assim ligarCep, o CEP salvo e o preenchimento automático funcionam como antes.
 import { criarCodigo } from './codigo.js?v=20261124t';
-import { gsap, calmo } from './base.js?v=20261209i';
+import { gsap, calmo } from './base.js?v=20261209k';
 
 // Depois da festa do CEP certo (faíscas, anel, ✓), a próxima só vem 10 segundos depois. Dá para clicar quantas vezes quiser:
 // o CEP é conferido sempre. O balanço do CEP errado não espera: acontece em todo clique.
