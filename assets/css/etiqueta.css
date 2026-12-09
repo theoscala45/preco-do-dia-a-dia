@@ -71,7 +71,7 @@ h3{font-weight:800}
 /* ---------- botões e campos: cantos mais secos, de etiqueta ---------- */
 button,.botao{border-radius:10px;letter-spacing:-.005em}
 input,select{border-radius:10px}
-.cesta-ponto,.sugestoes,.tot-duas{border-radius:10px}
+.cesta-ponto,.sugestoes{border-radius:10px}
 
 /* ---------- botões em relevo: o principal é uma tecla laranja, o secundário uma tecla clara ---------- */
 :root{--tecla:#B84A04;--tecla-azul:rgba(36,72,224,.34)}
@@ -902,6 +902,7 @@ html:not([data-teclado]) :focus-visible{outline:none}
 .prods-mais button{height:44px}
 .nota-foto{margin-top:12px;font-size:13.5px;line-height:1.45;color:var(--texto-3)}
 .acoes-resultado .nota-foto{flex-basis:100%;margin:0}
+.acoes-resultado .nota-foto + .nota-foto{margin-top:-2px}
 /* páginas internas: o conteúdo começa logo abaixo do cabeçalho, para a pessoa ver tudo ao entrar */
 .pagina{padding-top:calc(var(--aviso-h) + clamp(84px,10.5vh,104px))}
 .pg-topo{margin-bottom:clamp(22px,2.6vw,34px)}
@@ -977,9 +978,6 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .aviso-preco{margin:14px 0 0;border-left:3px solid var(--laranja);padding:2px 0 2px 12px;font:400 13.5px/1.45 var(--corpo);color:var(--texto-2);max-width:40em}
 .aviso-preco::before{content:"Aviso";display:block;font:600 11px/1.3 var(--mono);letter-spacing:.06em;color:#B44E08;margin-bottom:3px}
 .pg-topo .aviso-preco{margin-top:12px}
-.aviso-linha{display:block}
-.aviso-linha + .aviso-linha{margin-top:4px}
-.cupom-total .aviso-preco{margin-top:10px}
 
 /* Minha lista, cartão do mercado mais barato: o preço é o destaque; nome do mercado menor; R$ e centavos na mesma cor do número;
    espaços regulares entre rótulo, nome, preço e aviso; a coluna fica no meio da altura do cartão */

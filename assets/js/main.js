@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209p';
-import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209p';
-import { pulo } from './cards.js?v=20261209p';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209p';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209s';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261209s';
+import { pulo } from './cards.js?v=20261209s';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209s';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261209p';
+import { aoAparecer } from './aparecer.js?v=20261209s';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -153,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261209p').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209s').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -511,7 +511,7 @@ function desenharRanking() {
   // as redes que têm pelo menos metade da lista, do total menor ao maior (a conta justa de cesta.js); as outras ficam embaixo, à parte
   const redes = calc.porRede.filter(r => r.faltam < lista.itens.length), maior = Math.max(...redes.map(r => r.total));
   // embaixo do preço, quanto custa a mais que o mais barato do grupo; os itens que faltam vão embaixo do nome
-  const linha = min => (r, pos) => `<li${r.entra ? '' : ' class="incompleta"'}><span>${nomes[r.k]}${r.faltam ? `<small>sem ${r.faltam} ${r.faltam > 1 ? 'itens' : 'item'}</small>` : ''}</span><span class="barra"><i style="--v:${(r.total / maior).toFixed(3)}"></i></span><span class="v">${reais(r.total)}<small>${r.entra && pos === 0 ? 'mais barato' : '+ ' + reais(r.total - min)}</small></span></li>`;
+  const linha = min => (r, pos) => `<li${r.entra ? '' : ' class="incompleta"'}>${estrela(r.rede, meuMercado())}<span>${nomes[r.k]}${r.faltam ? `<small>sem ${r.faltam} ${r.faltam > 1 ? 'itens' : 'item'}</small>` : ''}</span><span class="barra"><i style="--v:${(r.total / maior).toFixed(3)}"></i></span><span class="v">${reais(r.total)}<small>${r.entra && pos === 0 ? 'mais barato' : '+ ' + reais(r.total - min)}</small></span></li>`;
   // em dois grupos, supermercados e atacarejos, cada um com o seu mais barato em laranja
   $('rankLista').innerHTML = GRUPOS.map(([tipo, titulo]) => {
     const doTipo = redes.filter(r => tipoDe(r.rede) === tipo), entram = doTipo.filter(r => r.entra), fora = doTipo.filter(r => !r.entra);
@@ -526,6 +526,15 @@ function desenharRanking() {
 }
 const lista = criarLista(dados);
 let calc = null;
+// "Seu mercado": uma linha no total da lista e a dica em cima do ranking
+function desenharMeu() {
+  const meu = meuMercado(), c = calc && meu && contraMeu(calc, lista.itens.length, meu);
+  $('rankDica').textContent = c ? `Seu mercado: ${c.r.rede.nome}. Fica guardado só neste aparelho.` : 'Marque com a estrela o mercado onde você costuma comprar.';
+  $('totMeu').hidden = !c || c.semDados;
+  if ($('totMeu').hidden) return;
+  $('totMeu').innerHTML = c.eMelhor ? `Seu mercado, <b>${c.r.rede.nome}</b>, é o ${tipoDe(c.r.rede)} mais barato.`
+    : `Seu mercado: <b>${c.r.rede.nome}</b>, ${reais(c.dif)} a mais`;
+}
 function desenharCupom() {
   const tem = lista.itens.length > 0, pt = geo.pontos[estado.ponto];
   $('cupomVazio').hidden = tem;
@@ -535,20 +544,17 @@ function desenharCupom() {
   calc = calcular(dados, lista.itens, estado.ponto);
   // o total grande é o do supermercado mais barato; o atacarejo mais barato vem numa linha embaixo
   calc.loja = calc.melhorPor.supermercado ?? calc.melhor;
-  const { loja: melhor, dupla } = calc, atac = calc.melhorPor.atacarejo;
-  const vale = calc.vale && melhor.total - dupla.total >= 2;
+  const { loja: melhor } = calc, atac = calc.melhorPor.atacarejo;
   $('totRotulo').textContent = calc.melhorPor.supermercado ? 'Supermercado mais barato' : 'Mercado mais barato';
   $('totAtac').innerHTML = atac && atac !== melhor ? `Atacarejo mais barato: <b>${atac.rede.nome}</b>, ${reais(atac.total)}` : '';
   $('totAtac').hidden = !$('totAtac').innerHTML;
   $('totLoja').textContent = melhor.rede.nome;
   rolar($('totInt'), $('totCent'), melhor.total);
   pulo($('totInt').parentElement);   // o total "pula" quando a conta muda: feedback que mostra o que mudou
-  $('totFalta').innerHTML = (melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '');
-  $('totFalta').hidden = !melhor.faltam;   // no mesmo card de aviso da Lista
-  $('totDuas').hidden = !vale;
   desenharRanking();
-  if (vale) $('totDuas').innerHTML = `<b>Em duas lojas: ${reais(dupla.total)}</b> ${dupla.a.rede.nome} e ${dupla.b.rede.nome}. Economia de ${reais(melhor.total - dupla.total)}.`;
+  desenharMeu();
 }
+ligarEstrelas(desenharMeu);
 ligarBusca(dados, lista, $('busca'), $('sugestoes'));
 lista.aoMudar(desenharCupom);
 const desenharItens = ligarItens(dados, lista, $('cupomItens'), (li, i, k) => {

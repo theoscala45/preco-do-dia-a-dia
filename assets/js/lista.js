@@ -1,17 +1,17 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209p';
-import { caixasDoCep } from './cep-caixas.js?v=20261209p';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209p';
-import { aoAparecer } from './aparecer.js?v=20261209p';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209s';
+import { caixasDoCep } from './cep-caixas.js?v=20261209s';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261209s';
+import { aoAparecer } from './aparecer.js?v=20261209s';
 import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261127c';
-let gatilhoRanking = null, ultimo = null, trocasAtuais = [];
+let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
 iniciar(dados);
 // aviso curto: de quando são os preços
 const diaLido = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 const avisoData = `Preços lidos no site de cada mercado em ${diaLido}. Na loja o preço pode ser diferente: confira antes de comprar.`;
-$('vAviso').textContent = avisoData;
+$('vAviso').textContent = avisoData;   // no fim do cartão de cima, em letra pequena (pedido do Theo); os itens que faltam ficam só nos rankings
 
 const lista = criarLista(dados);
 // link recebido (lista.html?l=id,id,...): os itens entram na lista da pessoa, sem apagar o que ela já tinha
@@ -37,7 +37,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261209p').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261209s').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -63,6 +63,8 @@ function desenhar() {
   const calc = calcular(dados, lista.itens, estado.ponto), { porRede } = calc;
   const melhor = calc.melhorPor.supermercado ?? calc.melhor, atac = calc.melhorPor.atacarejo;
   const completas = calc.completas.filter(r => tipoDe(r.rede) === tipoDe(melhor.rede)), pior = completas.at(-1);
+  calcAtual = calc; melhorAtual = melhor;
+  desenharMeu();
   ultimo = { porRede, melhor, itens: lista.itens.length, bairro: curto(pt.bairro), produtos: lista.itens.map((i, n) => ({ nome: dados.produtos[i].nome, tam: `${dados.produtos[i].marca}, ${dados.produtos[i].tam}`, v: melhor.v[n] })) };   // o que os botões de compartilhar usam
 
   // loja única
@@ -71,9 +73,6 @@ function desenhar() {
   $('vAtac').innerHTML = atac && atac !== melhor ? `Atacarejo mais barato: <b>${atac.rede.nome}</b>, ${reais(atac.total)}` : '';
   $('vAtac').hidden = !$('vAtac').innerHTML;
   rolar($('vInt'), $('vCent'), melhor.total);
-  // itens que faltam: dentro do card de aviso, antes da data (pedido do Theo)
-  const falta = melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '';
-  $('vAviso').innerHTML = (falta ? `<span class="aviso-linha">${falta}</span>` : '') + `<span class="aviso-linha">${avisoData}</span>`;
   // "Como calculamos" fica embaixo do total em cada rede e leva para a página Método (pedido do Theo); só aparece se falta algo em algum mercado
   $('vComoLinha').hidden = !porRede.some(r => r.entra && r.faltam);
   $('vEco').innerHTML = completas.length > 1 && pior.total > melhor.total
@@ -93,7 +92,7 @@ function desenhar() {
     const redes = porRede.filter(r => tipoDe(r.rede) === tipo), min = (redes.find(r => r.entra) ?? redes[0])?.total;
     // embaixo do preço, quanto custa a mais que o mais barato do grupo; os itens que faltam vão embaixo do nome
     return redes.length ? `<h3 class="grupo-titulo">${titulo}</h3><ol class="ranking">${redes.map((r, pos) =>
-      `<li${r.entra ? '' : ' class="parcial"'}><span>${r.rede.nome}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}<small>${r.entra && pos === 0 ? 'mais barato' : '+ ' + reais(r.total - min)}</small></span></li>`).join('')}</ol>` : '';
+      `<li${r.entra ? '' : ' class="parcial"'}>${estrela(r.rede, meuMercado())}<span>${r.rede.nome}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}<small>${r.entra && pos === 0 ? 'mais barato' : '+ ' + reais(r.total - min)}</small></span></li>`).join('')}</ol>` : '';
   }).join('');
   const barras = gsap.utils.toArray('#ranking i');
   if (calmo) gsap.set(barras, { scaleX: (k, el) => +el.dataset.v });
@@ -132,6 +131,7 @@ function desenhar() {
 ligarBusca(dados, lista, $('busca'), $('sugestoes'));
 ligarItens(dados, lista, $('itens'));
 lista.aoMudar(desenhar);
+ligarEstrelas(() => { if (calcAtual) desenharMeu(); });
 $('basica').addEventListener('click', () => lista.basica());
 $('basica2').addEventListener('click', () => lista.basica());
 $('limpar').addEventListener('click', () => lista.limpar());
@@ -140,6 +140,18 @@ caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
 desenhar();
 
 // ---------- trocas que baixam a conta: um produto parecido da cesta, mais barato na mesma loja
+// "Seu mercado": a linha no cartão de cima e a dica em cima do ranking. Muda sem redesenhar o resto (as barras não voltam a crescer)
+function desenharMeu() {
+  const meu = meuMercado(), c = meu && contraMeu(calcAtual, lista.itens.length, meu);
+  $('vDicaMeu').textContent = c ? `Seu mercado: ${c.r.rede.nome}. Fica guardado só neste aparelho.` : 'Marque com a estrela o mercado onde você costuma comprar.';
+  $('vMeuLinha').hidden = !c;
+  if (!c) return;
+  const { r, alvo } = c;
+  $('vMeu').innerHTML = c.semDados ? `<span>${r.rede.nome} não tem preço dos itens desta lista neste bairro</span>`
+    : c.eMelhor ? `<b>Seu mercado é o ${tipoDe(r.rede)} mais barato</b><span>${r.rede.nome} cobra ${reais(r.total)}</span>`
+    : `<b>${reais(c.dif)} a menos${alvo === melhorAtual ? '' : ` no ${alvo.rede.nome}`}</b><span>${r.rede.nome} cobra ${reais(r.total)}</span>`;
+}
+
 function desenharTrocas(melhor) {
   trocasAtuais = trocas(dados, lista.itens, melhor.k, estado.ponto);
   const nome = nomes[melhor.k], soma = trocasAtuais.reduce((t, x) => t + (x.economia || 0), 0);

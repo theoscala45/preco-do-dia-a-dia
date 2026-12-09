@@ -1,9 +1,8 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais } from './base.js?v=20261209p';
+import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais } from './base.js?v=20261209s';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
-export const ECONOMIA_MINIMA = 2;
 // Produtos da cesta que fazem o mesmo papel (o mesmo item de outra marca, ou a variação comum dele). Usados pelas
 // "trocas que baixam a conta" da Sua lista. Só entra aqui o que uma pessoa trocaria sem pensar duas vezes.
 export const PARECIDOS = [
@@ -18,7 +17,7 @@ export const PARECIDOS = [
   ['P053', 'P054'],   // papel higiênico folha dupla, 12 rolos
   ['P055', 'P056'],   // sabonete em barra
   ['P057', 'P058'],   // creme dental Colgate, 90 g
-];   // dividir em duas lojas só aparece se economizar pelo menos isso, em reais
+];
 
 export function criarLista(dados) {
   const idx = Object.fromEntries(dados.produtos.map((p, i) => [p.id, i]));
@@ -41,7 +40,7 @@ export function criarLista(dados) {
   };
 }
 
-// total da lista em cada rede, a melhor loja única e a melhor dupla de lojas, para um ponto de coleta.
+// total da lista em cada rede e a melhor loja única (uma só; a divisão em duas lojas saiu), para um ponto de coleta.
 // A conta é a mesma do mapa: cada rede é comparada só pelos itens que ela tem. Para cada item, a régua é o preço do meio
 // (mediana) entre as redes que o vendem ali. O "fator" diz quanto a rede cobra acima ou abaixo dessa régua nos itens que tem;
 // um item que falta entra no total pelo preço do meio vezes esse fator. Assim a rede que tem mais itens não ganha só por isso.
@@ -62,32 +61,39 @@ export function calcular(dados, itens, ponto) {
     const total = soma + itens.reduce((s, _, n) => s + (v[n] == null && meio[n] != null ? meio[n] * fator : 0), 0);
     return { rede: r, k, v, faltam: itens.length - tem.length, soma, fator, total, entra: tem.length >= metade };
   }).sort((a, b) => b.entra - a.entra || a.total - b.total);
-  // duas lojas: cada item na mais barata das duas. Item que nenhuma das duas tem entra pela régua vezes o menor fator das duas
-  // (a mesma estimativa da loja única), para a dupla com mais itens não ganhar só por isso.
-  let dupla = null;
   const disputa = porRede.filter(r => r.entra);
-  for (let a = 0; a < disputa.length; a++) for (let b = a + 1; b < disputa.length; b++) {
-    const A = disputa[a], B = disputa[b], lado = [], f = Math.min(A.fator, B.fator);
-    let soma = 0, total = 0, faltam = 0, ta = 0, tb = 0;
-    itens.forEach((_, n) => {
-      const x = A.v[n], y = B.v[n];
-      if (x == null && y == null) { faltam++; lado.push(-1); if (meio[n] != null) total += meio[n] * f; return; }
-      if (y == null || (x != null && x <= y)) { soma += x; ta += x; lado.push(0); } else { soma += y; tb += y; lado.push(1); }
-    });
-    total += soma;
-    const na = lado.filter(l => l === 0).length, nb = lado.filter(l => l === 1).length;
-    if (na && nb && (!dupla || total < dupla.total)) dupla = { a: A, b: B, soma, total, faltam, ta, tb, lado, na, nb };
-  }
   // completas: as redes que entram na disputa (têm pelo menos metade da lista)
   const melhor = porRede[0], completas = disputa, pior = completas.at(-1);
-  const vale = !!dupla && dupla.na > 0 && dupla.nb > 0 && melhor.total - dupla.total >= ECONOMIA_MINIMA;
   // o mais barato de cada tipo (supermercado e atacarejo), entre as redes que entram na disputa
   const melhorPor = Object.fromEntries(GRUPOS.map(([tipo]) => [tipo, disputa.find(r => tipoDe(r.rede) === tipo)]));
-  return { porRede, melhor, pior, completas, dupla, vale, melhorPor, meio };
+  return { porRede, melhor, pior, completas, melhorPor, meio };
 }
 
 
 // campo de busca com sugestões dos 100 produtos
+// "Seu mercado": a rede que a pessoa marca com a estrela nos rankings. Fica guardada só no navegador (pdd:meu).
+export const meuMercado = () => guarda.ler('meu', null);
+const ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.55 5.3 5.8.75-4.25 4.05 1.07 5.75L12 16.55 6.83 19.35l1.07-5.75L3.65 9.55l5.8-.75z"/></svg>';
+export const estrela = (rede, meu) => `<button type="button" class="estrela" data-meu="${rede.id}" aria-pressed="${rede.id === meu}" aria-label="Marcar ${rede.nome} como seu mercado">${ESTRELA}</button>`;
+// tocar na estrela marca o mercado; tocar de novo desmarca. Depois avisa a página, que redesenha só o que depende disso
+export function ligarEstrelas(aoMudar) {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.estrela'); if (!b) return;
+    const novo = meuMercado() === b.dataset.meu ? null : b.dataset.meu;
+    guarda.gravar('meu', novo);
+    document.querySelectorAll('.estrela').forEach(x => x.setAttribute('aria-pressed', x.dataset.meu === novo));
+    aoMudar(novo);
+  });
+}
+// o seu mercado contra o mais barato do mesmo grupo (supermercado com supermercado, atacarejo com atacarejo)
+export function contraMeu(calc, itens, meu) {
+  const r = calc.porRede.find(x => x.rede.id === meu);
+  if (!r) return null;
+  if (r.faltam >= itens) return { r, semDados: true };
+  const alvo = calc.melhorPor[tipoDe(r.rede)];
+  return { r, alvo, eMelhor: !alvo || alvo === r, dif: alvo ? r.total - alvo.total : 0 };
+}
+
 export function ligarBusca(dados, lista, campo, ul) {
   function sugerir() {
     const todos = buscar(dados.produtos, campo.value);
