@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261209g';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261209h';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,7 +12,7 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261209g';
+import { aoAparecer } from './aparecer.js?v=20261209h';
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 

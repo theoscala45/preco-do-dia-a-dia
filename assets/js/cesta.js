@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA } from './base.js?v=20261209g';
+import { guarda, buscar, PREVIA } from './base.js?v=20261209h';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 export const ECONOMIA_MINIMA = 2;
@@ -41,28 +41,46 @@ export function criarLista(dados) {
   };
 }
 
-// total da lista em cada rede, a melhor loja única e a melhor dupla de lojas, para um ponto de coleta
+// total da lista em cada rede, a melhor loja única e a melhor dupla de lojas, para um ponto de coleta.
+// A conta é a mesma do mapa: cada rede é comparada só pelos itens que ela tem. Para cada item, a régua é o preço do meio
+// (mediana) entre as redes que o vendem ali. O "fator" diz quanto a rede cobra acima ou abaixo dessa régua nos itens que tem;
+// um item que falta entra no total pelo preço do meio vezes esse fator. Assim a rede que tem mais itens não ganha só por isso.
+// Rede com menos da metade da lista não entra na disputa (fica no fim, à parte).
+const mediana = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 export function calcular(dados, itens, ponto) {
   const preco = (r, prod) => { const t = dados.precos[r.id]; return r.por_cep ? t[ponto][prod] : t[prod]; };
+  const precos = dados.redes.map(r => itens.map(i => preco(r, i)));
+  const vendem = itens.map((_, n) => precos.map(v => v[n]).filter(x => x != null));
+  const meio = vendem.map(a => (a.length ? mediana(a) : null));
+  const metade = Math.ceil(itens.length / 2);
   const porRede = dados.redes.map((r, k) => {
-    const v = itens.map(i => preco(r, i));
-    return { rede: r, k, v, faltam: v.filter(x => x == null).length, total: v.reduce((s, x) => s + (x ?? 0), 0) };
-  }).sort((a, b) => a.faltam - b.faltam || a.total - b.total);
+    const v = precos[k], tem = itens.map((_, n) => n).filter(n => v[n] != null);
+    const soma = tem.reduce((s, n) => s + v[n], 0);
+    // o fator usa os itens que pelo menos 3 redes vendem (com menos, o preço do meio diz pouco); sem nenhum, usa os que tiver
+    const base = tem.filter(n => vendem[n].length >= 3).length ? tem.filter(n => vendem[n].length >= 3) : tem;
+    const fator = base.length ? base.reduce((s, n) => s + v[n], 0) / base.reduce((s, n) => s + meio[n], 0) : 1;
+    const total = soma + itens.reduce((s, _, n) => s + (v[n] == null && meio[n] != null ? meio[n] * fator : 0), 0);
+    return { rede: r, k, v, faltam: itens.length - tem.length, soma, fator, total, entra: tem.length >= metade };
+  }).sort((a, b) => b.entra - a.entra || a.total - b.total);
+  // duas lojas: cada item na mais barata das duas. Item que nenhuma das duas tem entra pela régua vezes o menor fator das duas
+  // (a mesma estimativa da loja única), para a dupla com mais itens não ganhar só por isso.
   let dupla = null;
-  for (let a = 0; a < porRede.length; a++) for (let b = a + 1; b < porRede.length; b++) {
-    const A = porRede[a], B = porRede[b], lado = [];
-    let total = 0, faltam = 0, ta = 0, tb = 0;
+  const disputa = porRede.filter(r => r.entra);
+  for (let a = 0; a < disputa.length; a++) for (let b = a + 1; b < disputa.length; b++) {
+    const A = disputa[a], B = disputa[b], lado = [], f = Math.min(A.fator, B.fator);
+    let soma = 0, total = 0, faltam = 0, ta = 0, tb = 0;
     itens.forEach((_, n) => {
       const x = A.v[n], y = B.v[n];
-      if (x == null && y == null) { faltam++; lado.push(-1); return; }
-      if (y == null || (x != null && x <= y)) { total += x; ta += x; lado.push(0); } else { total += y; tb += y; lado.push(1); }
+      if (x == null && y == null) { faltam++; lado.push(-1); if (meio[n] != null) total += meio[n] * f; return; }
+      if (y == null || (x != null && x <= y)) { soma += x; ta += x; lado.push(0); } else { soma += y; tb += y; lado.push(1); }
     });
-    if (!dupla || faltam < dupla.faltam || (faltam === dupla.faltam && total < dupla.total)) {
-      dupla = { a: A, b: B, total, faltam, ta, tb, lado, na: lado.filter(l => l === 0).length, nb: lado.filter(l => l === 1).length };
-    }
+    total += soma;
+    const na = lado.filter(l => l === 0).length, nb = lado.filter(l => l === 1).length;
+    if (na && nb && (!dupla || total < dupla.total)) dupla = { a: A, b: B, soma, total, faltam, ta, tb, lado, na, nb };
   }
-  const melhor = porRede[0], completas = porRede.filter(r => r.faltam === melhor.faltam), pior = completas.at(-1);
-  const vale = !!dupla && dupla.na > 0 && dupla.nb > 0 && dupla.faltam <= melhor.faltam && (dupla.faltam < melhor.faltam || melhor.total - dupla.total >= ECONOMIA_MINIMA);
+  // completas: as redes que entram na disputa (têm pelo menos metade da lista)
+  const melhor = porRede[0], completas = disputa, pior = completas.at(-1);
+  const vale = !!dupla && dupla.na > 0 && dupla.nb > 0 && melhor.total - dupla.total >= ECONOMIA_MINIMA;
   return { porRede, melhor, pior, completas, dupla, vale };
 }
 
@@ -131,7 +149,6 @@ export function ligarItens(dados, lista, ul, preencher = () => {}) {
 
 // preço de um produto em cada rede. Nas redes que mudam com o CEP vale o do ponto (se houver) ou, sem ponto, a mediana dos bairros.
 export function precosDoProduto(dados, k, ponto = -1) {
-  const mediana = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   return dados.redes.map((r, j) => {
     const t = dados.precos[r.id];
     let v;

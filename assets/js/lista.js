@@ -1,8 +1,8 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261209g';
-import { caixasDoCep } from './cep-caixas.js?v=20261209g';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209g';
-import { aoAparecer } from './aparecer.js?v=20261209g';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento } from './base.js?v=20261209h';
+import { caixasDoCep } from './cep-caixas.js?v=20261209h';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas } from './cesta.js?v=20261209h';
+import { aoAparecer } from './aparecer.js?v=20261209h';
 import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261127c';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [];
 
@@ -36,7 +36,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261209g').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261209h').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -64,7 +64,7 @@ function desenhar() {
   // loja única
   $('vNome').textContent = melhor.rede.nome;
   rolar($('vInt'), $('vCent'), melhor.total);
-  $('vFalta').textContent = melhor.faltam ? `${plural(melhor.faltam, 'item indisponível', 'itens indisponíveis')} nesta rede. O total não conta com ${melhor.faltam > 1 ? 'eles' : 'ele'}.` : '';
+  $('vFalta').textContent = melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '';
   $('vEco').innerHTML = completas.length > 1 && pior.total > melhor.total
     ? `<b>${reais(pior.total - melhor.total)} a menos</b><span>${pior.rede.nome} cobra ${reais(pior.total)}</span>`
     : '<span>Nenhuma outra rede tem os mesmos itens para comparar</span>';
@@ -78,8 +78,7 @@ function desenhar() {
   // total em cada rede
   const maior = Math.max(...porRede.map(r => r.total));
   $('ranking').innerHTML = porRede.map(r => {
-    const inteira = r.faltam === melhor.faltam;
-    return `<li${inteira ? '' : ' class="parcial"'}><span>${r.rede.nome}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span></li>`;
+    return `<li${r.entra ? '' : ' class="parcial"'}><span>${r.rede.nome}</span><span class="barra"><i data-v="${(r.total / maior).toFixed(3)}"></i></span><span class="val">${reais(r.total)}${r.faltam ? `<small>${plural(r.faltam, 'falta', 'faltam')}</small>` : ''}</span></li>`;
   }).join('');
   const barras = gsap.utils.toArray('#ranking i');
   if (calmo) gsap.set(barras, { scaleX: (k, el) => +el.dataset.v });
@@ -185,7 +184,7 @@ $('vFoto')?.addEventListener('click', () => {
   const dia = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR');
   salvarFoto({
     titulo: 'Minha lista', subtitulo: `${itens} ${itens === 1 ? 'item' : 'itens'}  ·  ${bairro}  ·  preços de ${dia}`,
-    loja: nomes[melhor.k], total: reais(melhor.total),
+    loja: nomes[melhor.k], total: reais(melhor.soma),   // na foto, a soma dos preços que aparecem nela
     itens: produtos.map(p => ({ nome: p.nome, tam: p.tam, valor: p.v == null ? null : reais(p.v) })),
     rodape: melhor.faltam ? `${melhor.faltam} ${melhor.faltam === 1 ? 'item' : 'itens'} sem preço nesta rede` : `Preços no ${nomes[melhor.k]}`,
   }, `minha-lista-${semAcento(bairro).replace(/[^a-z0-9]+/g, '-')}.png`, desenharLista);

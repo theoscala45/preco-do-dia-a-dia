@@ -1,10 +1,10 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261209g';
-import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209g';
-import { pulo } from './cards.js?v=20261209g';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209g';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento } from './base.js?v=20261209h';
+import { criarLista, calcular, ligarBusca, ligarItens } from './cesta.js?v=20261209h';
+import { pulo } from './cards.js?v=20261209h';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209h';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261209g';
+import { aoAparecer } from './aparecer.js?v=20261209h';
 import { compartilhar, salvarFoto } from './compartilhar.js';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
@@ -146,7 +146,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261209g').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209h').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -482,11 +482,11 @@ $('mapa').addEventListener('ponto', e => escolher(e.detail, false));
 // ---------- lista de compras (o resultado completo fica em lista.html)
 // a lista em cada supermercado, em barras, do mais barato ao mais caro
 function desenharRanking() {
-  // primeiro as redes que têm a lista inteira, do total menor ao maior; as que não têm tudo ficam embaixo, à parte
+  // as redes que têm pelo menos metade da lista, do total menor ao maior (a conta justa de cesta.js); as outras ficam embaixo, à parte
   const redes = calc.porRede.filter(r => r.faltam < lista.itens.length), maior = Math.max(...redes.map(r => r.total));
-  const linha = r => `<li${r.faltam ? ' class="incompleta"' : ''}><span>${nomes[r.k]}</span><span class="barra"><i style="--v:${(r.total / maior).toFixed(3)}"></i></span><span class="v">${reais(r.total)}${r.faltam ? `<small>sem ${r.faltam} ${r.faltam > 1 ? 'itens' : 'item'}</small>` : ''}</span></li>`;
-  const cheias = redes.filter(r => !r.faltam).sort((a, b) => a.total - b.total), faltando = redes.filter(r => r.faltam).sort((a, b) => a.faltam - b.faltam || a.total - b.total);
-  $('rankLista').innerHTML = cheias.map(linha).join('') + (faltando.length ? `<li class="divisa">Não têm a lista inteira</li>${faltando.map(linha).join('')}` : '');
+  const linha = r => `<li${r.entra ? '' : ' class="incompleta"'}><span>${nomes[r.k]}</span><span class="barra"><i style="--v:${(r.total / maior).toFixed(3)}"></i></span><span class="v">${reais(r.total)}${r.faltam ? `<small>sem ${r.faltam} ${r.faltam > 1 ? 'itens' : 'item'}</small>` : ''}</span></li>`;
+  const entram = redes.filter(r => r.entra), fora = redes.filter(r => !r.entra);
+  $('rankLista').innerHTML = entram.map(linha).join('') + (fora.length ? `<li class="divisa">Têm menos da metade da lista</li>${fora.map(linha).join('')}` : '');
   $('rankNota').textContent = '';
   const barras = gsap.utils.toArray('#rankLista i'), v = (k, el) => +el.style.getPropertyValue('--v');
   if (calmo) gsap.set(barras, { scaleX: v });
@@ -505,10 +505,10 @@ function desenharCupom() {
   $('totLoja').textContent = melhor.rede.nome;
   rolar($('totInt'), $('totCent'), melhor.total);
   pulo($('totInt').parentElement);   // o total "pula" quando a conta muda: feedback que mostra o que mudou
-  $('totFalta').textContent = melhor.faltam ? `${melhor.faltam} ${melhor.faltam > 1 ? 'itens indisponíveis' : 'item indisponível'} nesta rede. O total não conta com ${melhor.faltam > 1 ? 'eles' : 'ele'}.` : '';
+  $('totFalta').textContent = melhor.faltam ? `${melhor.faltam > 1 ? `Faltam ${melhor.faltam} itens` : 'Falta 1 item'} nesta rede. O total inclui uma estimativa ${melhor.faltam > 1 ? 'deles' : 'dele'}.` : '';
   $('totDuas').hidden = !vale;
   desenharRanking();
-  if (vale) $('totDuas').innerHTML = `<b>Em duas lojas: ${reais(dupla.total)}</b> ${dupla.a.rede.nome} e ${dupla.b.rede.nome}. ${dupla.faltam < melhor.faltam ? 'Assim você acha mais itens.' : `Economia de ${reais(melhor.total - dupla.total)}.`}`;
+  if (vale) $('totDuas').innerHTML = `<b>Em duas lojas: ${reais(dupla.total)}</b> ${dupla.a.rede.nome} e ${dupla.b.rede.nome}. Economia de ${reais(melhor.total - dupla.total)}.`;
 }
 ligarBusca(dados, lista, $('busca'), $('sugestoes'));
 lista.aoMudar(desenharCupom);
