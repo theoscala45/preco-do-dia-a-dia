@@ -303,6 +303,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
       'circle-opacity': ['coalesce', ['feature-state', 'o'], 0], 'circle-stroke-opacity': ['coalesce', ['feature-state', 'o'], 0],
     } });
     est.pronto = true;
+    // com "reduzir movimento" no celular não há fotos (FOTO falso): a foto da cidade que já vem no HTML ficava por cima do
+    // mapa ao vivo para sempre, e o resultado do CEP parecia a cidade inteira vista de longe. Com o mapa pronto, ela sai.
+    if (!FOTO) el.parentElement.querySelector('.mapa-fotos')?.classList.add('fora');
     if (FOTO && est.sel >= 0) aoVivo(true);   // um CEP chegou antes do mapa: agora ele aparece
     aplicar(true);
     aoPronto();
