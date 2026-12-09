@@ -171,6 +171,17 @@ button.estrela:focus-visible{outline:2px solid var(--azul);outline-offset:0}
 .dica-meu{font-size:13px;color:var(--texto-2)}
 .abre-lista > .dica-meu.dentro{padding-top:0;padding-bottom:12px}
 #rankDica{margin:-6px 0 12px}
+/* resultado do CEP: legenda das duas cores do mapa (laranja = supermercado, azul = atacarejo) */
+.legenda-mapa{margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--texto-2);max-width:34em}
+.legenda-itens{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:4px}
+.legenda-itens > span{white-space:nowrap;font-weight:600;color:var(--texto-1)}
+.legenda-itens > span::before{content:"";display:inline-block;width:16px;height:4px;border-radius:2px;margin:0 5px 3px 0;vertical-align:middle}
+.cor-laranja::before{background:var(--laranja)}
+.cor-azul::before{background:var(--azul)}
+.cor-grupo{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--laranja);margin-right:2px}
+.grupo-redes.atacarejo .cor-grupo{background:var(--azul)}
+.grupo-redes.atacarejo .redes li.melhor{background:var(--azul-fundo)}
+.grupo-redes.atacarejo .redes li.melhor .pos,.grupo-redes.atacarejo .redes li.melhor .val{color:var(--azul)}
 /* resultado do CEP em dois grupos: supermercados e atacarejos, cada um com o seu mais barato */
 .grupo-redes + .grupo-redes{margin-top:14px}
 .grupo-redes h3{display:flex;align-items:center;gap:6px;margin:2px 0 4px;font:700 13px/1.2 var(--corpo);color:var(--texto-2)}
@@ -215,6 +226,8 @@ button.estrela:focus-visible{outline:2px solid var(--azul);outline-offset:0}
 .marca-loja.melhor,.marca-loja.ativo{z-index:3}
 .marca-loja.melhor > span{background:var(--laranja);border-color:var(--laranja);color:var(--sobre-laranja);font-size:13.5px;padding:8px 12px}
 .marca-loja.melhor > span::after{background:var(--laranja)}
+.marca-loja.melhor.azul > span{background:var(--azul);border-color:var(--azul)}
+.marca-loja.melhor.azul > span::after{background:var(--azul)}
 .marca-loja.melhor i,.marca-loja.ativo i{display:inline}
 .marca-loja.ativo > span{opacity:1;border-color:var(--texto)}
 

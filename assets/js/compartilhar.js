@@ -47,7 +47,8 @@ async function fontes() {
     document.fonts.load('600 34px "Red Hat Text"'), document.fonts.load('500 28px "Red Hat Mono"'),
   ]);
 }
-// dados: { titulo, subtitulo, destaque:{rotulo, nome, valor}, linhas:[{nome, valor, v, melhor}], rodape }
+// dados: { titulo, subtitulo, destaque:{rotulo, nome, valor}, linhas:[{nome, valor, v, melhor} ou {grupo}], rodape }
+// uma linha {grupo} é o título de um grupo (Supermercados, Atacarejos), em letra pequena
 export async function desenharCartao(dados) {
   await fontes();
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -82,15 +83,16 @@ export async function desenharCartao(dados) {
   c.fillStyle = '#fff'; c.font = '800 168px "Big Shoulders Display"'; c.fillText(dados.destaque.valor, L + 44, ty + 218);
 
   // ranking: as linhas se ajustam ao espaço que sobra (de 41 a 64 px cada)
-  const linhas = dados.linhas.slice(0, 10), ry = ty + th + 64;
+  const linhas = dados.linhas.slice(0, 13), ry = ty + th + 56;
   const passo = Math.max(38, Math.min(64, Math.floor((H - 150 - ry) / Math.max(1, linhas.length))));
   const fonte = Math.max(26, Math.min(32, Math.round(passo * 0.58))), alturaBarra = Math.round(passo * 0.34);
-  const maior = Math.max(...linhas.map(l => l.v), 0.0001), xBarra = L + 270, wBarra = W - L - 250 - xBarra;
+  const maior = Math.max(...linhas.filter(l => !l.grupo).map(l => l.v), 0.0001), xBarra = L + 270, wBarra = W - L - 250 - xBarra;
   linhas.forEach((l, k) => {
     const cy = ry + k * passo;
+    if (l.grupo) { c.fillStyle = CINZA; c.font = '600 26px "Red Hat Mono"'; c.fillText(l.grupo, L, cy + 13); return; }
     c.fillStyle = TINTA; c.font = (l.melhor ? '800 ' : '600 ') + fonte + 'px "Red Hat Text"'; c.fillText(l.nome, L, cy + fonte * 0.35);
     c.fillStyle = '#E6E6E2'; rr(c, xBarra, cy - alturaBarra / 2, wBarra, alturaBarra, 4); c.fill();
-    c.fillStyle = l.melhor ? LARANJA : AZUL; rr(c, xBarra, cy - alturaBarra / 2, Math.max(8, wBarra * (l.v / maior)), alturaBarra, 4); c.fill();
+    c.fillStyle = l.melhor ? (l.azul ? '#2448E0' : LARANJA) : AZUL; rr(c, xBarra, cy - alturaBarra / 2, Math.max(8, wBarra * (l.v / maior)), alturaBarra, 4); c.fill();
     c.fillStyle = TINTA; c.font = '800 ' + fonte + 'px "Red Hat Display"'; c.textAlign = 'right'; c.fillText(l.valor, W - L, cy + fonte * 0.35); c.textAlign = 'left';
   });
 

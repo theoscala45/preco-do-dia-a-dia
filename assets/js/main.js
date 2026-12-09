@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209t';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261209t';
-import { pulo } from './cards.js?v=20261209t';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209t';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209w';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261209w';
+import { pulo } from './cards.js?v=20261209w';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261209w';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261209t';
-import { compartilhar, salvarFoto } from './compartilhar.js';
+import { aoAparecer } from './aparecer.js?v=20261209w';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261209w';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -153,10 +153,12 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261209t').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261209w').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
+      tipo: k => tipoDe(dados.redes[k]),
+      vencedoras: i => GRUPOS.map(([tipo]) => redesNoPonto[i].melhorPor[tipo]).filter(k => k != null),   // a mais barata de cada grupo; a primeira é a dos supermercados
     }, { calmo });
     ligarMapa(vivo);
     vivo.ativo(ultimo.ativo);
@@ -433,12 +435,14 @@ function escolher(i, viaCep) {
       ? '<button type="button" class="ajuda" aria-expanded="false" aria-controls="ajudaAtacarejo" aria-label="O que é atacarejo?">?</button>' : '';
     const texto = tipo === 'atacarejo'
       ? '<p class="ajuda-texto" id="ajudaAtacarejo" hidden>Vendem em volume, com menos marcas e menos atendimento. Por isso quase sempre saem mais baratos e ficam à parte.</p>' : '';
-    return `<div class="grupo-redes"><h3 id="g-${tipo}">${titulo}${ajuda}</h3>${texto}<ol class="redes" aria-labelledby="g-${tipo}">${ks.map((k, pos) => {
+    // a bolinha e o mais barato do grupo têm a cor da rota no mapa: supermercado laranja, atacarejo azul
+    return `<div class="grupo-redes ${tipo}"><h3 id="g-${tipo}"><i class="cor-grupo" aria-hidden="true"></i>${titulo}${ajuda}</h3>${texto}<ol class="redes" aria-labelledby="g-${tipo}">${ks.map((k, pos) => {
       const rota = rotaDe(i, k), loja = rota && rotas.lojas[rota.loja], dif = r.totais[k] - r.totais[ks[0]];
       const onde = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km</b>${loja.end ? ' · ' + loja.end.split(',')[0] : ''}` : 'Sem loja no mapa';
       return `<li class="${pos ? '' : 'melhor'}" data-k="${k}"><span class="pos">${String(pos + 1).padStart(2, '0')}</span><div><span class="nome">${nomes[k]}</span><span class="onde">${onde}</span></div><span class="val">${reais(r.totais[k])}<small>${pos ? '+ ' + reais(dif) : 'mais barata'}</small></span></li>`;
     }).join('')}</ol></div>`;
   }).join('');
+  $('resLegenda').hidden = !GRUPOS.every(([tipo]) => r.melhorPor[tipo] != null);   // só com os dois grupos no bairro
   $('resNota').textContent = `${viaCep ? 'Bairro mais perto do seu CEP' : 'Bairro escolhido no mapa'}: ${p.rua}, ${p.cep}.`;
   const novo = $('resultado').hidden;
   if (novo && !calmo) transicaoParaResultado();
@@ -496,11 +500,14 @@ $('mapa').addEventListener('ponto', e => escolher(e.detail, false));
   });
   $('resFoto')?.addEventListener('click', () => {
     const { r, bairro, k, maior, dia } = resumo();
+    // igual à tela: supermercados e atacarejos em dois grupos, cada um com o seu mais barato; o destaque é o dos supermercados
+    const grupos = GRUPOS.map(([tipo, titulo]) => [titulo, r.ordem.filter(j => tipoDe(dados.redes[j]) === tipo), tipo]).filter(([, js]) => js.length);
+    const s = r.melhorPor.supermercado ?? k, conta = (t, um, varios) => { const q = r.ordem.filter(j => tipoDe(dados.redes[j]) === t).length; return `${q} ${q === 1 ? um : varios}`; };
     salvarFoto({
       titulo: bairro, subtitulo: `Cesta de ${n} itens, preços de ${dia}`,
-      destaque: { rotulo: 'Mais barato', nome: nomes[k], valor: reais(r.totais[k]) },
-      linhas: r.ordem.map((j, pos) => ({ nome: nomes[j], valor: reais(r.totais[j]), v: r.totais[j] / maior, melhor: pos === 0 })),
-      rodape: 'A mesma lista de 100 produtos em 10 supermercados',
+      destaque: { rotulo: r.melhorPor.supermercado != null ? 'Supermercado mais barato' : 'Mais barato', nome: nomes[s], valor: reais(r.totais[s]) },
+      linhas: grupos.flatMap(([titulo, js, tipo]) => [{ grupo: titulo }, ...js.map((j, pos) => ({ nome: nomes[j], valor: reais(r.totais[j]), v: r.totais[j] / maior, melhor: pos === 0, azul: tipo === 'atacarejo' }))]),   // o atacarejo mais barato em azul, como no mapa
+      rodape: `A mesma cesta em ${conta('supermercado', 'supermercado', 'supermercados')} e ${conta('atacarejo', 'atacarejo', 'atacarejos')}`,
     }, `preco-do-dia-a-dia-${semAcento(bairro).replace(/[^a-z0-9]+/g, '-')}.png`);
   });
 }
