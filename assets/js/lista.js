@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261209x';
-import { caixasDoCep } from './cep-caixas.js?v=20261209x';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261209x';
-import { aoAparecer } from './aparecer.js?v=20261209x';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261209x';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210a';
+import { caixasDoCep } from './cep-caixas.js?v=20261210a';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210a';
+import { aoAparecer } from './aparecer.js?v=20261210a';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210a';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -37,7 +37,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261209x').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210a').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -73,8 +73,6 @@ function desenhar() {
   $('vAtac').innerHTML = atac && atac !== melhor ? `Atacarejo mais barato: <b>${atac.rede.nome}</b>, ${reais(atac.total)}` : '';
   $('vAtac').hidden = !$('vAtac').innerHTML;
   rolar($('vInt'), $('vCent'), melhor.total);
-  // "Como calculamos" fica embaixo do total em cada rede e leva para a página Método (pedido do Theo); só aparece se falta algo em algum mercado
-  $('vComoLinha').hidden = !porRede.some(r => r.entra && r.faltam);
   $('vEco').innerHTML = completas.length > 1 && pior.total > melhor.total
     ? `<b>${reais(pior.total - melhor.total)} a menos</b><span>${pior.rede.nome} cobra ${reais(pior.total)}</span>`
     : '<span>Nenhuma outra rede tem os mesmos itens para comparar</span>';

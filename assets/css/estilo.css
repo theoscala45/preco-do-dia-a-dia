@@ -150,12 +150,6 @@ h3{font:700 19px/1.25 var(--titulo);letter-spacing:-.01em}
 /* rankings da lista: "+ R$" embaixo do preço e os itens que faltam embaixo do nome */
 .rank-redes li > span:first-of-type small{display:block;font:500 11px/1.2 var(--mono);color:var(--texto-3);margin-top:2px}
 .rank-redes li:first-child:not(.incompleta) .v small,.ranking li:first-child:not(.parcial) .val small{color:var(--laranja-2)}
-/* "Como calculamos os itens que faltam": link embaixo dos rankings, leva para metodo.html#itens-que-faltam */
-#rankNota{margin-top:14px}
-.abre-lista > .como-linha.dentro{padding-top:0;padding-bottom:12px}
-.como{font:600 14px/1.45 var(--corpo);color:var(--azul);text-decoration:underline;text-underline-offset:3px}
-.como:hover{color:var(--azul-2)}
-.como:focus-visible{outline:2px solid var(--azul);outline-offset:2px;border-radius:3px}
 /* "Seu mercado": estrela em cada linha dos rankings (Lista e Início); marcada fica laranja */
 #ranking .ranking li{grid-template-columns:30px 9em 1fr 7.5em;gap:10px}
 @media (max-width:860px){#ranking .ranking li{grid-template-columns:30px 7.2em 1fr 6.4em;gap:8px}}
