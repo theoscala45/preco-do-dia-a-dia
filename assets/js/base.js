@@ -1,6 +1,6 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261210k';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261210l';
 import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
@@ -12,11 +12,12 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261210k';
-import { registrar } from './contagem.js?v=20261210k';
+import { aoAparecer } from './aparecer.js?v=20261210l';
+import { registrar } from './contagem.js?v=20261210l';
 export { registrar };
-// botões com data-conta="foto" (por exemplo) registram um evento quando clicados (ver contagem.js)
-addEventListener('click', e => { const b = e.target.closest('[data-conta]'); if (b) registrar(b.dataset.conta); }, true);
+// botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
+// Não usar data-conta: esse é dos números que sobem contando.
+addEventListener('click', e => { const b = e.target.closest('[data-evento]'); if (b) registrar(b.dataset.evento); }, true);
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 export { gsap, ScrollTrigger };
 
