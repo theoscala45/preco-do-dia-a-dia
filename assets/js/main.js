@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261210p';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210p';
-import { pulo } from './cards.js?v=20261210p';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210p';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261210q';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210q';
+import { pulo } from './cards.js?v=20261210q';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210q';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261210p';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210p';
+import { aoAparecer } from './aparecer.js?v=20261210q';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210q';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -147,13 +147,13 @@ const ultimo = { cena: 0, ativo: true, sel: -1, gestos: false };
 const mapa = {
   cena(c) { ultimo.cena = c; vivo?.cena(c); },
   ativo(v) { ultimo.ativo = v; vivo?.ativo(v); },
-  selecionar(i) { ultimo.sel = i; if (i >= 0) abrirMapa(); vivo?.selecionar(i); },
+  selecionar(i) { ultimo.sel = i; if (i >= 0) montarDepois(); vivo?.selecionar(i); },
   gestos(v) { ultimo.gestos = v; vivo?.gestos(v); },
   destacar(k) { vivo?.destacar(k); },
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261210p').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261210q').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -171,9 +171,33 @@ function abrirMapa() {
   });
   return buscando;
 }
+// Celular (10/12/2026, "a transição para o mapa não está fluida"): montar o mapa ao vivo trava a tela por um instante (no
+// celular, até mais de 1 s). Se ele fosse montado bem quando a pessoa aperta "Ver meu bairro", a transição travava no meio.
+// Agora, ao tocar no CEP, os arquivos do mapa só são BAIXADOS (sem rodar). O mapa é montado quando nada está animando:
+// depois da transição para o resultado, ou se a pessoa ficar parada no campo do CEP. Até lá a foto da cidade fica no lugar.
+let baixou = false, parado = 0;
+function baixarMapa() {
+  if (baixou) return;
+  baixou = true;
+  const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
+  l('preconnect', 'https://tiles.openfreemap.org', '', 1);
+  l('preload', 'assets/vendor/maplibre-gl.js', 'script');
+  l('modulepreload', 'assets/js/mapa.js?v=20261210q');
+  l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
+}
+function montarDepois() {
+  if (buscando || !soFoto) { abrirMapa(); return; }
+  clearTimeout(parado);
+  setTimeout(abrirMapa, 1800);   // a transição e a entrada da lista terminam em ~1,7 s
+}
+function seParado() {   // a pessoa parou de mexer no CEP sem enviar: aproveita para montar o mapa
+  clearTimeout(parado);
+  parado = setTimeout(() => { if (!estado.cepDado) abrirMapa(); }, 4000);
+}
 function ligarMapa(m) {
   m.aoPronto(() => {
-    if (calmo) gsap.set('#mapa', { autoAlpha: 1 });
+    // no celular quem aparece é a foto da cidade, que se desfaz por cima do mapa ao vivo (ver celular.css): sem fade aqui
+    if (calmo || soFoto) gsap.set('#mapa', { autoAlpha: 1 });
     else gsap.fromTo('#mapa', { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'power2.out', clearProps: 'transform' });   // era 1,8 s: o mapa parecia chegar atrasado
   });
   const dica = $('dica');
@@ -197,7 +221,10 @@ function ligarMapa(m) {
   });
 }
 if (!soFoto) abrirMapa();
-else ['pointerdown', 'focusin', 'input'].forEach(tipo => $('cepForm').addEventListener(tipo, abrirMapa, { once: true }));
+else {
+  ['pointerdown', 'focusin', 'input'].forEach(tipo => $('cepForm').addEventListener(tipo, baixarMapa, { once: true }));
+  ['focusin', 'input'].forEach(tipo => $('cepForm').addEventListener(tipo, seParado));
+}
 
 // ---------- o primeiro capítulo sobe só pelo espaço vazio que sobra no fim da abertura (nunca cobre o que está lá)
 {
@@ -374,14 +401,15 @@ function transicaoParaResultado() {
   gsap.timeline()
     .to(media, { y: 52, scaleY: 0.9, scaleX: 1.03, autoAlpha: 0, duration: 0.36, ease: 'power2.out', transformOrigin: '50% 100%' }, 0)
     .to(lide, { y: -16, autoAlpha: 0, duration: 0.28, ease: 'power2.out' }, 0.04)
+    .to(movel ? [sobre, tit, form] : [], { y: -12, autoAlpha: 0, duration: 0.26, ease: 'power2.out', stagger: 0.02 }, 0)
     .add(() => {
       const mudar = () => { res.hidden = false; document.documentElement.classList.add('com-resultado'); mapa?.gestos(true); };
-      if (movel) { mudar(); gsap.set([tit, form, sobre], { clearProps: 'transform,opacity' }); }
+      if (movel) { mudar(); gsap.set([tit, form, sobre], { clearProps: 'transform,opacity,visibility' }); }
       else {
         flip([tit, form], mudar);
         gsap.from(tit, { autoAlpha: 0.15, duration: 0.5, ease: 'power2.out', clearProps: 'opacity,visibility' });
       }
-      gsap.fromTo(res, { autoAlpha: 0, y: 90, scaleY: 0.93, transformOrigin: '50% 0%' }, { autoAlpha: 1, y: 0, scaleY: 1, duration: 0.85, ease: 'back.out(1.4)', delay: 0.1, clearProps: 'transform,opacity,visibility' });
+      gsap.fromTo(res, { autoAlpha: 0, y: 90, scaleY: 0.93, transformOrigin: '50% 0%' }, { autoAlpha: 1, y: 0, scaleY: 1, duration: 0.85, ease: 'back.out(1.4)', delay: movel ? 0 : 0.1, clearProps: 'transform,opacity,visibility' });
       gsap.from(res.querySelector('header'), { autoAlpha: 0, y: 12, duration: 0.45, ease: 'power2.out', delay: 0.35, clearProps: 'all' });
       gsap.from('#redesLista li', { autoAlpha: 0, x: -20, duration: 0.5, stagger: 0.05, ease: 'power2.out', delay: 0.45, clearProps: 'transform,opacity,visibility' });
       gsap.from('#redesLista .melhor .val small', { scale: 0, duration: 0.7, ease: 'elastic.out(1, 0.5)', delay: 1.0, transformOrigin: '100% 50%', clearProps: 'transform' });
