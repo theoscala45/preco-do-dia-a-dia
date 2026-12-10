@@ -1,7 +1,7 @@
 // Página de estatísticas (só do Theo). Entra com e-mail e senha do Supabase; os números vêm da função resumo() do banco
-// (supabase/preco-aberto.sql), que só responde para o dono. Os números da coleta vêm de data/execucoes.csv e aparecem sempre.
+// (supabase/preco-aberto.sql), que só responde para o dono.
 // estatisticas.html?exemplo mostra números inventados, para ver a página sem banco.
-import { SUPABASE_URL, SUPABASE_CHAVE, cabecalhos, marcarDono } from './contagem.js?v=20261210i';
+import { SUPABASE_URL, SUPABASE_CHAVE, cabecalhos, marcarDono } from './contagem.js?v=20261210j';
 
 const $ = id => document.getElementById(id);
 const EXEMPLO = new URLSearchParams(location.search).has('exemplo');
@@ -150,10 +150,8 @@ document.querySelector('.est-abas').addEventListener('click', e => {
 $('copiar').addEventListener('click', async () => {
   const r = EXEMPLO ? resumoExemplo(0) : await api('/rest/v1/rpc/resumo', { metodo: 'POST', corpo: { p_desde: desdeDe(0) } });
   const ev = k => r.eventos?.[k] ?? { n: 0, pessoas: 0 };
-  const c = coletaResumo;
   const texto = [
     `Preço Aberto (https://theoscala45.github.io/preco-do-dia-a-dia/), números até ${new Date().toLocaleDateString('pt-BR')}:`,
-    c && `- Coleta automática toda noite desde ${c.primeira}: ${num(c.noites)} noites, ${num(c.lidos)} preços lidos em ${c.redes} redes de supermercado e ${c.bairros} bairros de São Paulo (${c.taxa} das leituras deram certo).`,
     `- ${num(r.visitantes)} visitantes e ${num(r.paginas)} páginas abertas; ${num(r.voltaram)} voltaram em outro dia.`,
     `- ${num(ev('cep').pessoas)} pessoas consultaram o próprio bairro pelo CEP e ${num(Math.max(ev('item').pessoas, ev('basica').pessoas))} montaram uma lista de compras.`,
     ev('foto').n + ev('compartilhar').n ? `- ${num(ev('foto').n)} listas salvas como foto e ${num(ev('compartilhar').n)} compartilhamentos.` : null,
@@ -162,33 +160,6 @@ $('copiar').addEventListener('click', async () => {
   setTimeout(() => { $('copiar').textContent = 'Copiar resumo para o relatório'; }, 2000);
 });
 
-// ---------- números da coleta (sempre, sem entrar)
-let coletaResumo = null;
-async function coleta() {
-  const txt = await fetch('data/execucoes.csv', { cache: 'no-store' }).then(r => r.text());
-  const [cab, ...rs] = txt.trim().split('\n');
-  const col = Object.fromEntries(cab.split(',').map((c, i) => [c, i]));
-  const porNoite = {}, redes = new Set(), bairros = new Set();
-  let lidos = 0, tentados = 0;
-  for (const l of rs) {
-    const c = l.split(',');
-    const d = c[col.data], li = +c[col.produtos_lidos] || 0, te = +c[col.produtos_tentados] || 0;
-    if (!/^\d{4}-\d\d-\d\d$/.test(d)) continue;
-    porNoite[d] = (porNoite[d] || 0) + li; lidos += li; tentados += te;
-    redes.add(c[col.rede_id]); bairros.add(c[col.cep_id]);
-  }
-  const noites = Object.keys(porNoite).sort();
-  coletaResumo = { primeira: dataBR(noites[0] + 'T12:00', { day: 'numeric', month: 'long', year: 'numeric' }), noites: noites.length, lidos, redes: redes.size, bairros: bairros.size, taxa: pct(lidos, tentados) };
-  $('coletaNumeros').innerHTML = [
-    cartaoNumero('Preços lidos', num(lidos), `Desde ${coletaResumo.primeira}`),
-    cartaoNumero('Noites de coleta', num(noites.length), 'Uma coleta automática por noite'),
-    cartaoNumero('Redes', num(redes.size), 'Supermercados e atacarejos'),
-    cartaoNumero('Bairros', num(bairros.size), 'Pontos de coleta na cidade'),
-    cartaoNumero('Produtos na cesta', num(dados.produtos.length)),
-    cartaoNumero('Leituras certas', coletaResumo.taxa, 'Preços lidos sobre os tentados'),
-  ].join('');
-  barras($('coletaGrafico'), noites.map(d => ({ dia: d, v: porNoite[d] })), p => `${dataBR(p.dia + 'T12:00', { day: 'numeric', month: 'long' })}: ${num(p.v)} preços lidos`);
-}
 
 // ---------- partida
 const falhou = erro => {
@@ -249,7 +220,6 @@ function resumoExemplo(d) {
 }
 
 // ---------- partida (no fim, depois de tudo declarado)
-coleta().catch(erro => { console.warn(erro); $('coleta').hidden = true; });
 if (EXEMPLO) { $('exemplo').hidden = false; abrirPainel(); }
 else if (!LIGADO) $('desligado').hidden = false;
 else if (sessao) abrirPainel().catch(erro => { falhou(erro); if (!$('entrar').hidden) return; mostrarEntrar(); });
