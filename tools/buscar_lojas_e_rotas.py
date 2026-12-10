@@ -5,13 +5,14 @@ Passos (rodar nesta ordem, um por vez):
   python3 tools/buscar_lojas_e_rotas.py lojas tenda  -> busca de novo so o Tenda e mantem as outras redes
   python3 tools/buscar_lojas_e_rotas.py pontos   -> data/pontos_geo.csv  (latitude e longitude dos 25 pontos de coleta)
   python3 tools/buscar_lojas_e_rotas.py rotas    -> assets/rotas.json    (caminho de carro de cada ponto ate a loja mais proxima de cada rede)
+  python3 tools/buscar_lojas_e_rotas.py desvios  -> assets/rotas.json    (outro caminho do supermercado quando ele divide as ruas com o atacarejo)
 
 Fontes: Nominatim (busca do OpenStreetMap) para lojas e enderecos, OSRM (servidor de demonstracao) para as rotas.
 Dados (c) colaboradores do OpenStreetMap, licenca ODbL.
 Regras: um pedido por segundo, so fatos (nome, endereco, coordenada). O cadastro do OpenStreetMap e feito por
 voluntarios: pode faltar loja ou sobrar loja fechada.
 """
-import csv, json, math, os, sys, time, urllib.error, urllib.parse, urllib.request
+import csv, json, math, os, ssl, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTE = "coleta-estudantil/1.0"
@@ -41,7 +42,11 @@ def pedir(url, pausa=1.5):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
-        except urllib.error.HTTPError as e:
+        except urllib.error.URLError as e:
+            # o Python do Mac (LibreSSL) nao conversa com alguns servidores: o mesmo pedido vai pelo curl
+            if isinstance(getattr(e, "reason", None), ssl.SSLError):
+                return json.loads(subprocess.run(["curl", "-sf", "-A", AGENTE, url], capture_output=True, text=True, timeout=90, check=True).stdout)
+            if not isinstance(e, urllib.error.HTTPError): raise
             if e.code != 429 or tentativa == 3: raise
             print("servico pediu calma (429), esperando", 60 * (tentativa + 1), "s", flush=True)
             time.sleep(60 * (tentativa + 1))
@@ -149,6 +154,122 @@ def rotas():
     json.dump(saida, open(os.path.join(RAIZ, "assets", "rotas.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+# ---- desvios (pedido do Theo em 11/12/2026) ----
+# No mapa do inicio aparecem dois caminhos: ate o supermercado mais barato e ate o atacarejo mais barato. Quando os dois
+# usam as mesmas ruas, um cobre o outro. Para cada supermercado que divide mais de 300 m de rua com um atacarejo, este passo
+# pede ao OSRM um caminho que passa por um ponto ao lado do trecho repetido (sem meia-volta no ponto), mudando o caminho do
+# supermercado ou o do atacarejo. Fica o que mais separa os dois, se nao for muito mais longo e nao fizer voltas. Fica em
+# redes[rede que muda]["desvios"][a outra rede]. O site usa esse caminho so quando as duas sao as mais baratas.
+ATACAREJOS = ["atacadao", "tenda"]
+KX, KY = 102000, 111000   # metros por grau, aproximado para Sao Paulo
+
+
+def abrir(t):
+    pts, i, lat, lon = [], 0, 0, 0
+    def prox():
+        nonlocal i
+        r = s = 0
+        while True:
+            b = ord(t[i]) - 63; i += 1; r |= (b & 31) << s; s += 5
+            if b < 32: break
+        return ~(r >> 1) if r & 1 else r >> 1
+    while i < len(t):
+        lat += prox(); lon += prox(); pts.append((lon / 1e5, lat / 1e5))
+    return pts
+
+
+def denso(pts, passo=10):
+    out = []
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(1, int(math.hypot((bx - ax) * KX, (by - ay) * KY) / passo))
+        out += [(ax + (bx - ax) * j / n, ay + (by - ay) * j / n) for j in range(n)]
+    return out + pts[-1:]
+
+
+def grade(pts, raio):
+    g = {}
+    for x, y in pts: g.setdefault((int(x * KX // raio), int(y * KY // raio)), []).append((x, y))
+    return g
+
+
+def perto(g, x, y, raio):
+    gx, gy = int(x * KX // raio), int(y * KY // raio)
+    return any(math.hypot((x - p) * KX, (y - q) * KY) < raio for dx in (-1, 0, 1) for dy in (-1, 0, 1) for p, q in g.get((gx + dx, gy + dy), ()))
+
+
+def juntos(a, b, raio=20):
+    """metros do caminho a (denso, 10 m por passo) que passam a menos de raio do caminho b"""
+    g = grade(b, raio)
+    return 10 * sum(perto(g, x, y, raio) for x, y in a)
+
+
+def volta(a, raio=15):
+    """metros em que o caminho passa de novo por onde ja passou (meia-volta, rua sem saida)"""
+    g, n = {}, 0
+    for k, (x, y) in enumerate(a):
+        if perto(g, x, y, raio): n += 1
+        if k >= 30:
+            px, py = a[k - 30]; g.setdefault((int(px * KX // raio), int(py * KY // raio)), []).append((px, py))
+    return n * 10
+
+
+def desvio(saida, P, L, mover, outro, m):
+    """outro caminho ate a loja de 'mover' que se separa do caminho de 'outro'. Devolve (nota, rota, metros juntos) ou None."""
+    O, rm = (P["lon"], P["lat"]), P["redes"][mover]
+    go = grade(L[outro], 20)
+    comum = [k for k, (x, y) in enumerate(L[mover]) if perto(go, x, y, 20)]
+    if not comum: return None
+    loja, melhor = saida["lojas"][rm["loja"]], None
+    # pontos ao lado do trecho repetido: no meio e perto do comeco; mais longe e perto (ruas vizinhas); dos dois lados
+    for frac, D in [(0.5, min(1500, max(300, m * 0.25))), (0.5, max(150, min(300, m * 0.12))), (0.25, min(1500, max(300, m * 0.25)))]:
+        k = comum[int(len(comum) * frac)]
+        (ax, ay), (bx, by) = L[mover][max(0, k - 5)], L[mover][min(len(L[mover]) - 1, k + 5)]
+        dx, dy = (bx - ax) * KX, (by - ay) * KY
+        t = math.hypot(dx, dy) or 1
+        for lado in (1, -1):
+            vx, vy = L[mover][k][0] - lado * dy / t * D / KX, L[mover][k][1] + lado * dx / t * D / KY
+            url = (f"https://router.project-osrm.org/route/v1/driving/{O[0]:.6f},{O[1]:.6f};{vx:.6f},{vy:.6f};{loja['lon']:.6f},{loja['lat']:.6f}"
+                   "?overview=full&geometries=polyline&continue_straight=true")
+            try: r = pedir(url, pausa=1.0)["routes"][0]   # o OSRM de demonstracao aceita um pedido por segundo
+            except Exception as e: print("  falhou", mover, outro, e, flush=True); continue
+            c = denso(abrir(r["geometry"]))
+            novo, mais, ida = juntos(c, L[outro]), r["distance"] - rm["km"] * 1000, volta(c)
+            if novo > m * 0.5 or mais > max(1500, rm["km"] * 350) or ida > 150: continue
+            nota = novo + 2 * mais
+            if not melhor or nota < melhor[0]:
+                melhor = (nota, {"linha": r["geometry"], "km": round(r["distance"] / 1000, 1), "min": round(r["duration"] / 60)}, novo)
+            if melhor[2] <= m * 0.25: return melhor   # ja separou quase tudo
+    return melhor
+
+
+def desvios(so=None):
+    arq = os.path.join(RAIZ, "assets", "rotas.json")
+    saida = json.load(open(arq, encoding="utf-8"))
+    for P in saida["pontos"]:
+        if so and P["id"] not in so: continue
+        for rs in P["redes"].values(): rs.pop("desvios", None)
+        L = {k: denso(abrir(v["linha"])) for k, v in P["redes"].items()}
+        for s in P["redes"]:
+            if s in ATACAREJOS: continue
+            for a in ATACAREJOS:
+                if a not in L: continue
+                m = juntos(L[s], L[a])
+                if m <= 300: continue
+                if m > 0.6 * 10 * max(len(L[s]), len(L[a])):   # quase o caminho todo junto (mesma estrada longe): nao tem como separar
+                    print(P["id"], s, "x", a, f"juntos {m} m: quase o caminho todo, fica como esta", flush=True); continue
+                # tenta mover o supermercado e tenta mover o atacarejo; fica o que separa mais com menos volta
+                op = [(r, s, a) for r in [desvio(saida, P, L, s, a, m)] if r]
+                if not op or op[0][0][2] > m * 0.25: op += [(r, a, s) for r in [desvio(saida, P, L, a, s, m)] if r]
+                if op:
+                    (nota, rota, novo), mover, outro = min(op, key=lambda o: o[0][0])
+                    P["redes"][mover].setdefault("desvios", {})[outro] = rota
+                    print(P["id"], s, "x", a, f"juntos {m} m -> {novo} m, muda {mover}: {rota['km']} km (era {P['redes'][mover]['km']})", flush=True)
+                else:
+                    print(P["id"], s, "x", a, f"juntos {m} m -> sem desvio bom", flush=True)
+        json.dump(saida, open(arq, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))   # grava a cada ponto
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "lojas": lojas(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
-    else: {"pontos": pontos, "rotas": rotas}[sys.argv[1]]()
+    elif sys.argv[1] == "desvios": desvios(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
+    else: {"pontos": pontos, "rotas": rotas, "desvios": desvios}[sys.argv[1]]()

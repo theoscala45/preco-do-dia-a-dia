@@ -201,8 +201,11 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
   // dados de cada ponto: rota e loja por rede, na ordem das redes do site
   const porPonto = geo.pontos.map(p => {
     const r = rotas.pontos.find(q => q.id === p.id) || { redes: {} };
+    const linhas = redes.map(rd => (r.redes[rd.id] ? ligar(abrir(r.redes[rd.id].linha), [p.lon, p.lat], rotas.lojas[r.redes[rd.id].loja]) : null));
     return {
-      linhas: redes.map(rd => (r.redes[rd.id] ? ligar(abrir(r.redes[rd.id].linha), [p.lon, p.lat], rotas.lojas[r.redes[rd.id].loja]) : null)),
+      linhas, base: linhas.slice(),
+      // outro caminho até a loja, por outras ruas, para quando ela e a outra rede (a chave) são as duas mais baratas
+      desvios: redes.map(rd => r.redes[rd.id]?.desvios || {}),
       lojas: redes.map(rd => (r.redes[rd.id] ? rotas.lojas[r.redes[rd.id].loja] : null)),
       km: redes.map(rd => r.redes[rd.id]?.km ?? Infinity),
     };
@@ -409,6 +412,11 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     parar();
     fecharRotulo();
     ordem = valores.ordem(i).slice().reverse();          // do mais caro ao mais barato
+    // Quando as duas mais baratas iriam pelas mesmas ruas, uma delas vai por outras (pedido do Theo em 11/12/2026; os desvios
+    // vêm de tools/buscar_lojas_e_rotas.py desvios)
+    D.linhas = D.base.slice();
+    const vs = (valores.vencedoras?.(i) ?? []).filter(k => D.linhas[k]);
+    vs.forEach(k => vs.forEach(j => { const d = j !== k && D.desvios[k][redes[j].id]; if (d) D.linhas[k] = ligar(abrir(d.linha), [P.lon, P.lat], D.lojas[k]); }));
     venc = (valores.vencedoras?.(i) ?? []).filter(k => tem(k));
     if (!venc.length) venc = [ordem.filter(tem).at(-1) ?? ordem.at(-1)];
     melhor = venc[0];
@@ -557,6 +565,37 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     pontosRaf = requestAnimationFrame(quadro);
   }
 
+  // Arrastar para os lados (celular). O navegador cuida do arraste vertical (rola a página); quando o dedo vai mais para o lado
+  // do que para cima, o mapa anda só na horizontal e, ao soltar rápido, ainda desliza um pouco.
+  let deslizando = false;
+  function deslizar(v) {
+    el.classList.toggle('desliza', v);
+    mapa.touchZoomRotate[v ? 'enable' : 'disable'](); mapa.touchZoomRotate.disableRotation();
+    if (!v || deslizando) return;
+    deslizando = true;
+    let x0 = null, y0 = 0, eixo = null, vel = 0, t0 = 0;
+    el.addEventListener('touchstart', e => {
+      if (!el.classList.contains('desliza') || e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; eixo = null; vel = 0; t0 = performance.now();
+    }, { passive: true });
+    el.addEventListener('touchmove', e => {
+      if (x0 == null || e.touches.length !== 1) { x0 = null; return; }
+      const t = e.touches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      if (!eixo) { if (Math.hypot(dx, dy) < 8) return; eixo = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; }
+      if (eixo !== 'x') return;
+      if (e.cancelable) e.preventDefault();
+      const agora = performance.now();
+      vel = dx / Math.max(1, agora - t0); t0 = agora;
+      mapa.panBy([-dx, 0], { duration: 0 });
+      x0 = t.clientX; y0 = t.clientY;
+    }, { passive: false });
+    el.addEventListener('touchend', () => {
+      if (eixo === 'x' && Math.abs(vel) > 0.25 && performance.now() - t0 < 80)
+        mapa.panBy([-vel * 260, 0], { duration: 520, easing: t => 1 - Math.pow(1 - t, 3) });
+      x0 = null; eixo = null;
+    }, { passive: true });
+  }
+
   // decide o que o mapa mostra: cidade inteira ou o bairro em foco
   function aplicar(forcar) {
     if (!est.pronto) return;
@@ -659,9 +698,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
       });
     },
     ativo(v) { est.ativo = v; luz?.paused(!v); },
-    // celular: liga ou desliga arrastar e pinça (ligado só com o resultado do CEP na tela)
-    // (desde 10/12/2026, a pedido do Theo, o mapa do Início no celular não se mexe com o dedo: arrastar sobre ele rola a página)
-    gestos() {},
+    // celular, com o resultado do CEP na tela (pedido do Theo em 11/12/2026): o dedo arrasta o mapa só para os lados, para cima
+    // e para baixo continua rolando a página (touch-action: pan-y no CSS), e dois dedos aproximam ou afastam
+    gestos(v) { if (celular()) deslizar(!!v); },
     aoMudar(fn) { aoMudar = fn; },
     aoPassar(fn) { aoPassar = fn; },
     aoPronto(fn) { aoPronto = fn; if (est.pronto) fn(); },

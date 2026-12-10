@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261211d';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261211d';
-import { pulo } from './cards.js?v=20261211d';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261211d';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261211g';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261211g';
+import { pulo } from './cards.js?v=20261211g';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261211g';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261211d';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261211d';
+import { aoAparecer } from './aparecer.js?v=20261211g';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261211g';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -153,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261211d').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261211g').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -182,7 +182,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261211d');
+  l('modulepreload', 'assets/js/mapa.js?v=20261211g');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() {
@@ -449,6 +449,13 @@ function transicaoDeVolta() {
 }
 
 // ---------- CEP
+// a distância do caminho que o mapa mostra: quando o mais barato de cada grupo iria pelas mesmas ruas, um deles vai por outras
+// (desvios em rotas.json) e a lista mostra a distância desse caminho
+function kmNoMapa(i, k) {
+  const rota = rotaDe(i, k), ganham = GRUPOS.map(([tipo]) => redesNoPonto[i].ordem.find(j => tipoDe(dados.redes[j]) === tipo)).filter(j => j != null);
+  const outro = ganham.includes(k) ? ganham.find(j => j !== k) : null;
+  return (outro != null && rota.desvios?.[dados.redes[outro].id]) ? rota.desvios[dados.redes[outro].id].km : rota.km;
+}
 function escolher(i, viaCep) {
   estado.ponto = i; estado.cepDado = true;
   guarda.gravar('ponto', i);
@@ -465,7 +472,7 @@ function escolher(i, viaCep) {
     // a bolinha e o mais barato do grupo têm a cor da rota no mapa: supermercado laranja, atacarejo azul
     return `<div class="grupo-redes ${tipo}"><h3 id="g-${tipo}"><i class="cor-grupo" aria-hidden="true"></i>${titulo}${ajuda}</h3>${texto}<ol class="redes" aria-labelledby="g-${tipo}">${ks.map((k, pos) => {
       const rota = rotaDe(i, k), loja = rota && rotas.lojas[rota.loja], dif = r.totais[k] - r.totais[ks[0]];
-      const onde = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km</b>${loja.end ? ' · ' + loja.end.split(',')[0] : ''}` : 'Sem loja no mapa';
+      const onde = rota ? `<b>${kmNoMapa(i, k).toLocaleString('pt-BR')} km</b>${loja.end ? ' · ' + loja.end.split(',')[0] : ''}` : 'Sem loja no mapa';
       return `<li class="${pos ? '' : 'melhor'}" data-k="${k}"><span class="pos">${String(pos + 1).padStart(2, '0')}</span><div><span class="nome">${nomes[k]}</span><span class="onde">${onde}</span></div><span class="val">${reais(r.totais[k])}<small>${pos ? '+ ' + reais(dif) : 'mais barata'}</small></span></li>`;
     }).join('')}</ol></div>`;
   }).join('');

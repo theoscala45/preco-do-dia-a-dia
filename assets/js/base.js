@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261211d';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261211d';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261211g';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261211g';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,8 +12,8 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261211d';
-import { registrar } from './contagem.js?v=20261211d';
+import { aoAparecer } from './aparecer.js?v=20261211g';
+import { registrar } from './contagem.js?v=20261211g';
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
