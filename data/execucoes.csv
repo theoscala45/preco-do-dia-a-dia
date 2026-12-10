@@ -2231,13 +2231,13 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-09,atacadao,C17,81,81,ok,,Tatuapé
 2026-12-09,atacadao,C18,81,81,ok,mesma loja do C16: precos repetidos,Itaquera
 2026-12-09,atacadao,C19,81,81,ok,mesma loja do C16: precos repetidos,Itaquera
-2026-12-09,atacadao,C20,81,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 25000ms exceeded.,
+2026-12-09,atacadao,C20,81,81,ok,,Santo André Capuava
 2026-12-09,atacadao,C21,81,81,ok,,Pacaembu
 2026-12-09,atacadao,C22,81,81,ok,,Vila Maria
 2026-12-09,atacadao,C23,81,81,ok,mesma loja do C22: precos repetidos,Vila Maria
 2026-12-09,atacadao,C24,81,81,ok,,Taipas
 2026-12-09,atacadao,C25,81,81,ok,mesma loja do C24: precos repetidos,Taipas
-2026-12-09,carrefour,,88,81,parcial,P030: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; P093: HTTP Error 404: Not Found; e mais 1,preco unico do site
+2026-12-09,carrefour,,88,78,parcial,P030: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P041: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P081: HTTP Error 404: Not Found; e mais 4,preco unico do site
 2026-12-09,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-09,hirota,C02,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-09,hirota,C03,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
