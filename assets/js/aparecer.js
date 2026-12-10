@@ -4,8 +4,11 @@
 // No celular (pedido do Theo em 08/12/2026) a animação começa mais cedo: a folga de baixo cai para um terço (-12% vira -4%),
 // então o elemento anima logo que aparece, em vez de esperar subir um pedaço da tela.
 const celular = matchMedia('(max-width: 860px)');
+// No computador (pedido do Theo em 10/12/2026: "os cards, itens e textos demoram para aparecer") a folga cai para 40%:
+// -8% vira -3,2%, e tudo começa a entrar logo que aparece na tela.
 export function aoAparecer(alvos, entra, sai, { margem = '0px 0px -8% 0px' } = {}) {
-  if (celular.matches) margem = margem.replace(/-(\d+(?:\.\d+)?)%/g, (_, n) => `-${(n / 3).toFixed(1)}%`);
+  const fator = celular.matches ? 3 : 2.5;
+  margem = margem.replace(/-(\d+(?:\.\d+)?)%/g, (_, n) => `-${(n / fator).toFixed(1)}%`);
   const lista = alvos instanceof Element ? [alvos] : [...alvos];
   if (!lista.length || !('IntersectionObserver' in window)) return null;
   const io = new IntersectionObserver(es => {

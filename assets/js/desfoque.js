@@ -1,8 +1,8 @@
 // Texto que entra palavra por palavra, saindo do desfoque e descendo um pouco (BlurText, do React Bits, em JavaScript puro).
 // Hoje vale para os títulos grandes (data-titulo). Roda toda vez que o título aparece na tela e volta ao início quando ele sai.
-import { aoAparecer } from './aparecer.js?v=20261210r';
+import { aoAparecer } from './aparecer.js?v=20261210s';
 
-export function desfocarFrases(gsap, calmo, seletor = '[data-titulo]:not([data-junto])', { y = -30, blur = 12, duracao = 0.65, passo = 0.07, atraso = 0.05, margem = '0px 0px -10% 0px' } = {}) {
+export function desfocarFrases(gsap, calmo, seletor = '[data-titulo]:not([data-junto])', { y = -30, blur = 12, duracao = 0.45, passo = 0.04, atraso = 0, margem = '0px 0px -10% 0px' } = {}) {
   const toque = matchMedia('(pointer: coarse)').matches;
   const de = { autoAlpha: 0, y: toque ? y * 0.6 : y, filter: `blur(${toque ? blur * 0.5 : blur}px)` };
   const mapa = new WeakMap();

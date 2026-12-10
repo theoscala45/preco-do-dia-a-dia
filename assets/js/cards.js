@@ -7,7 +7,7 @@
 //  - Snappy timing e Doherty: o card fica visível em 0,3 s; nada de interação espera a animação acabar.
 //  - A entrada completa acontece toda vez que o card entra na tela (ao abrir a página e ao rolar de volta até ele).
 //  - Reduzir movimento: tudo isto só roda para quem não pediu menos movimento (ver base.js).
-import { aoAparecer } from './aparecer.js?v=20261210r';
+import { aoAparecer } from './aparecer.js?v=20261210s';
 const gsap = window.gsap;
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -22,8 +22,9 @@ function entrar(c, i) {
   const estreito = matchMedia('(max-width: 860px)').matches;
   const lado = i % 2 ? 1 : -1, ladoPx = estreito ? 10 : 28;
   linhas.get(c)?.kill();
-  const tl = gsap.timeline({ delay: i * (estreito ? 0.06 : 0.09), onComplete: () => liberar(c) });
-  if (estreito) tl.timeScale(1.4);   // no celular a entrada é mais curta (pedido do Theo em 08/12/2026)
+  const tl = gsap.timeline({ delay: i * (estreito ? 0.04 : 0.05), onComplete: () => liberar(c) });
+  // mais curta: 1,6x no computador e 1,8x no celular (pedidos do Theo em 08/12 e 10/12/2026: os cards demoravam a aparecer)
+  tl.timeScale(estreito ? 1.8 : 1.6);
   linhas.set(c, tl);
   tl.fromTo(c, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.36, ease: 'power1.out' }, 0)
     .fromTo(c, { x: lado * ladoPx }, { x: 0, duration: 0.9, ease: 'power3.out' }, 0)            // em x: freia no fim

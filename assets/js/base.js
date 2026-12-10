@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261210r';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261124wc';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261210s';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261210s';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,8 +12,8 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261210r';
-import { registrar } from './contagem.js?v=20261210r';
+import { aoAparecer } from './aparecer.js?v=20261210s';
+import { registrar } from './contagem.js?v=20261210s';
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -433,22 +433,23 @@ export function iniciar(dados) {
     // os subtítulos (data-subtitulo) sobem linha por linha, de trás de uma máscara, logo depois do título (no celular, só o da abertura)
     document.querySelectorAll('[data-subtitulo]').forEach(el => {
       if (leve && !el.closest('.abre, .pg-topo')) return;
-      subirTitulo(el, { atraso: el.getBoundingClientRect().top < innerHeight * 0.95 ? 0.3 : 0, duracao: 0.85, passo: 0.08 });
+      subirTitulo(el, { atraso: el.getBoundingClientRect().top < innerHeight * 0.95 ? 0.3 : 0, duracao: 0.6, passo: 0.05, inicio: 'top 95%' });
     });
     // o aviso do topo (data-depois) chega logo depois do subtítulo, em vez de aparecer antes de tudo (pedido do Theo, 08/12/2026)
     gsap.utils.toArray('[data-depois]').forEach(el => gsap.fromTo(el, { autoAlpha: 0, y: 12 },
       { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.8, ease: 'power3.out', clearProps: 'transform' }));
     // Revelações ao rolar: o elemento sobe quando aparece na tela e volta a ficar escondido quando sai dela, então toca toda vez.
     // O observador (aparecer.js) também vê o que começa escondido (hidden) e aparece depois, como o resultado da lista.
-    const sobe = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, overwrite: true });
-    const some = lote => gsap.set(lote, { autoAlpha: 0, y: 26, overwrite: true });
-    const entraFila = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05, overwrite: true });
-    const saiFila = lote => gsap.set(lote, { autoAlpha: 0, y: 16, overwrite: true });
+    // mais rápidas desde 10/12/2026 (pedido do Theo): blocos 0,9 → 0,55 s, linhas 0,6 → 0,4 s, menos espera entre um e outro
+    const sobe = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.05, overwrite: true });
+    const some = lote => gsap.set(lote, { autoAlpha: 0, y: 18, overwrite: true });
+    const entraFila = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.03, overwrite: true });
+    const saiFila = lote => gsap.set(lote, { autoAlpha: 0, y: 12, overwrite: true });
     if (leve) ligarCards({ alvos: ETIQUETAS, umaVez: true });   // no celular, só as etiquetas de números entram, uma vez
     if (!leve) {
       ligarCards();   // os cards têm entrada própria (em arco, com mola); o resto sobe em lote
       const blocos = gsap.utils.toArray('[data-surge]');
-      gsap.set(blocos, { autoAlpha: 0, y: 26 });
+      gsap.set(blocos, { autoAlpha: 0, y: 18 });
       aoAparecer(blocos, sobe, some);
       // números que contam ao aparecer (e voltam a zero ao sair)
       document.querySelectorAll('[data-conta]').forEach(el => {
@@ -458,7 +459,7 @@ export function iniciar(dados) {
       // filhos que entram um depois do outro (linhas de lista e de tabela)
       document.querySelectorAll('[data-fila]').forEach(pai => {
         const filhos = [...pai.children];
-        gsap.set(filhos, { autoAlpha: 0, y: 16 });
+        gsap.set(filhos, { autoAlpha: 0, y: 12 });
         aoAparecer(filhos, entraFila, saiFila, { margem: '0px 0px -6% 0px' });
       });
     }
