@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210c';
-import { caixasDoCep } from './cep-caixas.js?v=20261210c';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210c';
-import { aoAparecer } from './aparecer.js?v=20261210c';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210c';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210d';
+import { caixasDoCep } from './cep-caixas.js?v=20261210d';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210d';
+import { aoAparecer } from './aparecer.js?v=20261210d';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210d';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -37,7 +37,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261210c').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210d').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -130,6 +130,11 @@ ligarBusca(dados, lista, $('busca'), $('sugestoes'));
 ligarItens(dados, lista, $('itens'));
 lista.aoMudar(desenhar);
 ligarEstrelas(() => { if (calcAtual) desenharMeu(); });
+document.addEventListener('click', e => {
+  if (!e.target.closest('#vEscolher')) return;
+  const d = $('ranking').closest('details'); d.open = true;
+  d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+});
 $('basica').addEventListener('click', () => lista.basica());
 $('basica2').addEventListener('click', () => lista.basica());
 $('limpar').addEventListener('click', () => lista.limpar());
@@ -142,8 +147,9 @@ desenhar();
 function desenharMeu() {
   const meu = meuMercado(), c = meu && contraMeu(calcAtual, lista.itens.length, meu);
   $('vDicaMeu').textContent = c ? `Seu mercado: ${c.r.rede.nome}. Fica guardado só neste aparelho.` : 'Marque com a estrela o mercado onde você costuma comprar.';
-  $('vMeuLinha').hidden = !c;
-  if (!c) return;
+  // sem estrela marcada, o quadro convida a escolher (abre "Total em cada rede", onde ficam as estrelas)
+  $('vMeuLinha').classList.toggle('sem-meu', !c);
+  if (!c) { $('vMeu').innerHTML = '<span>Veja quanto o mercado onde você costuma comprar cobra por esta lista.</span><button type="button" class="quieto link-meu" id="vEscolher">Escolher meu mercado</button>'; return; }
   const { r, alvo } = c;
   $('vMeu').innerHTML = c.semDados ? `<span>${r.rede.nome} não tem preço dos itens desta lista neste bairro</span>`
     : c.eMelhor ? `<b>Seu mercado é o ${tipoDe(r.rede)} mais barato</b><span>${r.rede.nome} cobra ${reais(r.total)}</span>`

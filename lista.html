@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261210c">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261210c">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261210c" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261210d">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261210d">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261210d" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-lista">
@@ -91,11 +91,13 @@
             <div class="preco grande"><small>R$</small><b id="vInt">0</b><sup id="vCent">,00</sup></div>
             <p class="outro-tipo" id="vAtac" hidden></p>
           </div>
-          <dl class="fatos">
-            <div class="destaque" id="vMeuLinha" hidden><dt>Contra o seu mercado</dt><dd id="vMeu"></dd></div>
-            <div class="destaque"><dt>Contra o supermercado mais caro</dt><dd id="vEco"></dd></div>
-            <div><dt>Loja mais próxima</dt><dd id="vLoja"></dd></div>
+          <dl class="comparar">
+            <div class="sem-meu" id="vMeuLinha"><dt>Contra o seu mercado</dt><dd id="vMeu"></dd></div>
+            <div><dt>Contra o supermercado mais caro</dt><dd id="vEco"></dd></div>
+          </dl>
+          <dl class="onde">
             <div><dt>Bairro</dt><dd id="vPonto"></dd></div>
+            <div><dt>Loja mais próxima</dt><dd id="vLoja"></dd></div>
           </dl>
           <div class="acoes-resultado">
             <button type="button" class="quieto" id="vCompartilhar">Compartilhar</button>
@@ -156,6 +158,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/lista.js?v=20261210c"></script>
+<script type="module" src="assets/js/lista.js?v=20261210d"></script>
 </body>
 </html>

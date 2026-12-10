@@ -384,6 +384,32 @@ button.estrela.gira svg{animation:estrela-gira .62s cubic-bezier(0.23,1,0.32,1)}
 .fatos dd b{display:block;font:700 17px/1.25 var(--titulo)}
 .fatos dd span{display:block;font:400 13.5px/1.4 var(--corpo);color:var(--texto-2)}
 .fatos > .destaque dd b{color:var(--laranja)}
+/* cartão de cima da Lista: à esquerda o veredito, à direita as duas comparações em quadros (da mesma altura);
+   embaixo, numa faixa, onde (bairro e loja), alinhado às duas colunas */
+.vencedor{grid-template-areas:"topo comparar" "onde onde" "acoes acoes";align-items:stretch}
+.vencedor > div:first-child{grid-area:topo}
+.vencedor .comparar{grid-area:comparar}
+.vencedor .onde{grid-area:onde}
+.vencedor .acoes-resultado{grid-area:acoes}
+.comparar{display:grid;grid-auto-rows:1fr;gap:12px;margin:0}
+.comparar > div{display:flex;flex-direction:column;justify-content:center}
+.comparar > div{background:rgba(255,255,255,.92);border:1px solid var(--linha);border-radius:16px;padding:16px 18px}
+.comparar dt{font:500 12px/1.3 var(--mono);color:var(--texto-2);margin-bottom:8px}
+.comparar dd b{display:block;font:700 clamp(24px,2.2vw,30px)/1.1 var(--titulo);color:var(--laranja);font-variant-numeric:tabular-nums}
+.comparar dd span{display:block;margin-top:5px;font:400 14px/1.45 var(--corpo);color:var(--texto-2)}
+.comparar:has(.sem-meu){grid-auto-rows:auto;align-content:start}
+.comparar .sem-meu{order:2;background:transparent;border-style:dashed}
+.comparar .sem-meu dd span{margin-top:0;max-width:30em}
+.comparar .link-meu{margin-top:12px}
+.onde{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin:0;padding-top:16px;border-top:1px solid var(--linha)}
+.vencedor .onde + .acoes-resultado{border-top:0;padding-top:0;margin-top:4px}
+.onde dt{font:500 11.5px/1.3 var(--mono);color:var(--texto-2);margin-bottom:4px}
+.onde dd b{display:block;font:700 15px/1.3 var(--titulo);color:var(--texto)}
+.onde dd span{display:block;font:400 13px/1.4 var(--corpo);color:var(--texto-2)}
+@media (max-width:860px){
+  .vencedor{grid-template-areas:"topo" "comparar" "onde" "acoes";grid-template-rows:none}
+  .onde{gap:14px}
+}
 .duas h2{font-size:clamp(24px,2.3vw,32px);margin-bottom:6px}
 #dNota{font:600 17px/1.4 var(--corpo);color:var(--azul)}
 .duas.nao #dNota{font:400 15px/1.5 var(--corpo);color:var(--texto-2)}
