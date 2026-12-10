@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210f';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210f';
-import { pulo } from './cards.js?v=20261210f';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210f';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210g';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210g';
+import { pulo } from './cards.js?v=20261210g';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210g';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261210f';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210f';
+import { aoAparecer } from './aparecer.js?v=20261210g';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210g';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -153,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261210f').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261210g').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -174,7 +174,7 @@ function abrirMapa() {
 function ligarMapa(m) {
   m.aoPronto(() => {
     if (calmo) gsap.set('#mapa', { autoAlpha: 1 });
-    else gsap.fromTo('#mapa', { autoAlpha: 0, scale: 1.05 }, { autoAlpha: 1, scale: 1, duration: 1.8, ease: 'power2.out', clearProps: 'transform' });
+    else gsap.fromTo('#mapa', { autoAlpha: 0, scale: 1.03 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'power2.out', clearProps: 'transform' });   // era 1,8 s: o mapa parecia chegar atrasado
   });
   const dica = $('dica');
   let dicaDe = -2;
