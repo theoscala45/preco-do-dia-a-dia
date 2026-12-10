@@ -5,8 +5,8 @@
 
 // Endereço e chave pública do projeto no Supabase. A chave "anon/publishable" é pública por natureza: ela só deixa
 // ACRESCENTAR eventos e mensagens (as regras estão no SQL). A chave secreta nunca entra aqui.
-export const SUPABASE_URL = '';
-export const SUPABASE_CHAVE = '';
+export const SUPABASE_URL = 'https://djzjadxiapcgnffpyyre.supabase.co';
+export const SUPABASE_CHAVE = 'sb_publishable_mF7qUAQ-lJFWCo0JI-VGwg_WFmNrMpk';
 
 const NO_SITE = location.hostname === 'theoscala45.github.io';
 const ligado = () => !!(SUPABASE_URL && SUPABASE_CHAVE);
