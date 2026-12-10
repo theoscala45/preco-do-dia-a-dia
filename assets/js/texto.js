@@ -1,5 +1,6 @@
 // Páginas de texto (Sobre, Privacidade, Termos de uso e Contato): só o cabeçalho, o rodapé e as animações comuns.
-import { carregar, iniciar } from './base.js?v=20261210g';
+import { carregar, iniciar, registrar } from './base.js?v=20261210h';
+import { guardarMensagem } from './contagem.js?v=20261210h';
 
 const [dados] = await carregar('dados');
 iniciar(dados);
@@ -11,7 +12,8 @@ document.querySelectorAll('a.email').forEach(a => {
   a.textContent = endereco;
 });
 
-// Formulário de Contato: a mensagem vai pelo Web3Forms (escolha do Theo em 05/12/2026), que a entrega por e-mail.
+// Formulário de Contato: a mensagem vai pelo Web3Forms (escolha do Theo em 05/12/2026), que a entrega por e-mail, e desde
+// 10/12/2026 também fica guardada no banco, para o Theo ler e responder na página de estatísticas. Vale se um dos dois der certo.
 // A chave abaixo é pública por natureza (o Web3Forms foi feito para ela ficar no código da página) e não mostra o e-mail.
 const CHAVE_WEB3FORMS = 'b4e59720-1924-4e34-bd8f-0c77019f2b10';
 const form = document.getElementById('contatoForm');
@@ -32,8 +34,10 @@ if (form) {
     if (msgRuim) { dizer('Escreva a mensagem antes de enviar.', 'erro'); msg.focus(); return; }
     if (!CHAVE_WEB3FORMS) { dizer('O formulário ainda não está ligado.', 'erro'); return; }
     botao.disabled = true; botao.setAttribute('aria-label', 'Enviando'); dizer(''); fase('enviando');
+    const robo = form.querySelector('[name=botcheck]').checked;
+    const noBanco = robo ? Promise.resolve(false) : guardarMensagem(email.value.trim(), msg.value.trim());
     try {
-      const r = await fetch('https://api.web3forms.com/submit', {
+      const porEmail = (async () => { const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -48,6 +52,10 @@ if (form) {
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.success) throw new Error(j.message || r.status);
+      return true; })().catch(erro => { console.warn('Contato: e-mail falhou.', erro); return false; });
+      const [foiEmail, foiBanco] = await Promise.all([porEmail, noBanco]);
+      if (!foiEmail && !foiBanco) throw new Error('nenhum dos dois caminhos funcionou');
+      registrar('mensagem');
       // deu certo: botão verde por um instante, depois o envelope voa e a confirmação toma o card
       fase('enviada'); botao.setAttribute('aria-label', 'Enviada');
       await espera(700);

@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210g';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210g';
-import { pulo } from './cards.js?v=20261210g';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210g';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261210h';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210h';
+import { pulo } from './cards.js?v=20261210h';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210h';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261210g';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210g';
+import { aoAparecer } from './aparecer.js?v=20261210h';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210h';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -153,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261210g').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261210h').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -477,7 +477,7 @@ $('redesLista').addEventListener('click', e => {
 });
 $('redesLista').addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li) mapa?.destacar(+li.dataset.k); });
 $('redesLista').addEventListener('pointerleave', () => mapa?.destacar(-1));
-ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => escolher(i, true));
+ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => { registrar('cep', { ponto: geo.pontos[i].id }); escolher(i, true); });
 
 // o campo de CEP vira 8 caixinhas (cep-caixas.js); o #cep de verdade continua por baixo
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg'), aoAcertar: () => efeitoBotao.ok(), aoErrar: () => efeitoBotao.erro() });

@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210g';
-import { caixasDoCep } from './cep-caixas.js?v=20261210g';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210g';
-import { aoAparecer } from './aparecer.js?v=20261210g';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210g';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261210h';
+import { caixasDoCep } from './cep-caixas.js?v=20261210h';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210h';
+import { aoAparecer } from './aparecer.js?v=20261210h';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210h';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -38,7 +38,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261210g').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210h').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -149,7 +149,7 @@ document.addEventListener('click', e => {
 $('basica').addEventListener('click', () => lista.basica());
 $('basica2').addEventListener('click', () => lista.basica());
 $('limpar').addEventListener('click', () => lista.limpar());
-ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => { estado.ponto = i; estado.cepDado = true; desenhar(); });
+ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => { registrar('cep', { ponto: geo.pontos[i].id }); estado.ponto = i; estado.cepDado = true; desenhar(); });
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
 desenhar();
 

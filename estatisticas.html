@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<!-- página só do Theo: fora do menu, fora do Google e fora do mapa do site. Os números só aparecem depois de entrar. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Estatísticas de uso: Preço Aberto</title>
+<link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261210h">
+<link rel="stylesheet" href="assets/css/estatisticas.css?v=20261210h">
+</head>
+<body class="pg-est">
+
+<header class="est-topo">
+  <a class="marca" href="index.html"><span class="marca-cesta" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M20 26V18a12 12 0 0 1 24 0v8" stroke="#16161A" stroke-width="5" stroke-linecap="round"/><path d="M4 26H60L52 58H12Z" fill="#F26A0F" stroke="#F26A0F" stroke-width="3" stroke-linejoin="round"/><path d="M21 33V51M32 33V51M43 33V51" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="marca-nome">Preço Aberto</span></a>
+  <button type="button" class="quieto" id="sair" hidden>Sair</button>
+</header>
+
+<main class="est">
+  <h1>Estatísticas de uso</h1>
+  <p class="est-lide">Contagens anônimas de como o Preço Aberto é usado. Só você pode ver esta página.</p>
+  <p class="est-exemplo" id="exemplo" hidden><b>Dados de exemplo.</b> Números inventados, só para ver como a página fica.</p>
+
+  <!-- entrar: e-mail e senha da conta criada no Supabase (Authentication > Users) -->
+  <section class="est-cartao est-entrar" id="entrar" hidden>
+    <h2>Entrar</h2>
+    <p class="est-nota">Use o e-mail e a senha da sua conta do Supabase. O navegador fica conectado até você sair.</p>
+    <form id="entrarForm" novalidate>
+      <label for="eEmail">E-mail</label>
+      <input id="eEmail" type="email" autocomplete="username" required>
+      <label for="eSenha">Senha</label>
+      <input id="eSenha" type="password" autocomplete="current-password" required>
+      <button type="submit" id="eBotao">Entrar</button>
+      <p class="est-erro" id="eErro" role="alert"></p>
+    </form>
+  </section>
+  <section class="est-cartao" id="desligado" hidden>
+    <h2>A contagem de visitas ainda não está ligada</h2>
+    <p class="est-nota">Falta pôr o endereço e a chave pública do Supabase em assets/js/contagem.js. Os números da coleta, abaixo, já funcionam.</p>
+  </section>
+
+  <div id="painel" hidden>
+    <div class="est-barra">
+      <div class="est-abas" role="tablist" aria-label="Período">
+        <button type="button" role="tab" data-dias="7">7 dias</button>
+        <button type="button" role="tab" data-dias="30" aria-selected="true">30 dias</button>
+        <button type="button" role="tab" data-dias="365">12 meses</button>
+        <button type="button" role="tab" data-dias="0">Tudo</button>
+      </div>
+      <button type="button" class="quieto" id="copiar">Copiar resumo para o relatório</button>
+    </div>
+    <p class="est-nota">Este navegador está marcado como seu, então as suas próprias visitas não são contadas.</p>
+
+    <a class="est-avisomsg" href="#mensagens" id="avisoMsg" hidden></a>
+
+    <div class="est-numeros" id="numeros"></div>
+
+    <section class="est-cartao">
+      <h2>Visitantes por dia</h2>
+      <div class="est-grafico" id="porDia"></div>
+    </section>
+
+    <div class="est-duas">
+      <section class="est-cartao">
+        <h2>O que os visitantes fizeram</h2>
+        <dl class="est-linhas" id="fizeram"></dl>
+      </section>
+      <section class="est-cartao">
+        <h2>Da visita à ação</h2>
+        <p class="est-nota">Quantas pessoas fizeram cada coisa, entre as que visitaram no período.</p>
+        <div class="est-funil" id="funil"></div>
+      </section>
+      <section class="est-cartao">
+        <h2>Páginas mais abertas</h2>
+        <dl class="est-linhas" id="paginas"></dl>
+      </section>
+      <section class="est-cartao">
+        <h2>De onde vieram</h2>
+        <p class="est-nota">O site de onde a pessoa clicou no link. "Direto": digitou o endereço ou abriu de um app que não diz.</p>
+        <dl class="est-linhas" id="origens"></dl>
+      </section>
+      <section class="est-cartao">
+        <h2>Bairros mais consultados</h2>
+        <p class="est-nota">O bairro de coleta mais perto do CEP digitado. O CEP em si não é guardado.</p>
+        <dl class="est-linhas" id="bairros"></dl>
+      </section>
+      <section class="est-cartao">
+        <h2>Produtos mais procurados</h2>
+        <p class="est-nota">Postos na lista um a um ou abertos na página do produto.</p>
+        <dl class="est-linhas" id="produtos"></dl>
+      </section>
+      <section class="est-cartao">
+        <h2>Mercados favoritos</h2>
+        <p class="est-nota">Pessoas que marcaram cada mercado com a estrela.</p>
+        <dl class="est-linhas" id="redes"></dl>
+      </section>
+      <section class="est-cartao">
+        <h2>Aparelho</h2>
+        <dl class="est-linhas" id="aparelhos"></dl>
+      </section>
+    </div>
+  </div>
+
+  <section class="est-cartao" id="coleta">
+    <h2>Números da coleta</h2>
+    <p class="est-nota">Desde a primeira noite, tirados do registro de cada coleta (data/execucoes.csv). Não dependem das visitas.</p>
+    <div class="est-numeros" id="coletaNumeros"></div>
+    <h3>Preços lidos por noite</h3>
+    <div class="est-grafico" id="coletaGrafico"></div>
+  </section>
+
+  <section id="mensagens" hidden>
+    <h2 class="est-h2">Mensagens <span class="est-selo" id="msgNovas" hidden></span></h2>
+    <p class="est-nota">Vindas do formulário de Contato. Elas também chegam no seu e-mail. Somem sozinhas depois de 12 meses.</p>
+    <div id="msgLista"></div>
+  </section>
+</main>
+
+<script type="module" src="assets/js/estatisticas.js?v=20261210h"></script>
+</body>
+</html>

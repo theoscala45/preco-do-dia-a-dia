@@ -1,7 +1,7 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
-import { aoAparecer } from './aparecer.js?v=20261210g';
-import { $, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261210g';
-import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261210g';
+import { aoAparecer } from './aparecer.js?v=20261210h';
+import { $, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar } from './base.js?v=20261210h';
+import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261210h';
 
 const [dados, geo] = await carregar('dados', 'geo');
 
@@ -9,6 +9,7 @@ const q = PREVIA ? '&previa' : '';
 const href = id => `produto.html?p=${id}${q}`;
 const id = new URLSearchParams(location.search).get('p');
 const k = dados.produtos.findIndex(p => p.id === id);
+if (k >= 0) registrar('produto', { produto: id });
 
 // busca entre os 100 produtos (serve também quando o endereço não acha nenhum)
 function ligarBusca() {

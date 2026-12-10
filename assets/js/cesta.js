@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais } from './base.js?v=20261210g';
+import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais, registrar } from './base.js?v=20261210h';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 // Produtos da cesta que fazem o mesmo papel (o mesmo item de outra marca, ou a variação comum dele). Usados pelas
@@ -31,15 +31,15 @@ export function criarLista(dados, { exemplo = true } = {}) {
   return {
     itens,
     tem: i => itens.includes(i),
-    adicionar(i) { if (!itens.includes(i)) { itens.push(i); avisar(); } },
+    adicionar(i) { if (!itens.includes(i)) { itens.push(i); avisar(); registrar('item', { produto: dados.produtos[i].id }); } },
     tirar(i) { const k = itens.indexOf(i); if (k >= 0) { itens.splice(k, 1); avisar(); } },
     limpar() { itens.length = 0; avisar(); },
     // troca um produto por outro no mesmo lugar da lista
-    trocar(i, j) { const k = itens.indexOf(i); if (k >= 0 && !itens.includes(j)) { itens[k] = j; avisar(); } },
+    trocar(i, j) { const k = itens.indexOf(i); if (k >= 0 && !itens.includes(j)) { itens[k] = j; avisar(); registrar('troca', { produto: dados.produtos[j].id }); } },
     // soma à lista os produtos de um link recebido (só ids que existem); devolve quantos entraram
     somar(ids) { let n = 0; ids.forEach(id => { const i = idx[id]; if (i != null && !itens.includes(i)) { itens.push(i); n++; } }); if (n) avisar(); return n; },
     ids: () => itens.map(i => dados.produtos[i].id),
-    basica() { BASICA.forEach(id => { if (!itens.includes(idx[id])) itens.push(idx[id]); }); avisar(); },
+    basica() { BASICA.forEach(id => { if (!itens.includes(idx[id])) itens.push(idx[id]); }); avisar(); registrar('basica'); },
     aoMudar(f) { ouvintes.push(f); },
   };
 }
@@ -86,7 +86,7 @@ export function ligarEstrelas(aoMudar) {
     const novo = meuMercado() === b.dataset.meu ? null : b.dataset.meu;
     guarda.gravar('meu', novo);
     document.querySelectorAll('.estrela').forEach(x => x.setAttribute('aria-pressed', x.dataset.meu === novo));
-    if (novo) festejar(b);
+    if (novo) { festejar(b); registrar('estrela', { rede: novo }); }
     aoMudar(novo);
   });
 }
