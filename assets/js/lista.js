@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261210l';
-import { caixasDoCep } from './cep-caixas.js?v=20261210l';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210l';
-import { aoAparecer } from './aparecer.js?v=20261210l';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210l';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261210m';
+import { caixasDoCep } from './cep-caixas.js?v=20261210m';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210m';
+import { aoAparecer } from './aparecer.js?v=20261210m';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210m';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -38,7 +38,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261210l').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210m').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -143,8 +143,13 @@ $('vIrCep').addEventListener('click', () => {
 });
 document.addEventListener('click', e => {
   if (!e.target.closest('#vEscolher')) return;
+  // abre "Total em cada rede" e rola pela rolagem suave do site (scrollIntoView brigava com ela e às vezes não rolava),
+  // parando logo abaixo do menu fixo do topo, para o primeiro mercado não ficar escondido atrás dele
   const d = $('ranking').closest('details'); d.open = true;
-  d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const menu = document.querySelector('.topo')?.getBoundingClientRect().bottom ?? 0;
+    irPara(d, { offset: -(Math.max(0, menu) + 16), immediate: calmo, duration: 1 });
+  }));
 });
 $('basica').addEventListener('click', () => lista.basica());
 $('basica2').addEventListener('click', () => lista.basica());
