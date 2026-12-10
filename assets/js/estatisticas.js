@@ -1,7 +1,7 @@
 // Página de estatísticas (só do Theo). Entra com e-mail e senha do Supabase; os números vêm da função resumo() do banco
 // (supabase/preco-aberto.sql), que só responde para o dono.
 // estatisticas.html?exemplo mostra números inventados, para ver a página sem banco.
-import { SUPABASE_URL, SUPABASE_CHAVE, cabecalhos, marcarDono } from './contagem.js?v=20261210j';
+import { SUPABASE_URL, SUPABASE_CHAVE, cabecalhos, marcarDono } from './contagem.js?v=20261210k';
 
 const $ = id => document.getElementById(id);
 const EXEMPLO = new URLSearchParams(location.search).has('exemplo');
@@ -169,16 +169,18 @@ const falhou = erro => {
 function mostrarEntrar(msg = '') {
   $('painel').hidden = true; $('mensagens').hidden = true; $('sair').hidden = true;
   $('entrar').hidden = false; $('eErro').textContent = msg;
+  document.body.classList.add('entrando');
 }
 async function abrirPainel() {
   $('entrar').hidden = true; $('painel').hidden = false; $('sair').hidden = EXEMPLO;
+  document.body.classList.remove('entrando');
   marcarDono(true);   // este navegador não entra mais na contagem
   if (!EXEMPLO) api('/rest/v1/rpc/limpar_antigos', { metodo: 'POST', corpo: {} }).catch(() => {});
   await Promise.all([carregarResumo(), carregarMensagens()]);
 }
 $('entrarForm').addEventListener('submit', async e => {
   e.preventDefault();
-  $('eBotao').disabled = true; $('eErro').textContent = '';
+  $('eBotao').disabled = true; $('eBotao').textContent = 'Entrando'; $('eErro').textContent = '';
   try {
     await autenticar({ email: $('eEmail').value.trim(), password: $('eSenha').value }, 'password');
     $('eSenha').value = '';
@@ -188,7 +190,7 @@ $('entrarForm').addEventListener('submit', async e => {
     const m = String(erro.message);
     $('eErro').textContent = /invalid|credentials/i.test(m) ? 'E-mail ou senha errados.' : /dono/.test(m) ? 'Esta conta não é a dona da página.' : 'Não deu certo. Confira a internet e tente de novo.';
     guardarSessao(null);
-  } finally { $('eBotao').disabled = false; }
+  } finally { $('eBotao').disabled = false; $('eBotao').textContent = 'Entrar'; }
 });
 $('sair').addEventListener('click', async () => {
   try { await fetch(`${SUPABASE_URL}/auth/v1/logout`, { method: 'POST', headers: cabecalhos(sessao?.token) }); } catch { /* */ }

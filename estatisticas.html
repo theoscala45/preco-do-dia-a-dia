@@ -10,8 +10,9 @@
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261210j">
-<link rel="stylesheet" href="assets/css/estatisticas.css?v=20261210j">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261210k">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261210k">
+<link rel="stylesheet" href="assets/css/estatisticas.css?v=20261210k">
 </head>
 <body class="pg-est">
 
@@ -27,7 +28,8 @@
 
   <!-- entrar: e-mail e senha da conta criada no Supabase (Authentication > Users) -->
   <section class="est-cartao est-entrar" id="entrar" hidden>
-    <h2>Entrar</h2>
+    <span class="est-entrar-cesta" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M20 26V18a12 12 0 0 1 24 0v8" stroke="#16161A" stroke-width="5" stroke-linecap="round"/><path d="M4 26H60L52 58H12Z" fill="#F26A0F" stroke="#F26A0F" stroke-width="3" stroke-linejoin="round"/><path d="M21 33V51M32 33V51M43 33V51" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></span>
+    <h2>Entrar nas estatísticas</h2>
     <p class="est-nota">Use o e-mail e a senha da sua conta do Supabase. O navegador fica conectado até você sair.</p>
     <form id="entrarForm" novalidate>
       <label for="eEmail">E-mail</label>
@@ -113,6 +115,6 @@
   </section>
 </main>
 
-<script type="module" src="assets/js/estatisticas.js?v=20261210j"></script>
+<script type="module" src="assets/js/estatisticas.js?v=20261210k"></script>
 </body>
 </html>

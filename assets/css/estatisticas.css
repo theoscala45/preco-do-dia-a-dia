@@ -17,10 +17,20 @@
 .est-cartao h3{font:600 15px/1.3 var(--titulo);margin:22px 0 10px}
 .est-h2{font-size:26px;margin-top:34px}
 
-.est-entrar{max-width:420px}
+/* entrar: a tela toda, com o cartão grande no meio (antes de entrar some o título da página) */
+body.entrando .est > h1,body.entrando .est-lide{display:none}
+body.entrando .est{min-height:calc(100svh - 86px);display:grid;place-items:center;padding-top:0}
+.est-entrar{width:min(100%,600px);margin:0;padding:48px 52px 52px;border-radius:24px;background:#fff;border:1px solid var(--linha-2);box-shadow:0 7px 0 var(--sup-3),0 30px 60px rgba(22,22,26,.08)}
+.est-entrar-cesta{display:block;width:52px;height:52px;margin:0 0 22px}
+.est-entrar-cesta svg{width:100%;height:100%;display:block;overflow:visible}
+.est-entrar h2{font:800 clamp(32px,4.2vw,46px)/1.04 var(--titulo);letter-spacing:-.025em;margin:0 0 14px}
+.est-entrar .est-nota{font-size:17px;line-height:1.5;margin:0 0 32px}
 .est-entrar form{display:grid}
-.est-entrar input{margin-bottom:16px}
-.est-entrar button{justify-self:start}
+.est-entrar label{font-size:15px;margin-bottom:10px}
+.est-entrar input{width:100%;height:64px;font-size:19px;padding:0 20px;margin:0 0 24px}
+.est-entrar button[type="submit"]{width:100%;height:64px;margin-top:10px;font-size:19px}
+.est-entrar button[type="submit"]:disabled{cursor:progress;opacity:.85}
+.est-entrar .est-erro{text-align:center}
 
 .est-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
 .est-abas{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--linha);border-radius:14px;background:var(--sup)}
@@ -79,13 +89,16 @@
 .est-msg > p{font:400 16px/1.55 var(--corpo);margin:0 0 16px;max-width:52em;white-space:normal}
 .est-msg-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .est-msg-acoes .botao{height:40px;padding:0 16px;display:inline-flex;align-items:center;border-radius:999px;font:600 14px/1 var(--corpo);text-decoration:none}
-.est-msg-acoes .botao::after{display:none}
 button.est-excluir{height:40px;padding:0 12px;background:transparent;color:var(--texto-2);font:500 14px/1 var(--corpo);box-shadow:none}
 button.est-excluir:hover{background:transparent;color:#B3261E}
 
 @media (max-width:760px){
   .est-duas{grid-template-columns:minmax(0,1fr)}
   .est-cartao{padding:18px}
+  body.entrando .est{min-height:calc(100svh - 76px);place-items:start center;padding-top:12px}
+  .est-entrar{padding:32px 24px 34px;border-radius:20px}
+  .est-entrar-cesta{width:44px;height:44px;margin-bottom:18px}
+  .est-entrar input,.est-entrar button[type="submit"]{height:58px;font-size:18px}
   .est-barras{height:150px}
   .est-num b{font-size:28px}
 }
