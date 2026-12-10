@@ -167,12 +167,12 @@ export function correrLuz(mapa, id) {
   } });
 }
 
-export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => null } = {}) {
+export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null } = {}) {
   const ml = window.maplibregl;
   const celular = () => el.clientWidth < 860;
   const cid = geo.cidade, cidade = [[cid.oeste, cid.sul], [cid.leste, cid.norte]];
   const redes = valores.redes;                       // [{id, nome}]
-  const est = { cena: 0, sel: -1, hover: -1, dentro: false, foco: -1, fase: 'geral', ativo: true, pronto: false, destaque: -1 };
+  const est = { prep: false, cena: 0, sel: -1, hover: -1, dentro: false, foco: -1, fase: 'geral', ativo: true, pronto: false, destaque: -1 };
   let aoMudar = () => {}, aoPassar = () => {}, aoPronto = () => {};
   let tl = null, luz = null;
 
@@ -197,9 +197,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
   }
   const mapa = novoMapa(el, { bounds: cidade, fitBoundsOptions: { padding: margem() }, bearing: CAMERA[0][0], pitch: CAMERA[0][1], espera: FOTO ? false : { classe: 'a-direita' } });
   if (FOTO) el.classList.add('so-foto');
-  // celular: se a foto da cidade já está voando até o bairro (ver vooDaFoto em main.js), o mapa nasce na câmera do fim do voo,
-  // para as ruas que ele baixa primeiro serem as do bairro
-  if (FOTO && voo()) comoAFoto(voo());
+  // celular: o mapa ao vivo nasce igual à foto da cidade (ver naTela em main.js), para poder ficar embaixo dela sem se notar
+  const cidadeNaFoto = () => foto((cid.oeste + cid.leste) / 2, (cid.sul + cid.norte) / 2);
+  if (FOTO && foto) comoAFoto(cidadeNaFoto());
 
   // dados de cada ponto: rota e loja por rede, na ordem das redes do site
   const porPonto = geo.pontos.map(p => {
@@ -341,10 +341,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
     // com "reduzir movimento" no celular não há fotos (FOTO falso): a foto da cidade que já vem no HTML ficava por cima do
     // mapa ao vivo para sempre, e o resultado do CEP parecia a cidade inteira vista de longe. Com o mapa pronto, ela sai.
     if (!FOTO) el.parentElement.querySelector('.mapa-fotos')?.classList.add('fora');
-    const v = FOTO && est.sel >= 0 ? voo() : null;
-    if (v) chegarDoVoo(v);
+    if (FOTO && est.sel >= 0) entrarDaFoto();   // um CEP chegou antes do mapa: agora ele voa até o bairro
     else {
-      if (FOTO && est.sel >= 0) aoVivo(true);   // um CEP chegou antes do mapa: agora ele aparece
+      if (FOTO && est.prep) el.classList.remove('so-foto');   // a pessoa está no campo do CEP: desenha embaixo da foto
       aplicar(true);
     }
     aoPronto();
@@ -361,7 +360,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
   // depois do primeiro desenho, o mapa ao vivo sai da página (fica só a foto) até alguém pôr um CEP
   async function fotografar() {
     await ociosa();
-    if (est.sel < 0) { el.classList.add('so-foto', 'guardado'); mostrarFoto(cenaFoto); }
+    if (est.sel < 0 && !est.prep) { el.classList.add('so-foto', 'guardado'); mostrarFoto(cenaFoto); }
   }
   // no resultado do CEP o mapa ao vivo aparece; fora dele, as fotos
   // Fora do resultado o mapa ao vivo sai da página de vez (display:none): no iPhone, a área dele segurava a rolagem
@@ -374,13 +373,13 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
     if (v) mapa.resize();
   }
 
-  // Celular (pedido do Theo em 11/12/2026: "como se fosse um zoom até o bairro"): a foto da cidade aproxima do bairro assim
-  // que a pessoa aperta "Ver meu bairro" (main.js). O mapa ao vivo põe a câmera igual à do fim desse voo: o bairro no mesmo
-  // lugar da tela e no mesmo tamanho (mede quantos pixels tem 0,01 grau ali e acerta o zoom). Quando o voo da foto acaba e
-  // as ruas chegaram, a foto se desfaz rápido por cima do mapa, e o mapa continua aproximando até enquadrar as lojas.
+  // Celular (pedido do Theo em 11/12/2026: "tente deixar a animação pelo menos igual ao computador"). O mapa ao vivo fica
+  // embaixo da foto da cidade, com a câmera igual à da foto: o mesmo ponto no mesmo lugar da tela e no mesmo tamanho (mede
+  // quantos pixels tem 0,01 grau ali e acerta o zoom). Ao apertar "Ver meu bairro", a foto some (os dois mostram a mesma coisa)
+  // e o próprio mapa voa até o bairro, como no computador.
   function comoAFoto(v) {
-    const P = geo.pontos[v.i], c = [P.lon, P.lat], c2 = [P.lon + 0.01, P.lat];
-    let z = 10;
+    const c = [v.lon, v.lat], c2 = [v.lon + 0.01, v.lat];
+    let z = 9;
     for (let k = 0; k < 4; k++) {
       mapa.jumpTo({ center: c, zoom: z, bearing: CAMERA[0][0], pitch: CAMERA[0][1] });
       const a = mapa.project(c);
@@ -389,28 +388,28 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
       z += Math.log2(v.esc / Math.hypot(d.x - b.x, d.y - b.y));
     }
   }
-  // O trabalho pesado de entrar no bairro (rotas, etiquetas, primeiro desenho, as ruas do enquadramento final) é feito embaixo
-  // da foto, enquanto ela voa (o voo da foto não depende do JavaScript, então não trava), e a fila de animações do bairro
-  // espera. Quando a foto chega, o mapa volta para a câmera dela, a foto se desfaz por cima (os dois mostram o mesmo lugar) e
-  // a câmera segue até enquadrar as lojas.
-  async function chegarDoVoo(v) {
-    const ocioso = () => new Promise(r => { if (mapa.areTilesLoaded() && !mapa.isMoving()) return r(); mapa.once('idle', r); setTimeout(r, 1500); });
-    // o mapa já desenha de verdade, embaixo da foto (que é opaca e está por cima): escondido com visibility, o navegador
-    // deixava o trabalho do desenho para a hora em que ele aparecia, e a tela travava bem na troca
-    el.classList.remove('so-foto', 'guardado'); mapa.resize();
-    aplicar(true);                        // entra no bairro embaixo da foto: a câmera já vai até as lojas e baixa essas ruas
+  // O trabalho pesado de entrar no bairro (rotas, etiquetas, as ruas do enquadramento final) é feito embaixo da foto, com a
+  // fila de animações do bairro parada; a câmera volta para a da foto, a foto some e o voo começa já com tudo pronto.
+  let entrando = 0;
+  async function entrarDaFoto() {
+    const vez = ++entrando, segue = () => vez === entrando && est.sel >= 0 && est.dentro;
+    const ocioso = (max = 1200) => new Promise(r => { if (mapa.areTilesLoaded() && !mapa.isMoving()) return r(); mapa.once('idle', r); setTimeout(r, max); });
+    const frio = el.classList.contains('guardado');
+    el.classList.remove('so-foto', 'guardado');
+    if (frio) mapa.resize();
+    aplicar(true);
     tl?.pause();
-    if (!calmo) mapa.stop(), reenquadrar?.({ dur: 0 });
-    await Promise.all([v.anim.finished.catch(() => {}), ocioso()]);
-    if (est.sel < 0 || !est.dentro) return;   // a pessoa voltou antes
-    comoAFoto(v);                         // volta para a câmera da foto (as ruas dela chegaram quando o mapa abriu)
+    mapa.stop(); reenquadrar?.({ dur: 0 });
     await ocioso();
-    if (est.sel < 0 || !est.dentro) return;
+    if (!segue()) return;
+    comoAFoto(cidadeNaFoto());
+    await ocioso(600);
+    if (!segue()) return;
     caixaFotos.classList.add('rapida');
     aoVivo(true);
-    reenquadrar?.();
+    reenquadrar?.({ dur: 2600, easing: t => (1 - Math.cos(Math.PI * t)) / 2 });   // o mesmo tempo do voo do computador; acelera e freia devagar
     tl?.play();
-    setTimeout(() => { caixaFotos.classList.remove('rapida'); v.fim(); }, 320);
+    setTimeout(() => caixaFotos.classList.remove('rapida'), 320);
   }
 
   const parar = () => { tl?.kill(); luz?.kill(); tl = luz = null; };
@@ -425,7 +424,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
   // Celular: enquadra os pontos na faixa de mapa acima do card, sem espelhar em volta do bairro. Com girar, procura o giro
   // do mapa em que o caminho fica maior na tela (a faixa é mais larga que alta: um caminho norte-sul fica deitado).
   // O nome do bairro (à direita do ponto laranja) também tem de caber.
-  function enquadrarCelular(linhas, { girar = false, dur = 900, maxZoom = 15.2 } = {}) {
+  function enquadrarCelular(linhas, { girar = false, dur = 900, maxZoom = 15.2, easing } = {}) {
     const ml = window.maplibregl, w = el.clientWidth, h = el.clientHeight, m = margem();
     const pad = { top: Math.max(m.top, 52), bottom: m.bottom + 40, left: 34, right: 34 };   // embaixo, longe do degradê sobre o card
     const W = w - pad.left - pad.right, H = h - pad.top - pad.bottom;
@@ -447,12 +446,12 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
     }
     const { z, a, cx, cy, co, si } = melhor;
     const centro = new ml.MercatorCoordinate(cx * co - cy * si, cx * si + cy * co).toLngLat();
-    mapa.easeTo({ center: centro, zoom: z, bearing: a, pitch: 0, offset: [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2], duration: dur, essential: true });
+    mapa.easeTo({ center: centro, zoom: z, bearing: a, pitch: 0, offset: [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2], duration: dur, essential: true, ...(easing && { easing }) });
   }
 
   // entra no bairro: câmera, depois uma rota por vez, da mais cara à mais barata, e o veredito
   let mostrar = [];   // lojas com etiqueta nesta busca
-  let reenquadrar = null;   // celular: a câmera do bairro (chegarDoVoo usa de novo)
+  let reenquadrar = null;   // celular: a câmera do bairro (entrarDaFoto usa de novo)
   function entrar(i) {
     const P = geo.pontos[i], D = porPonto[i];
     const tem = k => D.linhas[k] && valores.preco(i, k) != null;   // rede sem preço neste ponto fica fora do mapa
@@ -480,7 +479,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
     origem.setLngLat([P.lon, P.lat]).addTo(mapa);
     origem.getElement().querySelector('b').textContent = P.bairro.split(' (')[0];
     origem.getElement().classList.remove('on');
-    reenquadrar = ({ dur = calmo ? 0 : 900 } = {}) => enquadrarCelular(linhasDoBairro(i, tem), { dur, maxZoom: 14.4 });
+    reenquadrar = ({ dur = calmo ? 0 : 900, easing } = {}) => enquadrarCelular(linhasDoBairro(i, tem), { dur, maxZoom: 14.4, easing });
     if (celular()) reenquadrar();
     else mapa.fitBounds(caixaDe(linhasDoBairro(i, tem)), { padding: margem(), pitch: 44, bearing: -14, maxZoom: 14.4, duration: calmo ? 0 : 2600, essential: true });
     est.fase = 'rotas';
@@ -663,7 +662,8 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
     }
     if (!dentro && (mudou || cenaMudou)) {
       const [giro, incl] = CAMERA[est.cena];
-      mapa.fitBounds(cidade, { padding: margem(), bearing: giro, pitch: incl, duration: calmo || forcar || celular() ? 0 : 2000, essential: true });   // no celular a cidade já está no lugar: sem voo
+      if (FOTO && foto && est.cena === 0) comoAFoto(cidadeNaFoto());   // celular: igual à foto da cidade, sem voo
+      else mapa.fitBounds(cidade, { padding: margem(), bearing: giro, pitch: incl, duration: calmo || forcar || celular() ? 0 : 2000, essential: true });   // no celular a cidade já está no lugar: sem voo
     }
   }
 
@@ -710,8 +710,15 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
     if (est.pronto && !est.dentro) aplicar(true);
   }, 200); });
 
+  // celular: a pessoa tocou no campo do CEP (v verdadeiro) ou saiu dele sem pedir o bairro (falso)
+  function preparar(v) {
+    est.prep = v;
+    if (!FOTO || !est.pronto || est.sel >= 0) return;
+    if (v) { const frio = el.classList.contains('guardado'); el.classList.remove('so-foto', 'guardado'); if (frio) mapa.resize(); comoAFoto(cidadeNaFoto()); }
+    else el.classList.add('so-foto', 'guardado');
+  }
   return {
-    pronto: () => est.pronto,
+    preparar,
     cena(c) {
       if (FOTO && caixaFotos) {   // celular: só troca a foto; com o resultado do CEP, o mapa ao vivo fica só na abertura
         if (est.sel >= 0 && fotoPronta) aoVivo(c === 0);
@@ -723,8 +730,10 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, voo = () => 
     selecionar(i) {
       if (FOTO && caixaFotos) {
         est.sel = i; est.cena = 0;
-        if (i >= 0) { if (est.pronto) aoVivo(true); aplicar(); }   // antes de o mapa ficar pronto, a foto da cidade fica no lugar
-        else { aplicar(); aoVivo(false); mostrarFoto(cenaFoto); }
+        // com a foto da cidade na tela, o mapa voa a partir dela; com o mapa já na tela (outro CEP), segue dele mesmo.
+        // Antes de o mapa ficar pronto, a foto fica no lugar (o mapa voa quando ficar pronto).
+        if (i >= 0) { if (est.pronto) { if (caixaFotos.classList.contains('fora')) aplicar(); else entrarDaFoto(); } }
+        else { entrando++; aplicar(); aoVivo(false); mostrarFoto(cenaFoto); if (est.prep && est.pronto) preparar(true); }
         if (est.pronto) mapa.setPaintProperty('distritos', 'fill-extrusion-color', corDistritos());
         return;
       }

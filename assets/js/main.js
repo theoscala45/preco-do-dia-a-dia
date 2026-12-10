@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261211h';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261211h';
-import { pulo } from './cards.js?v=20261211h';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261211h';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261211i';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261211i';
+import { pulo } from './cards.js?v=20261211i';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261211i';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261211h';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261211h';
+import { aoAparecer } from './aparecer.js?v=20261211i';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261211i';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -143,46 +143,39 @@ const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.rede
 // (para já estar pronto quando o CEP for aceito) ou quando um bairro é escolhido.
 // "mapa" guarda o que foi pedido antes de o mapa chegar (cena, CEP escolhido, gestos) e repassa quando ele chega.
 let vivo = null, buscando = null;
-const ultimo = { cena: 0, ativo: true, sel: -1, gestos: false };
+const ultimo = { cena: 0, ativo: true, sel: -1, gestos: false, prep: false };
 const mapa = {
   cena(c) { ultimo.cena = c; vivo?.cena(c); },
   ativo(v) { ultimo.ativo = v; vivo?.ativo(v); },
-  selecionar(i) {
-    ultimo.sel = i;
-    if (i >= 0 && soFoto && !vivo?.pronto() && !voo) vooDaFoto(i);
-    if (i < 0 && voo) voo.fim();
-    if (i >= 0) montarDepois();
-    vivo?.selecionar(i);
-  },
+  selecionar(i) { ultimo.sel = i; if (i >= 0) montarDepois(); vivo?.selecionar(i); },
+  preparar(v) { ultimo.prep = v; vivo?.preparar(v); },
   gestos(v) { ultimo.gestos = v; vivo?.gestos(v); },
   destacar(k) { vivo?.destacar(k); },
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261211h').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261211i').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
       tipo: k => tipoDe(dados.redes[k]),
       vencedoras: i => GRUPOS.map(([tipo]) => redesNoPonto[i].melhorPor[tipo]).filter(k => k != null),   // a mais barata de cada grupo; a primeira é a dos supermercados
-    }, { calmo, voo: () => voo });
+    }, { calmo, foto: naTela });
     ligarMapa(vivo);
     vivo.ativo(ultimo.ativo);
     if (ultimo.cena) vivo.cena(ultimo.cena);
     if (ultimo.sel >= 0) vivo.selecionar(ultimo.sel);
     if (ultimo.gestos) vivo.gestos(true);
+    if (ultimo.prep) vivo.preparar(true);
   }).catch(erro => {
     console.warn('Mapa indisponível neste navegador.', erro);
     document.documentElement.classList.add('sem-mapa');
   });
   return buscando;
 }
-// Celular (11/12/2026, pedido do Theo: "o mapa demora pra zoom in... como se fosse um zoom até o bairro mesmo"): ao apertar
-// "Ver meu bairro", a foto da cidade já começa a aproximar do bairro, na hora. É uma animação da própria foto (transform), que o
-// navegador roda fora do JavaScript: continua lisa mesmo enquanto o mapa ao vivo é montado. Quando o mapa fica pronto, ele
-// começa na câmera do fim desse voo e segue aproximando (ver chegarDoVoo em mapa.js).
-// FOTO_H leva a longitude e a latitude (em Mercator) ao ponto da foto assets/mapa/celular-cidade.jpg (em larguras da foto);
-// foi tirada da câmera que desenhou a foto (giro -8, inclinação 38). Se a foto mudar, esta conta tem de ser refeita.
+// Celular: onde cada lugar aparece na foto da cidade (assets/mapa/celular-cidade.jpg), para o mapa ao vivo nascer exatamente
+// igual à foto e a troca não se notar (ver comoAFoto em mapa.js). FOTO_H leva a longitude e a latitude (em Mercator) ao ponto
+// da foto (em larguras da foto); foi tirada da câmera que desenhou a foto (giro -8, inclinação 38). Se a foto mudar, refazer.
 const FOTO_H = [0.679026, -0.161981, -1.06847, 0.0563674, 0.401075, 5.40048, -0.0183438, -0.130523];
 function naFoto(lon, lat) {
   const x = ((lon + 180) / 360 - 0.37) * 1000, f = lat * Math.PI / 180;
@@ -190,38 +183,16 @@ function naFoto(lon, lat) {
   const [a, b, c, d, e, g, h, k] = FOTO_H, w = h * x + k * y + 1;
   return [(a * x + b * y + c) / w, (d * x + e * y + g) / w];
 }
-let voo = null;
-function vooDaFoto(i) {
-  const caixa = document.querySelector('.mapa-fotos');
-  if (!caixa?.animate) return;
-  const W = caixa.clientWidth, H = caixa.clientHeight, p = geo.pontos[i];
-  const [u, v] = naFoto(p.lon, p.lat), [u2, v2] = naFoto(p.lon + 0.01, p.lat);
-  const topo = 0.13 * H - 0.2077 * innerWidth;   // o mesmo background-position do celular.css
-  const px = u * W, py = topo + v * W;            // o bairro na foto, agora
-  // No fim do voo a foto mostra o mesmo pedaço que o mapa vai enquadrar: o bairro e as lojas comparadas, na faixa de mapa
-  // acima do card (as mesmas margens de enquadrarCelular em mapa.js). As contas são em Mercator, como as do mapa.
-  const merc = (lon, lat) => { const f = lat * Math.PI / 180; return [(lon + 180) / 360, (1 - Math.log(Math.tan(f) + 1 / Math.cos(f)) / Math.PI) / 2]; };
-  const lojas = dados.redes.map((_, k) => { const r = redesNoPonto[i].totais[k] != null && rotaDe(i, k); return r && rotas.lojas[r.loja]; }).filter(Boolean);
-  const pts = [p, ...lojas].map(l => merc(l.lon, l.lat)), xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
-  const topo2 = 64, baixo = H * 0.62 + 40, largura = W - 68, altura = Math.max(80, H - topo2 - baixo);
-  const e = Math.min(largura / Math.max(1e-9, Math.max(...xs) - Math.min(...xs)), altura / Math.max(1e-9, Math.max(...ys) - Math.min(...ys)), 512 * 2 ** 14.4);
-  const esc0 = Math.hypot(u2 - u, v2 - v) * W;   // pixels de 0,01 grau na foto, agora
-  const S = Math.min(8, Math.max(1.5, e * 0.01 / 360 / esc0));
-  const [mx, my] = pts[0], cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
-  const x = 34 + largura / 2 + (mx - cx) * e, y = topo2 + altura / 2 + (my - cy) * e;   // onde o bairro fica no fim
-  const passo = t => 1 - (1 - t ** 1.3) ** 3;     // sai já andando e chega devagar
-  const quadros = Array.from({ length: 21 }, (_, n) => {
-    const t = passo(n / 20);
-    return { offset: n / 20, transform: `translate(${(x - px) * t}px,${(y - py) * t}px) scale(${S ** t})` };   // escala em passos iguais de zoom
-  });
-  caixa.style.transformOrigin = `${px}px ${py}px`;
-  const anim = caixa.animate(quadros, { duration: 2200, easing: 'linear', fill: 'forwards' });
-  voo = { i, x, y, anim, esc: esc0 * S, fim() { anim.cancel(); if (voo === this) voo = null; } };
+// o ponto na tela (x, y) e quantos pixels tem 0,01 grau ali (esc), com a foto no lugar do celular.css
+function naTela(lon, lat) {
+  const caixa = document.querySelector('.mapa-fotos'), W = caixa.clientWidth, H = caixa.clientHeight;
+  const [u, v] = naFoto(lon, lat), [u2, v2] = naFoto(lon + 0.01, lat);
+  return { lon, lat, x: u * W, y: 0.13 * H - 0.2077 * innerWidth + v * W, esc: Math.hypot(u2 - u, v2 - v) * W };
 }
-// Celular (10/12/2026, "a transição para o mapa não está fluida"): montar o mapa ao vivo trava a tela por um instante (no
-// celular, até mais de 1 s). Se ele fosse montado bem quando a pessoa aperta "Ver meu bairro", a transição travava no meio.
-// Agora, ao tocar no CEP, os arquivos do mapa só são BAIXADOS (sem rodar). O mapa é montado quando nada está animando:
-// depois da transição para o resultado, ou se a pessoa ficar parada no campo do CEP. Até lá a foto da cidade fica no lugar.
+// Celular: montar o mapa ao vivo trava a tela por um instante (no celular, até mais de 1 s). Pedido do Theo em 11/12/2026
+// ("tente deixar a animação pelo menos igual ao computador"): o mapa ao vivo é montado assim que a pessoa toca no campo do CEP
+// (enquanto ela digita) e fica desenhado embaixo da foto da cidade, igual a ela. Ao apertar "Ver meu bairro" já é o mapa de
+// verdade que voa até o bairro, como no computador. Se o CEP chegar antes de o mapa ficar pronto, a foto espera parada.
 let baixou = false, parado = 0;
 function baixarMapa() {
   if (baixou) return;
@@ -229,20 +200,10 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261211h');
+  l('modulepreload', 'assets/js/mapa.js?v=20261211i');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
-function montarDepois() {
-  if (buscando || !soFoto) { abrirMapa(); return; }
-  clearTimeout(parado);
-  // a lista do resultado já entrou em ~1 s; dali em diante o mapa é montado embaixo da foto, que segue voando até o bairro
-  // sem travar (11/12/2026; antes esperava 1,8 s, com a foto parada)
-  setTimeout(abrirMapa, 1000);
-}
-function seParado() {   // a pessoa parou de mexer no CEP sem enviar: aproveita para montar o mapa
-  clearTimeout(parado);
-  parado = setTimeout(() => { if (!estado.cepDado) abrirMapa(); }, 4000);
-}
+function montarDepois() { clearTimeout(parado); abrirMapa(); }
 function ligarMapa(m) {
   m.aoPronto(() => {
     // no celular quem aparece é a foto da cidade, que se desfaz por cima do mapa ao vivo (ver celular.css): sem fade aqui
@@ -271,8 +232,16 @@ function ligarMapa(m) {
 }
 if (!soFoto) abrirMapa();
 else {
-  ['pointerdown', 'focusin', 'input'].forEach(tipo => $('cepForm').addEventListener(tipo, baixarMapa, { once: true }));
-  ['focusin', 'input'].forEach(tipo => $('cepForm').addEventListener(tipo, seParado));
+  ['pointerdown', 'focusin', 'input'].forEach(tipo => $('cepForm').addEventListener(tipo, () => {
+    baixarMapa();
+    mapa.preparar(true);
+    clearTimeout(parado);
+    if (!buscando) parado = setTimeout(abrirMapa, 350);   // depois de o teclado abrir
+  }));
+  // saiu do campo sem pedir o bairro: o mapa ao vivo sai da página de novo (no iPhone ele segurava a rolagem; ver aoVivo)
+  $('cepForm').addEventListener('focusout', () => setTimeout(() => {
+    if (!estado.cepDado && !$('cepForm').contains(document.activeElement)) mapa.preparar(false);
+  }, 1500));
 }
 
 // ---------- o primeiro capítulo sobe só pelo espaço vazio que sobra no fim da abertura (nunca cobre o que está lá)
