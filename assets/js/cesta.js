@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais, registrar } from './base.js?v=20261210q';
+import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais, registrar } from './base.js?v=20261210r';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 // Produtos da cesta que fazem o mesmo papel (o mesmo item de outra marca, ou a variação comum dele). Usados pelas
@@ -83,9 +83,11 @@ export const estrela = (rede, meu) => `<button type="button" class="estrela" dat
 export function ligarEstrelas(aoMudar) {
   document.addEventListener('click', e => {
     const b = e.target.closest('.estrela'); if (!b) return;
-    const novo = meuMercado() === b.dataset.meu ? null : b.dataset.meu;
+    const antigo = meuMercado(), novo = antigo === b.dataset.meu ? null : b.dataset.meu;
     guarda.gravar('meu', novo);
     document.querySelectorAll('.estrela').forEach(x => x.setAttribute('aria-pressed', x.dataset.meu === novo));
+    // a estrela que deixa de ser a marcada (a clicada de novo, ou a antiga quando outra é escolhida) se apaga com um movimento
+    if (antigo) document.querySelectorAll('.estrela').forEach(x => { if (x.dataset.meu === antigo) soltar(x); });
     if (novo) { festejar(b); registrar('estrela', { rede: novo }); }
     aoMudar(novo);
   });
@@ -98,6 +100,12 @@ function festejar(b) {
   f.innerHTML = Array.from({ length: 10 }, (_, n) => `<i style="--a:${n * 36}deg"></i>`).join('');
   b.append(f);
   setTimeout(() => { f.remove(); b.classList.remove('gira'); }, 750);
+}
+// ao desmarcar: o contrário do giro. A estrela encolhe dando um meio giro para trás, o amarelo escorre para fora
+// e um anel amarelo se fecha nela (o CSS faz o movimento; com "reduzir movimento" só muda a cor)
+function soltar(b) {
+  b.classList.remove('gira', 'solta'); void b.offsetWidth; b.classList.add('solta');
+  setTimeout(() => b.classList.remove('solta'), 480);
 }
 // o seu mercado contra o mais barato do mesmo grupo (supermercado com supermercado, atacarejo com atacarejo)
 export function contraMeu(calc, itens, meu) {

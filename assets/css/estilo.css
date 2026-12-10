@@ -180,7 +180,14 @@ button.estrela.gira svg{animation:estrela-gira .62s cubic-bezier(0.23,1,0.32,1)}
 .faiscas i:nth-child(even){width:5px;height:5px;left:-2.5px;top:-2.5px;background:var(--laranja);--d:-18px}
 @keyframes faisca{0%{opacity:1;transform:rotate(var(--a)) translateY(-6px) scale(1)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--d,-25px)) scale(.4)}}
 @keyframes faisca-anel{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
-@media (prefers-reduced-motion:reduce){button.estrela.gira svg{animation:none}.faiscas{display:none}}
+/* ao desmarcar: encolhe com um meio giro para trás e volta ao tamanho já vazia; o amarelo sai devagar e um anel se fecha */
+button.estrela.solta svg{animation:estrela-solta .46s cubic-bezier(0.23,1,0.32,1)}
+@keyframes estrela-solta{0%{transform:rotate(0) scale(1);fill:var(--amarelo);stroke:var(--amarelo-2)}
+  38%{transform:rotate(36deg) scale(.66);fill:var(--amarelo);stroke:var(--amarelo-2)}
+  100%{transform:rotate(0) scale(1);fill:rgba(255,194,26,0);stroke:var(--texto-3)}}
+button.estrela.solta::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid var(--amarelo);opacity:0;pointer-events:none;animation:estrela-anel-fecha .42s cubic-bezier(0.23,1,0.32,1)}
+@keyframes estrela-anel-fecha{0%{opacity:.85;transform:scale(1.5)}100%{opacity:0;transform:scale(.45)}}
+@media (prefers-reduced-motion:reduce){button.estrela.gira svg,button.estrela.solta svg{animation:none}.faiscas,button.estrela.solta::after{display:none}}
 .dica-meu{font-size:13px;color:var(--texto-2)}
 .abre-lista > .dica-meu.dentro{padding-top:0;padding-bottom:12px}
 #rankDica{margin:-6px 0 12px}
