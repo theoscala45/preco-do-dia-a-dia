@@ -1105,12 +1105,6 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 /* etiqueta afastada para não cobrir outra: a caixa fica deslocada e o ponto da loja fica onde está */
 .marca-loja > span{translate:var(--dx,0px) var(--dy,0px);transition:transform .45s var(--curva),background .3s,opacity .3s,translate .3s var(--curva)}
 .marca-loja > span::after{translate:calc(var(--dx,0px) * -1) calc(var(--dy,0px) * -1);transition:translate .3s var(--curva)}
-/* fio da etiqueta que ficou longe do ponto dela (lojas muito juntas na disputa, 10/12/2026) */
-.marca-loja > .fio{position:absolute;left:50%;top:100%;width:0;height:1.5px;margin-top:-.75px;background:rgba(17,17,17,.5);transform-origin:0 50%;pointer-events:none;text-decoration:none;opacity:0;transition:opacity .3s}
-.marca-loja.on > .fio{opacity:1}
-.marca-loja.eliminada > .fio{opacity:0}
-.marca-loja.melhor > .fio{background:var(--laranja)}
-.marca-loja.melhor.azul > .fio{background:var(--azul)}
 .marca-loja.eliminada > span{opacity:0;transform:translateY(14px);transition:transform .5s cubic-bezier(.23,1,.32,1),opacity .4s ease-out,background .3s,translate .3s var(--curva)}
 .marca-loja:not(.on) > span{transition:none}
 .marca-loja.eliminada.ativo > span{opacity:1;transform:none}

@@ -210,7 +210,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
 
   // marcas em HTML: a origem e uma por loja
   const origem = new ml.Marker({ element: marcar('marca-origem', '<i></i><b></b>'), anchor: 'center' });
-  const marcas = redes.map(rd => new ml.Marker({ element: marcar('marca-loja', `<span><b>${rd.nome}</b><i></i></span><u class="fio"></u>`), anchor: 'bottom', offset: [0, -6] }));
+  const marcas = redes.map(rd => new ml.Marker({ element: marcar('marca-loja', `<span><b>${rd.nome}</b><i></i></span>`), anchor: 'bottom', offset: [0, -6] }));
 
   // Etiquetas das lojas (pedidos do Theo em 06 e 07/12/2026). O lugar de cada etiqueta é decidido uma vez, quando elas
   // aparecem, e não muda mais: quando uma some, as outras ficam onde estão. Só aparecem as que cabem sem cobrir outra
@@ -252,41 +252,23 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     const r = e.getBoundingClientRect(), w = r.width, h = r.height, q = areaEtiquetas();
     const dentro = c => c.l >= q.left + 2 && c.r <= q.right - 2 && c.t >= q.top + 2 && c.b <= q.bottom - 2;
     const lugares = [[0, 0], [w / 2 + 12, h / 2 + 9], [-(w / 2 + 12), h / 2 + 9], [0, h + 20], [w / 2 + 12, -6], [-(w / 2 + 12), -6], [0, -(h + 2)],
-      [w / 2 + 12, h + 16], [-(w / 2 + 12), h + 16], [0, -(2 * h + 6)], [0, 2 * h + 24], [w + 16, h / 2 + 9], [-(w + 16), h / 2 + 9],
-      // mais longe (as lojas muito juntas também ganham etiqueta na disputa, pedido do Theo em 10/12/2026)
-      [w / 2 + 12, -(h + 4)], [-(w / 2 + 12), -(h + 4)], [w / 2 + 12, 2 * h + 22], [-(w / 2 + 12), 2 * h + 22], [0, -(3 * h + 10)], [0, 3 * h + 28],
-      [w / 2 + 30, -(2 * h + 10)], [-(w / 2 + 30), -(2 * h + 10)], [w / 2 + 30, 3 * h + 26], [-(w / 2 + 30), 3 * h + 26], [w + 40, h / 2 + 9], [-(w + 40), h / 2 + 9],
-      [w + 30, -(h + 4)], [-(w + 30), -(h + 4)], [w + 30, 2 * h + 22], [-(w + 30), 2 * h + 22], [0, -(4 * h + 14)], [0, 4 * h + 32]];
+      [w / 2 + 12, h + 16], [-(w / 2 + 12), h + 16], [0, -(2 * h + 6)], [0, 2 * h + 24], [w + 16, h / 2 + 9], [-(w + 16), h / 2 + 9]];
     let menos = null;
-    const pt = pontoDe(e), px = (pt.l + pt.r) / 2, py = (pt.t + pt.b) / 2, pesados = ocupado.filter(o => o.peso > 1);
+    const pt = pontoDe(e), px = (pt.l + pt.r) / 2, py = (pt.t + pt.b) / 2;
     for (const [dx, dy] of lugares) {
       const c = caixa(r.left + dx, r.top + dy, w, h);
       if (!dentro(c)) continue;
       let custo = ocupado.reduce((t, o) => t + sobra(c, o) * (o.peso || 1), 0);
-      // longe do ponto: o fio não pode cruzar o bairro, e quanto mais longe, pior
-      const bx = Math.max(c.l, Math.min(px, c.r)), by = Math.max(c.t, Math.min(py, c.b)), d = Math.hypot(bx - px, by - py);
-      if (d > 18) {
-        custo += d * 2;
-        for (let j = 1; j < 10; j++) { const x = px + (bx - px) * j / 10, y = py + (by - py) * j / 10; if (pesados.some(o => x > o.l && x < o.r && y > o.t && y < o.b)) custo += 5000; }
-      }
+      // a etiqueta fica colada no ponto dela (sem fio: o Theo achou o traço sem sentido, 11/12/2026)
+      const bx = Math.max(c.l, Math.min(px, c.r)), by = Math.max(c.t, Math.min(py, c.b));
+      if (Math.hypot(bx - px, by - py) > 16) continue;
       if (!custo) return { dx, dy, c };
       if (!menos || custo < menos.custo) menos = { dx, dy, c, custo };
     }
     return forcar ? menos || { dx: 0, dy: 0, c: caixa(r.left, r.top, w, h) } : null;
   }
-  // a etiqueta (o span) e o fio que a liga ao ponto quando ela fica longe dele
-  const caixaDaEtiqueta = e => e.querySelector(':scope > span');
-  function soltarFio(e) { const f = e.querySelector(':scope > .fio'); if (f) f.style.width = '0px'; }
-  function por(e, l) {
-    const s = caixaDaEtiqueta(e); s.style.setProperty('--dx', l.dx + 'px'); s.style.setProperty('--dy', l.dy + 'px');
-    const f = e.querySelector(':scope > .fio'), r = e.getBoundingClientRect(), pt = pontoDe(e);
-    if (!f || !l.c) return;
-    const px = (pt.l + pt.r) / 2, py = (pt.t + pt.b) / 2;                      // centro do ponto da loja
-    const bx = Math.max(l.c.l + 3, Math.min(px, l.c.r - 3)), by = Math.max(l.c.t + 3, Math.min(py, l.c.b - 3));   // borda da etiqueta mais perto dele
-    const d = Math.hypot(bx - px, by - py);
-    if (d < 18) { f.style.width = '0px'; return; }                             // perto: não precisa de fio
-    Object.assign(f.style, { left: px - r.left + 'px', top: py - r.top + 'px', width: d - 5 + 'px', rotate: Math.atan2(by - py, bx - px) + 'rad' });
-  }
+  const caixaDaEtiqueta = e => e.querySelector(':scope > span');   // a etiqueta (o brilho da chegada também entra no marcador)
+  const por = (e, l) => { const s = caixaDaEtiqueta(e); s.style.setProperty('--dx', l.dx + 'px'); s.style.setProperty('--dy', l.dy + 'px'); };
   // lojas: da mais barata à mais cara. Devolve as que vão aparecer.
   function escolherEtiquetas(lojas) {
     const rotulos = daOrigem(), pontos = [], mostrar = [], fila = [...lojas.filter(ganha), ...lojas.filter(k => !ganha(k))];
@@ -309,12 +291,12 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     venc.forEach(k => {
       const e = marcas[k].getElement();
       if (!e.isConnected) return;
-      const s = caixaDaEtiqueta(e); s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); soltarFio(e);
+      const s = caixaDaEtiqueta(e); s.style.removeProperty('--dx'); s.style.removeProperty('--dy');
       const l = lugarPara(e, ocupado.concat(pontoDe(e)), true);
       por(e, l); ocupado.push(l.c, pontoDe(e));
     });
   }
-  const desarrumar = () => marcas.forEach(m => { const e = m.getElement(), s = caixaDaEtiqueta(e); s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); soltarFio(e); });
+  const desarrumar = () => marcas.forEach(m => { const e = m.getElement(), s = caixaDaEtiqueta(e); s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); });
   // melhor: a mais barata dos supermercados (a do total grande da página); venc: a mais barata de cada grupo (supermercado e atacarejo)
   let ordem = redes.map((_, k) => k), melhor = 0;
   const ganha = k => venc.includes(k);
@@ -666,7 +648,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
       est.destaque = k;
       // a loja destacada volta ao mapa num lugar que não cubra a mais barata nem o bairro
       const ed = k >= 0 && !ganha(k) ? marcas[k].getElement() : null;
-      if (ed?.isConnected) { const s = caixaDaEtiqueta(ed); s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); soltarFio(ed);
+      if (ed?.isConnected) { const s = caixaDaEtiqueta(ed); s.style.removeProperty('--dx'); s.style.removeProperty('--dy');
         const vs = venc.map(j => marcas[j].getElement()).filter(ev => ev.isConnected);
         requestAnimationFrame(() => por(ed, lugarPara(ed, daOrigem().concat(...vs.map(ev => [caixa(...(r => [r.left, r.top, r.width, r.height])(caixaDaEtiqueta(ev).getBoundingClientRect())), pontoDe(ev)])), true))); }
       redes.forEach((_, j) => {
