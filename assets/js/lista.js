@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210e';
-import { caixasDoCep } from './cep-caixas.js?v=20261210e';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210e';
-import { aoAparecer } from './aparecer.js?v=20261210e';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210e';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210f';
+import { caixasDoCep } from './cep-caixas.js?v=20261210f';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210f';
+import { aoAparecer } from './aparecer.js?v=20261210f';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210f';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -38,7 +38,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261210e').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210f').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -77,8 +77,11 @@ function desenhar() {
   $('vAtac').innerHTML = atac && atac !== melhor ? `Atacarejo mais barato: <b>${atac.rede.nome}</b>, ${reais(atac.total)}` : '';
   $('vAtac').hidden = !$('vAtac').innerHTML;
   rolar($('vInt'), $('vCent'), melhor.total);
-  $('vEco').innerHTML = completas.length > 1 && pior.total > melhor.total
-    ? `<b>${reais(pior.total - melhor.total)} a menos</b><span>${pior.rede.nome} cobra ${reais(pior.total)}</span>`
+  // o título de cada quadro diz contra qual mercado é a conta (pedido do Theo)
+  const temPior = completas.length > 1 && pior.total > melhor.total;
+  $('vEcoRot').innerHTML = `Contra o supermercado mais caro${temPior ? `: <b>${pior.rede.nome}</b>` : ''}`;
+  $('vEco').innerHTML = temPior
+    ? `<b>${reais(pior.total - melhor.total)} a menos</b><span>cobra ${reais(pior.total)} por esta lista</span>`
     : '<span>Nenhuma outra rede tem os mesmos itens para comparar</span>';
   const rota = rotaDe(melhor.k), loja = rota && rotas.lojas[rota.loja];
   $('vLoja').innerHTML = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km de carro</b><span>${loja.end || loja.nome}</span>` : '<span>Sem loja no mapa</span>';
@@ -157,11 +160,12 @@ function desenharMeu() {
   $('vDicaMeu').textContent = c ? `Seu mercado: ${c.r.rede.nome}. Fica guardado só neste aparelho.` : 'Marque com a estrela o mercado onde você costuma comprar.';
   // sem estrela marcada, o quadro convida a escolher (abre "Total em cada rede", onde ficam as estrelas)
   $('vMeuLinha').classList.toggle('sem-meu', !c);
+  $('vMeuRot').innerHTML = `Contra o seu mercado favorito${c ? `: <b>${c.r.rede.nome}</b>` : ''}`;
   if (!c) { $('vMeu').innerHTML = '<span>Veja quanto o mercado onde você costuma comprar cobra por esta lista.</span><button type="button" class="quieto link-meu" id="vEscolher">Escolher meu mercado</button>'; return; }
   const { r, alvo } = c;
-  $('vMeu').innerHTML = c.semDados ? `<span>${r.rede.nome} não tem preço dos itens desta lista neste bairro</span>`
-    : c.eMelhor ? `<b>Seu mercado é o ${tipoDe(r.rede)} mais barato</b><span>${r.rede.nome} cobra ${reais(r.total)}</span>`
-    : `<b>${reais(c.dif)} a menos${alvo === melhorAtual ? '' : ` no ${alvo.rede.nome}`}</b><span>${r.rede.nome} cobra ${reais(r.total)}</span>`;
+  $('vMeu').innerHTML = c.semDados ? '<span>Sem preço dos itens desta lista neste bairro</span>'
+    : c.eMelhor ? `<b>É o ${tipoDe(r.rede)} mais barato</b><span>cobra ${reais(r.total)} por esta lista</span>`
+    : `<b>${reais(c.dif)} a menos${alvo === melhorAtual ? '' : ` no ${alvo.rede.nome}`}</b><span>cobra ${reais(r.total)} por esta lista</span>`;
 }
 
 function desenharTrocas(melhor) {
