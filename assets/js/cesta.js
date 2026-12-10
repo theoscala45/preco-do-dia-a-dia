@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais } from './base.js?v=20261210d';
+import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais } from './base.js?v=20261210e';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 // Produtos da cesta que fazem o mesmo papel (o mesmo item de outra marca, ou a variação comum dele). Usados pelas
@@ -19,9 +19,13 @@ export const PARECIDOS = [
   ['P057', 'P058'],   // creme dental Colgate, 90 g
 ];
 
-export function criarLista(dados) {
+// Na primeira visita (nada guardado) a lista já começa com a lista básica, para o resultado aparecer sem nenhum clique.
+// Quem apagou a lista de propósito tem [] guardado e continua com ela vazia.
+export function criarLista(dados, { exemplo = true } = {}) {
   const idx = Object.fromEntries(dados.produtos.map((p, i) => [p.id, i]));
-  const itens = guarda.ler('lista', []).map(id => idx[id]).filter(i => i != null);
+  const salvos = guarda.ler('lista', null), primeira = salvos == null && exemplo;
+  const itens = (primeira ? BASICA : salvos ?? []).map(id => idx[id]).filter(i => i != null);
+  if (primeira) guarda.gravar('lista', itens.map(i => dados.produtos[i].id));
   const ouvintes = [];
   const avisar = () => { guarda.gravar('lista', itens.map(i => dados.produtos[i].id)); ouvintes.forEach(f => f()); };
   return {

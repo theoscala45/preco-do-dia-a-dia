@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210d';
-import { caixasDoCep } from './cep-caixas.js?v=20261210d';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210d';
-import { aoAparecer } from './aparecer.js?v=20261210d';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210d';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210e';
+import { caixasDoCep } from './cep-caixas.js?v=20261210e';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210e';
+import { aoAparecer } from './aparecer.js?v=20261210e';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210e';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -13,10 +13,11 @@ const diaLido = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-B
 const avisoData = `Preços lidos no site de cada mercado em ${diaLido}. Na loja o preço pode ser diferente: confira antes de comprar.`;
 $('vAviso').textContent = avisoData;   // no fim do cartão de cima, em letra pequena (pedido do Theo); os itens que faltam ficam só nos rankings
 
-const lista = criarLista(dados);
 // link recebido (lista.html?l=id,id,...): os itens entram na lista da pessoa, sem apagar o que ela já tinha
+// (na primeira visita por um link, a lista começa só com os itens do link, sem a lista básica)
+const url = new URL(location.href), recebidos = (url.searchParams.get('l') || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 120);
+const lista = criarLista(dados, { exemplo: !recebidos.length });
 {
-  const url = new URL(location.href), recebidos = (url.searchParams.get('l') || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 120);
   if (recebidos.length) {
     const n = lista.somar(recebidos);
     url.searchParams.delete('l'); history.replaceState(null, '', url);
@@ -37,7 +38,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261210d').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210e').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -56,6 +57,9 @@ function desenhar() {
   $('ptRotulo').textContent = curto(pt.bairro);
   $('vazio').hidden = tem;
   $('cheio').hidden = !tem;
+  // sem CEP o resultado é um exemplo: diz de que bairro são os preços e leva ao campo do CEP
+  $('vSemCep').hidden = estado.cepDado;
+  $('vSemCepTexto').innerHTML = `Exemplo com os preços da <b>${curto(pt.bairro)}</b>. Para ver os do seu bairro, digite seu CEP.`;
   $('limpar').hidden = !tem;
   if (!tem) return;
 
@@ -130,6 +134,10 @@ ligarBusca(dados, lista, $('busca'), $('sugestoes'));
 ligarItens(dados, lista, $('itens'));
 lista.aoMudar(desenhar);
 ligarEstrelas(() => { if (calcAtual) desenharMeu(); });
+$('vIrCep').addEventListener('click', () => {
+  $('cepForm').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'center' });
+  cepCodigo.foco();   // o campo de verdade fica escondido atrás das 8 caixinhas: o foco vai para a primeira caixa vazia
+});
 document.addEventListener('click', e => {
   if (!e.target.closest('#vEscolher')) return;
   const d = $('ranking').closest('details'); d.open = true;
@@ -139,7 +147,7 @@ $('basica').addEventListener('click', () => lista.basica());
 $('basica2').addEventListener('click', () => lista.basica());
 $('limpar').addEventListener('click', () => lista.limpar());
 ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => { estado.ponto = i; estado.cepDado = true; desenhar(); });
-caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
+const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
 desenhar();
 
 // ---------- trocas que baixam a conta: um produto parecido da cesta, mais barato na mesma loja
