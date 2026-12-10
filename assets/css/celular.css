@@ -69,6 +69,9 @@
 /* a foto se desfaz por cima do mapa ao vivo quando ele aparece (antes sumia de uma vez e a cidade pulava) */
 .mapa-fotos{transition:opacity .6s ease,visibility 0s}
 .mapa-fotos.fora{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+/* no fim do voo até o bairro (ver vooDaFoto em main.js) a foto sai depressa: o mapa ao vivo já está no mesmo lugar */
+.mapa-fotos{will-change:transform}
+.mapa-fotos.fora.rapida{transition:opacity .25s ease,visibility 0s .25s}
 .mapa-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity .45s ease}
 .mapa-foto.on{opacity:1}
 /* nos capítulos o dedo também rola a página em cima do mapa: a seção inteira (transparente, com o mapa aparecendo por trás)
