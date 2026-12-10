@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210a';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210a';
-import { pulo } from './cards.js?v=20261210a';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS } from './base.js?v=20261210b';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210b';
+import { pulo } from './cards.js?v=20261210b';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261210b';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261210a';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210a';
+import { aoAparecer } from './aparecer.js?v=20261210b';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261210b';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -153,7 +153,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261210a').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261210b').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -537,8 +537,9 @@ function desenharMeu() {
   $('rankDica').textContent = c ? `Seu mercado: ${c.r.rede.nome}. Fica guardado só neste aparelho.` : 'Marque com a estrela o mercado onde você costuma comprar.';
   $('totMeu').hidden = !c || c.semDados;
   if ($('totMeu').hidden) return;
-  $('totMeu').innerHTML = c.eMelhor ? `Seu mercado, <b>${c.r.rede.nome}</b>, é o ${tipoDe(c.r.rede)} mais barato.`
-    : `Seu mercado: <b>${c.r.rede.nome}</b>, ${reais(c.dif)} a mais`;
+  // caixinha embaixo do total: o nome e o total do seu mercado; embaixo, quanto custa a mais que o mais barato do grupo
+  $('totMeu').innerHTML = `<span class="meu-rot">Seu mercado</span><span class="meu-linha"><b>${c.r.rede.nome}</b><b>${reais(c.r.total)}</b></span>`
+    + `<span class="meu-dif">${c.eMelhor ? `É o ${tipoDe(c.r.rede)} mais barato` : `${reais(c.dif)} a mais que o ${c.alvo.rede.nome}`}</span>`;
 }
 function desenharCupom() {
   const tem = lista.itens.length > 0, pt = geo.pontos[estado.ponto];
