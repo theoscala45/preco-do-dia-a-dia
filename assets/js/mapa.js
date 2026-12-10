@@ -210,7 +210,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
 
   // marcas em HTML: a origem e uma por loja
   const origem = new ml.Marker({ element: marcar('marca-origem', '<i></i><b></b>'), anchor: 'center' });
-  const marcas = redes.map(rd => new ml.Marker({ element: marcar('marca-loja', `<span><b>${rd.nome}</b><i></i></span>`), anchor: 'bottom', offset: [0, -6] }));
+  const marcas = redes.map(rd => new ml.Marker({ element: marcar('marca-loja', `<span><b>${rd.nome}</b><i></i></span><u class="fio"></u>`), anchor: 'bottom', offset: [0, -6] }));
 
   // Etiquetas das lojas (pedidos do Theo em 06 e 07/12/2026). O lugar de cada etiqueta é decidido uma vez, quando elas
   // aparecem, e não muda mais: quando uma some, as outras ficam onde estão. Só aparecem as que cabem sem cobrir outra
@@ -222,52 +222,99 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
   const pontoDe = e => { const r = e.getBoundingClientRect(); return caixa(r.left + r.width / 2 - 6, r.bottom + 3, 12, 12, 0); };   // ver .marca-loja > span::after
   function daOrigem() {
     const oe = origem.getElement(), o = [];
-    if (oe.isConnected) oe.querySelectorAll('i,b').forEach(x => { const r = x.getBoundingClientRect(); o.push(caixa(r.left, r.top, r.width, r.height)); });
+    if (oe.isConnected) oe.querySelectorAll('i,b').forEach(x => { const r = x.getBoundingClientRect(); o.push({ ...caixa(r.left, r.top, r.width, r.height), peso: 40 }); });   // cobrir o bairro custa bem mais que cobrir um pedaço de rota
     return o;
   }
   // um lugar livre em volta do ponto: em cima (o normal), dos lados, embaixo, depois um pouco mais longe.
   // Sem lugar livre: null, ou (forcar) o que cobre menos.
+  // onde uma etiqueta pode ficar: no celular, com o resultado do CEP, só a faixa de mapa acima do card (embaixo dele ninguém vê)
+  function areaEtiquetas() {
+    const q = el.getBoundingClientRect();
+    if (!celular() || !est.dentro) return q;
+    return { left: q.left, right: q.right, top: q.top, bottom: q.bottom - margem().bottom - 20 };
+  }
+  // a rota das lojas dadas, na tela, em pedacinhos: a etiqueta não deve cobrir o caminho (pedido do Theo, 10/12/2026)
+  function daRotas(ks) {
+    const q = el.getBoundingClientRect(), o = [];
+    ks.forEach(k => {
+      const l = porPonto[est.foco]?.linhas[k];
+      if (!l) return;
+      let ant = null;
+      l.forEach(c => {
+        const p = mapa.project(c);
+        if (ant) { const n = Math.ceil(Math.hypot(p.x - ant.x, p.y - ant.y) / 10); for (let j = 1; j < n; j++) o.push(caixa(q.left + ant.x + (p.x - ant.x) * j / n - 4, q.top + ant.y + (p.y - ant.y) * j / n - 4, 8, 8, 0)); }
+        o.push(caixa(q.left + p.x - 4, q.top + p.y - 4, 8, 8, 0)); ant = p;
+      });
+    });
+    return o;
+  }
   function lugarPara(e, ocupado, forcar = false) {
-    const r = e.getBoundingClientRect(), w = r.width, h = r.height, q = el.getBoundingClientRect();
+    const r = e.getBoundingClientRect(), w = r.width, h = r.height, q = areaEtiquetas();
     const dentro = c => c.l >= q.left + 2 && c.r <= q.right - 2 && c.t >= q.top + 2 && c.b <= q.bottom - 2;
     const lugares = [[0, 0], [w / 2 + 12, h / 2 + 9], [-(w / 2 + 12), h / 2 + 9], [0, h + 20], [w / 2 + 12, -6], [-(w / 2 + 12), -6], [0, -(h + 2)],
-      [w / 2 + 12, h + 16], [-(w / 2 + 12), h + 16], [0, -(2 * h + 6)], [0, 2 * h + 24], [w + 16, h / 2 + 9], [-(w + 16), h / 2 + 9]];
+      [w / 2 + 12, h + 16], [-(w / 2 + 12), h + 16], [0, -(2 * h + 6)], [0, 2 * h + 24], [w + 16, h / 2 + 9], [-(w + 16), h / 2 + 9],
+      // mais longe (as lojas muito juntas também ganham etiqueta na disputa, pedido do Theo em 10/12/2026)
+      [w / 2 + 12, -(h + 4)], [-(w / 2 + 12), -(h + 4)], [w / 2 + 12, 2 * h + 22], [-(w / 2 + 12), 2 * h + 22], [0, -(3 * h + 10)], [0, 3 * h + 28],
+      [w / 2 + 30, -(2 * h + 10)], [-(w / 2 + 30), -(2 * h + 10)], [w / 2 + 30, 3 * h + 26], [-(w / 2 + 30), 3 * h + 26], [w + 40, h / 2 + 9], [-(w + 40), h / 2 + 9],
+      [w + 30, -(h + 4)], [-(w + 30), -(h + 4)], [w + 30, 2 * h + 22], [-(w + 30), 2 * h + 22], [0, -(4 * h + 14)], [0, 4 * h + 32]];
     let menos = null;
+    const pt = pontoDe(e), px = (pt.l + pt.r) / 2, py = (pt.t + pt.b) / 2, pesados = ocupado.filter(o => o.peso > 1);
     for (const [dx, dy] of lugares) {
       const c = caixa(r.left + dx, r.top + dy, w, h);
       if (!dentro(c)) continue;
-      const custo = ocupado.reduce((t, o) => t + sobra(c, o), 0);
+      let custo = ocupado.reduce((t, o) => t + sobra(c, o) * (o.peso || 1), 0);
+      // longe do ponto: o fio não pode cruzar o bairro, e quanto mais longe, pior
+      const bx = Math.max(c.l, Math.min(px, c.r)), by = Math.max(c.t, Math.min(py, c.b)), d = Math.hypot(bx - px, by - py);
+      if (d > 18) {
+        custo += d * 2;
+        for (let j = 1; j < 10; j++) { const x = px + (bx - px) * j / 10, y = py + (by - py) * j / 10; if (pesados.some(o => x > o.l && x < o.r && y > o.t && y < o.b)) custo += 5000; }
+      }
       if (!custo) return { dx, dy, c };
       if (!menos || custo < menos.custo) menos = { dx, dy, c, custo };
     }
     return forcar ? menos || { dx: 0, dy: 0, c: caixa(r.left, r.top, w, h) } : null;
   }
-  const por = (e, l) => { const s = e.firstElementChild; s.style.setProperty('--dx', l.dx + 'px'); s.style.setProperty('--dy', l.dy + 'px'); };
+  // a etiqueta (o span) e o fio que a liga ao ponto quando ela fica longe dele
+  const caixaDaEtiqueta = e => e.querySelector(':scope > span');
+  function soltarFio(e) { const f = e.querySelector(':scope > .fio'); if (f) f.style.width = '0px'; }
+  function por(e, l) {
+    const s = caixaDaEtiqueta(e); s.style.setProperty('--dx', l.dx + 'px'); s.style.setProperty('--dy', l.dy + 'px');
+    const f = e.querySelector(':scope > .fio'), r = e.getBoundingClientRect(), pt = pontoDe(e);
+    if (!f || !l.c) return;
+    const px = (pt.l + pt.r) / 2, py = (pt.t + pt.b) / 2;                      // centro do ponto da loja
+    const bx = Math.max(l.c.l + 3, Math.min(px, l.c.r - 3)), by = Math.max(l.c.t + 3, Math.min(py, l.c.b - 3));   // borda da etiqueta mais perto dele
+    const d = Math.hypot(bx - px, by - py);
+    if (d < 18) { f.style.width = '0px'; return; }                             // perto: não precisa de fio
+    Object.assign(f.style, { left: px - r.left + 'px', top: py - r.top + 'px', width: d - 5 + 'px', rotate: Math.atan2(by - py, bx - px) + 'rad' });
+  }
   // lojas: da mais barata à mais cara. Devolve as que vão aparecer.
   function escolherEtiquetas(lojas) {
-    const ocupado = daOrigem(), mostrar = [];
-    [...lojas.filter(ganha), ...lojas.filter(k => !ganha(k))].forEach(k => {
-      const e = marcas[k].getElement(), pt = pontoDe(e);
-      if (!ganha(k) && ocupado.some(o => bate(pt, o))) return;   // o ponto dela ficaria embaixo de outra etiqueta
-      const l = lugarPara(e, ocupado.concat(pt), ganha(k));
+    const rotulos = daOrigem(), pontos = [], mostrar = [], fila = [...lojas.filter(ganha), ...lojas.filter(k => !ganha(k))];
+    const pontoDaLoja = new Map(fila.map(k => [k, pontoDe(marcas[k].getElement())]));
+    fila.forEach((k, n) => {
+      const e = marcas[k].getElement(), pt = pontoDaLoja.get(k);
+      if (!ganha(k) && rotulos.some(o => bate(pt, o))) return;   // o ponto dela ficaria embaixo de outra etiqueta
+      // primeiro tenta um lugar que também deixe livres os pontos das lojas que ainda vão receber etiqueta
+      const depois = fila.slice(n + 1).map(j => pontoDaLoja.get(j));
+      const l = lugarPara(e, rotulos.concat(pontos, depois, pt)) || lugarPara(e, rotulos.concat(pontos, pt), ganha(k));
       if (!l) return;
-      por(e, l); ocupado.push(l.c, pt); mostrar.push(k);
+      por(e, l); rotulos.push(l.c); pontos.push(pt); mostrar.push(k);
     });
     return mostrar;
   }
   // depois do veredito: as etiquetas laranja são maiores e a câmera mudou; só elas procuram lugar de novo, uma vez
   function ajustarVencedora() {
     if (est.fase !== 'veredito') return;
-    const ocupado = daOrigem();
+    const ocupado = daOrigem().concat(daRotas(venc));
     venc.forEach(k => {
       const e = marcas[k].getElement();
       if (!e.isConnected) return;
-      const s = e.firstElementChild; s.style.removeProperty('--dx'); s.style.removeProperty('--dy');
+      const s = caixaDaEtiqueta(e); s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); soltarFio(e);
       const l = lugarPara(e, ocupado.concat(pontoDe(e)), true);
       por(e, l); ocupado.push(l.c, pontoDe(e));
     });
   }
-  const desarrumar = () => marcas.forEach(m => { const s = m.getElement().firstElementChild; s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); });
+  const desarrumar = () => marcas.forEach(m => { const e = m.getElement(), s = caixaDaEtiqueta(e); s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); soltarFio(e); });
   // melhor: a mais barata dos supermercados (a do total grande da página); venc: a mais barata de cada grupo (supermercado e atacarejo)
   let ordem = redes.map((_, k) => k), melhor = 0;
   const ganha = k => venc.includes(k);
@@ -338,17 +385,38 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
   const parar = () => { tl?.kill(); luz?.kill(); tl = luz = null; };
 
   // primeiro enquadramento do bairro: as rotas de tamanho normal e a mais barata. Loja muito longe sai da tela.
-  function caixaDoBairro(i) {
-    const D = porPonto[i], P = geo.pontos[i], kms = D.km.filter(isFinite).sort((a, b) => a - b);
-    const limite = Math.max(6, 1.8 * (kms[Math.floor(kms.length / 2)] || 6));
-    return caixaDe(D.linhas.filter((l, k) => l && (D.km[k] <= limite || ganha(k))).concat([[[P.lon, P.lat]]]));
+  // a disputa mostra todas as lojas com rota (pedido do Theo em 10/12/2026: mais mercados no começo, depois sobram as duas)
+  function linhasDoBairro(i, tem) {
+    const D = porPonto[i], P = geo.pontos[i];
+    return D.linhas.filter((l, k) => l && tem(k)).concat([[[P.lon, P.lat]]]);
   }
 
-  // no celular a origem (o bairro) fica no meio do mapa: a caixa é espelhada em volta dela, então tudo cabe e o ponto laranja fica centrado
-  function emVolta(caixa, P) {
-    if (!celular()) return caixa;
-    const [[o, s], [l, n]] = caixa, dx = Math.max(P.lon - o, l - P.lon), dy = Math.max(P.lat - s, n - P.lat);
-    return [[P.lon - dx, P.lat - dy], [P.lon + dx, P.lat + dy]];
+  // Celular: enquadra os pontos na faixa de mapa acima do card, sem espelhar em volta do bairro. Com girar, procura o giro
+  // do mapa em que o caminho fica maior na tela (a faixa é mais larga que alta: um caminho norte-sul fica deitado).
+  // O nome do bairro (à direita do ponto laranja) também tem de caber.
+  function enquadrarCelular(linhas, { girar = false, dur = 900, maxZoom = 15.2 } = {}) {
+    const ml = window.maplibregl, w = el.clientWidth, h = el.clientHeight, m = margem();
+    const pad = { top: Math.max(m.top, 52), bottom: m.bottom + 40, left: 34, right: 34 };   // embaixo, longe do degradê sobre o card
+    const W = w - pad.left - pad.right, H = h - pad.top - pad.bottom;
+    const P = geo.pontos[est.foco], po = ml.MercatorCoordinate.fromLngLat([P.lon, P.lat]);
+    const nome = (origem.getElement().querySelector('b')?.offsetWidth || 110) + 16;   // do ponto até o fim do nome
+    const pts = linhas.flat().map(c => ml.MercatorCoordinate.fromLngLat(c));
+    let melhor = null;
+    for (let a = girar ? -90 : 0; a <= (girar ? 90 : 0); a += 5) {
+      const r = a * Math.PI / 180, co = Math.cos(r), si = Math.sin(r);
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      pts.forEach(p => { const x = p.x * co + p.y * si, y = -p.x * si + p.y * co; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+      const xo = po.x * co + po.y * si;
+      // escala (pixels por unidade do mapa): tudo cabe na largura e na altura, e o nome do bairro cabe à direita do ponto
+      let e = Math.min(W / Math.max(1e-9, x1 - x0), H / Math.max(1e-9, y1 - y0), (W - nome) / Math.max(1e-9, xo - x0));
+      e = Math.min(e, 512 * 2 ** maxZoom);
+      const fimX = Math.max(x1, xo + nome / e);
+      const z = Math.log2(e / 512), nota = z - Math.abs(a) / 90 * 0.3;   // só gira quando o caminho fica bem maior
+      if (!melhor || nota > melhor.nota) melhor = { nota, z, a, cx: (x0 + fimX) / 2, cy: (y0 + y1) / 2, co, si };
+    }
+    const { z, a, cx, cy, co, si } = melhor;
+    const centro = new ml.MercatorCoordinate(cx * co - cy * si, cx * si + cy * co).toLngLat();
+    mapa.easeTo({ center: centro, zoom: z, bearing: a, pitch: 0, offset: [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2], duration: dur, essential: true });
   }
 
   // entra no bairro: câmera, depois uma rota por vez, da mais cara à mais barata, e o veredito
@@ -375,7 +443,8 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     origem.setLngLat([P.lon, P.lat]).addTo(mapa);
     origem.getElement().querySelector('b').textContent = P.bairro.split(' (')[0];
     origem.getElement().classList.remove('on');
-    mapa.fitBounds(emVolta(caixaDoBairro(i), P), { padding: margem(), ...(celular() ? { pitch: 0, bearing: 0 } : { pitch: 44, bearing: -14 }), maxZoom: 14.4, duration: calmo ? 0 : celular() ? 900 : 2600, essential: true });
+    if (celular()) enquadrarCelular(linhasDoBairro(i, tem), { dur: calmo ? 0 : 900, maxZoom: 14.4 });
+    else mapa.fitBounds(caixaDe(linhasDoBairro(i, tem)), { padding: margem(), pitch: 44, bearing: -14, maxZoom: 14.4, duration: calmo ? 0 : 2600, essential: true });
     est.fase = 'rotas';
     // selo de espera só se, quando a câmera chega, as ruas do bairro ainda não chegaram (internet lenta)
     // (conta pelo tempo do voo: o "moveend" também dispara quando o mapa muda de tamanho, antes de a câmera chegar)
@@ -433,7 +502,8 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     });
     const id = 'rota' + melhor, linhas = venc.map(k => D.linhas[k]).filter(Boolean), linha = linhas.length;
     venc.forEach(k => acender(mapa, 'rota' + k, corDe(k)));
-    const enquadrar = (dur, extra = {}) => linha && mapa.fitBounds(emVolta(caixaDe(linhas), geo.pontos[i]), { padding: margem(), ...(celular() ? { pitch: 0, bearing: 0 } : { pitch: 50, bearing: 10 }), maxZoom: 15.2, duration: dur, essential: true, ...extra });
+    const enquadrar = dur => linha && (celular() ? enquadrarCelular(linhas.concat([[[geo.pontos[i].lon, geo.pontos[i].lat]]]), { girar: true, dur })
+      : mapa.fitBounds(caixaDe(linhas), { padding: margem(), pitch: 50, bearing: 10, maxZoom: 15.2, duration: dur, essential: true }));
     const luzSempre = () => { if (!calmo && !celular()) { luz = correrLuz(mapa, id); luz.paused(!est.ativo); } };
     if (calmo || !linha) {
       mapa.once('moveend', () => setTimeout(ajustarVencedora, 350));   // a etiqueta laranja cresce
@@ -467,6 +537,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     const ids = venc.map(k => 'rota' + k), km = Math.max(...venc.map(k => porPonto[est.foco].km[k] || 5)), dur = Math.min(3.4, Math.max(2, 1.6 + km * 0.18));
     ids.forEach((x, n) => pintar(x, 0, corDe(venc[n])));
     enquadrar(cel ? 900 : 2200);
+    if (cel) setTimeout(ajustarVencedora, 950);   // no celular a câmera chega antes: as etiquetas já procuram lugar fora das rotas
     tl = gsap.to(h, { p: 1, duration: dur, ease: 'power1.inOut', onUpdate: () => ids.forEach((x, n) => pintar(x, h.p, corDe(venc[n]))), onComplete: () => {
       ids.forEach((x, n) => pintar(x, 1, corDe(venc[n]))); chegada(); setTimeout(ajustarVencedora, 350); luzSempre();
       if (venc.length < 2) mapa.easeTo({ bearing: mapa.getBearing() + (cel ? 18 : 28), duration: 9000, easing: t => t, essential: true });   // com duas, girar levava uma etiqueta para fora do mapa
@@ -595,9 +666,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
       est.destaque = k;
       // a loja destacada volta ao mapa num lugar que não cubra a mais barata nem o bairro
       const ed = k >= 0 && !ganha(k) ? marcas[k].getElement() : null;
-      if (ed?.isConnected) { const s = ed.firstElementChild; s.style.removeProperty('--dx'); s.style.removeProperty('--dy');
+      if (ed?.isConnected) { const s = caixaDaEtiqueta(ed); s.style.removeProperty('--dx'); s.style.removeProperty('--dy'); soltarFio(ed);
         const vs = venc.map(j => marcas[j].getElement()).filter(ev => ev.isConnected);
-        requestAnimationFrame(() => por(ed, lugarPara(ed, daOrigem().concat(...vs.map(ev => [caixa(...(r => [r.left, r.top, r.width, r.height])(ev.firstElementChild.getBoundingClientRect())), pontoDe(ev)])), true))); }
+        requestAnimationFrame(() => por(ed, lugarPara(ed, daOrigem().concat(...vs.map(ev => [caixa(...(r => [r.left, r.top, r.width, r.height])(caixaDaEtiqueta(ev).getBoundingClientRect())), pontoDe(ev)])), true))); }
       redes.forEach((_, j) => {
         marcas[j].getElement().classList.toggle('ativo', j === k);
         if (ganha(j)) return;
@@ -607,7 +678,8 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false } = {}) {
     },
     ativo(v) { est.ativo = v; luz?.paused(!v); },
     // celular: liga ou desliga arrastar e pinça (ligado só com o resultado do CEP na tela)
-    gestos(v) { if (!celular()) return; ['dragPan', 'touchZoomRotate'].forEach(h => mapa[h]?.[v ? 'enable' : 'disable']()); mapa.touchZoomRotate.disableRotation(); },
+    // (desde 10/12/2026, a pedido do Theo, o mapa do Início no celular não se mexe com o dedo: arrastar sobre ele rola a página)
+    gestos() {},
     aoMudar(fn) { aoMudar = fn; },
     aoPassar(fn) { aoPassar = fn; },
     aoPronto(fn) { aoPronto = fn; if (est.pronto) fn(); },

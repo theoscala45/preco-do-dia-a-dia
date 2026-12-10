@@ -51,9 +51,8 @@
 .com-resultado .abre{padding-top:42svh;background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,0) 32svh,rgba(255,255,255,.97) 42svh,rgba(255,255,255,.97) 100%)}
 
 /* mapas no celular: o dedo nunca fica preso neles, a rolagem da página é a nativa do navegador (sem esperar o mapa).
-   Só o mapa do resultado do CEP, no início, recebe o toque (arrastar e pinça). */
+   O mapa do resultado do CEP também não se mexe (pedido do Theo em 10/12/2026). */
 .maplibregl-map{pointer-events:none}
-.com-resultado #mapa{pointer-events:auto}
 /* o mapa da Inflação recebe o toque (pedido do Theo em 08/12/2026): tocar escolhe o bairro, arrastar move o mapa e
    dois dedos aproximam (ligados em inflacao.js). A página rola tocando fora dele. */
 #mapaInfl{pointer-events:auto}
