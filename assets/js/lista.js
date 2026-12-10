@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261210m';
-import { caixasDoCep } from './cep-caixas.js?v=20261210m';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210m';
-import { aoAparecer } from './aparecer.js?v=20261210m';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210m';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261210n';
+import { caixasDoCep } from './cep-caixas.js?v=20261210n';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210n';
+import { aoAparecer } from './aparecer.js?v=20261210n';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210n';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -38,7 +38,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261210m').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210n').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -147,8 +147,11 @@ document.addEventListener('click', e => {
   // parando logo abaixo do menu fixo do topo, para o primeiro mercado não ficar escondido atrás dele
   const d = $('ranking').closest('details'); d.open = true;
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    const menu = document.querySelector('.topo')?.getBoundingClientRect().bottom ?? 0;
-    irPara(d, { offset: -(Math.max(0, menu) + 16), immediate: calmo, duration: 1 });
+    const menu = Math.max(0, document.querySelector('.topo')?.getBoundingClientRect().bottom ?? 0);
+    // posição de verdade do painel: tira o deslocamento da animação de entrada (data-surge), que ainda pode estar no meio
+    const sobe = new DOMMatrixReadOnly(getComputedStyle(d).transform === 'none' ? undefined : getComputedStyle(d).transform).m42;
+    const alvo = d.getBoundingClientRect().top + scrollY - sobe - menu - 16;
+    irPara(Math.max(0, alvo), { immediate: calmo, duration: 1 });
   }));
 });
 $('basica').addEventListener('click', () => lista.basica());
