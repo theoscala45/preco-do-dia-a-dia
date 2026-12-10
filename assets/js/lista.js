@@ -1,17 +1,14 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261210o';
-import { caixasDoCep } from './cep-caixas.js?v=20261210o';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210o';
-import { aoAparecer } from './aparecer.js?v=20261210o';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210o';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261210p';
+import { caixasDoCep } from './cep-caixas.js?v=20261210p';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261210p';
+import { aoAparecer } from './aparecer.js?v=20261210p';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261210p';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
 iniciar(dados);
 // aviso curto: de quando são os preços
-const diaLido = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-const avisoData = `Preços lidos no site de cada mercado em ${diaLido}. Na loja o preço pode ser diferente: confira antes de comprar.`;
-$('vAviso').textContent = avisoData;   // no fim do cartão de cima, em letra pequena (pedido do Theo); os itens que faltam ficam só nos rankings
 
 // link recebido (lista.html?l=id,id,...): os itens entram na lista da pessoa, sem apagar o que ela já tinha
 // (na primeira visita por um link, a lista começa só com os itens do link, sem a lista básica)
@@ -38,7 +35,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261210o').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261210p').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
