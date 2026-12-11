@@ -359,9 +359,10 @@ button.ajuda:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
   .cartao{padding:20px;border-radius:20px}
   .marca-loja > span{font-size:11.5px;padding:5px 8px}
   .marca-loja.melhor > span{font-size:12.5px;padding:6px 9px}
-  /* na disputa do celular as etiquetas são menores, para caberem mais mercados antes de sobrarem os dois (Theo, 10/12/2026) */
-  .marca-loja.disputa:not(.melhor) > span{font-size:10.5px;padding:4px 7px;gap:5px}
-  .marca-loja.disputa:not(.melhor) i{font-size:10px}
+  /* na disputa do celular as etiquetas são menores, para caberem mais mercados antes de sobrarem os dois (Theo, 10 e 11/12/2026):
+     nome em cima e preço embaixo, uma etiqueta estreita cabe em mais lugares em volta do ponto */
+  .marca-loja.disputa:not(.melhor) > span{flex-direction:column;align-items:center;font-size:10.5px;line-height:1.05;padding:4px 7px;gap:2px}
+  .marca-loja.disputa:not(.melhor) i{font-size:9.5px}
   .pg-inicio .maplibregl-ctrl-group{display:none}
 }
 @media (prefers-reduced-motion:reduce){

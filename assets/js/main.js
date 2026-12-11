@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261211i';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261211i';
-import { pulo } from './cards.js?v=20261211i';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261211i';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261211l';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261211l';
+import { pulo } from './cards.js?v=20261211l';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261211l';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261211i';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261211i';
+import { aoAparecer } from './aparecer.js?v=20261211l';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261211l';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -154,7 +154,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261211i').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261211l').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -200,7 +200,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261211i');
+  l('modulepreload', 'assets/js/mapa.js?v=20261211l');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
