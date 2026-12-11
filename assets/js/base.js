@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261211p';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261211p';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261211t';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261211t';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,9 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261211p';
-import { registrar } from './contagem.js?v=20261211p';
-import './teclado.js?v=20261211p';   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261211t';
+import { registrar } from './contagem.js?v=20261211t';
+import './teclado.js?v=20261211t';
+import './abrir.js?v=20261211t';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -430,10 +431,11 @@ export function iniciar(dados) {
     const leve = matchMedia('(max-width: 860px)').matches;
     desfocarJunto(gsap, calmo);    // o título da página inicial entra inteiro, com todas as palavras juntas (data-junto)
     document.querySelectorAll('[data-junto] .junto').forEach(el => proximidade(el));   // e muda de peso perto do mouse
-    if (!leve) desfocarFrases(gsap, calmo);   // os títulos grandes (data-titulo) entram palavra por palavra, saindo do desfoque
+    const doCard = document.documentElement.classList.contains('do-card');   // veio de um card (abrir.js): o topo já chegou crescendo
+    if (!leve && !doCard) desfocarFrases(gsap, calmo);   // os títulos grandes (data-titulo) entram palavra por palavra, saindo do desfoque
     // os subtítulos (data-subtitulo) sobem linha por linha, de trás de uma máscara, logo depois do título (no celular, só o da abertura)
     document.querySelectorAll('[data-subtitulo]').forEach(el => {
-      if (leve && !el.closest('.abre, .pg-topo')) return;
+      if (leve && !el.closest('.abre, .pg-topo') || doCard && el.closest('.pg-topo')) return;
       subirTitulo(el, { atraso: el.getBoundingClientRect().top < innerHeight * 0.95 ? 0.3 : 0, duracao: 0.6, passo: 0.05, inicio: 'top 95%' });
     });
     // o aviso do topo (data-depois) chega logo depois do subtítulo, em vez de aparecer antes de tudo (pedido do Theo, 08/12/2026)

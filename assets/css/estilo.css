@@ -37,6 +37,20 @@ html.lenis,html.lenis body{height:auto}
 /* o que o GSAP faz surgir fica escondido até ele assumir. Se o script falhar, tudo aparece depois de 5 s. */
 .anima [data-surge],.anima [data-titulo],.anima [data-subtitulo],.anima [data-depois]{visibility:hidden}
 .mostra [data-surge],.mostra [data-titulo],.mostra [data-subtitulo],.mostra [data-depois],.mostra .pg-inicio #mapa{visibility:visible}
+/* produto que abre a partir do card tocado (assets/js/abrir.js, ideia do Theo em 11/12/2026): só essa troca de página tem transição */
+@view-transition{navigation:auto}
+.do-card .pg-topo [data-titulo],.do-card .pg-topo [data-subtitulo]{visibility:visible}
+.do-card #prodNome{width:fit-content}
+.topo{view-transition-name:topo}
+::view-transition-group(produto-card),::view-transition-group(produto-nome){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+/* a lista some logo, e o resto da página do produto só entra quando o card já cresceu: as duas não se misturam */
+::view-transition-old(root){animation:vt-sai .2s ease-out both}
+::view-transition-new(root){animation:vt-entra .3s cubic-bezier(.23,1,.32,1) .2s both}
+/* o card tocado ganha um fundo laranja claro que cresce com ele e some quando ele vira o topo da página */
+::view-transition-image-pair(produto-card){border-radius:14px;animation:vt-fundo .5s both}
+@keyframes vt-fundo{0%,55%{background-color:var(--laranja-fundo)}100%{background-color:transparent}}
+@keyframes vt-sai{to{opacity:0}}
+@keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
 
 /* barra de leitura e riscos que se desenham com o scroll */
 .progresso{position:fixed;left:0;right:0;top:var(--aviso-h);height:2px;z-index:35;background:var(--laranja);transform-origin:left;transform:scaleX(0);pointer-events:none}
