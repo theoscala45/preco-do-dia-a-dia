@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261212j';
-import { caixasDoCep } from './cep-caixas.js?v=20261212j';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261212j';
-import { aoAparecer } from './aparecer.js?v=20261212j';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261212j';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261212m';
+import { caixasDoCep, espera } from './cep-caixas.js?v=20261212m';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261212m';
+import { aoAparecer } from './aparecer.js?v=20261212m';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261212m';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -35,7 +35,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261212j').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261212m').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -156,6 +156,21 @@ $('basica2').addEventListener('click', () => lista.basica());
 $('limpar').addEventListener('click', () => lista.limpar());
 ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => { registrar('cep', { ponto: geo.pontos[i].id }); estado.ponto = i; estado.cepDado = true; desenhar(); });
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
+// CEP certo (pedido do Theo em 12/12/2026): no celular o cartão do mais barato fica embaixo do CEP e parecia que nada
+// tinha acontecido. Depois da festa das caixinhas (~1,6 s; sem festa, logo), a tela desce até ele, se ele não estiver à vista
+$('cepForm').addEventListener('submit', () => {   // roda depois de ligarCep e das caixinhas
+  if ($('cepMsg').classList.contains('erro')) return;
+  const teveFesta = performance.now() - espera.ultimo < 100;
+  setTimeout(mostrarVencedor, calmo ? 0 : teveFesta ? 1650 : 250);
+});
+function mostrarVencedor() {
+  const card = document.querySelector('.vencedor');
+  if (!card || !card.offsetParent) return;
+  const menu = Math.max(0, document.querySelector('.topo')?.getBoundingClientRect().bottom ?? 0);
+  const caixa = card.getBoundingClientRect();
+  if (caixa.top >= menu && caixa.top + 220 <= innerHeight) return;   // o nome do mercado e o preço já estão à vista (no computador ficam ao lado)
+  irPara(Math.max(0, caixa.top + scrollY - menu - 16), { immediate: calmo, duration: 1 });
+}
 desenhar();
 
 // ---------- trocas que baixam a conta: um produto parecido da cesta, mais barato na mesma loja
