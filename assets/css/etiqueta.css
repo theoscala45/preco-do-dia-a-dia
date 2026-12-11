@@ -1129,3 +1129,22 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .marca-loja.chegou > span{animation:etiqueta-chega .5s cubic-bezier(.34,1.56,.64,1);transform-origin:50% 100%}
 @keyframes etiqueta-chega{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.chegada-brilho{display:none}.marca-loja.chegou > span{animation:none}}
+
+/* as 100 bolinhas da página Produtos (bolinhas.js) */
+.bolinhas{margin:0 0 40px}
+.bolinhas .abas-rolagem{margin-bottom:22px}
+.bol-campo{position:relative;height:300px}
+.bol{position:absolute;left:0;top:0;width:var(--d,17px);height:var(--d,17px);border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14);will-change:transform}
+@media (hover:hover) and (pointer:fine){.bol:hover{outline:2px solid #16161A;outline-offset:1px;z-index:2}}
+.bol:focus-visible{outline:2px solid #16161A;outline-offset:2px;z-index:2}
+.bol-rot{position:absolute;display:flex;flex-direction:column;gap:3px;pointer-events:none;font:600 14px/1.15 var(--corpo);color:var(--texto)}
+.bol-rot span{font:500 12px/1 var(--mono);color:var(--texto-2)}
+.bol-rot.eixo{font:500 11.5px/1 var(--mono);color:var(--texto-2)}
+.bol-rot.eixo b{font-weight:500}
+.bol-rot.titulo{font:500 12.5px/1.2 var(--mono);color:var(--texto-2)}
+.bol-rot.titulo b{font-weight:500}
+.bol-dica{position:absolute;z-index:3;width:230px;transform:translateY(-100%);padding:9px 12px;border-radius:10px;background:#16161A;color:#fff;font:500 13px/1.3 var(--corpo);pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.bol-dica.on{opacity:1}
+.bol-dica b{display:block;font-weight:700}
+.bol-dica span{display:block;color:#C9C9CF;font-size:12.5px}
+.bolinhas .bol-nota{margin-top:14px}

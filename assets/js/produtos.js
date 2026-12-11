@@ -1,7 +1,8 @@
 // Página "Produtos": os 100 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261212a';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261212h';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js?v=20261212a';
+import { precosDoProduto } from './cesta.js?v=20261212h';
+import { bolinhas } from './bolinhas.js?v=20261212h';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';
@@ -11,7 +12,12 @@ const pontoValido = ponto >= 0 && ponto < geo.pontos.length ? ponto : -1;
 // o mais barato de cada produto (com o bairro da pessoa, se ela já deu o CEP)
 const itens = dados.produtos.map((p, k) => {
   const tem = precosDoProduto(dados, k, pontoValido).filter(l => l.v != null).sort((a, b) => a.v - b.v);
-  return { p, barato: tem[0] || null, redes: tem.length };
+  return { p, barato: tem[0] || null, caro: tem.at(-1) || null, redes: tem.length };
+});
+// as 100 bolinhas no alto da página (bolinhas.js)
+bolinhas($('bolinhas'), itens, {
+  href: p => `produto.html?p=${p.id}${q}`,
+  ondeTexto: pontoValido >= 0 ? `em ${geo.pontos[pontoValido].bairro.split(' (')[0]}` : 'na mediana dos 25 bairros, nas redes que mudam o preço com o CEP',
 });
 const grupos = ['Todos', ...new Set(dados.produtos.map(p => p.cat))];
 let grupo = 'Todos', termo = '';
