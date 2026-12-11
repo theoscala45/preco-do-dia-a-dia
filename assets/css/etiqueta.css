@@ -1026,7 +1026,12 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .contato-estado{margin:0;font:500 15px/1.45 var(--corpo)}
 .contato-estado:empty{display:none}
 .contato-estado[data-tipo=ok]{color:#1E7A46}
-.contato-estado[data-tipo=erro]{color:#C8371D}
+.contato-estado[data-tipo=erro]{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#FBEAE6;border:1px solid rgba(200,64,42,.28);color:#9E2F1C;font-weight:600;text-wrap:pretty;animation:cep-erro .22s cubic-bezier(.23,1,.32,1)}
+/* erro no Contato (pedido do Theo em 11/12/2026): o mesmo card vermelho com ! dos outros erros, e o botão chacoalha */
+.contato-estado[data-tipo=erro]::before{content:"!";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--erro);color:#fff;font:700 13px/20px var(--corpo);text-align:center}
+.contato-form #cEnviar.treme{animation:ct-treme .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes ct-treme{15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){.contato-estado[data-tipo=erro]{animation:none}.contato-form #cEnviar.treme{animation:none}}
 .contato-form button:disabled{opacity:.6;cursor:progress}
 @media (max-width:860px){.contato-form{padding:20px}.contato-fim button{width:100%}}
 /* Contato (opção C1, escolha do Theo em 05/12/2026): os dois textos em cima, lado a lado; o card do formulário embaixo deles;

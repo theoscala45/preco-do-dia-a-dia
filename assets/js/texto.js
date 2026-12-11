@@ -1,6 +1,6 @@
 // Páginas de texto (Sobre, Privacidade, Termos de uso e Contato): só o cabeçalho, o rodapé e as animações comuns.
-import { carregar, iniciar, registrar } from './base.js?v=20261211l';
-import { guardarMensagem } from './contagem.js?v=20261211l';
+import { carregar, iniciar, registrar } from './base.js?v=20261211m';
+import { guardarMensagem } from './contagem.js?v=20261211m';
 
 const [dados] = await carregar('dados');
 iniciar(dados);
@@ -23,7 +23,14 @@ if (form) {
   const espera = ms => new Promise(r => setTimeout(r, calmo ? 0 : ms));
   // estados do botão (classe no form): enviando = rodinha; enviada = verde com ✓; foi = os campos somem, o envelope voa e vem a confirmação
   const fase = f => { form.classList.remove('enviando', 'enviada', 'foi'); if (f) form.classList.add(...f.split(' ')); };
-  const dizer = (texto, tipo = '') => { estado.textContent = texto; estado.dataset.tipo = tipo; };
+  // erro: o card vermelho entra de novo a cada tentativa e o botão chacoalha (pedido do Theo em 11/12/2026)
+  const dizer = (texto, tipo = '') => {
+    estado.textContent = texto; estado.dataset.tipo = tipo;
+    if (tipo !== 'erro') return;
+    estado.style.animation = 'none'; botao.classList.remove('treme'); void botao.offsetWidth;
+    estado.style.animation = ''; botao.classList.add('treme');
+  };
+  botao.addEventListener('animationend', e => { if (e.animationName === 'ct-treme') botao.classList.remove('treme'); });
   const marcar = (campo, ruim) => campo.toggleAttribute('aria-invalid', ruim);
   [email, msg].forEach(c => c.addEventListener('input', () => marcar(c, false)));
   form.addEventListener('submit', async e => {
