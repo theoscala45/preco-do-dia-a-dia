@@ -296,7 +296,9 @@ button.quieto:active,.botao.quieto:active{transform:translateY(3px) scale(1.015,
 .pg-produto .rank-redes{margin-top:0;padding-top:0;border-top:0}
 .pg-produto .rank-redes li{grid-template-columns:8em 1fr 6.2em}
 .pg-produto .bloco > .nota{margin-top:14px}
-.prod-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.prod-acoes{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.prod-acoes .seta{display:inline-block}
+.mais-um{position:absolute;z-index:2;pointer-events:none;padding:4px 9px;border-radius:999px;background:var(--laranja);color:#fff;font:700 13px/1 var(--corpo);box-shadow:0 4px 10px rgba(242,106,15,.3)}
 #prodBusca{width:100%}
 .seta.volta::after{content:none}
 .seta.volta::before{content:"←";transition:transform .3s var(--curva)}

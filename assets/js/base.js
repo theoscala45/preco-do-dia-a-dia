@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261211t';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261211t';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261212a';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261212a';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,10 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261211t';
-import { registrar } from './contagem.js?v=20261211t';
-import './teclado.js?v=20261211t';
-import './abrir.js?v=20261211t';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261212a';
+import { registrar } from './contagem.js?v=20261212a';
+import './teclado.js?v=20261212a';
+import './abrir.js?v=20261212a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -489,5 +489,6 @@ export function iniciar(dados) {
   document.documentElement.classList.add('pronto');
   document.fonts.ready.then(() => { if (!celular || scrollY < 2) ScrollTrigger.refresh(); });   // no celular, só se a pessoa ainda não rolou
   // partes que abrem e fecham mudam a altura da página
-  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
+  // a caixa abre deslizando (0,28 s): as posições da página são medidas de novo quando ela termina de abrir
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { ScrollTrigger.refresh(); setTimeout(() => { lenis?.resize(); ScrollTrigger.refresh(); }, 320); }));
 }

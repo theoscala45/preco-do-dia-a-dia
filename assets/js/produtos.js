@@ -1,7 +1,7 @@
 // Página "Produtos": os 100 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261211t';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261212a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js?v=20261211t';
+import { precosDoProduto } from './cesta.js?v=20261212a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';
@@ -60,6 +60,10 @@ $('pGrupos').addEventListener('segmento', e => {
   grupo = e.detail.botao.dataset.g;
   e.detail.botao.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });   // em tela estreita a fileira rola
   desenhar();
+  // a lista nova entra: as primeiras linhas sobem um pouco, uma depois da outra (pedido do Theo em 11/12/2026).
+  // Só ao trocar de grupo; enquanto a pessoa digita na busca, a lista troca sem animação.
+  if (!calmo) gsap.fromTo([...$('pLista').children].slice(0, 12), { autoAlpha: 0, y: 8 },
+    { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.02, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' });
 });
 desenhar();
 // as animações comuns começam depois que a lista está na página

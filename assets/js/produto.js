@@ -1,7 +1,7 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
-import { aoAparecer } from './aparecer.js?v=20261211t';
-import { $, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar } from './base.js?v=20261211t';
-import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261211t';
+import { aoAparecer } from './aparecer.js?v=20261212a';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar } from './base.js?v=20261212a';
+import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261212a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 
@@ -89,7 +89,25 @@ if (k < 0) {
     ver.textContent = lista.itens.length ? `Ver a lista (${lista.itens.length} ${lista.itens.length === 1 ? 'item' : 'itens'})` : '';
     ver.href = 'lista.html' + (PREVIA ? '?previa' : '');
   };
-  $('prodAdd').addEventListener('submit', e => { e.preventDefault(); if (lista.tem(k)) lista.tirar(k); else lista.adicionar(k); mostrar(); });
+  // ao adicionar (pedido do Theo em 11/12/2026): o botão dá um pulinho, um "+1" sobe dele, e o link da lista entra
+  // deslizando (ou, se já estava lá, o número de itens dá um pulo). Ao tirar, só um toque leve no botão.
+  const festa = (entrou, linkNovo) => {
+    if (calmo) return;
+    gsap.fromTo(botao, { scale: entrou ? 0.94 : 0.97 }, { scale: 1, duration: entrou ? 0.5 : 0.16, ease: entrou ? 'elastic.out(1, 0.45)' : 'power2.out', clearProps: 'transform' });
+    if (!entrou) return;
+    const um = document.createElement('span'); um.className = 'mais-um'; um.textContent = '+1'; um.setAttribute('aria-hidden', 'true');
+    um.style.left = botao.offsetLeft + botao.offsetWidth - 18 + 'px'; um.style.top = botao.offsetTop - 6 + 'px';
+    $('prodAdd').append(um);
+    gsap.fromTo(um, { y: 6, autoAlpha: 0, scale: 0.8 }, { keyframes: [{ y: -14, autoAlpha: 1, scale: 1, duration: 0.22, ease: 'power2.out' }, { y: -34, autoAlpha: 0, duration: 0.45, ease: 'power1.in' }], onComplete: () => um.remove() });
+    if (linkNovo) gsap.fromTo(ver, { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.25, delay: 0.08, ease: 'power2.out', clearProps: 'transform,opacity,visibility' });
+    else gsap.fromTo(ver, { scale: 1.08 }, { scale: 1, duration: 0.3, ease: 'power2.out', transformOrigin: '0% 50%', clearProps: 'transform' });
+  };
+  $('prodAdd').addEventListener('submit', e => {
+    e.preventDefault();
+    const entrou = !lista.tem(k), linkNovo = ver.hidden;
+    if (entrou) lista.adicionar(k); else lista.tirar(k);
+    mostrar(); festa(entrou, linkNovo);
+  });
   mostrar();
 
   $('prodTodos').href = 'produtos.html' + (PREVIA ? '?previa' : '');
