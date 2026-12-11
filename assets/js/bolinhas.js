@@ -2,7 +2,7 @@
 // grupo dele. Três jeitos de juntar: por grupo, pelo mercado que cobra menos e pela diferença entre o mais caro e o mais
 // barato. Ao trocar, as bolinhas voam para os grupos novos. Tocar numa bolinha abre o produto.
 // itens: [{ p, barato: {v, nome} | null, caro: {v, nome} | null }] na ordem de dados.produtos.
-import { gsap, calmo, reais } from './base.js?v=20261212i';
+import { gsap, calmo, reais } from './base.js?v=20261212j';
 import { segmentoElastico } from './segmento.js?v=20261205h';
 
 export const CORES = { 'Alimentos básicos': '#F26A0F', 'Laticínios e ovos': '#F5B041', 'Higiene e limpeza': '#2448E0', 'Carnes e hortifruti': '#1E7A46' };

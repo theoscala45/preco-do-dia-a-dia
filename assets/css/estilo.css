@@ -42,13 +42,13 @@ html.lenis,html.lenis body{height:auto}
 .do-card .pg-topo [data-titulo],.do-card .pg-topo [data-subtitulo]{visibility:visible}
 .do-card #prodNome{width:fit-content}
 .topo{view-transition-name:topo}
-::view-transition-group(produto-card),::view-transition-group(produto-nome){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
-/* a lista some logo, e o resto da página do produto só entra quando o card já cresceu: as duas não se misturam */
+::view-transition-group(produto-nome){animation-duration:.5s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+/* o nome pequeno some logo e o título grande cresce no lugar dele, sem duas cópias do texto por cima uma da outra */
+::view-transition-old(produto-nome){animation:vt-sai .12s ease-out both}
+::view-transition-new(produto-nome){animation:none}
+/* a lista some logo, e o resto da página do produto só entra quando o nome já cresceu: as duas não se misturam */
 ::view-transition-old(root){animation:vt-sai .2s ease-out both}
 ::view-transition-new(root){animation:vt-entra .3s cubic-bezier(.23,1,.32,1) .2s both}
-/* o card tocado ganha um fundo laranja claro que cresce com ele e some quando ele vira o topo da página */
-::view-transition-image-pair(produto-card){border-radius:14px;animation:vt-fundo .5s both}
-@keyframes vt-fundo{0%,55%{background-color:var(--laranja-fundo)}100%{background-color:transparent}}
 @keyframes vt-sai{to{opacity:0}}
 @keyframes vt-entra{from{opacity:0;transform:translateY(10px)}}
 

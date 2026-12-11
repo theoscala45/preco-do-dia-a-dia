@@ -1,5 +1,5 @@
-// Produto que abre a partir do card tocado (ideia do Theo em 11/12/2026): ao tocar num produto, a linha dele cresce e vira
-// o topo da página do produto, e o nome cresce até virar o título. Usa a transição entre páginas do navegador (Chrome e
+// Produto que abre a partir do card tocado (ideia do Theo em 11/12/2026): ao tocar num produto, o nome dele voa e cresce até
+// virar o título da página do produto (em 12/12/2026 o Theo pediu sem o retângulo laranja: só o nome se move). Usa a transição entre páginas do navegador (Chrome e
 // Safari recentes); nos outros, a página abre como antes. As outras trocas de página continuam sem transição.
 // O lado da página do produto (pagereveal) está no <head> de produto.html, porque precisa rodar antes do primeiro quadro.
 if ('onpageswap' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -12,10 +12,9 @@ if ('onpageswap' in window && !matchMedia('(prefers-reduced-motion: reduce)').ma
     if (!e.viewTransition) return;
     const a = clicado; clicado = null;
     if (!a || e.activation?.entry?.url !== a.href) { e.viewTransition.skipTransition(); return; }
-    const card = a.closest('li, tr') || a, nomeEl = a.querySelector('.p-nome') || a;
+    const nomeEl = a.querySelector('.p-nome') || a;
     const nome = (nomeEl.firstChild?.textContent || '').trim(), sub = a.querySelector('.p-nome small')?.textContent.trim();
     sessionStorage.setItem('doCard', JSON.stringify({ url: a.href, nome, sub: sub ? sub + '.' : '' }));
-    card.style.viewTransitionName = 'produto-card';
     // só o texto do nome voa até o título (o nome sozinho, do tamanho dele, sem a marca embaixo)
     let voa = nomeEl;
     if (nomeEl.firstChild?.nodeType === 3) {

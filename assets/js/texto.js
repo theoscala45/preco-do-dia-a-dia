@@ -1,6 +1,6 @@
 // Páginas de texto (Sobre, Privacidade, Termos de uso e Contato): só o cabeçalho, o rodapé e as animações comuns.
-import { carregar, iniciar, registrar } from './base.js?v=20261212i';
-import { guardarMensagem } from './contagem.js?v=20261212i';
+import { carregar, iniciar, registrar } from './base.js?v=20261212j';
+import { guardarMensagem } from './contagem.js?v=20261212j';
 
 const [dados] = await carregar('dados');
 iniciar(dados);
