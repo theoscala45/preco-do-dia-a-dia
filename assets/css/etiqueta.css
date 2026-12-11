@@ -1132,6 +1132,7 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 
 /* as 100 bolinhas da página Produtos (bolinhas.js) */
 .bolinhas{margin:0 0 40px}
+@media (max-width:860px){.bolinhas{display:none}}   /* as bolinhas ficam só no computador */
 .bolinhas .abas-rolagem{margin-bottom:22px}
 .bol-campo{position:relative;height:300px}
 .bol{position:absolute;left:0;top:0;width:var(--d,17px);height:var(--d,17px);border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14);will-change:transform}

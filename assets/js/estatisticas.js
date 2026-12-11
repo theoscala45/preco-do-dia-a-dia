@@ -1,8 +1,8 @@
 // Página de estatísticas (só do Theo). Entra com e-mail e senha do Supabase; os números vêm da função resumo() do banco
 // (supabase/preco-aberto.sql), que só responde para o dono.
 // estatisticas.html?exemplo mostra números inventados, para ver a página sem banco.
-import { SUPABASE_URL, SUPABASE_CHAVE, cabecalhos, marcarDono } from './contagem.js?v=20261212h';
-import './teclado.js?v=20261212h';
+import { SUPABASE_URL, SUPABASE_CHAVE, cabecalhos, marcarDono } from './contagem.js?v=20261212i';
+import './teclado.js?v=20261212i';
 
 const $ = id => document.getElementById(id);
 const EXEMPLO = new URLSearchParams(location.search).has('exemplo');
