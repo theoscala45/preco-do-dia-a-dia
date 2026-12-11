@@ -1,6 +1,6 @@
 // Páginas de texto (Sobre, Privacidade, Termos de uso e Contato): só o cabeçalho, o rodapé e as animações comuns.
-import { carregar, iniciar, registrar } from './base.js?v=20261211n';
-import { guardarMensagem } from './contagem.js?v=20261211n';
+import { carregar, iniciar, registrar } from './base.js?v=20261211o';
+import { guardarMensagem } from './contagem.js?v=20261211o';
 
 const [dados] = await carregar('dados');
 iniciar(dados);
@@ -37,7 +37,7 @@ if (form) {
     e.preventDefault();
     const emailRuim = !email.value.trim() || !email.checkValidity(), msgRuim = !msg.value.trim();
     marcar(email, emailRuim); marcar(msg, msgRuim);
-    if (emailRuim) { dizer(email.value.trim() ? 'Confira o e-mail: ele precisa ter o formato nome@exemplo.com.' : 'O campo de e-mail está vazio. Escreva o seu e-mail para receber a resposta.', 'erro'); email.focus(); return; }
+    if (emailRuim) { dizer(email.value.trim() ? 'Coloque o seu e-mail completo, como nome@exemplo.com.' : 'Escreva o seu e-mail para receber a resposta.', 'erro'); email.focus(); return; }
     if (msgRuim) { dizer('Escreva a mensagem antes de enviar.', 'erro'); msg.focus(); return; }
     if (!CHAVE_WEB3FORMS) { dizer('O formulário ainda não está ligado.', 'erro'); return; }
     botao.disabled = true; botao.setAttribute('aria-label', 'Enviando'); dizer(''); fase('enviando');
