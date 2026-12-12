@@ -2449,7 +2449,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-11,atacadao,C23,81,81,ok,mesma loja do C22: precos repetidos,Vila Maria
 2026-12-11,atacadao,C24,81,81,ok,,Taipas
 2026-12-11,atacadao,C25,81,81,ok,mesma loja do C24: precos repetidos,Taipas
-2026-12-11,carrefour,,88,76,parcial,P030: HTTP Error 404: Not Found; P033: HTTP Error 404: Not Found; P041: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P077: HTTP Error 404: Not Found; e mais 6,preco unico do site
+2026-12-11,carrefour,,88,79,parcial,P030: HTTP Error 404: Not Found; P033: HTTP Error 404: Not Found; P041: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P077: HTTP Error 404: Not Found; e mais 3,preco unico do site
 2026-12-11,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-11,hirota,C02,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-11,hirota,C03,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
@@ -2475,7 +2475,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-11,hirota,C23,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-11,hirota,C24,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-11,hirota,C25,70,70,ok,mesma loja do C21: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
-2026-12-11,mambo,,94,92,parcial,P066: pagina nao existe mais (404); P097: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
+2026-12-11,mambo,,94,92,parcial,P066: pagina nao existe mais (404); P098: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
 2026-12-11,nagumo,C01,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-11,nagumo,C02,97,97,ok,,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
 2026-12-11,nagumo,C03,97,97,ok,mesma loja do C02: precos repetidos,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
@@ -2501,8 +2501,8 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-11,nagumo,C23,97,97,ok,mesma loja do C21: precos repetidos,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos)
 2026-12-11,nagumo,C24,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-11,nagumo,C25,97,97,ok,mesma loja do C24: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
-2026-12-11,pao-de-acucar,,91,72,bloqueado,a rede respondeu 403; P051: Locator.wait_for: Timeout 25000ms exceeded.; P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
-2026-12-11,santa-luzia,,46,45,parcial,P049: pagina sem dados de produto,preco unico do site
+2026-12-11,pao-de-acucar,,91,89,parcial,P051: Locator.wait_for: Timeout 25000ms exceeded.; P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
+2026-12-11,santa-luzia,,46,44,parcial,P049: pagina sem dados de produto; P055: pagina sem dados de produto,preco unico do site
 2026-12-11,sonda,,74,74,ok,,preco unico do site
 2026-12-11,st-marche,,85,85,ok,,preco unico do site
 2026-12-11,tenda,C01,80,80,ok,,
