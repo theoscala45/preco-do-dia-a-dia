@@ -2555,7 +2555,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-12,atacadao,C23,81,81,ok,,Vila Maria
 2026-12-12,atacadao,C24,81,81,ok,,Taipas
 2026-12-12,atacadao,C25,81,81,ok,mesma loja do C24: precos repetidos,Taipas
-2026-12-12,carrefour,,88,76,parcial,P029: HTTP Error 404: Not Found; P030: HTTP Error 404: Not Found; P033: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P077: HTTP Error 404: Not Found; e mais 6,preco unico do site
+2026-12-12,carrefour,,88,75,parcial,P029: HTTP Error 404: Not Found; P030: HTTP Error 404: Not Found; P033: HTTP Error 404: Not Found; P047: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; P077: HTTP Error 404: Not Found; e mais 7,preco unico do site
 2026-12-12,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-12,hirota,C02,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
 2026-12-12,hirota,C03,70,70,ok,mesma loja do C01: precos repetidos,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
@@ -2608,7 +2608,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-12,nagumo,C24,97,97,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-12,nagumo,C25,97,97,ok,mesma loja do C24: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
 2026-12-12,pao-de-acucar,,91,89,parcial,P051: Locator.wait_for: Timeout 25000ms exceeded.; P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
-2026-12-12,santa-luzia,,46,44,parcial,P049: pagina sem dados de produto; P067: pagina sem dados de produto,preco unico do site
+2026-12-12,santa-luzia,,46,43,parcial,P028: pagina sem dados de produto; P049: pagina sem dados de produto; P067: pagina sem dados de produto,preco unico do site
 2026-12-12,sonda,,74,74,ok,,preco unico do site
 2026-12-12,st-marche,,85,85,ok,,preco unico do site
 2026-12-12,tenda,C01,80,80,ok,,
