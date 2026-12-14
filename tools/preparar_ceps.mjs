@@ -1,4 +1,4 @@
-// Gera assets/ceps.json: a tabela que liga cada CEP da capital ao distrito oficial onde ele fica (pedido do Theo em
+// Gera assets/ceps.json e data/distritos_ceps.csv. assets/ceps.json: a tabela que liga cada CEP da capital ao distrito oficial onde ele fica (pedido do Theo em
 // 14/12/2026: quem é do Itaim tem que ver Itaim Bibi, não Santo Amaro).
 //
 // Uso: node tools/preparar_ceps.mjs   (ou OSM=resposta.json node tools/preparar_ceps.mjs, com a resposta da Overpass já baixada)
@@ -61,8 +61,8 @@ const dentro = (x, y, anel) => {
 const qualDistrito = (x, y) => distritos.findIndex(d => x >= d.caixa[0] && x <= d.caixa[2] && y >= d.caixa[1] && y <= d.caixa[3]
   && d.polys.some(p => dentro(x, y, p[0]) && !p.slice(1).some(buraco => dentro(x, y, buraco))));
 
-// cada CEP: contagem de pontos por distrito
-const votos = new Map();
+// cada CEP: contagem de pontos por distrito, e a posição média dos pontos (para escolher o CEP de cada distrito)
+const votos = new Map(), soma = new Map(), centro = distritos.map(() => [0, 0, 0]);
 let fora = 0;
 for (const e of osm) {
   const t = e.tags || {}, cep = (t.postal_code || t['addr:postcode'] || '').replace(/\D/g, '');
@@ -76,6 +76,8 @@ for (const e of osm) {
   const m = votos.get(cep) || new Map();
   m.set(d, (m.get(d) || 0) + 1);
   votos.set(cep, m);
+  const sm = soma.get(cep) || [0, 0, 0]; sm[0] += lat; sm[1] += lon; sm[2]++; soma.set(cep, sm);
+  centro[d][0] += lat; centro[d][1] += lon; centro[d][2]++;
 }
 const ceps = [...votos.keys()].sort();
 const indice = ceps.map(c => [...votos.get(c)].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0]);
@@ -87,4 +89,43 @@ const saida = {
   distritos: distritos.map(d => d.nome), c, d: indice,
 };
 fs.writeFileSync(path.join(RAIZ, 'assets/ceps.json'), JSON.stringify(saida));
+
+// data/distritos_ceps.csv: um CEP de cada distrito, para o mapa das lojas (coletor/mapa_lojas.py) perguntar ao site de
+// cada rede qual loja atende o distrito. Distrito com ponto de coleta usa o CEP do ponto (o mesmo que a coleta da noite
+// usa). Nos outros, o CEP de rua com o centro mais perto do centro dos endereços do distrito; "cep_reserva" é o segundo,
+// para quando o site não aceitar o primeiro. Só CEPs de rua (final até 899; de 900 em diante são caixas postais e
+// grandes clientes) e com pelo menos 2 endereços no mapa.
+const pontosCsv = fs.readFileSync(path.join(RAIZ, 'data/ceps.csv'), 'utf8').trim().split('\n').slice(1).map(l => l.split(','));
+const semAc = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+const pontoNo = d => {
+  // o distrito do ponto é o que a tabela dá para o CEP dele, como no site (o ponto da Av. Paulista fica na divisa)
+  const dentroDele = geo.pontos.filter(p => distritoDoCep(p.cep.replace('-', '')) === d);
+  // dois pontos no mesmo distrito (o do Brás cai na Sé): fica o que tem o nome do distrito
+  const p = dentroDele.find(p => semAc(p.bairro).includes(distritos[d].nome)) || dentroDele[0];
+  return p && pontosCsv.find(c => c[0] === p.id);
+};
+const distritoDoCep = c => {
+  let k = 0, melhor = Infinity;
+  ceps.forEach((x, i) => { const dist = Math.abs(+x - +c); if (dist < melhor) { melhor = dist; k = i; } });
+  return indice[k];
+};
+const fmt = c => c.slice(0, 5) + '-' + c.slice(5);
+const tabela = ['distrito,cep,cep_reserva,lat,lon,ponto'];
+distritos.forEach((dd, d) => {
+  const [la, lo, n] = centro[d], cLat = la / n, cLon = lo / n;
+  // só CEPs com começo (3 primeiros números) comum no distrito: o mapa às vezes tem um CEP errado de outra região
+  const doDistrito = ceps.filter((c, k) => indice[k] === d), comeco = new Map();
+  doDistrito.forEach(c => comeco.set(c.slice(0, 3), (comeco.get(c.slice(0, 3)) || 0) + 1));
+  const comum = c => comeco.get(c.slice(0, 3)) >= 0.1 * doDistrito.length;
+  const candidatos = doDistrito.filter(c => comum(c) && +c.slice(5) < 900 && soma.get(c)[2] >= 2)
+    .map(c => { const [a, b, q] = soma.get(c); return { c, lat: a / q, lon: b / q, dist: ((a / q - cLat) * 111) ** 2 + ((b / q - cLon) * 102) ** 2 }; })
+    .sort((x, y) => x.dist - y.dist);
+  const pt = pontoNo(d), um = candidatos[0];
+  if (!pt && !um) throw new Error('Distrito sem CEP: ' + dd.nome);
+  const cep = pt ? pt[3] : fmt(um.c), reserva = candidatos.find(x => fmt(x.c) !== cep);
+  const pos = pt ? geo.pontos.find(p => p.id === pt[0]) : um;
+  tabela.push([dd.nome, cep, reserva ? fmt(reserva.c) : '', pos.lat.toFixed(6), pos.lon.toFixed(6), pt ? pt[0] : ''].join(','));
+});
+fs.writeFileSync(path.join(RAIZ, 'data/distritos_ceps.csv'), tabela.join('\n') + '\n');
+console.log(`data/distritos_ceps.csv: ${distritos.length} distritos, ${tabela.filter(l => /,C\d\d$/.test(l)).length} com ponto de coleta.`);
 console.log(`${ceps.length} CEPs em ${new Set(indice).size} distritos (${fora} pontos fora da cidade ignorados).`);

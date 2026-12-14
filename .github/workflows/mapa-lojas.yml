@@ -1,0 +1,94 @@
+name: Mapa das lojas
+
+# Uma vez por mês, confere qual loja de cada rede atende cada um dos 96 distritos (coletor/mapa_lojas.py). Cada rede é
+# uma parte separada. No fim, uma última parte junta tudo em data/distritos_lojas.csv e guarda o registro da execução
+# em data/mapa_lojas_log.txt. Usa o mesmo grupo da coleta da noite: as duas nunca rodam ao mesmo tempo.
+# Ao mudar coletor/mapa_lojas.py ou este arquivo, roda de novo sozinho; se coletor/mapa_lojas_teste.txt existir,
+# essa rodada é um teste, só com os distritos listados nele.
+
+on:
+  schedule:
+    - cron: "17 17 3 * *"   # dia 3 de cada mês, 14h17 em São Paulo (a coleta da noite já terminou)
+  workflow_dispatch:
+    inputs:
+      redes:
+        description: "Redes, separadas por vírgula (atacadao,nagumo,tenda,hirota). Vazio = todas"
+        default: ""
+      distritos:
+        description: "Só estes distritos, separados por vírgula, como em data/distritos_ceps.csv. Vazio = os 96"
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - coletor/mapa_lojas.py
+      - coletor/mapa_lojas_teste.txt
+      - .github/workflows/mapa-lojas.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+jobs:
+  mapear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        rede: [hirota, atacadao, nagumo, tenda]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar o navegador automático
+        if: ${{ matrix.rede != 'hirota' && (!inputs.redes || contains(inputs.redes, matrix.rede)) }}
+        run: |
+          pip install playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: Mapear as lojas de ${{ matrix.rede }}
+        if: ${{ !inputs.redes || contains(inputs.redes, matrix.rede) }}
+        run: |
+          DISTRITOS="${{ inputs.distritos }}"
+          if [ "${{ github.event_name }}" = "push" ] && [ -s coletor/mapa_lojas_teste.txt ]; then DISTRITOS="$(cat coletor/mapa_lojas_teste.txt)"; fi
+          mkdir -p "saida/${{ matrix.rede }}"
+          set -o pipefail
+          python coletor/mapa_lojas.py --rede "${{ matrix.rede }}" --distritos "$DISTRITOS" --saida "saida/${{ matrix.rede }}" 2>&1 | tee "saida/${{ matrix.rede }}/log.txt"
+      - name: Entregar o resultado da rede
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapa-${{ matrix.rede }}
+          path: saida/${{ matrix.rede }}
+          if-no-files-found: ignore
+          retention-days: 30
+
+  juntar:
+    needs: mapear
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Receber o resultado das redes
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mapa-*
+          path: mapas
+      - name: Guardar a tabela e o registro no repositório
+        run: |
+          mkdir -p mapas
+          python coletor/mapa_lojas.py --juntar mapas/*/ | tee resumo.txt
+          { echo "Mapa das lojas, $(TZ=America/Sao_Paulo date '+%F %H:%M') (${{ github.event_name }})"; cat resumo.txt
+            for f in mapas/*/log.txt; do echo; echo "== $f"; tail -n 400 "$f"; done; } > data/mapa_lojas_log.txt
+          git config user.name "coletor"
+          git config user.email "coletor@users.noreply.github.com"
+          git add data/distritos_lojas.csv data/mapa_lojas_log.txt
+          if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
+          git commit -m "Mapa das lojas de $(TZ=America/Sao_Paulo date +%F)"
+          for i in 1 2 3; do git pull --rebase origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break || sleep 15; done

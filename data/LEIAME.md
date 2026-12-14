@@ -37,6 +37,10 @@ A tabela de preços é a grande. Cada linha é um preço de um produto, numa red
 
 Nas contas do site, os produtos que a cesta compara por kg usam o preço do quilo. Quando a rede vende em bandeja ou pacote (`unidade_de_venda` igual a `un`), o preço é dividido pelo peso que a página mostra no nome (carne moída de 500 g a R$ 29,49 vira R$ 58,98 o kg). Produto vendido por unidade, sem peso no nome (laranja e mamão no Tenda), fica fora dessa comparação.
 
+**distritos_ceps.csv** (96 linhas). Um CEP de cada distrito da capital, para o mapa das lojas: o do ponto de coleta quando o distrito tem um (`ponto`), senão um CEP de rua perto do centro dos endereços do distrito, com um `cep_reserva`. Feito por `tools/preparar_ceps.mjs` junto com `assets/ceps.json` (a tabela CEP → distrito do site). Não editar à mão.
+
+**distritos_lojas.csv**. Qual loja de cada rede atende cada distrito (Atacadão, Nagumo, Hirota) ou, no Tenda, de qual região é o preço. `igual_ao_ponto` lista os pontos de coleta com a mesma loja ou região; vazio quer dizer loja nova, que nenhum ponto lê hoje. `fonte`: `coleta` (a loja que a coleta anotou para o ponto do distrito), `visita` (o site da rede respondeu para o CEP do distrito) ou `distancia` (Hirota: a loja de retirada mais perto). Feito uma vez por mês por `coletor/mapa_lojas.py` (fluxo "Mapa das lojas"); o registro da última vez fica em `mapa_lojas_log.txt`. Não editar à mão.
+
 **ipca.csv**. IPCA mensal do Brasil (IBGE, SIDRA tabela 7060): índice geral, "Alimentação e bebidas" e "Higiene pessoal". Atualizado sozinho todo mês (fluxo "Atualizar o site e o IPCA"), ou à mão com `python3 tools/baixar_ibge.py`.
 
 **pesos_ipca.csv**. Liga cada produto ao subitem do IPCA mais parecido e ao peso desse subitem no Brasil, no último mês publicado. Quando vários produtos caem no mesmo subitem, o peso é dividido entre eles. Seis produtos não têm subitem parecido (aveia, ketchup, ervilha, creme de leite, álcool, inseticida) e ficam sem peso: o índice dá a eles o peso médio. Os pesos do Brasil foram usados porque a região de São Paulo não publica peso para vários subitens da cesta.

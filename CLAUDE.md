@@ -17,7 +17,7 @@ A coleta da noite (02h17, reserva 05h17, até ~09h30) e o fluxo do IPCA fazem co
 site:
 - Antes de começar e antes de cada commit: `git pull --no-rebase origin main`.
 - Não editar à mão: `data/precos/`, `data/execucoes.csv`, `assets/dados.json`, `assets/dados-previa.json`,
-  `data/ipca.csv`, `data/pesos_ipca.csv`. Eles são gerados (`tools/atualizar_site.py`, `tools/baixar_ibge.py`).
+  `data/ipca.csv`, `data/pesos_ipca.csv`, `data/distritos_lojas.csv`, `data/mapa_lojas_log.txt`. Eles são gerados (`tools/atualizar_site.py`, `tools/baixar_ibge.py`, `coletor/mapa_lojas.py`).
 - O que o site mostra (exemplo ou real) se muda só em `data/site.txt`.
 - Ao mexer no visual, conferir também a prévia com os dados reais: o endereço com `?previa`.
 

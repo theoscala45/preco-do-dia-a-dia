@@ -309,7 +309,11 @@ class Hirota:
     def loja_do_cep(self, cep):
         pontos = json.load(open(os.path.join(RAIZ, "assets", "geo.json"), encoding="utf-8"))["pontos"]
         p = next(x for x in pontos if x["cep"] == cep)
-        dist = lambda k: ((self.LOJAS[k][0] - p["lat"]) * 111) ** 2 + ((self.LOJAS[k][1] - p["lon"]) * 102) ** 2
+        return self.loja_perto(p["lat"], p["lon"])
+
+    def loja_perto(self, lat, lon):
+        """a loja de retirada mais perto de um lugar, em linha reta (tambem usada pelo mapa das lojas)"""
+        dist = lambda k: ((self.LOJAS[k][0] - lat) * 111) ** 2 + ((self.LOJAS[k][1] - lon) * 102) ** 2
         return min(self.LOJAS, key=dist)
 
     def escolher_loja(self, pg, cep):
