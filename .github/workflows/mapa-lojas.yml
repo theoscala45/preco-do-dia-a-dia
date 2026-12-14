@@ -3,14 +3,16 @@ name: Mapa das lojas
 # Uma vez por mês, confere qual loja de cada rede atende cada um dos 96 distritos (coletor/mapa_lojas.py). Cada rede é
 # uma parte separada. No fim, uma última parte junta tudo em data/distritos_lojas.csv e guarda o registro da execução
 # em data/mapa_lojas_log.txt. Usa o mesmo grupo da coleta da noite: as duas nunca rodam ao mesmo tempo.
-# Ao mudar coletor/mapa_lojas.py ou este arquivo, roda de novo sozinho; se coletor/mapa_lojas_teste.txt existir,
-# essa rodada é um teste, só com os distritos listados nele.
+# Ao mudar coletor/mapa_lojas.py, coletor/mapa_lojas_teste.txt ou este arquivo, roda um teste sozinho, só com os
+# distritos listados em coletor/mapa_lojas_teste.txt (sem esse arquivo, não roda). A rodada completa é a do mês.
 
 on:
   schedule:
     # dia 3 de cada mês, 23h17 em São Paulo: perto do horário da coleta (de dia o Tenda às vezes iguala os preços das
     # regiões, 14/12/2026) e com tempo de acabar antes da coleta das 02h17
     - cron: "17 2 4 * *"
+    # primeira rodada completa: 14/12/2026 às 23h17 (pedido do Theo: ver a tabela antes de mudar a coleta). Tirar depois.
+    - cron: "17 2 15 12 *"
   workflow_dispatch:
     inputs:
       redes:
@@ -55,7 +57,10 @@ jobs:
         if: ${{ !inputs.redes || contains(inputs.redes, matrix.rede) }}
         run: |
           DISTRITOS="${{ inputs.distritos }}"
-          if [ "${{ github.event_name }}" = "push" ] && [ -s coletor/mapa_lojas_teste.txt ]; then DISTRITOS="$(cat coletor/mapa_lojas_teste.txt)"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            if [ ! -s coletor/mapa_lojas_teste.txt ]; then echo "sem lista de teste: nada a fazer"; exit 0; fi
+            DISTRITOS="$(cat coletor/mapa_lojas_teste.txt)"
+          fi
           mkdir -p "saida/${{ matrix.rede }}"
           set -o pipefail
           python coletor/mapa_lojas.py --rede "${{ matrix.rede }}" --distritos "$DISTRITOS" --saida "saida/${{ matrix.rede }}" 2>&1 | tee "saida/${{ matrix.rede }}/log.txt"

@@ -23,7 +23,7 @@ data/distritos_lojas.csv: distrito, cep usado, rede_id, loja (como em execucoes.
 coleta com a mesma loja ou regiao; vazio = loja nova, que nenhum ponto le hoje), fonte (coleta, visita ou distancia),
 erro e conferido_em.
 """
-import argparse, csv, glob, os, random, sys, time
+import argparse, csv, glob, os, random, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coletar import (RAIZ, LINKS_QUE_ENTRAM, Atacadao, Bloqueio, Hirota, Nagumo, Tenda, agora, conferir_bloqueio,
                      ler, limpar, robots)
@@ -79,8 +79,9 @@ def loja_por_visita(navegador, rede, url, cep):
         except Exception:
             # para entender a falha no registro (data/mapa_lojas_log.txt): o texto da janela aberta, ou do topo da pagina
             try:
-                janela = pg.locator("[role=dialog] >> visible=true")
-                texto = (janela.first.inner_text() if janela.count() else pg.locator("body").inner_text())[:700]
+                corpo = pg.locator("body").inner_text()
+                m = re.search(r"Como deseja|Retirada|Retirar|Trocar de Loja", corpo)
+                texto = corpo[max(0, m.start() - 100):m.start() + 700] if m else corpo[-700:]
                 print(f"[{rede.rede_id}] tela na falha ({cep}): " + " / ".join(t.strip() for t in texto.splitlines() if t.strip()), flush=True)
             except Exception: pass
             raise
@@ -218,8 +219,12 @@ def mapear(rede_id, so, saida):
             else:
                 lojas = lojas_dos_pontos(rede_id)
                 url = links[0]["url"]
-            bloqueado = ""
+            bloqueado, falhas_seguidas = "", 0
             for d in distritos:
+                if falhas_seguidas >= 3 and not bloqueado:
+                    # como na coleta da noite: 3 distritos seguidos sem loja, a rede para (o site mudou ou esta fora)
+                    bloqueado = "3 distritos seguidos falharam, a rede parou"
+                    print(f"[{rede_id}] {bloqueado}", flush=True)
                 if bloqueado:
                     linhas.append(linha(d, d["cep"], "", "", "", f"nao conferido: {bloqueado}")); continue
                 if d["ponto"]:
@@ -251,6 +256,7 @@ def mapear(rede_id, so, saida):
                     except Exception as e:
                         erro = f"CEP {cep}: {str(e).splitlines()[0][:140]}"
                         time.sleep(random.uniform(*ENTRE_DISTRITOS))
+                falhas_seguidas = 0 if feito or bloqueado else falhas_seguidas + 1
                 if feito:
                     linhas.append(linha(d, feito[0], feito[1], feito[2], "visita", feito[3]))
                 else:
