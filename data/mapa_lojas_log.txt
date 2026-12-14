@@ -1,0 +1,29 @@
+Mapa das lojas, 2026-12-14 14:29 (push)
+data/distritos_lojas.csv: 16 linhas, 16 conferidas agora, 8 com erro ou sem loja
+
+== mapas/mapa-atacadao/log.txt
+[atacadao] JARAGUA: sem loja | CEP 02995-000: Locator.wait_for: Timeout 20000ms exceeded. | 85 s
+[atacadao] CONSOLACAO: sem loja | CEP 01307-014: Locator.wait_for: Timeout 20000ms exceeded. | 98 s
+[atacadao] BRAS: sem loja | CEP 03012-030: Locator.wait_for: Timeout 20000ms exceeded. | 94 s
+[atacadao] ITAIM BIBI: sem loja | CEP 04548-020: Locator.wait_for: Timeout 25000ms exceeded. | 97 s
+
+== mapas/mapa-hirota/log.txt
+[hirota] 4 distritos
+
+== mapas/mapa-nagumo/log.txt
+[nagumo] JARAGUA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25) | 198 s
+[nagumo] CONSOLACAO: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25) | 41 s
+[nagumo] BRAS: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 38 s
+[nagumo] ITAIM BIBI: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25) | 58 s
+
+== mapas/mapa-tenda/log.txt
+[tenda] 5 regioes em 2026-12-14: C01+C03+C05+C16+C17+C18+C19+C20  C02+C07+C08+C09+C10  C06+C11+C12+C13+C14+C15  C21+C22+C23  C24+C25; marcadores ['P057', 'P019', 'P001']
+[tenda] regiao C01+C03+C05+C16+C17+C18+C19+C20: 9.15|10.96|22.97
+[tenda] regiao C02+C07+C08+C09+C10: 9.15|10.96|26.79
+[tenda] regiao C06+C11+C12+C13+C14+C15: 9.15|10.96|26.79
+[tenda] regiao C21+C22+C23: 9.15|10.96|22.97
+[tenda] regiao C24+C25: 9.15|10.96|26.79
+[tenda] JARAGUA: regiao incerta (igual a C02+C07+C08+C09+C10+C06+C11+C12+C13+C14+C15+C24+C25) | marcadores iguais em mais de uma regiao: 9.15|10.96|26.79 | 19 s
+[tenda] CONSOLACAO: regiao incerta (igual a C02+C07+C08+C09+C10+C06+C11+C12+C13+C14+C15+C24+C25) | marcadores iguais em mais de uma regiao: 9.15|10.96|26.79 | 16 s
+[tenda] BRAS: regiao incerta (igual a C01+C03+C05+C16+C17+C18+C19+C20+C21+C22+C23) | marcadores iguais em mais de uma regiao: 9.15|10.96|22.97 | 19 s
+[tenda] ITAIM BIBI: regiao incerta (igual a C02+C07+C08+C09+C10+C06+C11+C12+C13+C14+C15+C24+C25) | marcadores iguais em mais de uma regiao: 9.15|10.96|26.79 | 22 s
