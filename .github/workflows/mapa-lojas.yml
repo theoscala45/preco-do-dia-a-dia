@@ -8,7 +8,9 @@ name: Mapa das lojas
 
 on:
   schedule:
-    - cron: "17 17 3 * *"   # dia 3 de cada mês, 14h17 em São Paulo (a coleta da noite já terminou)
+    # dia 3 de cada mês, 23h17 em São Paulo: perto do horário da coleta (de dia o Tenda às vezes iguala os preços das
+    # regiões, 14/12/2026) e com tempo de acabar antes da coleta das 02h17
+    - cron: "17 2 4 * *"
   workflow_dispatch:
     inputs:
       redes:

@@ -8,9 +8,9 @@ visitado: vale a loja que a coleta da noite anotou para o ponto (data/execucoes.
 
 - Atacadao e Nagumo: a primeira loja de retirada que o site oferece para o CEP.
 - Hirota: a loja de retirada mais perto do CEP, em linha reta (a mesma regra da coleta). Sem visita.
-- Tenda: o site nao mostra o nome da loja; o preco muda por regiao do CEP. O programa le o preco de poucos produtos
-  "marcadores" (os que separam as regioes conhecidas) no CEP do distrito e compara com os mesmos produtos lidos, na
-  mesma hora, no CEP de um ponto de cada regiao. Bem devagar: o Tenda pediu calma em 23/11/2026. Se pedir de novo
+- Tenda: o site nao mostra o nome da loja; o preco muda por regiao do CEP. As regioes vem das ultimas 14 noites. O
+  programa le ate 8 produtos candidatos num ponto de cada regiao, fica com os que separam as regioes naquela hora
+  ("marcadores"), le os marcadores no CEP do distrito e ve com qual regiao ele bate. Bem devagar: o Tenda pediu calma em 23/11/2026. Se pedir de novo
   (erro 429), o programa para o Tenda na hora e a tabela registra o bloqueio, para avisar o Theo.
 
 Uso:
@@ -72,7 +72,18 @@ def loja_por_visita(navegador, rede, url, cep):
         else:
             pg.locator("text=Trocar de Loja >> visible=true").first.wait_for(state="visible", timeout=25000)
         rede.loja = ""
-        rede.escolher_loja(pg, cep)
+        try:
+            rede.escolher_loja(pg, cep)
+        except Bloqueio:
+            raise
+        except Exception:
+            # para entender a falha no registro (data/mapa_lojas_log.txt): o texto da janela aberta, ou do topo da pagina
+            try:
+                janela = pg.locator("[role=dialog] >> visible=true")
+                texto = (janela.first.inner_text() if janela.count() else pg.locator("body").inner_text())[:700]
+                print(f"[{rede.rede_id}] tela na falha ({cep}): " + " / ".join(t.strip() for t in texto.splitlines() if t.strip()), flush=True)
+            except Exception: pass
+            raise
         if not rede.loja: raise RuntimeError("a pagina nao mostrou o nome da loja")
         return limpar(rede.loja)
     finally:
@@ -95,29 +106,68 @@ def precos_tenda(navegador, rede, paginas, cep):
         ctx.close()
 
 
-def marcadores_tenda(links):
-    """as regioes do Tenda na ultima noite (pontos com todos os precos iguais) e ate 4 produtos que separam essas regioes"""
+def regioes_tenda(links, dias=14):
+    """as regioes de preco do Tenda nas ultimas noites e os produtos candidatos a marcador.
+    Regiao = pontos com todos os precos iguais em pelo menos 85% das noites (um ponto que fica sozinho entra na regiao
+    com que ele mais vezes empatou). Candidatos = ate 8 produtos que mais vezes separaram as regioes. A escolha final dos
+    marcadores e feita na hora (escolher_marcadores): de dia a diferenca entre regioes as vezes some (14/12/2026)."""
+    import itertools
     arquivos = sorted(glob.glob(os.path.join(RAIZ, "data", "precos", "*.csv")))
-    linhas = [l for arq in arquivos[-2:] for l in ler(arq) if l["rede_id"] == "tenda" and l["cep_id"]]
-    ultimo = max(l["data"] for l in linhas)
     precos = {}
-    for l in linhas:
-        if l["data"] == ultimo: precos.setdefault(l["cep_id"], {})[l["produto_id"]] = l["preco_reais"] if l["disponivel"] == "sim" else "-"
-    produtos = sorted(set.intersection(*(set(p) for p in precos.values())))
-    regioes = {}
-    for c, p in precos.items(): regioes.setdefault("|".join(p[x] for x in produtos), []).append(c)
-    grupos = sorted(sorted(g) for g in regioes.values())
-    # escolhe, um por um, o produto que mais separa as regioes ainda misturadas (so os com preco em todos os pontos)
-    com_preco = [x for x in produtos if all(precos[c][x] != "-" for c in precos)]
-    escolhidos = []
-    while len(escolhidos) < 4:
-        assin = lambda extra: len({tuple(precos[g[0]][x] for x in escolhidos + [extra]) for g in grupos})
-        melhor = max((x for x in com_preco if x not in escolhidos), key=assin, default=None)
-        if melhor is None: break
-        escolhidos.append(melhor)
-        if assin(melhor) == len(grupos) and len(escolhidos) >= 3: break   # 3 no minimo: um preco que mude no dia nao engana
+    for arq in arquivos[-2:]:
+        for l in ler(arq):
+            if l["rede_id"] == "tenda" and l["cep_id"]:
+                precos.setdefault(l["data"], {}).setdefault(l["cep_id"], {})[l["produto_id"]] = l["preco_reais"] if l["disponivel"] == "sim" else "-"
+    noites = sorted(precos)[-dias:]
+    pontos = sorted({c for d in noites for c in precos[d]})
+    juntos, ambos = {}, {}
+    for d in noites:
+        cs = precos[d]; ids = set.intersection(*(set(p) for p in cs.values()))
+        for a, b in itertools.combinations(sorted(cs), 2):
+            ambos[a, b] = ambos.get((a, b), 0) + 1
+            if all(cs[a][x] == cs[b][x] for x in ids): juntos[a, b] = juntos.get((a, b), 0) + 1
+    pai = {c: c for c in pontos}
+    def raiz(c):
+        while pai[c] != c: c = pai[c]
+        return c
+    for par, n in ambos.items():
+        if juntos.get(par, 0) >= 0.85 * n: pai[raiz(par[0])] = raiz(par[1])
+    grupos = {}
+    for c in pontos: grupos.setdefault(raiz(c), []).append(c)
+    grandes = [g for g in grupos.values() if len(g) > 1]
+    for g in [g for g in grupos.values() if len(g) == 1]:
+        c = g[0]
+        perto = max(grandes, key=lambda gg: sum(juntos.get(tuple(sorted((c, x))), 0) for x in gg), default=None)
+        if perto is None: grandes.append(g)
+        else: perto.append(c)
+    regioes = sorted(sorted(g) for g in grandes)
+    nota = {}
+    for d in noites:
+        cs = precos[d]
+        for x in set.intersection(*(set(p) for p in cs.values())):
+            v = [{cs[c][x] for c in g if c in cs} for g in regioes]
+            if any(len(s) != 1 for s in v): continue
+            v = [next(iter(s)) for s in v]
+            if "-" in v: continue
+            nota[x] = nota.get(x, 0) + sum(1 for a, b in itertools.combinations(v, 2) if a != b)
     por_produto = {l["produto_id"]: l for l in links}
-    return grupos, [por_produto[x] for x in escolhidos if x in por_produto], ultimo
+    candidatos = [por_produto[x] for x in sorted(nota, key=lambda x: -nota[x]) if x in por_produto][:8]
+    return regioes, candidatos, noites[-1]
+
+
+def escolher_marcadores(ref, candidatos):
+    """ref: {regiao: [preco de cada candidato]}. Escolhe ate 4 candidatos que separam as regioes agora; devolve os
+    indices escolhidos e as regioes que nem assim se separam (ficam juntas)."""
+    regs, escolhidos = list(ref), []
+    separa = lambda ks: len({tuple(ref[r][k] for k in ks) for r in regs})
+    while len(escolhidos) < 4:
+        resto = [k for k in range(len(candidatos)) if k not in escolhidos]
+        if not resto: break
+        melhor = max(resto, key=lambda k: separa(escolhidos + [k]))
+        if separa(escolhidos + [melhor]) == separa(escolhidos) and len(escolhidos) >= 3: break
+        escolhidos.append(melhor)
+        if separa(escolhidos) == len(regs) and len(escolhidos) >= 3: break
+    return sorted(escolhidos)
 
 
 def mapear(rede_id, so, saida):
@@ -150,16 +200,21 @@ def mapear(rede_id, so, saida):
         navegador = pw.chromium.launch(**opcoes)
         try:
             if rede_id == "tenda":
-                grupos, marcadores, dia = marcadores_tenda(links)
-                print(f"[tenda] {len(grupos)} regioes em {dia}: {'  '.join('+'.join(g) for g in grupos)}; marcadores {[m['produto_id'] for m in marcadores]}", flush=True)
+                grupos, candidatos, dia = regioes_tenda(links)
+                print(f"[tenda] {len(grupos)} regioes ate {dia}: {'  '.join('+'.join(g) for g in grupos)}; candidatos {[m['produto_id'] for m in candidatos]}", flush=True)
                 pontos = {p["cep_id"]: p for p in ler(os.path.join(RAIZ, "data", "ceps.csv"))}
                 regiao_do_ponto = {c: "+".join(g) for g in grupos for c in g}
-                # a referencia de cada regiao e lida agora, na mesma hora dos distritos (o preco pode mudar de dia)
-                ref = {}
+                # os candidatos sao lidos agora num ponto de cada regiao, na mesma hora dos distritos (o preco muda no dia)
+                todos = {}
                 for g in grupos:
-                    ref["+".join(g)] = precos_tenda(navegador, rede, marcadores, pontos[g[0]]["cep"])
-                    print(f"[tenda] regiao {'+'.join(g)}: {ref['+'.join(g)]}", flush=True)
+                    todos["+".join(g)] = precos_tenda(navegador, rede, candidatos, pontos[g[0]]["cep"]).split("|")
+                    print(f"[tenda] regiao {'+'.join(g)}: {'|'.join(todos['+'.join(g)])}", flush=True)
                     time.sleep(random.uniform(*ENTRE_DISTRITOS))
+                ks = escolher_marcadores(todos, candidatos)
+                marcadores = [candidatos[k] for k in ks]
+                ref = {r: "|".join(v[k] for k in ks) for r, v in todos.items()}
+                juntas = len(set(ref.values())) < len(ref)
+                print(f"[tenda] marcadores {[m['produto_id'] for m in marcadores]}" + (" | agora algumas regioes tem os mesmos precos: o distrito fica com todas as que empatarem" if juntas else ""), flush=True)
             else:
                 lojas = lojas_dos_pontos(rede_id)
                 url = links[0]["url"]
