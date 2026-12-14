@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261212m';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261212m';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261214a';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261214a';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,10 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261212m';
-import { registrar } from './contagem.js?v=20261212m';
-import './teclado.js?v=20261212m';
-import './abrir.js?v=20261212m';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261214a';
+import { registrar } from './contagem.js?v=20261214a';
+import './teclado.js?v=20261214a';
+import './abrir.js?v=20261214a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -141,8 +141,11 @@ export const tipoDe = rede => (ATACAREJOS.includes(rede.id) ? 'atacarejo' : 'sup
 export const GRUPOS = [['supermercado', 'Supermercados'], ['atacarejo', 'Atacarejos']];
 // Se os arquivos não chegam (sem internet, servidor fora ou mais de 25 s esperando), a tela de espera vira um aviso com um botão
 // para tentar de novo, em vez de sumir e deixar a página vazia (pedido do Theo em 08/12/2026). A página para aí.
-export const carregar = (...nomes) => Promise.all(nomes.map(n => fetch(`assets/${n === 'dados' && PREVIA ? 'dados-previa' : n}.json`, { signal: AbortSignal.timeout?.(25000) })
-  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })))
+// Junto com geo.json vem a tabela de CEPs (assets/ceps.json, feita por tools/preparar_ceps.mjs), guardada em geo.ceps.
+const baixarJson = n => fetch(`assets/${n === 'dados' && PREVIA ? 'dados-previa' : n}.json`, { signal: AbortSignal.timeout?.(25000) })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+export const carregar = (...nomes) => Promise.all([...nomes.map(baixarJson), nomes.includes('geo') ? baixarJson('ceps') : null])
+  .then(r => { const ceps = r.pop(); if (ceps) prepararCeps(r[nomes.indexOf('geo')], ceps); return r; })
   .catch(erro => { naoCarregou(erro); return new Promise(() => {}); });
 function naoCarregou(erro) {
   console.warn('Os preços não carregaram.', erro);
@@ -164,18 +167,65 @@ export const guarda = {
   gravar(chave, valor) { try { localStorage.setItem('pdd:' + chave, JSON.stringify(valor)); } catch { /* navegação privada: segue sem guardar */ } },
 };
 
-// o CEP vira o ponto de coleta de faixa numérica mais próxima (aproximação). -1 = fora da capital
-export function pontoDoCep(geo, cep) {
-  const c5 = +cep.slice(0, 5);
-  if (!((c5 >= 1000 && c5 <= 5999) || (c5 >= 8000 && c5 <= 8499))) return -1;
-  let melhor = -1, d = Infinity;
-  geo.pontos.forEach((p, i) => {
-    const q = +p.cep.slice(0, 5), custo = Math.abs(q - c5) + (p.cep.slice(0, 2) === cep.slice(0, 2) ? 0 : 5000);
-    if (custo < d) { d = custo; melhor = i; }
-  });
-  return melhor;
+// ---------- CEP -> distrito (pedido do Theo em 14/12/2026: quem é do Itaim vê Itaim Bibi, não Santo Amaro)
+// A tabela liga 7.800 CEPs ao distrito oficial onde eles ficam (OpenStreetMap + contornos do GeoSampa). Um CEP fora da
+// tabela usa o CEP vizinho de número mais perto: CEPs vizinhos ficam na mesma região. Tudo é feito no aparelho da pessoa.
+// Os preços de cada distrito vêm do ponto de coleta mais perto dele (geo.distritos: propriedade "ponto").
+function prepararCeps(geo, t) {
+  let n = 0;
+  geo.ceps = { lista: Int32Array.from(t.c, x => (n += x)), d: t.d, nomes: t.distritos };
 }
-// campo de CEP: máscara e validação. aoEscolher(ponto, cep) só é chamado com CEP válido da capital
+const daCapital = cep => { const c5 = +cep.slice(0, 5); return (c5 >= 1000 && c5 <= 5999) || (c5 >= 8000 && c5 <= 8499); };
+// { ponto, distrito } de um CEP de 8 números, ou null se ele fica fora da capital
+export function lugarDoCep(geo, cep) {
+  if (!daCapital(cep)) return null;
+  const t = geo.ceps, n = +cep;
+  let k = 0;
+  if (t?.lista.length) {
+    let lo = 0, hi = t.lista.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (t.lista[m] < n) lo = m + 1; else hi = m; }
+    k = lo > 0 && Math.abs(t.lista[lo - 1] - n) <= Math.abs(t.lista[lo] - n) ? lo - 1 : lo;
+  }
+  const nome = t?.nomes[t.d[k]], f = geo.distritos.features.find(x => x.properties.nome === nome);
+  if (!f) return { ponto: 0, distrito: null };
+  return { ponto: f.properties.ponto, distrito: nome };
+}
+export const pontoDoCep = (geo, cep) => lugarDoCep(geo, cep)?.ponto ?? -1;
+// o distrito onde fica um dos 25 pontos de coleta ("Jardim Íris (Pirituba)" fica em Pirituba)
+const semAcMaiusc = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+export function distritoDoPonto(geo, i) {
+  const b = geo.pontos[i]?.bairro; if (!b) return null;
+  const nomes = new Set(geo.distritos.features.map(f => f.properties.nome));
+  return [b.split(' (')[0], (b.match(/\(([^)]+)\)/) || [])[1]].filter(Boolean).map(semAcMaiusc).find(n => nomes.has(n)) || null;
+}
+// os nomes dos distritos vêm do GeoSampa em maiúsculas e sem acento: "SAO MIGUEL" -> "São Miguel"
+const ACENTOS = { AGUA: 'Água', ANGELA: 'Ângela', BELEM: 'Belém', BONIFACIO: 'Bonifácio', BRAS: 'Brás', BRASILANDIA: 'Brasilândia', BUTANTA: 'Butantã',
+  CANGAIBA: 'Cangaíba', CAPAO: 'Capão', CARRAO: 'Carrão', CECILIA: 'Cecília', CONSOLACAO: 'Consolação', CURUCA: 'Curuçá', GRAJAU: 'Grajaú',
+  JACANA: 'Jaçanã', JACUI: 'Jacuí', JAGUARE: 'Jaguaré', JARAGUA: 'Jaraguá', JOSE: 'José', LIDER: 'Líder', LIMAO: 'Limão', LUIS: 'Luís',
+  REPUBLICA: 'República', SACOMA: 'Sacomã', SAO: 'São', SAUDE: 'Saúde', SE: 'Sé', SONIA: 'Sônia', TATUAPE: 'Tatuapé', TREMEMBE: 'Tremembé', O: 'Ó' };
+export const bonito = nome => nome.split(' ').map((w, k) => ACENTOS[w] ?? (k && ['DE', 'DO', 'DA', 'DOS', 'DAS'].includes(w) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase())).join(' ');
+// O lugar da pessoa: o ponto de coleta (de onde vêm os preços) e o distrito dela. Quem já tinha dado o CEP antes desta
+// mudança tem só o ponto guardado: o distrito sai do CEP guardado.
+export function lugarSalvo(geo) {
+  const ponto = guarda.ler('ponto', -1);
+  if (!(ponto >= 0 && ponto < geo.pontos.length)) return { ponto: -1, distrito: null };
+  let distrito = guarda.ler('distrito', null);
+  if (!distrito) {
+    const cep = guarda.ler('cep', '').replace(/\D/g, ''), l = cep.length === 8 ? lugarDoCep(geo, cep) : null;
+    if (l?.distrito) { guarda.gravar('ponto', l.ponto); guarda.gravar('distrito', l.distrito); return l; }
+  }
+  // o ponto sai sempre do distrito, para os dois nunca se desencontrarem
+  const f = distrito && geo.distritos.features.find(x => x.properties.nome === distrito);
+  if (f) return { ponto: f.properties.ponto, distrito };
+  return { ponto, distrito: distritoDoPonto(geo, ponto) };
+}
+// como dizer o lugar: { nome: o distrito da pessoa, coleta: o bairro da coleta, outro: true quando os dois são lugares diferentes }
+export function nomeDoLugar(geo, ponto, distrito) {
+  const coleta = curto(geo.pontos[ponto].bairro), d = distrito || distritoDoPonto(geo, ponto);
+  const outro = !!d && d !== distritoDoPonto(geo, ponto);
+  return { nome: outro ? bonito(d) : coleta, coleta, outro };
+}
+// campo de CEP: máscara e validação. aoEscolher(ponto, cep, distrito) só é chamado com CEP válido da capital
 export function ligarCep(geo, form, campo, msg, aoEscolher) {
   campo.addEventListener('input', () => {
     const d = campo.value.replace(/\D/g, '').slice(0, 8);
@@ -194,12 +244,13 @@ export function ligarCep(geo, form, campo, msg, aoEscolher) {
     if (!d.length) { msg.textContent = 'Digite o seu CEP. São 8 números.'; return; }
     if (buraco) { msg.textContent = 'Ficou uma caixinha vazia no CEP. Preencha os 8 números.'; return; }
     if (cep8.length < 8) { const f = 8 - cep8.length; msg.textContent = f === 1 ? 'Falta 1 número no CEP. Complete e tente de novo.' : `Faltam ${f} números no CEP. Complete e tente de novo.`; return; }
-    const i = pontoDoCep(geo, cep8);
-    if (i < 0) { msg.textContent = 'Esse CEP fica fora da cidade de São Paulo.'; return; }
+    const lugar = lugarDoCep(geo, cep8);
+    if (!lugar) { msg.textContent = 'Esse CEP fica fora da cidade de São Paulo.'; return; }
+    const i = lugar.ponto;
     msg.className = 'cep-msg'; msg.textContent = '';
     if (comZero) campo.value = cep8.slice(0, 5) + '-' + cep8.slice(5);
-    guarda.gravar('cep', campo.value); guarda.gravar('ponto', i);
-    aoEscolher(i, campo.value);
+    guarda.gravar('cep', campo.value); guarda.gravar('ponto', i); guarda.gravar('distrito', lugar.distrito);
+    aoEscolher(i, campo.value, lugar.distrito);
   });
 }
 

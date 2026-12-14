@@ -1,13 +1,13 @@
 // Página "Produtos": os 100 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA } from './base.js?v=20261212m';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, lugarSalvo, nomeDoLugar } from './base.js?v=20261214a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js?v=20261212m';
-import { bolinhas } from './bolinhas.js?v=20261212m';
+import { precosDoProduto } from './cesta.js?v=20261214a';
+import { bolinhas } from './bolinhas.js?v=20261214a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';
-const ponto = guarda.ler('ponto', -1);
-const pontoValido = ponto >= 0 && ponto < geo.pontos.length ? ponto : -1;
+const lugarGuardado = lugarSalvo(geo), pontoValido = lugarGuardado.ponto;
+const lugar = pontoValido >= 0 ? nomeDoLugar(geo, pontoValido, lugarGuardado.distrito) : null;
 
 // o mais barato de cada produto (com o bairro da pessoa, se ela já deu o CEP)
 const itens = dados.produtos.map((p, k) => {
@@ -22,7 +22,7 @@ const montarBolinhas = () => {
   $('bolinhas').dataset.montado = '1';
   bolinhas($('bolinhas'), itens, {
     href: p => `produto.html?p=${p.id}${q}`,
-    ondeTexto: pontoValido >= 0 ? `em ${geo.pontos[pontoValido].bairro.split(' (')[0]}` : 'na mediana dos 25 bairros, nas redes que mudam o preço com o CEP',
+    ondeTexto: lugar ? (lugar.outro ? `em ${lugar.coleta}, o ponto de coleta mais perto de ${lugar.nome}` : `em ${lugar.nome}`) : 'na mediana dos 25 bairros, nas redes que mudam o preço com o CEP',
   });
 };
 montarBolinhas();

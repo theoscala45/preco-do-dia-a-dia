@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar } from './base.js?v=20261212m';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261212m';
-import { pulo } from './cards.js?v=20261212m';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261212m';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto } from './base.js?v=20261214a';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261214a';
+import { pulo } from './cards.js?v=20261214a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261214a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261212m';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261212m';
+import { aoAparecer } from './aparecer.js?v=20261214a';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261214a';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -154,7 +154,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261212m').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261214a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -200,7 +200,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261212m');
+  l('modulepreload', 'assets/js/mapa.js?v=20261214a');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
@@ -474,11 +474,13 @@ function kmNoMapa(i, k) {
   const outro = ganham.includes(k) ? ganham.find(j => j !== k) : null;
   return (outro != null && rota.desvios?.[dados.redes[outro].id]) ? rota.desvios[dados.redes[outro].id].km : rota.km;
 }
-function escolher(i, viaCep) {
+// viaCep: veio do CEP (com o distrito da pessoa); sem ele, veio do mapa (o distrito é o do próprio ponto de coleta)
+function escolher(i, viaCep, distrito = null) {
   estado.ponto = i; estado.cepDado = true;
-  guarda.gravar('ponto', i);
-  const p = geo.pontos[i], r = redesNoPonto[i];
-  $('resBairro').textContent = curto(p.bairro);
+  estado.distrito = distrito || distritoDoPonto(geo, i);
+  guarda.gravar('ponto', i); guarda.gravar('distrito', estado.distrito);
+  const p = geo.pontos[i], r = redesNoPonto[i], lugar = nomeDoLugar(geo, i, estado.distrito);
+  $('resBairro').textContent = lugar.nome;
   // dois grupos, cada um com o seu mais barato: supermercados e atacarejos (o "?" explica o que é atacarejo)
   $('redesLista').innerHTML = GRUPOS.map(([tipo, titulo]) => {
     const ks = r.ordem.filter(k => tipoDe(dados.redes[k]) === tipo);
@@ -495,7 +497,10 @@ function escolher(i, viaCep) {
     }).join('')}</ol></div>`;
   }).join('');
   $('resLegenda').hidden = !GRUPOS.every(([tipo]) => r.melhorPor[tipo] != null);   // só com os dois grupos no bairro
-  $('resNota').textContent = `${viaCep ? 'Bairro mais perto do seu CEP' : 'Bairro escolhido no mapa'}: ${p.rua}, ${p.cep}.`;
+  // o distrito da pessoa sem ponto de coleta: os preços são do ponto mais perto, e a nota diz qual
+  $('resNota').textContent = lugar.outro
+    ? `Seu CEP fica em ${lugar.nome}. Os preços são do ponto de coleta mais perto, em ${lugar.coleta}: ${p.rua}, ${p.cep}.`
+    : `${viaCep ? 'Bairro do seu CEP' : 'Bairro escolhido no mapa'}: ${p.rua}, ${p.cep}.`;
   const novo = $('resultado').hidden;
   if (novo && !calmo) transicaoParaResultado();
   else {
@@ -530,7 +535,7 @@ $('redesLista').addEventListener('click', e => {
 });
 $('redesLista').addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li) mapa?.destacar(+li.dataset.k); });
 $('redesLista').addEventListener('pointerleave', () => mapa?.destacar(-1));
-ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => { registrar('cep', { ponto: geo.pontos[i].id }); escolher(i, true); });
+ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), (i, cep, distrito) => { registrar('cep', { ponto: geo.pontos[i].id }); escolher(i, true, distrito); });
 
 // o campo de CEP vira 8 caixinhas (cep-caixas.js); o #cep de verdade continua por baixo
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg'), aoAcertar: () => efeitoBotao.ok(), aoErrar: () => efeitoBotao.erro() });
@@ -539,7 +544,7 @@ $('mapa').addEventListener('ponto', e => escolher(e.detail, false));
 // ---------- compartilhar o resultado do CEP e salvar como foto
 {
   const resumo = () => {
-    const i = estado.ponto, r = redesNoPonto[i], bairro = curto(geo.pontos[i].bairro), k = r.melhor;
+    const i = estado.ponto, r = redesNoPonto[i], bairro = nomeDoLugar(geo, i, estado.distrito).nome, k = r.melhor;
     const maior = Math.max(...r.ordem.map(j => r.totais[j]));
     const dia = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR');
     return { i, r, bairro, k, maior, dia };
@@ -630,8 +635,8 @@ $('cupomIrCep').addEventListener('click', () => { irPara(0); setTimeout(() => ce
 $('cupomData').textContent = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
 
 // ---------- partida: se a pessoa já deu o CEP numa visita anterior, o campo volta preenchido
-const cepSalvo = guarda.ler('cep', ''), pontoSalvo = guarda.ler('ponto', -1);
+const cepSalvo = guarda.ler('cep', ''), lugarGuardado = lugarSalvo(geo);
 if (cepSalvo) { $('cep').value = cepSalvo; cepCodigo.definir(cepSalvo); }
-if (pontoSalvo >= 0 && pontoSalvo < geo.pontos.length) { estado.ponto = pontoSalvo; estado.cepDado = true; }
+if (lugarGuardado.ponto >= 0) { estado.ponto = lugarGuardado.ponto; estado.distrito = lugarGuardado.distrito; estado.cepDado = true; }
 destacar(estado.cepDado ? estado.ponto : iMax);
 atualizarCupom();

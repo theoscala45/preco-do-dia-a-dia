@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261212m">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261214a">
 <link rel="stylesheet" href="assets/css/etiqueta.css?v=20261206b">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261212m" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261214a" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-metodo">
@@ -95,7 +95,8 @@
         <h2 data-titulo>Os 25 bairros</h2>
         <div class="prosa" data-surge>
           <p>Algumas redes mostram na internet um preço diferente para cada CEP. Por isso o site consulta os preços em 25 CEPs da capital, cinco por zona: centro, oeste, sul, leste e norte. Cada CEP representa um bairro.</p>
-          <p>Quando você digita o seu CEP, o site usa o bairro de CEP mais próximo. É uma aproximação: ele pode ficar a alguns quilômetros da sua casa. Os 96 distritos da cidade usam o bairro mais perto.</p>
+          <p>Quando você digita o seu CEP, o site mostra o distrito onde ele fica, entre os 96 da cidade. Uma tabela liga cerca de 7.800 CEPs ao seu distrito, com os CEPs das ruas no OpenStreetMap e o contorno oficial dos distritos. Um CEP que não está na tabela usa o CEP de número mais parecido: CEPs vizinhos ficam na mesma região, e num teste isso acertou o distrito 9 em cada 10 vezes. Essa conta é feita no seu aparelho.</p>
+          <p>Os preços de cada distrito vêm do ponto de coleta mais perto dele. Quando o seu distrito não tem ponto de coleta, o site diz de qual ponto vêm os preços. Exemplo: o Itaim Bibi usa os preços do Planalto Paulista.</p>
         </div>
         <details class="abre-lista" data-surge>
           <summary>Como a renda de cada bairro foi definida</summary>
@@ -201,7 +202,7 @@
         <p class="passo" data-surge>06</p>
         <h2 data-titulo>Como os mercados são comparados</h2>
         <div class="prosa" data-surge>
-          <p>Na sua lista, cada mercado recebe um total: a soma dos preços dos produtos da lista naquele mercado, no bairro de coleta mais perto do seu CEP. Vence o menor total. Os preços são os do site de cada mercado no último dia de coleta.</p>
+          <p>Na sua lista, cada mercado recebe um total: a soma dos preços dos produtos da lista naquele mercado, no ponto de coleta mais perto do distrito do seu CEP. Vence o menor total. Os preços são os do site de cada mercado no último dia de coleta.</p>
         </div>
         <h3 class="sub-bloco" id="itens-que-faltam" data-surge>Quando um mercado não tem um produto</h3>
         <div class="prosa" data-surge>
@@ -244,7 +245,7 @@
           <li><b>Promoções de cartão, clube e aplicativo.</b> Só entra o preço que a página mostra para qualquer pessoa.</li>
           <li><b>Frete e taxa de entrega.</b> O total da lista não inclui entrega.</li>
           <li><b>O que acontece fora da capital.</b> Por enquanto, só a cidade de São Paulo.</li>
-          <li><b>O seu endereço exato.</b> O CEP vira o bairro mais próximo, entre 25.</li>
+          <li><b>O seu endereço exato.</b> O CEP vira o seu distrito, entre 96, e os preços vêm do ponto de coleta mais perto dele, entre 25.</li>
           <li><b>Marcas e tamanhos fora da cesta.</b> Se você compra outra marca, o seu total é outro.</li>
           <li><b>A qualidade de carnes, frutas e verduras.</b> Por isso elas ficam fora do índice.</li>
           <li><b>A inflação oficial do bairro.</b> Ela não existe. O índice local é uma medida do projeto.</li>
@@ -262,6 +263,7 @@
           <li><b>Imagem do mapa.</b> <a href="https://openfreemap.org">OpenFreeMap</a>. O seu navegador baixa as imagens do mapa dos servidores deles.</li>
           <li><b>Rotas.</b> OSRM, sobre dados do OpenStreetMap.</li>
           <li><b>Contorno dos distritos.</b> Prefeitura de São Paulo, GeoSampa.</li>
+          <li><b>CEP de cada distrito.</b> CEPs das ruas e endereços do OpenStreetMap (ODbL), colocados nos distritos do GeoSampa.</li>
           <li><b>Programas usados no site.</b> MapLibre GL JS, GSAP e Lenis. Fontes da família Red Hat.</li>
           <li><b>Código e tabelas.</b> Abertos no <a href="https://github.com/theoscala45/preco-do-dia-a-dia">GitHub</a>. As tabelas ficam na pasta <code>data</code>.</li>
         </ul>
@@ -290,6 +292,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/metodo.js?v=20261212m"></script>
+<script type="module" src="assets/js/metodo.js?v=20261214a"></script>
 </body>
 </html>

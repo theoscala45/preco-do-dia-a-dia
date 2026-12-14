@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara } from './base.js?v=20261212m';
-import { caixasDoCep, espera } from './cep-caixas.js?v=20261212m';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261212m';
-import { aoAparecer } from './aparecer.js?v=20261212m';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261212m';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar } from './base.js?v=20261214a';
+import { caixasDoCep, espera } from './cep-caixas.js?v=20261214a';
+import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261214a';
+import { aoAparecer } from './aparecer.js?v=20261214a';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261214a';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -22,9 +22,10 @@ const lista = criarLista(dados, { exemplo: !recebidos.length });
   }
 }
 const nomes = dados.redes.map(r => r.nome.replace(' Atacado', ''));
-const estado = { ponto: 0, cepDado: false };
-const salvo = guarda.ler('ponto', -1);
-if (salvo >= 0 && salvo < geo.pontos.length) { estado.ponto = salvo; estado.cepDado = true; }
+// o lugar: o ponto de coleta (de onde vêm os preços) e o distrito da pessoa (o que o CEP dela diz)
+const estado = { ponto: 0, distrito: null, cepDado: false };
+const salvo = lugarSalvo(geo);
+if (salvo.ponto >= 0) { estado.ponto = salvo.ponto; estado.distrito = salvo.distrito; estado.cepDado = true; }
 $('cep').value = guarda.ler('cep', '');
 
 const rotaDe = k => rotas.pontos.find(p => p.id === geo.pontos[estado.ponto].id)?.redes[dados.redes[k].id];
@@ -35,7 +36,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261212m').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261214a').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -50,8 +51,9 @@ function abrirMapaRota() {
 
 function desenhar() {
   const tem = lista.itens.length > 0, pt = geo.pontos[estado.ponto];
+  const lugar = estado.cepDado ? nomeDoLugar(geo, estado.ponto, estado.distrito) : { nome: curto(pt.bairro), coleta: curto(pt.bairro), outro: false };
   $('contagem').textContent = tem ? plural(lista.itens.length, 'item', 'itens') : '';
-  $('ptRotulo').textContent = curto(pt.bairro);
+  $('ptRotulo').textContent = lugar.nome;
   $('vazio').hidden = tem;
   $('cheio').hidden = !tem;
   // sem CEP o resultado é um exemplo: diz de que bairro são os preços e leva ao campo do CEP
@@ -66,7 +68,7 @@ function desenhar() {
   const completas = calc.completas.filter(r => tipoDe(r.rede) === tipoDe(melhor.rede)), pior = completas.at(-1);
   calcAtual = calc; melhorAtual = melhor;
   desenharMeu();
-  ultimo = { porRede, melhor, itens: lista.itens.length, bairro: curto(pt.bairro), produtos: lista.itens.map((i, n) => ({ nome: dados.produtos[i].nome, tam: `${dados.produtos[i].marca}, ${dados.produtos[i].tam}`, v: melhor.v[n] })) };   // o que os botões de compartilhar usam
+  ultimo = { porRede, melhor, itens: lista.itens.length, bairro: lugar.nome, produtos: lista.itens.map((i, n) => ({ nome: dados.produtos[i].nome, tam: `${dados.produtos[i].marca}, ${dados.produtos[i].tam}`, v: melhor.v[n] })) };   // o que os botões de compartilhar usam
 
   // loja única
   $('vRotulo').textContent = calc.melhorPor.supermercado ? 'Supermercado mais barato' : 'Mercado mais barato';
@@ -81,8 +83,11 @@ function desenhar() {
     ? `<b>${reais(pior.total - melhor.total)} a menos</b><span>cobra ${reais(pior.total)} por esta lista</span>`
     : '<span>Nenhuma outra rede tem os mesmos itens para comparar</span>';
   const rota = rotaDe(melhor.k), loja = rota && rotas.lojas[rota.loja];
-  $('vLoja').innerHTML = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km de carro</b><span>${loja.end || loja.nome}</span>` : '<span>Sem loja no mapa</span>';
-  $('vPonto').innerHTML = `<b>${curto(pt.bairro)}</b><span>${pt.rua}, ${pt.cep}</span>`;
+  // quando o distrito da pessoa não tem ponto de coleta, os preços e a loja são os do ponto mais perto, e o cartão diz qual
+  $('vLoja').innerHTML = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km de carro</b><span>${loja.end || loja.nome}</span>${lugar.outro ? `<span>a partir de ${lugar.coleta}</span>` : ''}` : '<span>Sem loja no mapa</span>';
+  $('vPonto').innerHTML = lugar.outro
+    ? `<b>${lugar.nome}</b><span>Preços do ponto de coleta mais perto: ${lugar.coleta}</span>`
+    : `<b>${lugar.nome}</b><span>${pt.rua}, ${pt.cep}</span>`;
 
   // trocas que baixam a conta (na loja única mais barata)
   desenharTrocas(melhor);
@@ -154,7 +159,7 @@ document.addEventListener('click', e => {
 $('basica').addEventListener('click', () => lista.basica());
 $('basica2').addEventListener('click', () => lista.basica());
 $('limpar').addEventListener('click', () => lista.limpar());
-ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => { registrar('cep', { ponto: geo.pontos[i].id }); estado.ponto = i; estado.cepDado = true; desenhar(); });
+ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), (i, cep, distrito) => { registrar('cep', { ponto: geo.pontos[i].id }); estado.ponto = i; estado.distrito = distrito; estado.cepDado = true; desenhar(); });
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
 // CEP certo (pedido do Theo em 12/12/2026): no celular o cartão do mais barato fica embaixo do CEP e parecia que nada
 // tinha acontecido. Depois da festa das caixinhas (~1,6 s; sem festa, logo), a tela desce até ele, se ele não estiver à vista

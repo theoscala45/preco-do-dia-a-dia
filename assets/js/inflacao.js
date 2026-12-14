@@ -1,8 +1,8 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261212m';
+import { aoAparecer } from './aparecer.js?v=20261214a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar } from './base.js?v=20261212m';
-import { caixasDoCep } from './cep-caixas.js?v=20261212m';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo } from './base.js?v=20261214a';
+import { caixasDoCep } from './cep-caixas.js?v=20261214a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 iniciar(dados);
@@ -10,8 +10,8 @@ iniciar(dados);
 const N = dados.datas.length, ipca = dados.ipca, ipcaVar = ipca.at(-1) - 100;
 const series = dados.pontos.map(p => p.serie), vars = dados.pontos.map(p => p.var);
 const estado = { ponto: 0, vista: 'ponto', distrito: null };   // distrito: o distrito do mapa escolhido (nome em maiúsculas, como no geo)
-const salvo = guarda.ler('ponto', -1);
-estado.ponto = salvo >= 0 && salvo < geo.pontos.length ? salvo : vars.indexOf(Math.max(...vars));
+const salvo = lugarSalvo(geo);
+estado.ponto = salvo.ponto >= 0 ? salvo.ponto : vars.indexOf(Math.max(...vars));
 $('cep').value = guarda.ler('cep', '');
 
 const sinal = (v, casas = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + pct(Math.abs(v), casas);
@@ -29,7 +29,7 @@ $('periodo').textContent = `${mesLongo(dados.datas[0])} a ${mesLongo(dados.datas
 $('ponto').innerHTML = [...new Set(geo.pontos.map(p => p.zona))].map(z =>
   `<optgroup label="Zona ${z.toLowerCase()}">${geo.pontos.map((p, i) => (p.zona === z ? `<option value="${i}">${p.bairro}</option>` : '')).join('')}</optgroup>`).join('');
 $('ponto').addEventListener('change', e => escolher(+e.target.value));
-ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), i => escolher(i));
+ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), (i, cep, distrito) => escolher(i, true, distrito));
 caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
 
 // ---------- gráfico (desenhado no tamanho real da caixa, para o texto não encolher no celular)
@@ -159,12 +159,6 @@ else {
 }
 
 // ---------- mapa: distritos coloridos pela alta em 12 meses
-// os nomes dos distritos vêm do GeoSampa em maiúsculas e sem acento: "SAO MIGUEL" -> "São Miguel"
-const ACENTOS = { AGUA: 'Água', ANGELA: 'Ângela', BELEM: 'Belém', BONIFACIO: 'Bonifácio', BRAS: 'Brás', BRASILANDIA: 'Brasilândia', BUTANTA: 'Butantã',
-  CANGAIBA: 'Cangaíba', CAPAO: 'Capão', CARRAO: 'Carrão', CECILIA: 'Cecília', CONSOLACAO: 'Consolação', CURUCA: 'Curuçá', GRAJAU: 'Grajaú',
-  JACANA: 'Jaçanã', JACUI: 'Jacuí', JAGUARE: 'Jaguaré', JARAGUA: 'Jaraguá', JOSE: 'José', LIDER: 'Líder', LIMAO: 'Limão', LUIS: 'Luís',
-  REPUBLICA: 'República', SACOMA: 'Sacomã', SAO: 'São', SAUDE: 'Saúde', SE: 'Sé', SONIA: 'Sônia', TATUAPE: 'Tatuapé', TREMEMBE: 'Tremembé', O: 'Ó' };
-const bonito = nome => nome.split(' ').map((w, k) => ACENTOS[w] ?? (k && ['DE', 'DO', 'DA', 'DOS', 'DAS'].includes(w) ? w.toLowerCase() : w[0] + w.slice(1).toLowerCase())).join(' ');
 const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 // O mapa (e a biblioteca MapLibre) só é baixado quando a pessoa chega perto dele, uma tela antes de ele aparecer
@@ -172,7 +166,7 @@ $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) +
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261212m');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261214a');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -256,18 +250,14 @@ try {
 // Cada distrito usa os preços de um dos 25 bairros da coleta. Tocar ou clicar num distrito marca só ele no mapa; escolher
 // pela lista, pelo CEP ou pelo ranking marca o distrito do próprio bairro (Jardim Íris fica em Pirituba, Planalto
 // Paulista em Moema).
-function semAc(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim(); }
-function distritoDe(i) {
-  const b = geo.pontos[i].bairro, nomes = new Set(geo.distritos.features.map(f => f.properties.nome));
-  return [b.split(' (')[0], (b.match(/\(([^)]+)\)/) || [])[1]].filter(Boolean).map(semAc).find(n => nomes.has(n)) || null;
-}
+const distritoDe = i => distritoDoPonto(geo, i);
 // o nome do lugar escolhido: o do bairro da coleta, ou o do distrito tocado quando ele é outro
 function nomeAqui() { return estado.distrito && estado.distrito !== distritoDe(estado.ponto) ? bonito(estado.distrito) : curto(geo.pontos[estado.ponto].bairro); }
 function filtroEscolhido() { return estado.distrito ? ['==', ['get', 'nome'], estado.distrito] : ['==', ['get', 'ponto'], estado.ponto]; }
 function escolher(i, guardar = true, distrito = null) {
   estado.ponto = i;
   estado.distrito = distrito || distritoDe(i);
-  if (guardar) guarda.gravar('ponto', i);
+  if (guardar) { guarda.gravar('ponto', i); guarda.gravar('distrito', estado.distrito); }
   const p = geo.pontos[i], dif = vars[i] - ipcaVar, outro = estado.distrito && estado.distrito !== distritoDe(i);
   $('ponto').value = i;
   $('nRotulo').textContent = `Cesta em ${nomeAqui()}, 12 meses`;
@@ -284,4 +274,4 @@ function escolher(i, guardar = true, distrito = null) {
   else mapa?.once('load', () => mapa.setFilter('escolhido', filtroEscolhido()));
   desenharGrafico();
 }
-escolher(estado.ponto, false);
+escolher(estado.ponto, false, salvo.ponto >= 0 ? salvo.distrito : null);

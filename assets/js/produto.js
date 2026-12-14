@@ -1,7 +1,7 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
-import { aoAparecer } from './aparecer.js?v=20261212m';
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar } from './base.js?v=20261212m';
-import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261212m';
+import { aoAparecer } from './aparecer.js?v=20261214a';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar, lugarSalvo, nomeDoLugar } from './base.js?v=20261214a';
+import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261214a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 
@@ -34,8 +34,9 @@ if (k < 0) {
   const p = dados.produtos[k];
   document.title = `${p.nome}, ${p.marca}: Preço Aberto`;
   $('prodNome').textContent = p.nome;
-  const ponto = guarda.ler('ponto', -1);
-  const bairro = ponto >= 0 && ponto < geo.pontos.length ? geo.pontos[ponto].bairro.split(' (')[0] : null;
+  // o lugar da pessoa: o distrito do CEP dela; os preços são os do ponto de coleta mais perto dele
+  const { ponto, distrito } = lugarSalvo(geo), lugar = ponto >= 0 ? nomeDoLugar(geo, ponto, distrito) : null;
+  const bairro = lugar && (lugar.outro ? `${lugar.coleta}, o ponto de coleta mais perto de ${lugar.nome}` : lugar.nome);
   const dia = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR');
   $('prodSub').textContent = `${p.marca}, ${p.tam}. Preços lidos em ${dia}.`;
 
