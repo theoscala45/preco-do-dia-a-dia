@@ -2,16 +2,16 @@ distrito,cep,rede_id,loja,igual_ao_ponto,fonte,erro,conferido_em
 JARAGUA,02992-210,atacadao,,,visita,CEP 02995-000: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-14
 CONSOLACAO,01243-000,atacadao,,,visita,CEP 01307-014: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-14
 BRAS,03010-020,atacadao,,,visita,CEP 03012-030: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-14
-ITAIM BIBI,04546-003,atacadao,,,visita,CEP 04548-020: Locator.wait_for: Timeout 25000ms exceeded.,2026-12-14
+ITAIM BIBI,04546-003,atacadao,,,visita,CEP 04548-020: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-14
 JARAGUA,02992-210,hirota,Santa Cecília (Av. Gen. Olímpio da Silveira; 39),C01+C02+C03+C04+C05+C06+C07+C10+C21+C22+C23+C24+C25,distancia,,2026-12-14
 CONSOLACAO,01243-000,hirota,Santa Cecília (Av. Gen. Olímpio da Silveira; 39),C01+C02+C03+C04+C05+C06+C07+C10+C21+C22+C23+C24+C25,distancia,,2026-12-14
 BRAS,03010-020,hirota,Santa Cecília (Av. Gen. Olímpio da Silveira; 39),C01+C02+C03+C04+C05+C06+C07+C10+C21+C22+C23+C24+C25,distancia,,2026-12-14
 ITAIM BIBI,04546-003,hirota,Campo Belo (R. Vieira de Morais; 263),C11+C12+C14,distancia,,2026-12-14
-JARAGUA,02995-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,visita,,2026-12-14
+JARAGUA,02995-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,visita,CEP 02995-000: Locator.wait_for: Timeout 15000ms exceeded.,2026-12-14
 CONSOLACAO,01243-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,visita,,2026-12-14
 BRAS,03010-020,nagumo,050-CAMILOPO (Rua Leonilda; 265; Santo Andre),C05+C11+C17+C20,visita,,2026-12-14
-ITAIM BIBI,04546-003,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,visita,,2026-12-14
-JARAGUA,02992-210,tenda,regiao incerta,C02+C07+C08+C09+C10+C06+C11+C12+C13+C14+C15+C24+C25,visita,marcadores iguais em mais de uma regiao: 9.15|10.96|26.79,2026-12-14
-CONSOLACAO,01243-000,tenda,regiao incerta,C02+C07+C08+C09+C10+C06+C11+C12+C13+C14+C15+C24+C25,visita,marcadores iguais em mais de uma regiao: 9.15|10.96|26.79,2026-12-14
-BRAS,03010-020,tenda,regiao incerta,C01+C03+C05+C16+C17+C18+C19+C20+C21+C22+C23,visita,marcadores iguais em mais de uma regiao: 9.15|10.96|22.97,2026-12-14
-ITAIM BIBI,04546-003,tenda,regiao incerta,C02+C07+C08+C09+C10+C06+C11+C12+C13+C14+C15+C24+C25,visita,marcadores iguais em mais de uma regiao: 9.15|10.96|26.79,2026-12-14
+ITAIM BIBI,04546-003,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,visita,CEP 04548-020: Locator.wait_for: Timeout 15000ms exceeded.,2026-12-14
+JARAGUA,02992-210,tenda,regiao C02+C07+C08+C09+C10+C24+C25,C02+C07+C08+C09+C10+C24+C25,visita,,2026-12-14
+CONSOLACAO,01243-000,tenda,regiao C06+C11+C12+C13+C14+C15,C06+C11+C12+C13+C14+C15,visita,,2026-12-14
+BRAS,03010-020,tenda,regiao C01+C03+C04+C05+C16+C17+C18+C19+C20,C01+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-14
+ITAIM BIBI,04546-003,tenda,regiao C06+C11+C12+C13+C14+C15,C06+C11+C12+C13+C14+C15,visita,,2026-12-14
