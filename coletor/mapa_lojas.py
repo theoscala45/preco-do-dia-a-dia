@@ -98,9 +98,17 @@ def precos_tenda(navegador, rede, paginas, cep):
         cep_dado, valores = False, []
         for n, link in enumerate(paginas):
             if n: time.sleep(random.uniform(*rede.pausa))
-            resposta = pg.goto(link["url"], wait_until="domcontentloaded", timeout=60000)
-            conferir_bloqueio(resposta, pg)
-            p, cep_dado = rede.ler_produto(pg, cep, cep_dado)
+            for tentativa in (1, 2):   # como na coleta: cada pagina tem duas chances
+                try:
+                    resposta = pg.goto(link["url"], wait_until="domcontentloaded", timeout=60000)
+                    conferir_bloqueio(resposta, pg)
+                    p, cep_dado = rede.ler_produto(pg, cep, cep_dado)
+                    break
+                except Bloqueio:
+                    raise
+                except Exception:
+                    if tentativa == 2: raise
+                    time.sleep(random.uniform(*rede.pausa))
             valores.append(f"{float(p['preco']):.2f}" if p["disponivel"] and p["preco"] else "-")
         return "|".join(valores)
     finally:
@@ -171,10 +179,27 @@ def escolher_marcadores(ref, candidatos):
     return sorted(escolhidos)
 
 
-def mapear(rede_id, so, saida):
+def mapear(rede_id, so, saida, faltando=0, ate=""):
     rede, hoje = REDES[rede_id], agora().strftime("%Y-%m-%d")
     distritos = ler(os.path.join(RAIZ, "data", "distritos_ceps.csv"))
     if so: distritos = [d for d in distritos if d["distrito"] in so]
+    if faltando:
+        # so os distritos sem loja conferida nos ultimos N dias: uma rodada que parou no meio continua na noite seguinte
+        import datetime
+        limite = (agora() - datetime.timedelta(days=faltando)).strftime("%Y-%m-%d")
+        tabela = os.path.join(RAIZ, "data", "distritos_lojas.csv")
+        feitos = {l["distrito"] for l in (ler(tabela) if os.path.exists(tabela) else [])
+                  if l["rede_id"] == rede_id and l["loja"] and not l["erro"] and l["conferido_em"] >= limite}
+        distritos = [d for d in distritos if d["distrito"] not in feitos]
+        print(f"[{rede_id}] {len(distritos)} distritos faltando", flush=True)
+        if not distritos: return
+    fim = None
+    if ate:
+        # hora de parar (horario de Sao Paulo): a proxima vez que o relogio marcar essa hora depois do inicio
+        import datetime
+        h, m = map(int, ate.split(":"))
+        fim = agora().replace(hour=h, minute=m, second=0, microsecond=0)
+        if fim <= agora(): fim += datetime.timedelta(days=1)
     arq = os.path.join(saida, "distritos_lojas.csv")
     linhas = []
     linha = lambda d, cep, loja, igual, fonte, erro="": {"distrito": d["distrito"], "cep": cep, "rede_id": rede_id, "loja": loja,
@@ -208,9 +233,19 @@ def mapear(rede_id, so, saida):
                 # os candidatos sao lidos agora num ponto de cada regiao, na mesma hora dos distritos (o preco muda no dia)
                 todos = {}
                 for g in grupos:
-                    todos["+".join(g)] = precos_tenda(navegador, rede, candidatos, pontos[g[0]]["cep"]).split("|")
-                    print(f"[tenda] regiao {'+'.join(g)}: {'|'.join(todos['+'.join(g)])}", flush=True)
-                    time.sleep(random.uniform(*ENTRE_DISTRITOS))
+                    # se a pagina nao abrir num ponto, tenta o proximo ponto da mesma regiao (ate 3)
+                    for c in g[:3]:
+                        try:
+                            todos["+".join(g)] = precos_tenda(navegador, rede, candidatos, pontos[c]["cep"]).split("|")
+                            print(f"[tenda] regiao {'+'.join(g)} ({c}): {'|'.join(todos['+'.join(g)])}", flush=True)
+                            break
+                        except Bloqueio:
+                            raise
+                        except Exception as e:
+                            print(f"[tenda] regiao {'+'.join(g)}: {c} falhou ({str(e).splitlines()[0][:100]})", flush=True)
+                        finally:
+                            time.sleep(random.uniform(*ENTRE_DISTRITOS))
+                if not todos: raise RuntimeError("nenhuma regiao de referencia abriu")
                 ks = escolher_marcadores(todos, candidatos)
                 marcadores = [candidatos[k] for k in ks]
                 ref = {r: "|".join(v[k] for k in ks) for r, v in todos.items()}
@@ -221,6 +256,9 @@ def mapear(rede_id, so, saida):
                 url = links[0]["url"]
             bloqueado, falhas_seguidas = "", 0
             for d in distritos:
+                if fim and agora() >= fim and not bloqueado:
+                    bloqueado = f"passou da hora de parar ({ate}); fica para a proxima rodada"
+                    print(f"[{rede_id}] {bloqueado}", flush=True)
                 if falhas_seguidas >= 3 and not bloqueado:
                     # como na coleta da noite: 3 distritos seguidos sem loja, a rede para (o site mudou ou esta fora)
                     bloqueado = "3 distritos seguidos falharam, a rede parou"
@@ -295,11 +333,13 @@ def main():
     ap.add_argument("--rede", choices=sorted(REDES), help="a rede a mapear")
     ap.add_argument("--distritos", default="", help="so estes distritos, separados por virgula, como em data/distritos_ceps.csv")
     ap.add_argument("--saida", default="saida-mapa", help="pasta do resultado")
+    ap.add_argument("--so-faltando", type=int, default=0, help="so os distritos sem loja conferida nos ultimos N dias")
+    ap.add_argument("--ate", default="", help="hora de parar, HH:MM no horario de Sao Paulo (o que faltar fica para a proxima)")
     ap.add_argument("--juntar", nargs="*", help="pastas com o resultado de cada rede, para juntar em data/distritos_lojas.csv")
     a = ap.parse_args()
     if a.juntar is not None: return juntar(a.juntar)
     if not a.rede: ap.error("diga a rede (--rede) ou use --juntar")
-    mapear(a.rede, [x.strip() for x in a.distritos.split(",") if x.strip()], a.saida)
+    mapear(a.rede, [x.strip() for x in a.distritos.split(",") if x.strip()], a.saida, a.so_faltando, a.ate)
 
 
 if __name__ == "__main__":

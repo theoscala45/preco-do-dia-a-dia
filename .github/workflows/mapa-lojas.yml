@@ -2,17 +2,20 @@ name: Mapa das lojas
 
 # Uma vez por mês, confere qual loja de cada rede atende cada um dos 96 distritos (coletor/mapa_lojas.py). Cada rede é
 # uma parte separada. No fim, uma última parte junta tudo em data/distritos_lojas.csv e guarda o registro da execução
-# em data/mapa_lojas_log.txt. Usa o mesmo grupo da coleta da noite: as duas nunca rodam ao mesmo tempo.
+# em data/mapa_lojas_log.txt. Para não rodar junto com a coleta da noite (os sites recebem poucas visitas por vez): espera
+# a coleta terminar antes de começar e para sozinho à 01h45. O que faltar fica para a noite seguinte: as rodadas
+# agendadas só fazem os distritos sem loja conferida nos últimos 20 dias (por isso há três noites por mês).
 # Ao mudar coletor/mapa_lojas.py, coletor/mapa_lojas_teste.txt ou este arquivo, roda um teste sozinho, só com os
 # distritos listados em coletor/mapa_lojas_teste.txt (sem esse arquivo, não roda). A rodada completa é a do mês.
 
 on:
   schedule:
-    # dia 3 de cada mês, 23h17 em São Paulo: perto do horário da coleta (de dia o Tenda às vezes iguala os preços das
-    # regiões, 14/12/2026) e com tempo de acabar antes da coleta das 02h17
-    - cron: "17 2 4 * *"
-    # primeira rodada completa: 14/12/2026 às 23h17 (pedido do Theo: ver a tabela antes de mudar a coleta). Tirar depois.
-    - cron: "17 2 15 12 *"
+    # dias 3, 4 e 5 de cada mês, 23h17 em São Paulo: de noite (de dia o Tenda às vezes iguala os preços das regiões
+    # e o Atacadão não responde, 14/12/2026). As duas últimas noites só fazem o que faltou.
+    - cron: "17 2 4,5,6 * *"
+    # primeira rodada completa: 15/12/2026 às 23h17, com a noite seguinte de reserva (em 14/12 o GitHub pulou o
+    # horário). Pedido do Theo: ver a tabela antes de mudar a coleta. Tirar depois.
+    - cron: "17 2 16,17 12 *"
   workflow_dispatch:
     inputs:
       redes:
@@ -30,9 +33,10 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: coleta
+  group: mapa-lojas
   cancel-in-progress: false
 
 jobs:
@@ -53,17 +57,30 @@ jobs:
         run: |
           pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
+      - name: Esperar a coleta da noite terminar
+        if: ${{ github.event_name != 'push' && matrix.rede != 'hirota' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh run list --workflow coleta.yml --limit 10 --json status --jq '[.[] | select(.status == "in_progress" or .status == "queued")] | length')
+            [ "$n" = "0" ] && exit 0
+            echo "a coleta da noite ainda está rodando; esperando 5 minutos"; sleep 300
+          done
+          echo "::warning::a coleta não terminou em 2 h 30; o mapa segue mesmo assim, devagar"
       - name: Mapear as lojas de ${{ matrix.rede }}
         if: ${{ !inputs.redes || contains(inputs.redes, matrix.rede) }}
         run: |
           DISTRITOS="${{ inputs.distritos }}"
+          EXTRA=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then EXTRA="--so-faltando 20 --ate 01:45"; fi
           if [ "${{ github.event_name }}" = "push" ]; then
             if [ ! -s coletor/mapa_lojas_teste.txt ]; then echo "sem lista de teste: nada a fazer"; exit 0; fi
             DISTRITOS="$(cat coletor/mapa_lojas_teste.txt)"
           fi
           mkdir -p "saida/${{ matrix.rede }}"
           set -o pipefail
-          python coletor/mapa_lojas.py --rede "${{ matrix.rede }}" --distritos "$DISTRITOS" --saida "saida/${{ matrix.rede }}" 2>&1 | tee "saida/${{ matrix.rede }}/log.txt"
+          python coletor/mapa_lojas.py --rede "${{ matrix.rede }}" --distritos "$DISTRITOS" --saida "saida/${{ matrix.rede }}" $EXTRA 2>&1 | tee "saida/${{ matrix.rede }}/log.txt"
       - name: Entregar o resultado da rede
         if: always()
         uses: actions/upload-artifact@v4
