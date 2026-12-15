@@ -1,8 +1,8 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261214a';
+import { aoAparecer } from './aparecer.js?v=20261215a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo } from './base.js?v=20261214a';
-import { caixasDoCep } from './cep-caixas.js?v=20261214a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo } from './base.js?v=20261215a';
+import { caixasDoCep } from './cep-caixas.js?v=20261215a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 iniciar(dados);
@@ -166,7 +166,7 @@ $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) +
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261214a');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261215a');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
@@ -183,6 +183,9 @@ try {
     geo.distritos.features.forEach(f => { f.properties.v = (vars[f.properties.ponto] - mn) / (mx - mn || 1); });
     mapa.addSource('distritos', { type: 'geojson', data: geo.distritos });
     mapa.addLayer({ id: 'distritos', type: 'fill', source: 'distritos', paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'v'], 0, '#F1ECE6', 0.5, '#F7B27A', 1, LARANJA], 'fill-opacity': 0.9 } }, antes);
+    // a divisa de cada distrito (pedido do Theo em 15/12/2026): vizinhos com os preços do mesmo ponto de coleta têm a mesma
+    // cor, e sem a linha viravam uma mancha só. Cada um dos 96 aparece sozinho, com o seu nome na dica.
+    mapa.addLayer({ id: 'divisas', type: 'line', source: 'distritos', paint: { 'line-color': '#FFFFFF', 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 13, 1.4] } }, antes);
     mapa.addLayer({ id: 'escolhido', type: 'line', source: 'distritos', filter: filtroEscolhido(), paint: { 'line-color': '#16161A', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.2, 13, 2] } });   // fino de longe, um pouco mais grosso de perto
     // Destaque ao passar o mouse (computador; ideia 1 escolhida pelo Theo em 08/12/2026): o distrito sob o cursor ganha
     // uma borda branca com um fio escuro por dentro e fica um pouco mais escuro. No celular não existe "passar o mouse".

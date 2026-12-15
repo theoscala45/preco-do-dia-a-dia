@@ -172,7 +172,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   const celular = () => el.clientWidth < 860;
   const cid = geo.cidade, cidade = [[cid.oeste, cid.sul], [cid.leste, cid.norte]];
   const redes = valores.redes;                       // [{id, nome}]
-  const est = { prep: false, cena: 0, sel: -1, hover: -1, dentro: false, foco: -1, fase: 'geral', ativo: true, pronto: false, destaque: -1 };
+  const est = { prep: false, cena: 0, sel: -1, hover: -1, hoverNome: null, selNome: null, lugarMudou: false, dentro: false, foco: -1, fase: 'geral', ativo: true, pronto: false, destaque: -1 };
   let aoMudar = () => {}, aoPassar = () => {}, aoPronto = () => {};
   let tl = null, luz = null;
 
@@ -202,8 +202,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   if (FOTO && foto) comoAFoto(cidadeNaFoto());
 
   // dados de cada ponto: rota e loja por rede, na ordem das redes do site
-  const porPonto = geo.pontos.map(p => {
-    const r = rotas.pontos.find(q => q.id === p.id) || { redes: {} };
+  const montarD = (r, p) => {
     const linhas = redes.map(rd => (r.redes[rd.id] ? ligar(abrir(r.redes[rd.id].linha), [p.lon, p.lat], rotas.lojas[r.redes[rd.id].loja]) : null));
     return {
       linhas, base: linhas.slice(),
@@ -212,7 +211,16 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
       lojas: redes.map(rd => (r.redes[rd.id] ? rotas.lojas[r.redes[rd.id].loja] : null)),
       km: redes.map(rd => r.redes[rd.id]?.km ?? Infinity),
     };
-  });
+  };
+  const porPonto = geo.pontos.map(p => montarD(rotas.pontos.find(q => q.id === p.id) || { redes: {} }, p));
+  // O lugar da pessoa (pedido do Theo em 15/12/2026: quem é do Itaim Bibi vê o Itaim Bibi, não o Planalto Paulista): o
+  // distrito dela, com as rotas saindo dele (assets/rotas-distritos/, de tools/buscar_lojas_e_rotas.py distritos). Os preços
+  // continuam os do ponto de coleta (lugar.ponto). Sem lugar, tudo sai do ponto de coleta, como antes.
+  let lugar = null;
+  const doLugar = i => lugar && lugar.ponto === i;
+  const origemDe = i => (doLugar(i) ? lugar : geo.pontos[i]);
+  const dadosDe = i => (doLugar(i) ? lugar.D : porPonto[i]);
+  const nomeDe = i => (doLugar(i) ? lugar.nome : geo.pontos[i].bairro.split(' (')[0]);
 
   // marcas em HTML: a origem e uma por loja
   const origem = new ml.Marker({ element: marcar('marca-origem', '<i></i><b></b>'), anchor: 'center' });
@@ -241,7 +249,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   function daRotas(ks) {
     const q = el.getBoundingClientRect(), o = [];
     ks.forEach(k => {
-      const l = porPonto[est.foco]?.linhas[k];
+      const l = dadosDe(est.foco)?.linhas[k];
       if (!l) return;
       let ant = null;
       l.forEach(c => {
@@ -315,7 +323,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
 
   function corDistritos() {
     if (est.cena === 3) return ['interpolate', ['linear'], ['get', 'v'], 0, '#F1ECE6', 0.5, '#F7B27A', 1, LARANJA];
-    return ['case', ['==', ['get', 'ponto'], est.sel], '#F7A464', ['==', ['get', 'ponto'], est.hover], '#D6D6D0', '#E6E6E1'];
+    // um distrito por vez (pedido do Theo em 15/12/2026): o escolhido e o que está sob o ponteiro, cada um com o seu nome
+    const sel = est.selNome ? ['==', ['get', 'nome'], est.selNome] : ['==', ['get', 'ponto'], est.sel];
+    return ['case', sel, '#F7A464', ['==', ['get', 'nome'], est.hoverNome ?? ''], '#D6D6D0', '#E6E6E1'];
   }
 
   mapa.on('load', () => {
@@ -422,7 +432,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   // primeiro enquadramento do bairro: as rotas de tamanho normal e a mais barata. Loja muito longe sai da tela.
   // a disputa mostra todas as lojas com rota (pedido do Theo em 10/12/2026: mais mercados no começo, depois sobram as duas)
   function linhasDoBairro(i, tem) {
-    const D = porPonto[i], P = geo.pontos[i];
+    const D = dadosDe(i), P = origemDe(i);
     return D.linhas.filter((l, k) => l && tem(k)).concat([[[P.lon, P.lat]]]);
   }
 
@@ -431,7 +441,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   // as etiquetas das duas mais baratas cabem encostadas no ponto da loja sem cobrir os caminhos nem o nome do bairro.
   // A conta é feita no papel (o mapa ainda não se mexeu): onde cada ponto e cada pedaço de caminho cairia na tela.
   function comEspaco(todas, melhor, { pad, W, H, h, po, pts, nome, etiquetas }) {
-    const ml = window.maplibregl, D = porPonto[est.foco], cima = 4, baixo = h - margem().bottom - 22, esq = 4, dir = el.clientWidth - 4;
+    const ml = window.maplibregl, D = dadosDe(est.foco), cima = 4, baixo = h - margem().bottom - 22, esq = 4, dir = el.clientWidth - 4;
     const lojas = etiquetas.map(k => { const s = caixaDaEtiqueta(marcas[k].getElement()); return { p: ml.MercatorCoordinate.fromLngLat([D.lojas[k].lon, D.lojas[k].lat]), w: (s.offsetWidth || 140) + 8, h: (s.offsetHeight || 30) + 8 }; });
     const linhas = etiquetas.map(k => D.linhas[k]).filter(Boolean).map(l => l.map(c => ml.MercatorCoordinate.fromLngLat(c)));
     const cands = todas.slice().sort((a, b) => b.nota - a.nota).slice(0, 12);
@@ -471,7 +481,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   // abertos, escolhe o enquadramento em que mais lojas ganham etiqueta (cada etiqueta encostada no ponto dela, sem cobrir
   // outra etiqueta, outro ponto nem o nome do bairro). O tamanho de cada etiqueta é estimado pelo nome da rede.
   function maisEtiquetas(todas, melhor, { pad, W, H, h, po, nome, disputa }) {
-    const ml = window.maplibregl, D = porPonto[est.foco], cima = 4, baixo = h - margem().bottom - 22, esq = 4, dir = el.clientWidth - 4;
+    const ml = window.maplibregl, D = dadosDe(est.foco), cima = 4, baixo = h - margem().bottom - 22, esq = 4, dir = el.clientWidth - 4;
     const lojas = disputa.map(k => ({ p: ml.MercatorCoordinate.fromLngLat([D.lojas[k].lon, D.lojas[k].lat]), w: Math.max(redes[k].nome.length * 6.3, 64) + 20, h: 34 }));
     let fim = null;
     for (const c of todas) for (const dz of [0, 0.25, 0.5]) {
@@ -504,7 +514,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     const ml = window.maplibregl, w = el.clientWidth, h = el.clientHeight, m = margem();
     const pad = { top: Math.max(m.top, 52), bottom: m.bottom + 40, left: 34, right: 34 };   // embaixo, longe do degradê sobre o card
     const W = w - pad.left - pad.right, H = h - pad.top - pad.bottom;
-    const P = geo.pontos[est.foco], po = ml.MercatorCoordinate.fromLngLat([P.lon, P.lat]);
+    const P = origemDe(est.foco), po = ml.MercatorCoordinate.fromLngLat([P.lon, P.lat]);
     const nome = (origem.getElement().querySelector('b')?.offsetWidth || 110) + 16;   // do ponto até o fim do nome
     const pts = linhas.flat().map(c => ml.MercatorCoordinate.fromLngLat(c));
     let melhor = null;
@@ -534,7 +544,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   let mostrar = [];   // lojas com etiqueta nesta busca
   let reenquadrar = null;   // celular: a câmera do bairro (entrarDaFoto usa de novo)
   function entrar(i) {
-    const P = geo.pontos[i], D = porPonto[i];
+    const P = origemDe(i), D = dadosDe(i);
     const tem = k => D.linhas[k] && valores.preco(i, k) != null;   // rede sem preço neste ponto fica fora do mapa
     parar();
     fecharRotulo();
@@ -558,7 +568,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
       if (tem(k)) { m.setLngLat([D.lojas[k].lon, D.lojas[k].lat]).addTo(mapa); e.querySelector('i').textContent = valores.preco(i, k); } else m.remove();
     });
     origem.setLngLat([P.lon, P.lat]).addTo(mapa);
-    origem.getElement().querySelector('b').textContent = P.bairro.split(' (')[0];
+    origem.getElement().querySelector('b').textContent = nomeDe(i);
     origem.getElement().classList.remove('on');
     const naDisputa = ordem.filter(tem).reverse().sort((a, b) => ganha(b) - ganha(a));   // as duas mais baratas primeiro, depois da mais barata à mais cara
     reenquadrar = ({ dur = calmo ? 0 : 900, easing } = {}) => enquadrarCelular(linhasDoBairro(i, tem), { dur, maxZoom: 14.4, easing, girar: true, disputa: naDisputa });
@@ -612,7 +622,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     }, revela);
   }
   function veredito() {
-    const i = est.foco, D = porPonto[i];
+    const i = est.foco, D = dadosDe(i);
     est.fase = 'veredito';
     redes.forEach((_, k) => {
       const e = marcas[k].getElement();
@@ -621,7 +631,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     });
     const id = 'rota' + melhor, linhas = venc.map(k => D.linhas[k]).filter(Boolean), linha = linhas.length;
     venc.forEach(k => acender(mapa, 'rota' + k, corDe(k)));
-    const enquadrar = dur => linha && (celular() ? enquadrarCelular(linhas.concat([[[geo.pontos[i].lon, geo.pontos[i].lat]]]), { girar: true, dur, etiquetas: venc })
+    const enquadrar = dur => linha && (celular() ? enquadrarCelular(linhas.concat([[[origemDe(i).lon, origemDe(i).lat]]]), { girar: true, dur, etiquetas: venc })
       : mapa.fitBounds(caixaDe(linhas), { padding: margem(), pitch: 50, bearing: 10, maxZoom: 15.2, duration: dur, essential: true }));
     const luzSempre = () => { if (!calmo && !celular()) { luz = correrLuz(mapa, id); luz.paused(!est.ativo); } };
     if (calmo || !linha) {
@@ -653,7 +663,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   function caminho(id, enquadrar, luzSempre) {
     const cel = celular(), h = { p: 0 };
     // as rotas das mais baratas (uma de cada grupo) se pintam juntas
-    const ids = venc.map(k => 'rota' + k), km = Math.max(...venc.map(k => porPonto[est.foco].km[k] || 5)), dur = Math.min(3.4, Math.max(2, 1.6 + km * 0.18));
+    const ids = venc.map(k => 'rota' + k), km = Math.max(...venc.map(k => dadosDe(est.foco).km[k] || 5)), dur = Math.min(3.4, Math.max(2, 1.6 + km * 0.18));
     ids.forEach((x, n) => pintar(x, 0, corDe(venc[n])));
     enquadrar(cel ? 900 : 2200);
     if (cel) setTimeout(ajustarVencedora, 950);   // no celular a câmera chega antes: as etiquetas já procuram lugar fora das rotas
@@ -730,7 +740,8 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     if (!est.pronto) return;
     const dentro = (est.sel >= 0 && est.cena === 0) || est.cena === 2;
     const foco = est.sel >= 0 ? est.sel : DEMO;
-    const mudou = forcar || dentro !== est.dentro || (dentro && foco !== est.foco);
+    const mudou = forcar || dentro !== est.dentro || (dentro && (foco !== est.foco || est.lugarMudou));
+    est.lugarMudou = false;
     const cenaMudou = forcar || est.cenaAntes !== est.cena;
     est.cenaAntes = est.cena;
     if (cenaMudou || mudou) {
@@ -753,15 +764,15 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   mapa.on('mousemove', e => {
     if (!est.pronto || est.dentro || celular()) return;
     const f = mapa.queryRenderedFeatures(e.point, { layers: ['distritos'] })[0];
-    const novo = f ? f.properties.ponto : -1;
-    if (novo !== est.hover) { est.hover = novo; mapa.getCanvas().style.cursor = novo >= 0 ? 'pointer' : ''; mapa.setPaintProperty('distritos', 'fill-extrusion-color', corDistritos()); }
-    aoPassar(novo, e.point);
+    const novo = f ? f.properties.ponto : -1, nome = f ? f.properties.nome : null;
+    if (nome !== est.hoverNome) { est.hover = novo; est.hoverNome = nome; mapa.getCanvas().style.cursor = f ? 'pointer' : ''; mapa.setPaintProperty('distritos', 'fill-extrusion-color', corDistritos()); }
+    aoPassar(novo, e.point, nome);
   });
-  mapa.on('mouseout', () => { if (est.hover >= 0) { est.hover = -1; if (est.pronto) mapa.setPaintProperty('distritos', 'fill-extrusion-color', corDistritos()); } aoPassar(-1); });
+  mapa.on('mouseout', () => { if (est.hover >= 0) { est.hover = -1; est.hoverNome = null; if (est.pronto) mapa.setPaintProperty('distritos', 'fill-extrusion-color', corDistritos()); } aoPassar(-1); });
   mapa.on('click', e => {
     if (!est.pronto || est.dentro) return;
     const f = mapa.queryRenderedFeatures(e.point, { layers: ['distritos'] })[0];
-    if (f) el.dispatchEvent(new CustomEvent('ponto', { detail: f.properties.ponto }));
+    if (f) el.dispatchEvent(new CustomEvent('ponto', { detail: { ponto: f.properties.ponto, distrito: f.properties.nome } }));
   });
   // com a câmera dentro do bairro, os pontos laranja do mapa mostram o nome: ao passar o mouse e, no toque, ao tocar
   const rotulo = new ml.Popup({ closeButton: false, closeOnClick: false, closeOnMove: false, offset: 11, maxWidth: 'none', className: 'rotulo-ponto' });
@@ -801,6 +812,13 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   }
   return {
     preparar,
+    // o lugar da pessoa: { ponto, nome, distrito, lat, lon, redes } (as rotas do distrito), ou null. Chamar antes de selecionar.
+    lugar(l) {
+      const antes = lugar;
+      lugar = l ? { ponto: l.ponto, nome: l.nome, lat: l.lat, lon: l.lon, D: montarD(l, l) } : null;
+      est.selNome = l?.distrito ?? null;
+      if (antes?.ponto !== lugar?.ponto || antes?.nome !== lugar?.nome) est.lugarMudou = true;
+    },
     cena(c) {
       if (FOTO && caixaFotos) {   // celular: só troca a foto; com o resultado do CEP, o mapa ao vivo fica só na abertura
         if (est.sel >= 0 && fotoPronta) aoVivo(c === 0);

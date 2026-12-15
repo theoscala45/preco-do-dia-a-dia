@@ -6,6 +6,7 @@ Passos (rodar nesta ordem, um por vez):
   python3 tools/buscar_lojas_e_rotas.py pontos   -> data/pontos_geo.csv  (latitude e longitude dos 25 pontos de coleta)
   python3 tools/buscar_lojas_e_rotas.py rotas    -> assets/rotas.json    (caminho de carro de cada ponto ate a loja mais proxima de cada rede)
   python3 tools/buscar_lojas_e_rotas.py desvios  -> assets/rotas.json    (outro caminho do supermercado quando ele divide as ruas com o atacarejo)
+  python3 tools/buscar_lojas_e_rotas.py distritos -> assets/rotas-distritos/ (as mesmas rotas e desvios saindo de cada um dos 96 distritos)
 
 Fontes: Nominatim (busca do OpenStreetMap) para lojas e enderecos, OSRM (servidor de demonstracao) para as rotas.
 Dados (c) colaboradores do OpenStreetMap, licenca ODbL.
@@ -42,11 +43,19 @@ def pedir(url, pausa=1.5):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
+        except TimeoutError:
+            if tentativa == 3: raise
+            print("servico nao respondeu, tentando de novo em", 20 * (tentativa + 1), "s", flush=True)
+            time.sleep(20 * (tentativa + 1)); continue
         except urllib.error.URLError as e:
             # o Python do Mac (LibreSSL) nao conversa com alguns servidores: o mesmo pedido vai pelo curl
             if isinstance(getattr(e, "reason", None), ssl.SSLError):
                 return json.loads(subprocess.run(["curl", "-sf", "-A", AGENTE, url], capture_output=True, text=True, timeout=90, check=True).stdout)
-            if not isinstance(e, urllib.error.HTTPError): raise
+            if not isinstance(e, urllib.error.HTTPError):
+                # o servidor demorou ou a conexao caiu: espera um pouco e tenta de novo
+                if tentativa == 3: raise
+                print("servico nao respondeu, tentando de novo em", 20 * (tentativa + 1), "s", flush=True)
+                time.sleep(20 * (tentativa + 1)); continue
             if e.code != 429 or tentativa == 3: raise
             print("servico pediu calma (429), esperando", 60 * (tentativa + 1), "s", flush=True)
             time.sleep(60 * (tentativa + 1))
@@ -121,6 +130,27 @@ def pontos():
         w.writeheader(); w.writerows(saida)
 
 
+def rotas_de(P, todas):
+    """caminho de carro de um lugar P (lat, lon) ate a loja mais proxima de cada rede. todas: lojas com rede_id, lat, lon"""
+    # 3 lojas mais proximas em linha reta de cada rede; depois a mais proxima pelas ruas
+    cand = []
+    for rede in REDES:
+        da = sorted((i for i, l in enumerate(todas) if l["rede_id"] == rede), key=lambda i: metros(P, (todas[i]["lat"], todas[i]["lon"])))[:3]
+        cand += da
+    coords = ";".join([f"{P[1]:.6f},{P[0]:.6f}"] + [f"{todas[i]['lon']:.6f},{todas[i]['lat']:.6f}" for i in cand])
+    tab = pedir(f"https://router.project-osrm.org/table/v1/driving/{coords}?sources=0&annotations=distance")
+    dist = tab["distances"][0][1:]
+    por_rede = {}
+    for rede in REDES:
+        ops = [(dist[k], i) for k, i in enumerate(cand) if todas[i]["rede_id"] == rede and dist[k] is not None]
+        if not ops: continue
+        _, i = min(ops)
+        l = todas[i]
+        r = pedir(f"https://router.project-osrm.org/route/v1/driving/{P[1]:.6f},{P[0]:.6f};{l['lon']:.6f},{l['lat']:.6f}?overview=full&geometries=polyline")["routes"][0]
+        por_rede[rede] = {"loja": i, "km": round(r["distance"] / 1000, 1), "min": round(r["duration"] / 60), "linha": r["geometry"]}
+    return por_rede
+
+
 def rotas():
     ler = lambda n: list(csv.DictReader(open(os.path.join(RAIZ, "data", n), encoding="utf-8")))
     geo = {p["cep_id"]: (float(p["lat"]), float(p["lon"])) for p in ler("pontos_geo.csv")}
@@ -133,22 +163,7 @@ def rotas():
              "pontos": []}
     for cep_id in sorted(geo):
         P = geo[cep_id]
-        # 3 lojas mais proximas em linha reta de cada rede; depois a mais proxima pelas ruas
-        cand = []
-        for rede in REDES:
-            da = sorted((i for i, l in enumerate(todas) if l["rede_id"] == rede), key=lambda i: metros(P, (todas[i]["lat"], todas[i]["lon"])))[:3]
-            cand += da
-        coords = ";".join([f"{P[1]:.6f},{P[0]:.6f}"] + [f"{todas[i]['lon']:.6f},{todas[i]['lat']:.6f}" for i in cand])
-        tab = pedir(f"https://router.project-osrm.org/table/v1/driving/{coords}?sources=0&annotations=distance")
-        dist = tab["distances"][0][1:]
-        por_rede = {}
-        for rede in REDES:
-            ops = [(dist[k], i) for k, i in enumerate(cand) if todas[i]["rede_id"] == rede and dist[k] is not None]
-            if not ops: continue
-            _, i = min(ops)
-            l = todas[i]
-            r = pedir(f"https://router.project-osrm.org/route/v1/driving/{P[1]:.6f},{P[0]:.6f};{l['lon']:.6f},{l['lat']:.6f}?overview=full&geometries=polyline")["routes"][0]
-            por_rede[rede] = {"loja": i, "km": round(r["distance"] / 1000, 1), "min": round(r["duration"] / 60), "linha": r["geometry"]}
+        por_rede = rotas_de(P, todas)
         saida["pontos"].append({"id": cep_id, "lat": P[0], "lon": P[1], "redes": por_rede})
         print(cep_id, {k: v["km"] for k, v in por_rede.items()}, flush=True)
     json.dump(saida, open(os.path.join(RAIZ, "assets", "rotas.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -213,7 +228,7 @@ def volta(a, raio=15):
     return n * 10
 
 
-def desvio(saida, P, L, mover, outro, m):
+def desvio(saida, P, L, mover, outro, m, rapido=False):
     """outro caminho ate a loja de 'mover' que se separa do caminho de 'outro'. Devolve (nota, rota, metros juntos) ou None."""
     O, rm = (P["lon"], P["lat"]), P["redes"][mover]
     go = grade(L[outro], 20)
@@ -221,7 +236,9 @@ def desvio(saida, P, L, mover, outro, m):
     if not comum: return None
     loja, melhor = saida["lojas"][rm["loja"]], None
     # pontos ao lado do trecho repetido: no meio e perto do comeco; mais longe e perto (ruas vizinhas); dos dois lados
-    for frac, D in [(0.5, min(1500, max(300, m * 0.25))), (0.5, max(150, min(300, m * 0.12))), (0.25, min(1500, max(300, m * 0.25)))]:
+    tentativas = [(0.5, min(1500, max(300, m * 0.25))), (0.5, max(150, min(300, m * 0.12))), (0.25, min(1500, max(300, m * 0.25)))]
+    # nos distritos (rapido): so a primeira tentativa, para pedir pouco ao servidor de demonstracao do OSRM
+    for frac, D in tentativas[:1] if rapido else tentativas:
         k = comum[int(len(comum) * frac)]
         (ax, ay), (bx, by) = L[mover][max(0, k - 5)], L[mover][min(len(L[mover]) - 1, k + 5)]
         dx, dy = (bx - ax) * KX, (by - ay) * KY
@@ -247,29 +264,74 @@ def desvios(so=None):
     saida = json.load(open(arq, encoding="utf-8"))
     for P in saida["pontos"]:
         if so and P["id"] not in so: continue
-        for rs in P["redes"].values(): rs.pop("desvios", None)
-        L = {k: denso(abrir(v["linha"])) for k, v in P["redes"].items()}
-        for s in P["redes"]:
-            if s in ATACAREJOS: continue
-            for a in ATACAREJOS:
-                if a not in L: continue
-                m = juntos(L[s], L[a])
-                if m <= 300: continue
-                if m > 0.6 * 10 * max(len(L[s]), len(L[a])):   # quase o caminho todo junto (mesma estrada longe): nao tem como separar
-                    print(P["id"], s, "x", a, f"juntos {m} m: quase o caminho todo, fica como esta", flush=True); continue
-                # tenta mover o supermercado e tenta mover o atacarejo; fica o que separa mais com menos volta
-                op = [(r, s, a) for r in [desvio(saida, P, L, s, a, m)] if r]
-                if not op or op[0][0][2] > m * 0.25: op += [(r, a, s) for r in [desvio(saida, P, L, a, s, m)] if r]
-                if op:
-                    (nota, rota, novo), mover, outro = min(op, key=lambda o: o[0][0])
-                    P["redes"][mover].setdefault("desvios", {})[outro] = rota
-                    print(P["id"], s, "x", a, f"juntos {m} m -> {novo} m, muda {mover}: {rota['km']} km (era {P['redes'][mover]['km']})", flush=True)
-                else:
-                    print(P["id"], s, "x", a, f"juntos {m} m -> sem desvio bom", flush=True)
+        desvios_de(P, saida)
         json.dump(saida, open(arq, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))   # grava a cada ponto
+
+
+def desvios_de(P, saida, rapido=False):
+    """os desvios de um lugar P (lat, lon, redes, e id ou nome para o registro). saida: o rotas.json, pelas lojas"""
+    for rs in P["redes"].values(): rs.pop("desvios", None)
+    L = {k: denso(abrir(v["linha"])) for k, v in P["redes"].items()}
+    for s in P["redes"]:
+        if s in ATACAREJOS: continue
+        for a in ATACAREJOS:
+            if a not in L: continue
+            m = juntos(L[s], L[a])
+            if m <= 300: continue
+            if m > 0.6 * 10 * max(len(L[s]), len(L[a])):   # quase o caminho todo junto (mesma estrada longe): nao tem como separar
+                print(P["id"], s, "x", a, f"juntos {m} m: quase o caminho todo, fica como esta", flush=True); continue
+            # tenta mover o supermercado e tenta mover o atacarejo; fica o que separa mais com menos volta
+            op = [(r, s, a) for r in [desvio(saida, P, L, s, a, m, rapido)] if r]
+            if not op or op[0][0][2] > m * 0.25: op += [(r, a, s) for r in [desvio(saida, P, L, a, s, m, rapido)] if r]
+            if op:
+                (nota, rota, novo), mover, outro = min(op, key=lambda o: o[0][0])
+                P["redes"][mover].setdefault("desvios", {})[outro] = rota
+                print(P["id"], s, "x", a, f"juntos {m} m -> {novo} m, muda {mover}: {rota['km']} km (era {P['redes'][mover]['km']})", flush=True)
+            else:
+                print(P["id"], s, "x", a, f"juntos {m} m -> sem desvio bom", flush=True)
+
+
+# ---- rotas de cada distrito (pedido do Theo em 15/12/2026) ----
+# Quem e do Itaim Bibi via a rota sair do ponto de coleta (Planalto Paulista). Agora cada um dos 96 distritos tem as
+# rotas saindo dele: do CEP do distrito em data/distritos_ceps.csv (o centro dos enderecos do distrito, ou o ponto de
+# coleta quando o distrito tem um) ate a loja mais proxima de cada rede, com os mesmos desvios. Usa as lojas de
+# assets/rotas.json (os numeros das lojas sao os mesmos). Grava um arquivo por distrito em assets/rotas-distritos/, que
+# o site so baixa quando a pessoa e daquele distrito. Distrito ja feito e pulado (da para parar e continuar).
+def nome_de_arquivo(nome):
+    return nome.lower().replace(" ", "-")
+
+
+def distritos(so=None):
+    """duas voltas: primeiro as rotas de todos os distritos (rapido), depois os desvios de cada um (lento; marca "desvios": 1)"""
+    base = json.load(open(os.path.join(RAIZ, "assets", "rotas.json"), encoding="utf-8"))
+    todas = [{"rede_id": l["rede"], "lat": l["lat"], "lon": l["lon"]} for l in base["lojas"]]
+    pasta = os.path.join(RAIZ, "assets", "rotas-distritos")
+    os.makedirs(pasta, exist_ok=True)
+    lista = [d for d in csv.DictReader(open(os.path.join(RAIZ, "data", "distritos_ceps.csv"), encoding="utf-8")) if not so or d["distrito"] in so]
+    arq = lambda d: os.path.join(pasta, nome_de_arquivo(d["distrito"]) + ".json")
+    gravar = lambda d, saida: json.dump(saida, open(arq(d), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    for d in lista:   # 1a volta: rotas
+        if os.path.exists(arq(d)) and not so: continue
+        if d["ponto"]:
+            # o distrito tem ponto de coleta: as rotas (e os desvios) sao as do ponto
+            P = next(p for p in base["pontos"] if p["id"] == d["ponto"])
+            saida = {"distrito": d["distrito"], "lat": P["lat"], "lon": P["lon"], "redes": P["redes"], "desvios": 1}
+        else:
+            lat, lon = float(d["lat"]), float(d["lon"])
+            saida = {"distrito": d["distrito"], "lat": lat, "lon": lon, "redes": rotas_de((lat, lon), todas)}
+        gravar(d, saida)
+        print(d["distrito"], {k: v["km"] for k, v in saida["redes"].items()}, flush=True)
+    for d in lista:   # 2a volta: desvios
+        saida = json.load(open(arq(d), encoding="utf-8"))
+        if saida.get("desvios"): continue
+        P = {"id": d["distrito"], "lat": saida["lat"], "lon": saida["lon"], "redes": saida["redes"]}
+        desvios_de(P, base, rapido=True)
+        saida["desvios"] = 1
+        gravar(d, saida)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "lojas": lojas(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
     elif sys.argv[1] == "desvios": desvios(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
+    elif sys.argv[1] == "distritos": distritos(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
     else: {"pontos": pontos, "rotas": rotas, "desvios": desvios}[sys.argv[1]]()

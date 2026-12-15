@@ -1,6 +1,6 @@
-// Mapa pequeno da página da lista: o caminho de carro do ponto de coleta até a loja mais próxima de uma ou duas redes.
+// Mapa pequeno da página da lista: o caminho de carro do distrito da pessoa (ou do ponto de coleta) até a loja mais próxima de uma ou duas redes.
 // A primeira rede da lista é o destaque (laranja). A rota se desenha quando o mapa entra na tela.
-import { novoMapa, camadasDeRota, tracar, degrade, acender, apagar, correrLuz, abrir, caixaDe, marcar, CLARO } from './mapa.js?v=20261214a';
+import { novoMapa, camadasDeRota, tracar, degrade, acender, apagar, correrLuz, abrir, caixaDe, marcar, CLARO } from './mapa.js?v=20261215a';
 const { gsap, ScrollTrigger } = window;
 
 export function criarMapaDeRota(el, geo, rotas, { calmo = false } = {}) {
@@ -19,7 +19,7 @@ export function criarMapaDeRota(el, geo, rotas, { calmo = false } = {}) {
     if (!pronto || !naTela || !pedido || pedido.tocado) return;
     pedido.tocado = true;
     mapa.resize();   // o cartão pode ter nascido escondido
-    const { ponto, linhas, lojas, redes } = pedido, P = geo.pontos[ponto];
+    const { ponto, linhas, lojas, redes, lugar } = pedido, P = lugar || geo.pontos[ponto];
     tl?.kill(); luz?.kill(); luz = null;
     ids.forEach((id, n) => {
       tracar(mapa, id, linhas[n]); apagar(mapa, id);
@@ -28,7 +28,7 @@ export function criarMapaDeRota(el, geo, rotas, { calmo = false } = {}) {
       if (linhas[n]) { m.setLngLat([lojas[n].lon, lojas[n].lat]).addTo(mapa); e.querySelector('b').textContent = redes[n].nome; } else m.remove();
     });
     origem.setLngLat([P.lon, P.lat]).addTo(mapa);
-    origem.getElement().querySelector('b').textContent = P.bairro.split(' (')[0];
+    origem.getElement().querySelector('b').textContent = lugar ? lugar.nome : P.bairro.split(' (')[0];
     const celular = el.clientWidth < 560;
     mapa.fitBounds(caixaDe(linhas.filter(Boolean).concat([[[P.lon, P.lat]]])), { padding: celular ? { top: 60, bottom: 36, left: 40, right: 70 } : { top: 80, bottom: 60, left: 90, right: 130 }, pitch: 35, bearing: -10, maxZoom: 15, duration: calmo ? 0 : 1800, essential: true });
     const p = ids.map(() => ({ v: 0 }));
@@ -48,12 +48,13 @@ export function criarMapaDeRota(el, geo, rotas, { calmo = false } = {}) {
 
   return {
     // redes: [{ id, nome }], a primeira é o destaque. Devolve false se não houver rota para o destaque.
-    mostrar(ponto, redes) {
-      const r = rotas.pontos.find(q => q.id === geo.pontos[ponto].id) || { redes: {} };
+    // lugar (opcional): { nome, lat, lon, redes }, o distrito da pessoa com as rotas saindo dele (pedido do Theo em 15/12/2026)
+    mostrar(ponto, redes, lugar = null) {
+      const r = lugar || rotas.pontos.find(q => q.id === geo.pontos[ponto].id) || { redes: {} };
       const achadas = redes.slice(0, ids.length).map(rd => r.redes[rd.id] || null);
-      const chave = ponto + ':' + redes.map(rd => rd.id).join(',');
+      const chave = ponto + ':' + (lugar?.nome ?? '') + ':' + redes.map(rd => rd.id).join(',');
       if (pedido?.chave === chave) return !!achadas[0];
-      pedido = { chave, ponto, redes, tocado: false,
+      pedido = { chave, ponto, redes, lugar, tocado: false,
         linhas: ids.map((_, n) => (achadas[n] ? abrir(achadas[n].linha) : null)),
         lojas: ids.map((_, n) => (achadas[n] ? rotas.lojas[achadas[n].loja] : null)) };
       tocar();

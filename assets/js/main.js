@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto } from './base.js?v=20261214a';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261214a';
-import { pulo } from './cards.js?v=20261214a';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261214a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261215a';
+import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261215a';
+import { pulo } from './cards.js?v=20261215a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261215a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261214a';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261214a';
+import { aoAparecer } from './aparecer.js?v=20261215a';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261215a';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -18,7 +18,7 @@ iniciar(dados);
 const diaLido = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 $('resAviso').textContent = `Preços lidos no site de cada mercado em ${diaLido}. Na loja o preço pode ser diferente: confira antes de comprar.`;
 
-const estado = { ponto: 0, cepDado: false };
+const estado = { ponto: 0, cepDado: false, distrito: null, rotasLugar: null };
 const nomes = dados.redes.map(r => r.nome.replace(' Atacado', ''));
 const cestas = dados.pontos.map(p => p.cesta), vars = dados.pontos.map(p => p.var);
 const normal = a => { const mn = Math.min(...a), mx = Math.max(...a); return a.map(v => (v - mn) / (mx - mn || 1)); };
@@ -134,7 +134,8 @@ const redesNoPonto = dados.pontos.map((pt, i) => {
   } else gsap.set(barrasHoje, { scaleX: alvoBarra });
 }
 // rota e loja mais próxima de cada rede, por ponto (OpenStreetMap)
-const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.redes[dados.redes[k].id];
+// a rota até a loja: saindo do distrito da pessoa quando ela tem um (estado.rotasLugar), senão do ponto de coleta
+const rotaDe = (i, k) => (estado.rotasLugar && i === estado.ponto ? estado.rotasLugar.redes : rotas.pontos.find(p => p.id === geo.pontos[i].id)?.redes)?.[dados.redes[k].id];
 
 // ---------- mapa
 // O mapa ao vivo (a biblioteca MapLibre, as ruas e as rotas) é a parte mais pesada da página. Ele não segura mais o resto
@@ -143,10 +144,11 @@ const rotaDe = (i, k) => rotas.pontos.find(p => p.id === geo.pontos[i].id)?.rede
 // (para já estar pronto quando o CEP for aceito) ou quando um bairro é escolhido.
 // "mapa" guarda o que foi pedido antes de o mapa chegar (cena, CEP escolhido, gestos) e repassa quando ele chega.
 let vivo = null, buscando = null;
-const ultimo = { cena: 0, ativo: true, sel: -1, gestos: false, prep: false };
+const ultimo = { cena: 0, ativo: true, sel: -1, gestos: false, prep: false, lugar: null };
 const mapa = {
   cena(c) { ultimo.cena = c; vivo?.cena(c); },
   ativo(v) { ultimo.ativo = v; vivo?.ativo(v); },
+  lugar(l) { ultimo.lugar = l; vivo?.lugar(l); },
   selecionar(i) { ultimo.sel = i; if (i >= 0) montarDepois(); vivo?.selecionar(i); },
   preparar(v) { ultimo.prep = v; vivo?.preparar(v); },
   gestos(v) { ultimo.gestos = v; vivo?.gestos(v); },
@@ -154,7 +156,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261214a').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261215a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
@@ -164,6 +166,7 @@ function abrirMapa() {
     ligarMapa(vivo);
     vivo.ativo(ultimo.ativo);
     if (ultimo.cena) vivo.cena(ultimo.cena);
+    if (ultimo.lugar) vivo.lugar(ultimo.lugar);
     if (ultimo.sel >= 0) vivo.selecionar(ultimo.sel);
     if (ultimo.gestos) vivo.gestos(true);
     if (ultimo.prep) vivo.preparar(true);
@@ -200,7 +203,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261214a');
+  l('modulepreload', 'assets/js/mapa.js?v=20261215a');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
@@ -212,14 +215,16 @@ function ligarMapa(m) {
   });
   const dica = $('dica');
   let dicaDe = -2;
-  m.aoPassar((hover, pt) => {
-    if (hover !== dicaDe) {
-      dicaDe = hover;
+  // cada distrito com o seu nome (pedido do Theo em 15/12/2026); os preços são os do ponto de coleta dele, e a dica diz qual
+  m.aoPassar((hover, pt, distrito) => {
+    const chave = hover >= 0 ? distrito ?? hover : -1;
+    if (chave !== dicaDe) {
+      dicaDe = chave;
       dica.classList.toggle('on', hover >= 0);
       if (hover >= 0) {
-        const p = geo.pontos[hover], r = redesNoPonto[hover], k = r.melhor;
+        const r = redesNoPonto[hover], k = r.melhor, l = nomeDoLugar(geo, hover, distrito);
         const linha = ([tipo]) => { const j = r.melhorPor[tipo]; return j == null ? '' : `<span class="dica-linha"><i>${tipo[0].toUpperCase() + tipo.slice(1)}</i><strong>${nomes[j]}</strong> ${reais(r.totais[j])}</span>`; };
-        dica.innerHTML = `<b>${curto(p.bairro)}</b>${k == null ? '' : `<span class="dica-rot">Mais baratos</span>${GRUPOS.map(linha).join('')}`}<small>Clique para ver todos</small>`;
+        dica.innerHTML = `<b>${l.nome}</b>${k == null ? '' : `<span class="dica-rot">Mais baratos${l.outro ? `, preços de ${l.coleta}` : ''}</span>${GRUPOS.map(linha).join('')}`}<small>Clique para ver todos</small>`;
       }
     }
     if (hover >= 0 && pt) dica.style.transform = `translate(${pt.x + 16}px,calc(${pt.y - 14}px - 100%))`;
@@ -295,7 +300,7 @@ svg.innerHTML += g;
 function destacar(i) {
   $('trSel').setAttribute('d', caminho(series[i]));
   const rot = $('rotSel'), yv = Y(series[i].at(-1)), yi = Y(dados.ipca.at(-1));
-  rot.textContent = curto(geo.pontos[i].bairro);
+  rot.textContent = estado.cepDado && i === estado.ponto ? nomeDoLugar(geo, i, estado.distrito).nome : curto(geo.pontos[i].bairro);
   rot.setAttribute('y', Math.abs(yv - yi) < 16 ? yi + (yv <= yi ? -13 : 23) : yv + 5);
   $('bolaSel').setAttribute('cy', yv);
 }
@@ -475,9 +480,14 @@ function kmNoMapa(i, k) {
   return (outro != null && rota.desvios?.[dados.redes[outro].id]) ? rota.desvios[dados.redes[outro].id].km : rota.km;
 }
 // viaCep: veio do CEP (com o distrito da pessoa); sem ele, veio do mapa (o distrito é o do próprio ponto de coleta)
-function escolher(i, viaCep, distrito = null) {
+// As rotas saem do distrito (assets/rotas-distritos/): espera o arquivo dele chegar antes de desenhar (é pequeno).
+let vezDeEscolher = 0;
+async function escolher(i, viaCep, distrito = null) {
+  const vez = ++vezDeEscolher, d = distrito || distritoDoPonto(geo, i);
+  const rotasLugar = await rotasDoDistrito(d);
+  if (vez !== vezDeEscolher) return;   // outro CEP chegou enquanto este esperava
   estado.ponto = i; estado.cepDado = true;
-  estado.distrito = distrito || distritoDoPonto(geo, i);
+  estado.distrito = d; estado.rotasLugar = rotasLugar;
   guarda.gravar('ponto', i); guarda.gravar('distrito', estado.distrito);
   const p = geo.pontos[i], r = redesNoPonto[i], lugar = nomeDoLugar(geo, i, estado.distrito);
   $('resBairro').textContent = lugar.nome;
@@ -499,7 +509,7 @@ function escolher(i, viaCep, distrito = null) {
   $('resLegenda').hidden = !GRUPOS.every(([tipo]) => r.melhorPor[tipo] != null);   // só com os dois grupos no bairro
   // o distrito da pessoa sem ponto de coleta: os preços são do ponto mais perto, e a nota diz qual
   $('resNota').textContent = lugar.outro
-    ? `Seu CEP fica em ${lugar.nome}. Os preços são do ponto de coleta mais perto, em ${lugar.coleta}: ${p.rua}, ${p.cep}.`
+    ? `${viaCep ? 'Seu CEP fica em' : 'Você escolheu'} ${lugar.nome}. As rotas saem de lá; os preços são do ponto de coleta mais perto, em ${lugar.coleta}: ${p.rua}, ${p.cep}.`
     : `${viaCep ? 'Bairro do seu CEP' : 'Bairro escolhido no mapa'}: ${p.rua}, ${p.cep}.`;
   const novo = $('resultado').hidden;
   if (novo && !calmo) transicaoParaResultado();
@@ -508,6 +518,7 @@ function escolher(i, viaCep, distrito = null) {
     document.documentElement.classList.add('com-resultado');
     if (!calmo) gsap.from('#redesLista li', { autoAlpha: 0, x: -14, duration: 0.5, stagger: 0.05 });
   }
+  mapa.lugar(rotasLugar ? { ponto: i, nome: lugar.nome, distrito: estado.distrito, lat: rotasLugar.lat, lon: rotasLugar.lon, redes: rotasLugar.redes } : null);
   mapa?.selecionar(i);
   destacar(i);
   atualizarCupom();
@@ -539,7 +550,7 @@ ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), (i, cep, distrito) => { regis
 
 // o campo de CEP vira 8 caixinhas (cep-caixas.js); o #cep de verdade continua por baixo
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg'), aoAcertar: () => efeitoBotao.ok(), aoErrar: () => efeitoBotao.erro() });
-$('mapa').addEventListener('ponto', e => escolher(e.detail, false));
+$('mapa').addEventListener('ponto', e => escolher(e.detail.ponto ?? e.detail, false, e.detail.distrito));
 
 // ---------- compartilhar o resultado do CEP e salvar como foto
 {

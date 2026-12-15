@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261214a';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261214a';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261215a';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261215a';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,10 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261214a';
-import { registrar } from './contagem.js?v=20261214a';
-import './teclado.js?v=20261214a';
-import './abrir.js?v=20261214a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261215a';
+import { registrar } from './contagem.js?v=20261215a';
+import './teclado.js?v=20261215a';
+import './abrir.js?v=20261215a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -224,6 +224,18 @@ export function nomeDoLugar(geo, ponto, distrito) {
   const coleta = curto(geo.pontos[ponto].bairro), d = distrito || distritoDoPonto(geo, ponto);
   const outro = !!d && d !== distritoDoPonto(geo, ponto);
   return { nome: outro ? bonito(d) : coleta, coleta, outro };
+}
+// As rotas de carro saindo de um distrito (pedido do Theo em 15/12/2026: o mapa sai do Itaim Bibi, não do ponto de coleta).
+// Um arquivo pequeno por distrito em assets/rotas-distritos/ (tools/buscar_lojas_e_rotas.py distritos), baixado só quando
+// a pessoa é daquele distrito. Devolve { distrito, lat, lon, redes } ou null (sem distrito ou sem arquivo: usa o ponto).
+const rotasBaixadas = new Map();
+export function rotasDoDistrito(distrito) {
+  if (!distrito) return Promise.resolve(null);
+  if (!rotasBaixadas.has(distrito)) {
+    rotasBaixadas.set(distrito, fetch(`assets/rotas-distritos/${distrito.toLowerCase().replaceAll(' ', '-')}.json`, { signal: AbortSignal.timeout?.(15000) })
+      .then(r => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  return rotasBaixadas.get(distrito);
 }
 // campo de CEP: máscara e validação. aoEscolher(ponto, cep, distrito) só é chamado com CEP válido da capital
 export function ligarCep(geo, form, campo, msg, aoEscolher) {
