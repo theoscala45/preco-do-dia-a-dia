@@ -1,5 +1,4 @@
 mes,ipca_mensal_pct,ipca_alimentos_pct,ipca_higiene_pct,fonte
-2024-11,0.39,1.55,-0.44,"IBGE, SIDRA tabela 7060"
 2024-12,0.52,1.18,0.25,"IBGE, SIDRA tabela 7060"
 2025-01,0.16,0.96,1.05,"IBGE, SIDRA tabela 7060"
 2025-02,1.31,0.70,0.51,"IBGE, SIDRA tabela 7060"
@@ -23,3 +22,4 @@ mes,ipca_mensal_pct,ipca_alimentos_pct,ipca_higiene_pct,fonte
 2026-08,-0.32,-0.34,-0.04,"IBGE, SIDRA tabela 7060"
 2026-09,0.82,0.83,-0.38,"IBGE, SIDRA tabela 7060"
 2026-10,0.14,1.04,-0.30,"IBGE, SIDRA tabela 7060"
+2026-11,0.36,1.70,-1.41,"IBGE, SIDRA tabela 7060"
