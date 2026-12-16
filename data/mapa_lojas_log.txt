@@ -1,59 +1,171 @@
-Mapa das lojas, 2026-12-14 15:15 (push)
-data/distritos_lojas.csv: 16 linhas, 12 conferidas agora, 4 com erro ou sem loja
+Mapa das lojas, 2026-12-16 14:28 (schedule)
+data/distritos_lojas.csv: 384 linhas, 372 conferidas agora, 106 com erro ou sem loja
 
 == mapas/mapa-atacadao/log.txt
+[atacadao] 96 distritos faltando
+[atacadao] tela na falha (05131-000): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
+[atacadao] tela na falha (05135-370): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
+[atacadao] SAO DOMINGOS: sem loja | CEP 05135-370: Locator.wait_for: Timeout 20000ms exceeded. | 96 s
 [atacadao] tela na falha (02992-210): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
-[atacadao] tela na falha (02995-000): ério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
-[atacadao] JARAGUA: sem loja | CEP 02995-000: Locator.wait_for: Timeout 20000ms exceeded. | 97 s
-[atacadao] tela na falha (01243-000): ério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
-[atacadao] tela na falha (01307-014): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
-[atacadao] CONSOLACAO: sem loja | CEP 01307-014: Locator.wait_for: Timeout 20000ms exceeded. | 93 s
-[atacadao] tela na falha (03010-020): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
-[atacadao] tela na falha (03012-030): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
-[atacadao] BRAS: sem loja | CEP 03012-030: Locator.wait_for: Timeout 20000ms exceeded. | 91 s
+[atacadao] tela na falha (02995-000): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
+[atacadao] JARAGUA: sem loja | CEP 02995-000: Locator.wait_for: Timeout 20000ms exceeded. | 85 s
+[atacadao] tela na falha (02961-030): tério Público. / Atacadão S.A. Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 | CNPJ: 75.315.333/0001-09 / Envio de documentos administrativos e jurídicos: Avenida Morvan Dias de Figueiredo, 6169, Vila Maria, São Paulo - SP | CEP 02170-901 / faleconosco@atacadao.com.br / Onde deseja retirar? / Informe seu CEP ou procure pelo nome da loja desejada. / CEP, bairro, cidade ou nome da loja / ou / Usar minha localização / Recomendado / Descubra o melhor prazo para sua região. / Não foi possível consultar lojas para este CEP. Tente novamente em instantes. / Exemplos: / 02170-901 / Vila Maria / Tatuapé / Guarulhos / Você pode buscar pelo CEP da região ou pelo nome da loja que deseja.
+[atacadao] FREGUESIA DO O: sem loja | CEP 02802-120: Locator.wait_for: Timeout 25000ms exceeded. | 86 s
 [atacadao] 3 distritos seguidos falharam, a rede parou
 
 == mapas/mapa-hirota/log.txt
-[hirota] 4 distritos
+[hirota] 92 distritos faltando
+[hirota] 92 distritos
 
 == mapas/mapa-nagumo/log.txt
-[nagumo] JARAGUA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25) | 36 s
-[nagumo] CONSOLACAO: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25) | 38 s
-[nagumo] BRAS: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 39 s
-[nagumo] ITAIM BIBI: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25) | 61 s
+[nagumo] 92 distritos faltando
+[nagumo] SAO DOMINGOS: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 75 s
+[nagumo] tela na falha (02961-030): is anos de idade ou mais". Art. 4º, I - NBCAL, Lei 11.265/2006. "O Ministério da Saúde informa: Após os seis meses de idade continue amamentando seu filho e ofereça novos alimentos". Art. 5º, II - NBCAL, Lei 11.265/2006. / @ 2025 NAGUMO - TODOS OS DIREITOS RESERVADOS Supermercados Nagumo CNPJ: 07.705.530/0001-84 / Endereço: Avenida Jurema, 1065 - Parque Jurema, Guarulhos - SP, 07.244-000 / Os preços e condições exibidas nesta loja online são válidos exclusivamente para compras pela internet, aplicativo e válidos durante o dia de hoje, sujeitos a disponibilidade de estoque e alteração de preço sem aviso prévio. Imagens dos produtos são meramente ilustrativas. Copyright © 2025 Supermercados Nagumo.
+[nagumo] FREGUESIA DO O: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 172 s
+[nagumo] CASA VERDE: 051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos) (igual a C02+C03+C04+C23) | 38 s
+[nagumo] CACHOEIRINHA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 42 s
+[nagumo] LIMAO: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 50 s
+[nagumo] VILA GUILHERME: 051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos) (igual a C02+C03+C04+C23) | 38 s
+[nagumo] VILA MEDEIROS: 057-ANELVIAR (Av Pres Humberto De A. Castelo Bran; 3413; Guarulhos) (igual a C22) | 44 s
+[nagumo] ARTUR ALVIM: 017-PIRES RIO (Avenida Pires Do Rio; 4342; Sao Paulo) (igual a C18+C19) | 42 s
+[nagumo] PENHA: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 35 s
+[nagumo] CANGAIBA: 057-ANELVIAR (Av Pres Humberto De A. Castelo Bran; 3413; Guarulhos) (igual a C22) | 42 s
+[nagumo] VILA MATILDE: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 41 s
+[nagumo] PONTE RASA: 037-PARANAGUA (Avenida Paranagua; 2226; Sao Paulo) | 41 s
+[nagumo] ERMELINO MATARAZZO: 037-PARANAGUA (Avenida Paranagua; 2226; Sao Paulo) | 133 s
+[nagumo] VILA CURUCA: 044-TIBURCIO2 (Rua Tiburcio De Sousa; 900; Sao Paulo) | 46 s
+[nagumo] ITAIM PAULISTA: 007-TIBURCIO (Rua Tiburcio De Sousa; 32222; Sao Paulo) | 43 s
+[nagumo] LAJEADO: 007-TIBURCIO (Rua Tiburcio De Sousa; 32222; Sao Paulo) | 44 s
+[nagumo] BARRA FUNDA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 41 s
+[nagumo] PERDIZES: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 41 s
+[nagumo] VILA LEOPOLDINA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 43 s
+[nagumo] JAGUARA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 130 s
+[nagumo] JAGUARE: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 44 s
+[nagumo] SANTA CECILIA: 051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos) (igual a C02+C03+C04+C23) | 37 s
+[nagumo] CAMBUCI: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 36 s
+[nagumo] LIBERDADE: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 72 s
+[nagumo] MOOCA: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 36 s
+[nagumo] tela na falha (03029-010): Meu Nagumo / Produtos Nagumo / Fale conosco / Promoções / Ir para o conteúdo principal / Ir para o rodapé / Retirada / Consultar Horários / Loja 050-CAMILOPO / Trocar de Loja / Login/Cadastrar / 0 / Meu Carrinho / Seu carrinho está vazio / Bem-vindo(a) / Supermercados Nagumo / Entre para continuar sua compra / Entrar / Departamentos / Açougue / Básicos e Matinais / Bazar / Bebidas / Frios e Laticínios / Higiene E Perfumaria / Hortifruti / Limpeza / Padaria / Peixaria / Pet Shop / Açougue / Bebidas / Hortifruti / Mercearia Doce / Mercearia Salgada / Padaria / Produtos Nagumo / Nagumo / departamentos / basicos e matinais / commodities / arroz / Arroz Branco Tipo 1 Camil 5Kg / Marca: CAMIL / ARROZ CAMIL 5KG TP1 / R$ 23,70 / Adicionar ao carrinho / Descrição do produto / Arroz Camil Tipo 1 em embalagem de 5kg,ideal para famílias e estabelecimentos que buscam qua
+[nagumo] PARI: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 262 s
+[nagumo] AGUA RASA: 029-VL DIVA2 (Avenida Sapopemba; 4431; Sao Paulo) | 41 s
+[nagumo] BELEM: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 55 s
+[nagumo] CARRAO: 029-VL DIVA2 (Avenida Sapopemba; 4431; Sao Paulo) | 41 s
+[nagumo] VILA FORMOSA: 029-VL DIVA2 (Avenida Sapopemba; 4431; Sao Paulo) | 42 s
+[nagumo] ARICANDUVA: 021-BARREIRA (Avenida Da Barreira Grande; 2905; Sao Paulo) | 41 s
+[nagumo] SAO MATEUS: 021-BARREIRA (Avenida Da Barreira Grande; 2905; Sao Paulo) | 42 s
+[nagumo] SAO RAFAEL: 016-RAGUEB (João Maciel; 2500; São Paulo) (igual a C16) | 42 s
+[nagumo] tela na falha (08380-220): Meu Nagumo / Produtos Nagumo / Fale conosco / Promoções / Ir para o conteúdo principal / Ir para o rodapé / Retirada / Consultar Horários / Loja 026-STO AND2 / Trocar de Loja / Login/Cadastrar / 0 / Meu Carrinho / Seu carrinho está vazio / Bem-vindo(a) / Supermercados Nagumo / Entre para continuar sua compra / Entrar / Departamentos / Açougue / Básicos e Matinais / Bazar / Bebidas / Frios e Laticínios / Higiene E Perfumaria / Hortifruti / Limpeza / Padaria / Peixaria / Pet Shop / Açougue / Bebidas / Hortifruti / Mercearia Doce / Mercearia Salgada / Padaria / Produtos Nagumo / Nagumo / departamentos / basicos e matinais / commodities / arroz / Arroz Branco Tipo 1 Camil 5Kg / Marca: CAMIL / ARROZ CAMIL 5KG TP1 / R$ 23,70 / Adicionar ao carrinho / Descrição do produto / Arroz Camil Tipo 1 em embalagem de 5kg,ideal para famílias e estabelecimentos que buscam qua
+[nagumo] IGUATEMI: 016-RAGUEB (João Maciel; 2500; São Paulo) (igual a C16) | 163 s
+[nagumo] VILA PRUDENTE: 029-VL DIVA2 (Avenida Sapopemba; 4431; Sao Paulo) | 78 s
+[nagumo] SAO LUCAS: 029-VL DIVA2 (Avenida Sapopemba; 4431; Sao Paulo) | 42 s
+[nagumo] tela na falha (05615-010): Meu Nagumo / Produtos Nagumo / Fale conosco / Promoções / Ir para o conteúdo principal / Ir para o rodapé / Retirada / Consultar Horários / Loja 026-STO AND2 / Trocar de Loja / Login/Cadastrar / 0 / Meu Carrinho / Seu carrinho está vazio / Bem-vindo(a) / Supermercados Nagumo / Entre para continuar sua compra / Entrar / Departamentos / Açougue / Básicos e Matinais / Bazar / Bebidas / Frios e Laticínios / Higiene E Perfumaria / Hortifruti / Limpeza / Padaria / Peixaria / Pet Shop / Açougue / Bebidas / Hortifruti / Mercearia Doce / Mercearia Salgada / Padaria / Produtos Nagumo / Nagumo / departamentos / basicos e matinais / commodities / arroz / Arroz Branco Tipo 1 Camil 5Kg / Marca: CAMIL / ARROZ CAMIL 5KG TP1 / R$ 23,70 / Adicionar ao carrinho / Descrição do produto / Arroz Camil Tipo 1 em embalagem de 5kg,ideal para famílias e estabelecimentos que buscam qua
+[nagumo] MORUMBI: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 170 s
+[nagumo] VILA SONIA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 36 s
+[nagumo] BUTANTA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 74 s
+[nagumo] ALTO DE PINHEIROS: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 51 s
+[nagumo] JARDIM PAULISTA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 39 s
+[nagumo] CAMPO LIMPO: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 77 s
+[nagumo] VILA ANDRADE: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 40 s
+[nagumo] JARDIM SAO LUIS: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 35 s
+[nagumo] SOCORRO: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 41 s
+[nagumo] CIDADE DUTRA: 026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre) (igual a C14) | 21 s
+[nagumo] MARSILAC: 001-SOLAR (Avenida Dom Pedro I; 3339; Santo Andre) | 40 s
+[nagumo] PARELHEIROS: 001-SOLAR (Avenida Dom Pedro I; 3339; Santo Andre) | 78 s
+[nagumo] ANHANGUERA: 046-OSASCO (Rua Avestruz; 688; Osasco) (igual a C01+C06+C07+C08+C09+C10+C12+C13+C15) | 36 s
+[nagumo] SACOMA: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 41 s
+[nagumo] CURSINO: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 141 s
+[nagumo] IPIRANGA: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 41 s
+[nagumo] SAUDE: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 42 s
+[nagumo] tela na falha (04102-000): Meu Nagumo / Produtos Nagumo / Fale conosco / Promoções / Ir para o conteúdo principal / Ir para o rodapé / Retirada / Consultar Horários / Loja 026-STO AND2 / Trocar de Loja / Login/Cadastrar / 0 / Meu Carrinho / Seu carrinho está vazio / Bem-vindo(a) / Supermercados Nagumo / Entre para continuar sua compra / Entrar / Departamentos / Açougue / Básicos e Matinais / Bazar / Bebidas / Frios e Laticínios / Higiene E Perfumaria / Hortifruti / Limpeza / Padaria / Peixaria / Pet Shop / Açougue / Bebidas / Hortifruti / Mercearia Doce / Mercearia Salgada / Padaria / Produtos Nagumo / Nagumo / departamentos / basicos e matinais / commodities / arroz / Arroz Branco Tipo 1 Camil 5Kg / Marca: CAMIL / ARROZ CAMIL 5KG TP1 / R$ 23,70 / Adicionar ao carrinho / Descrição do produto / Arroz Camil Tipo 1 em embalagem de 5kg,ideal para famílias e estabelecimentos que buscam qua
+[nagumo] VILA MARIANA: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 172 s
+[nagumo] PEDREIRA: 026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre) (igual a C14) | 111 s
+[nagumo] CIDADE ADEMAR: 026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre) (igual a C14) | 21 s
+[nagumo] TREMEMBE: 051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos) (igual a C02+C03+C04+C23) | 42 s
+[nagumo] MANDAQUI: 051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos) (igual a C02+C03+C04+C23) | 39 s
+[nagumo] TUCURUVI: 051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos) (igual a C02+C03+C04+C23) | 42 s
+[nagumo] CAMPO GRANDE: 026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre) (igual a C14) | 19 s
+[nagumo] CAMPO BELO: 050-CAMILOPO (Rua Leonilda; 265; Santo Andre) (igual a C05+C11+C17+C20) | 40 s
+[nagumo] JABAQUARA: 026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre) (igual a C14) | 21 s
+[nagumo] VILA JACUI: 037-PARANAGUA (Avenida Paranagua; 2226; Sao Paulo) | 45 s
+[nagumo] SAO MIGUEL: 017-PIRES RIO (Avenida Pires Do Rio; 4342; Sao Paulo) (igual a C18+C19) | 42 s
+[nagumo] JARDIM HELENA: 043-OLFREIRE2 (Avenida Oliveira Freire; 1189; Sao Paulo) | 47 s
+[nagumo] CIDADE LIDER: 021-BARREIRA (Avenida Da Barreira Grande; 2905; Sao Paulo) | 76 s
+[nagumo] PARQUE DO CARMO: 017-PIRES RIO (Avenida Pires Do Rio; 4342; Sao Paulo) (igual a C18+C19) | 42 s
+[nagumo] JOSE BONIFACIO: 017-PIRES RIO (Avenida Pires Do Rio; 4342; Sao Paulo) (igual a C18+C19) | 38 s
 
 == mapas/mapa-tenda/log.txt
-[tenda] 4 regioes ate 2026-12-14: C01+C03+C04+C05+C16+C17+C18+C19+C20  C02+C07+C08+C09+C10+C24+C25  C06+C11+C12+C13+C14+C15  C21+C22+C23; candidatos ['P057', 'P078', 'P059', 'P027', 'P020', 'P012', 'P065', 'P036']
-Traceback (most recent call last):
-  File "/home/runner/work/preco-do-dia-a-dia/preco-do-dia-a-dia/coletor/mapa_lojas.py", line 306, in <module>
-    main()
-  File "/home/runner/work/preco-do-dia-a-dia/preco-do-dia-a-dia/coletor/mapa_lojas.py", line 302, in main
-    mapear(a.rede, [x.strip() for x in a.distritos.split(",") if x.strip()], a.saida)
-  File "/home/runner/work/preco-do-dia-a-dia/preco-do-dia-a-dia/coletor/mapa_lojas.py", line 211, in mapear
-    todos["+".join(g)] = precos_tenda(navegador, rede, candidatos, pontos[g[0]]["cep"]).split("|")
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/preco-do-dia-a-dia/preco-do-dia-a-dia/coletor/mapa_lojas.py", line 103, in precos_tenda
-    p, cep_dado = rede.ler_produto(pg, cep, cep_dado)
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/preco-do-dia-a-dia/preco-do-dia-a-dia/coletor/coletar.py", line 128, in ler_produto
-    self.informar_cep(pg, cep)
-  File "/home/runner/work/preco-do-dia-a-dia/preco-do-dia-a-dia/coletor/coletar.py", line 104, in informar_cep
-    campo.wait_for(state="visible", timeout=15000)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17843, in wait_for
-    self._sync(self._impl_obj.wait_for(timeout=timeout, state=state))
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
-    return task.result()
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 679, in wait_for
-    await self._frame.wait_for_selector(
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 323, in wait_for_selector
-    await self._channel.send("waitForSelector", locals_to_params(locals()))
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 61, in send
-    return await self._connection.wrap_api_call(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 528, in wrap_api_call
-    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.
-Call log:
-  - waiting for locator("#shipping-cep") to be visible
-
+[tenda] 92 distritos faltando
+[tenda] 4 regioes ate 2026-12-16: C01+C02+C03+C04+C05+C16+C17+C18+C19+C20  C06+C11+C12+C13+C14+C15  C07+C08+C09+C10+C24+C25  C21+C22+C23; candidatos ['P036', 'P008', 'P019', 'P059', 'P057', 'P078', 'P024', 'P029']
+[tenda] regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (C01): 8.69|3.29|10.96|5.05|14.19|26.59|9.79|4.29
+[tenda] regiao C06+C11+C12+C13+C14+C15 (C06): 8.69|3.29|10.96|5.19|9.15|26.99|9.79|4.19
+[tenda] regiao C07+C08+C09+C10+C24+C25 (C07): 8.69|3.29|10.96|5.29|12.49|28.19|9.79|3.75
+[tenda] regiao C21+C22+C23 (C21): 8.69|2.89|10.96|5.69|14.89|29.09|9.79|4.29
+[tenda] marcadores ['P036', 'P008', 'P059']
+[tenda] SAO DOMINGOS: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 20 s
+[tenda] FREGUESIA DO O: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 17 s
+[tenda] CASA VERDE: regiao C21+C22+C23 (igual a C21+C22+C23) | 20 s
+[tenda] CACHOEIRINHA: regiao C21+C22+C23 (igual a C21+C22+C23) | 18 s
+[tenda] LIMAO: regiao C21+C22+C23 (igual a C21+C22+C23) | 19 s
+[tenda] VILA GUILHERME: regiao C21+C22+C23 (igual a C21+C22+C23) | 18 s
+[tenda] VILA MEDEIROS: regiao C21+C22+C23 (igual a C21+C22+C23) | 19 s
+[tenda] ARTUR ALVIM: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 17 s
+[tenda] PENHA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 18 s
+[tenda] CANGAIBA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 20 s
+[tenda] VILA MATILDE: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 21 s
+[tenda] PONTE RASA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 20 s
+[tenda] ERMELINO MATARAZZO: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 17 s
+[tenda] VILA CURUCA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 21 s
+[tenda] ITAIM PAULISTA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 21 s
+[tenda] LAJEADO: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 18 s
+[tenda] BARRA FUNDA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 16 s
+[tenda] PERDIZES: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 32 s
+[tenda] VILA LEOPOLDINA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 23 s
+[tenda] JAGUARA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 20 s
+[tenda] JAGUARE: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 20 s
+[tenda] SANTA CECILIA: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 18 s
+[tenda] CAMBUCI: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 18 s
+[tenda] LIBERDADE: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 19 s
+[tenda] MOOCA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 21 s
+[tenda] PARI: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 18 s
+[tenda] AGUA RASA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 23 s
+[tenda] BELEM: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 16 s
+[tenda] CARRAO: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 19 s
+[tenda] VILA FORMOSA: regiao nova | precos 8.69|-|5.05 | 31 s
+[tenda] ARICANDUVA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 20 s
+[tenda] SAO MATEUS: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 30 s
+[tenda] SAO RAFAEL: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 26 s
+[tenda] IGUATEMI: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 24 s
+[tenda] VILA PRUDENTE: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 73 s
+[tenda] SAO LUCAS: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 179 s
+[tenda] MORUMBI: regiao nova | precos 8.69|3.29|- | 118 s
+[tenda] VILA SONIA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 104 s
+[tenda] BUTANTA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 19 s
+[tenda] ALTO DE PINHEIROS: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 16 s
+[tenda] JARDIM PAULISTA: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 24 s
+[tenda] CAMPO LIMPO: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 53 s
+[tenda] VILA ANDRADE: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 17 s
+[tenda] JARDIM SAO LUIS: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 19 s
+[tenda] SOCORRO: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 21 s
+[tenda] CIDADE DUTRA: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 21 s
+[tenda] MARSILAC: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 19 s
+[tenda] PARELHEIROS: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 26 s
+[tenda] ANHANGUERA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 18 s
+[tenda] SACOMA: regiao nova | precos 8.69|3.29|4.99 | 18 s
+[tenda] CURSINO: regiao nova | precos 8.69|3.29|4.99 | 22 s
+[tenda] IPIRANGA: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 21 s
+[tenda] SAUDE: regiao nova | precos 8.69|3.29|4.99 | 19 s
+[tenda] VILA MARIANA: regiao nova | precos 8.69|3.29|4.99 | 23 s
+[tenda] PEDREIRA: regiao nova | precos 8.69|3.29|4.99 | 28 s
+[tenda] CIDADE ADEMAR: regiao nova | precos 8.69|3.29|4.99 | 30 s
+[tenda] TREMEMBE: regiao C21+C22+C23 (igual a C21+C22+C23) | 17 s
+[tenda] MANDAQUI: regiao C21+C22+C23 (igual a C21+C22+C23) | 23 s
+[tenda] TUCURUVI: regiao C21+C22+C23 (igual a C21+C22+C23) | 18 s
+[tenda] CAMPO GRANDE: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 19 s
+[tenda] CAMPO BELO: regiao C06+C11+C12+C13+C14+C15 (igual a C06+C11+C12+C13+C14+C15) | 21 s
+[tenda] JABAQUARA: regiao nova | precos 8.69|3.29|4.99 | 21 s
+[tenda] VILA JACUI: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 20 s
+[tenda] SAO MIGUEL: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 19 s
+[tenda] JARDIM HELENA: regiao C07+C08+C09+C10+C24+C25 (igual a C07+C08+C09+C10+C24+C25) | 22 s
+[tenda] CIDADE LIDER: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 20 s
+[tenda] PARQUE DO CARMO: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 16 s
+[tenda] JOSE BONIFACIO: regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20 (igual a C01+C02+C03+C04+C05+C16+C17+C18+C19+C20) | 93 s
