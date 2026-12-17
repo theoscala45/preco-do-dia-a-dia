@@ -1,100 +1,100 @@
 distrito,cep,rede_id,loja,igual_ao_ponto,fonte,erro,conferido_em
 PIRITUBA,05144-000,atacadao,Villa Lobos,C06+C07+C09+C10,coleta,,2026-12-16
-SAO DOMINGOS,05131-000,atacadao,,,visita,CEP 05135-370: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-16
-JARAGUA,02992-210,atacadao,,,visita,CEP 02995-000: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-16
+SAO DOMINGOS,05131-000,atacadao,,,visita,CEP 05135-370: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-17
+JARAGUA,02992-210,atacadao,,,visita,CEP 02995-000: Locator.wait_for: Timeout 20000ms exceeded.,2026-12-17
 BRASILANDIA,02845-000,atacadao,Taipas,C24+C25,coleta,,2026-12-16
-FREGUESIA DO O,02961-030,atacadao,,,visita,CEP 02802-120: Locator.wait_for: Timeout 25000ms exceeded.,2026-12-16
-CASA VERDE,02522-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CACHOEIRINHA,02479-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-LIMAO,02558-090,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA GUILHERME,02075-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA MARIA,02117-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA MEDEIROS,02217-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ARTUR ALVIM,03590-130,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PENHA,03654-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CANGAIBA,03711-008,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA MATILDE,03532-040,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PONTE RASA,03890-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ERMELINO MATARAZZO,03806-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA CURUCA,08140-200,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ITAIM PAULISTA,08141-001,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-GUAIANASES,08410-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-LAJEADO,08440-540,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-BARRA FUNDA,01156-001,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PERDIZES,05018-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA LEOPOLDINA,05303-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JAGUARA,05102-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-LAPA,05074-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JAGUARE,05346-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-REPUBLICA,01045-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SANTA CECILIA,01201-040,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SE,01001-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-BELA VISTA,01310-100,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-BOM RETIRO,01124-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CAMBUCI,01523-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CONSOLACAO,01243-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-LIBERDADE,01529-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-MOOCA,03116-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PARI,03029-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-TATUAPE,03063-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-AGUA RASA,03188-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-BELEM,03020-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-BRAS,03010-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CARRAO,03411-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA FORMOSA,03358-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ARICANDUVA,03478-007,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SAO MATEUS,03946-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SAO RAFAEL,08330-230,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-IGUATEMI,08380-220,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA PRUDENTE,03140-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SAO LUCAS,03264-040,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-MORUMBI,05615-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-RIO PEQUENO,05379-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA SONIA,05520-200,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-BUTANTA,05585-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-RAPOSO TAVARES,05583-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PINHEIROS,05422-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ALTO DE PINHEIROS,05452-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ITAIM BIBI,04546-003,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JARDIM PAULISTA,01424-007,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CAMPO LIMPO,05767-330,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CAPAO REDONDO,05860-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA ANDRADE,05712-070,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JARDIM ANGELA,04929-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JARDIM SAO LUIS,04905-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SOCORRO,04766-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CIDADE DUTRA,04830-090,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-GRAJAU,04822-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-MARSILAC,04893-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PARELHEIROS,04884-210,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CIDADE TIRADENTES,08471-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PERUS,05204-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ANHANGUERA,05267-174,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SAPOPEMBA,03977-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SACOMA,04165-150,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CURSINO,04130-100,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-IPIRANGA,04203-050,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-MOEMA,04077-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SAUDE,04144-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA MARIANA,04102-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PEDREIRA,04474-180,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CIDADE ADEMAR,04405-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JACANA,02265-002,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-TREMEMBE,02319-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-MANDAQUI,02435-004,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SANTANA,02012-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-TUCURUVI,02242-002,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SANTO AMARO,04711-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CAMPO GRANDE,04691-060,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CAMPO BELO,04624-090,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JABAQUARA,04345-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-VILA JACUI,08070-001,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-SAO MIGUEL,08041-410,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JARDIM HELENA,08180-780,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-CIDADE LIDER,03585-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-PARQUE DO CARMO,08290-640,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-JOSE BONIFACIO,08420-660,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
-ITAQUERA,08210-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-16
+FREGUESIA DO O,02961-030,atacadao,,,visita,CEP 02802-120: Locator.wait_for: Timeout 25000ms exceeded.,2026-12-17
+CASA VERDE,02522-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CACHOEIRINHA,02479-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+LIMAO,02558-090,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA GUILHERME,02075-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA MARIA,02117-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA MEDEIROS,02217-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ARTUR ALVIM,03590-130,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PENHA,03654-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CANGAIBA,03711-008,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA MATILDE,03532-040,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PONTE RASA,03890-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ERMELINO MATARAZZO,03806-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA CURUCA,08140-200,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ITAIM PAULISTA,08141-001,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+GUAIANASES,08410-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+LAJEADO,08440-540,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+BARRA FUNDA,01156-001,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PERDIZES,05018-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA LEOPOLDINA,05303-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JAGUARA,05102-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+LAPA,05074-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JAGUARE,05346-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+REPUBLICA,01045-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SANTA CECILIA,01201-040,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SE,01001-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+BELA VISTA,01310-100,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+BOM RETIRO,01124-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CAMBUCI,01523-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CONSOLACAO,01243-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+LIBERDADE,01529-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+MOOCA,03116-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PARI,03029-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+TATUAPE,03063-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+AGUA RASA,03188-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+BELEM,03020-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+BRAS,03010-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CARRAO,03411-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA FORMOSA,03358-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ARICANDUVA,03478-007,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SAO MATEUS,03946-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SAO RAFAEL,08330-230,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+IGUATEMI,08380-220,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA PRUDENTE,03140-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SAO LUCAS,03264-040,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+MORUMBI,05615-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+RIO PEQUENO,05379-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA SONIA,05520-200,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+BUTANTA,05585-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+RAPOSO TAVARES,05583-030,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PINHEIROS,05422-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ALTO DE PINHEIROS,05452-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ITAIM BIBI,04546-003,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JARDIM PAULISTA,01424-007,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CAMPO LIMPO,05767-330,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CAPAO REDONDO,05860-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA ANDRADE,05712-070,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JARDIM ANGELA,04929-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JARDIM SAO LUIS,04905-020,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SOCORRO,04766-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CIDADE DUTRA,04830-090,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+GRAJAU,04822-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+MARSILAC,04893-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PARELHEIROS,04884-210,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CIDADE TIRADENTES,08471-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PERUS,05204-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ANHANGUERA,05267-174,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SAPOPEMBA,03977-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SACOMA,04165-150,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CURSINO,04130-100,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+IPIRANGA,04203-050,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+MOEMA,04077-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SAUDE,04144-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA MARIANA,04102-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PEDREIRA,04474-180,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CIDADE ADEMAR,04405-010,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JACANA,02265-002,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+TREMEMBE,02319-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+MANDAQUI,02435-004,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SANTANA,02012-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+TUCURUVI,02242-002,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SANTO AMARO,04711-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CAMPO GRANDE,04691-060,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CAMPO BELO,04624-090,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JABAQUARA,04345-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+VILA JACUI,08070-001,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+SAO MIGUEL,08041-410,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JARDIM HELENA,08180-780,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+CIDADE LIDER,03585-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+PARQUE DO CARMO,08290-640,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+JOSE BONIFACIO,08420-660,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
+ITAQUERA,08210-000,atacadao,,,,nao conferido: 3 distritos seguidos falharam; a rede parou,2026-12-17
 PIRITUBA,05144-000,hirota,Santa Cecília (Av. Gen. Olímpio da Silveira; 39),C01+C02+C03+C04+C05+C06+C07+C10+C21+C22+C23+C24+C25,coleta,,2026-12-16
 SAO DOMINGOS,05131-000,hirota,Santa Cecília (Av. Gen. Olímpio da Silveira; 39),C01+C02+C03+C04+C05+C06+C07+C10+C21+C22+C23+C24+C25,distancia,,2026-12-16
 JARAGUA,02992-210,hirota,Santa Cecília (Av. Gen. Olímpio da Silveira; 39),C01+C02+C03+C04+C05+C06+C07+C10+C21+C22+C23+C24+C25,distancia,,2026-12-14
@@ -194,7 +194,7 @@ ITAQUERA,08210-000,hirota,Vila Formosa (Av. Dr. Eduardo Cotching; 1628),C16+C17+
 PIRITUBA,05144-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15,coleta,,2026-12-16
 SAO DOMINGOS,05131-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15,visita,,2026-12-16
 JARAGUA,02992-210,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,visita,,2026-12-14
-BRASILANDIA,02845-000,nagumo,,,coleta,ponto sem loja na ultima noite,2026-12-16
+BRASILANDIA,02845-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,coleta,,2026-12-17
 FREGUESIA DO O,02802-120,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15,visita,,2026-12-16
 CASA VERDE,02522-000,nagumo,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos),C02+C03+C04+C23,visita,,2026-12-16
 CACHOEIRINHA,02479-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15,visita,,2026-12-16
@@ -260,7 +260,7 @@ GRAJAU,04822-000,nagumo,026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre),C14,
 MARSILAC,04893-000,nagumo,001-SOLAR (Avenida Dom Pedro I; 3339; Santo Andre),,visita,,2026-12-16
 PARELHEIROS,04884-210,nagumo,001-SOLAR (Avenida Dom Pedro I; 3339; Santo Andre),,visita,,2026-12-16
 CIDADE TIRADENTES,08471-000,nagumo,016-RAGUEB (João Maciel; 2500; São Paulo),C16,coleta,,2026-12-16
-PERUS,05204-000,nagumo,,,coleta,ponto sem loja na ultima noite,2026-12-16
+PERUS,05204-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15+C24+C25,coleta,,2026-12-17
 ANHANGUERA,05267-174,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15,visita,,2026-12-16
 SAPOPEMBA,03977-000,nagumo,050-CAMILOPO (Rua Leonilda; 265; Santo Andre),C05+C11+C17+C20,coleta,,2026-12-16
 SACOMA,04165-150,nagumo,050-CAMILOPO (Rua Leonilda; 265; Santo Andre),C05+C11+C17+C20,visita,,2026-12-16
@@ -274,7 +274,7 @@ CIDADE ADEMAR,04405-010,nagumo,026-STO AND2 (Rua Coronel Seabra; 321; Santo Andr
 JACANA,02265-002,nagumo,057-ANELVIAR (Av Pres Humberto De A. Castelo Bran; 3413; Guarulhos),C22,coleta,,2026-12-16
 TREMEMBE,02319-000,nagumo,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos),C02+C03+C04+C23,visita,,2026-12-16
 MANDAQUI,02435-004,nagumo,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos),C02+C03+C04+C23,visita,,2026-12-16
-SANTANA,02012-000,nagumo,,,coleta,ponto sem loja na ultima noite,2026-12-16
+SANTANA,02012-000,nagumo,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos),C02+C03+C04+C21+C23,coleta,,2026-12-17
 TUCURUVI,02242-002,nagumo,051-PQ CONTI (Avenida Joao Palma Aleman; 715; Guarulhos),C02+C03+C04+C23,visita,,2026-12-16
 SANTO AMARO,04711-000,nagumo,046-OSASCO (Rua Avestruz; 688; Osasco),C01+C06+C07+C08+C09+C10+C12+C13+C15,coleta,,2026-12-16
 CAMPO GRANDE,04691-060,nagumo,026-STO AND2 (Rua Coronel Seabra; 321; Santo Andre),C14,visita,,2026-12-16
@@ -329,14 +329,14 @@ AGUA RASA,03188-030,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02
 BELEM,03020-030,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
 BRAS,03010-020,tenda,regiao C01+C03+C04+C05+C16+C17+C18+C19+C20,C01+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-14
 CARRAO,03411-000,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
-VILA FORMOSA,03358-020,tenda,regiao nova,,visita,precos 8.69|-|5.05,2026-12-16
+VILA FORMOSA,03358-020,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-17
 ARICANDUVA,03478-007,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
 SAO MATEUS,03946-000,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
 SAO RAFAEL,08330-230,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
 IGUATEMI,08380-220,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
 VILA PRUDENTE,03140-020,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
 SAO LUCAS,03264-050,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
-MORUMBI,05615-010,tenda,regiao nova,,visita,precos 8.69|3.29|-,2026-12-16
+MORUMBI,05615-010,tenda,regiao C06+C11+C12+C13+C14+C15,C06+C11+C12+C13+C14+C15,visita,,2026-12-17
 RIO PEQUENO,05379-000,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,coleta,,2026-12-16
 VILA SONIA,05520-100,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,visita,,2026-12-16
 BUTANTA,05585-030,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,visita,,2026-12-16
@@ -359,14 +359,14 @@ CIDADE TIRADENTES,08471-000,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20
 PERUS,05204-000,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,coleta,,2026-12-16
 ANHANGUERA,05267-174,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,visita,,2026-12-16
 SAPOPEMBA,03977-000,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,coleta,,2026-12-16
-SACOMA,04165-150,tenda,regiao nova,,visita,precos 8.69|3.29|4.99,2026-12-16
-CURSINO,04130-100,tenda,regiao nova,,visita,precos 8.69|3.29|4.99,2026-12-16
+SACOMA,04165-150,tenda,regiao nova,,visita,precos 8.69|3.29|28.79,2026-12-17
+CURSINO,04130-100,tenda,regiao nova,,visita,precos 8.69|3.29|28.79,2026-12-17
 IPIRANGA,04203-050,tenda,regiao C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,C01+C02+C03+C04+C05+C16+C17+C18+C19+C20,visita,,2026-12-16
 MOEMA,04077-000,tenda,regiao C06+C11+C12+C13+C14+C15,C06+C11+C12+C13+C14+C15,coleta,,2026-12-16
-SAUDE,04144-000,tenda,regiao nova,,visita,precos 8.69|3.29|4.99,2026-12-16
-VILA MARIANA,04102-000,tenda,regiao nova,,visita,precos 8.69|3.29|4.99,2026-12-16
-PEDREIRA,04474-180,tenda,regiao nova,,visita,precos 8.69|3.29|4.99,2026-12-16
-CIDADE ADEMAR,04405-010,tenda,regiao nova,,visita,precos 8.69|3.29|4.99,2026-12-16
+SAUDE,04144-000,tenda,regiao nova,,visita,precos 8.69|3.29|28.79,2026-12-17
+VILA MARIANA,04102-000,tenda,regiao nova,,visita,precos 8.69|3.29|28.79,2026-12-17
+PEDREIRA,04474-180,tenda,regiao nova,,visita,precos 8.69|3.29|28.79,2026-12-17
+CIDADE ADEMAR,04405-010,tenda,regiao nova,,visita,precos 8.69|3.29|28.79,2026-12-17
 JACANA,02265-002,tenda,regiao C21+C22+C23,C21+C22+C23,coleta,,2026-12-16
 TREMEMBE,02319-000,tenda,regiao C21+C22+C23,C21+C22+C23,visita,,2026-12-16
 MANDAQUI,02435-004,tenda,regiao C21+C22+C23,C21+C22+C23,visita,,2026-12-16
@@ -375,7 +375,7 @@ TUCURUVI,02242-002,tenda,regiao C21+C22+C23,C21+C22+C23,visita,,2026-12-16
 SANTO AMARO,04711-000,tenda,regiao C06+C11+C12+C13+C14+C15,C06+C11+C12+C13+C14+C15,coleta,,2026-12-16
 CAMPO GRANDE,04691-060,tenda,regiao C06+C11+C12+C13+C14+C15,C06+C11+C12+C13+C14+C15,visita,,2026-12-16
 CAMPO BELO,04624-090,tenda,regiao C06+C11+C12+C13+C14+C15,C06+C11+C12+C13+C14+C15,visita,,2026-12-16
-JABAQUARA,04345-000,tenda,regiao nova,,visita,precos 8.69|3.29|4.99,2026-12-16
+JABAQUARA,04345-000,tenda,regiao nova,,visita,precos 8.69|3.29|28.79,2026-12-17
 VILA JACUI,08070-001,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,visita,,2026-12-16
 SAO MIGUEL,08041-410,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,visita,,2026-12-16
 JARDIM HELENA,08180-780,tenda,regiao C07+C08+C09+C10+C24+C25,C07+C08+C09+C10+C24+C25,visita,,2026-12-16
