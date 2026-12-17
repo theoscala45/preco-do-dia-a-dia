@@ -13,6 +13,16 @@ Lista para o Theo escolher. Nada disso está na coleta ainda.
 - O Oba vende pouco fora de frutas, verduras e frios: o que ele não vende pela internet conta como exceção (como o
   Santa Luzia nas carnes), e o site avisa.
 
+## Conferência dos mercados escolhidos (17/12/2026)
+
+| Mercado | Serve? | Preço muda? | Produtos da cesta (aproximado, pela lista de páginas) |
+|---|---|---|---|
+| Dia | **não**: o site não tem página de produto com preço (só receitas, lojas e ofertas da semana); a compra pela internet é pelo aplicativo ou pelo iFood | - | - |
+| Sam's Club | sim: página de produto com preço sem login, robots libera, termos de uso não falam de leitura automática | não nos 4 produtos testados em 2 clubes (Bom Retiro, Santo Amaro); o que muda é o que cada clube tem à venda | ~94% dos 200 (embalagens grandes e packs) |
+| Oba Hortifruti | sim: página de produto com preço, sem robots.txt (nada proibido), sem termos de uso no site | sim, por CEP (cebola R$ 14,99/kg na Paulista, R$ 16,99/kg em Cidade Tiradentes), como o Tenda | ~60% dos 200, pouca higiene |
+
+No lugar do Dia: Barbosa Supermercados (lojas na capital, loja na internet, robots libera para todos; ainda não conferido a fundo) ou Natural da Terra.
+
 ## Mercados candidatos (escolher 3)
 
 Conferido em 17/12/2026: o site tem loja na internet com preço na página e o robots.txt não bloqueia páginas de produto.
