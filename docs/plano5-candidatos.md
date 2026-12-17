@@ -21,7 +21,11 @@ Lista para o Theo escolher. Nada disso está na coleta ainda.
 | Sam's Club | sim: página de produto com preço sem login, robots libera, termos de uso não falam de leitura automática | não nos 4 produtos testados em 2 clubes (Bom Retiro, Santo Amaro); o que muda é o que cada clube tem à venda | ~94% dos 200 (embalagens grandes e packs) |
 | Oba Hortifruti | sim: página de produto com preço, sem robots.txt (nada proibido), sem termos de uso no site | sim, por CEP (cebola R$ 14,99/kg na Paulista, R$ 16,99/kg em Cidade Tiradentes), como o Tenda | ~60% dos 200, pouca higiene |
 
-No lugar do Dia: Barbosa Supermercados (lojas na capital, loja na internet, robots libera para todos; ainda não conferido a fundo) ou Natural da Terra.
+| Barbosa (no lugar do Dia) | sim: cada produto tem link próprio (`/?produto=...`) com preço, sem login; robots libera para todos (só bloqueia robôs de IA, como o ClaudeBot e o GPTBot; o coletor não é um deles); termos de uso não falam de leitura automática | a loja da internet usa uma loja só (Taboão, Guarulhos, CEP 07143-040); o campo de CEP só acha a loja física mais perto, então o preço é único | 8 de 8 numa amostra (arroz Tio João, shampoo Seda, contrafilé, banana nanica, Rexona, Yakult, fralda Huggies, queijo minas Tirolez) |
+
+O Barbosa tem 36 lojas, 8 na capital (Pirituba, Butantã, São Judas, Raposo Tavares, Jardim Monte Belo, Capão Redondo,
+Jardim Pedreira, Ermelino Matarazzo); o resto fica em Guarulhos, Osasco e outras cidades. As páginas montam o preço com
+JavaScript, então o coletor usa o navegador automático, como no Tenda. Outra opção ainda é o Natural da Terra.
 
 ## Mercados candidatos (escolher 3)
 
