@@ -122,11 +122,14 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     # precos da ultima data, para o comparador de cesta
     ult = {}
     for r in redes:
-        por_cep = any(k != "" for k in tab[ultima].get(r, {}))
+        # rede que falhou na ultima noite (o Atacadao desde 15/12/2026) fica sem preco, em vez de parar a montagem
+        hoje_r = tab[ultima].get(r, {})
+        por_cep = any(k != "" for d in datas for k in tab[d].get(r, {}))
         if por_cep:
-            ult[r] = [[tab[ultima][r].get(c["cep_id"], {}).get(p["produto_id"]) for p in produtos] for c in ceps]
+            ult[r] = [[hoje_r.get(c["cep_id"], {}).get(p["produto_id"]) for p in produtos] for c in ceps]
         else:
-            ult[r] = [tab[ultima][r].get("", {}).get(p["produto_id"]) for p in produtos]
+            ult[r] = [hoje_r.get("", {}).get(p["produto_id"]) for p in produtos]
+    distritos, extras = lojas_dos_distritos(tab, datas, ceps, produtos, [r for r in redes if isinstance(ult[r][0], list)]) if modo == "real" else ({}, {})
     nomes = {r["rede_id"]: r["nome"] for r in redes_tab}
     saida = {"exemplo": modo == "exemplo", "datas": datas, "itens_na_cesta": len(completos), "ipca": ipca, "ipca_ate": max(meses) if meses else None,
              "pesos": {"com_peso": len(com_peso), "sem_peso": len(completos) - len(com_peso), "fonte": "IBGE, SIDRA tabela 7060"} if com_peso else None,
@@ -135,7 +138,7 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
                            "cat": p["categoria"], "indice": p["entra_no_indice"] == "sim",
                            "peso": round(pesos.get(p["produto_id"], medio), 4)} for p in produtos],
              "redes": [{"id": r, "nome": nomes.get(r, r), "por_cep": isinstance(ult[r][0], list)} for r in redes],
-             "precos": ult}
+             "precos": ult, "distritos": distritos, "extras": extras}
     json.dump(saida, open(os.path.join(RAIZ, arquivo_saida), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if fora: print(f"aviso: {fora} precos por kg ficaram de fora (sem peso no nome da pagina)")
     c = [p["cesta"] for p in pontos]
@@ -143,6 +146,60 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     sem = [p["produto_id"] for p in produtos if p["produto_id"] in do_indice and p["produto_id"] not in completos]
     if sem: print(f"fora da cesta por falta de preco em algum ponto: {len(sem)} produtos ({', '.join(sem[:12])}{'...' if len(sem) > 12 else ''})")
     print("variacao 12m por ponto: de", min(p["var"] for p in pontos), "a", max(p["var"] for p in pontos), "| ipca", ipca[-1])
+
+DIAS_EXTRAS = 14   # leitura de loja nova mais velha que isso fica de fora (o Nagumo reveza: cada loja a cada ~4 dias)
+
+def nome_da_loja(rede, loja):
+    """nome curto da loja para a tela: "Nazaré (Av. Nazaré, 1299)", "Avenida Sapopemba, 4431" (Nagumo)"""
+    loja = loja.replace(";", ",")
+    if rede == "nagumo":
+        m = re.search(r"\((.*)\)", loja)
+        if m: return ", ".join(x.strip() for x in m.group(1).split(",")[:2]).title()
+    if rede == "tenda": return ""
+    return loja
+
+def lojas_dos_distritos(tab, datas, ceps, produtos, por_cep):
+    """Etapa 3: de que leitura vem o preco de cada rede que muda por loja, em cada um dos 96 distritos.
+    O mapa das lojas (data/distritos_lojas.csv) diz a loja (no Tenda, a regiao de preco) que atende o distrito.
+    - Loja igual a de algum ponto: o preco e o desse ponto (numero da linha em "precos").
+    - Loja que nenhum ponto le: o preco e o da parte "Distritos" da coleta ("extras", pelo nome do distrito lido).
+    So entram os distritos em que a loja e diferente da do ponto de coleta mais perto (o site usa esse ponto no resto).
+    Devolve (distritos, extras)."""
+    import datetime
+    sys.path.insert(0, os.path.join(RAIZ, "coletor"))
+    import coletar
+    geo = json.load(open(os.path.join(RAIZ, "assets", "geo.json"), encoding="utf-8"))
+    ponto_do = {f["properties"]["nome"]: f["properties"]["ponto"] for f in geo["distritos"]["features"]}
+    ids = [c["cep_id"] for c in ceps]
+    limite = (datetime.date.fromisoformat(datas[-1]) - datetime.timedelta(days=DIAS_EXTRAS)).isoformat()
+    extras = {}
+    for r in por_cep:
+        for d in datas:
+            if d < limite: continue
+            for cid, v in tab[d].get(r, {}).items():
+                if cid and cid not in ids:   # a mais nova ganha (datas em ordem)
+                    extras.setdefault(r, {})[cid] = {"data": d, "precos": [v.get(p["produto_id"]) for p in produtos]}
+    grupo_de = {}   # (rede, distrito) -> distrito lido pela coleta
+    for r, por in coletar.grupos_dos_distritos().items():
+        for linhas in por.values():
+            lido = coletar.cep_id_do_grupo(linhas)["distrito"]
+            for l in linhas: grupo_de[r, l["distrito"]] = lido
+    distritos = {}
+    for l in ler("data/distritos_lojas.csv"):
+        r, nome = l["rede_id"], l["distrito"]
+        if r not in por_cep or nome not in ponto_do: continue
+        aqui = ids[ponto_do[nome]]
+        if l["igual_ao_ponto"]:
+            grupo = l["igual_ao_ponto"].split("+")
+            if aqui in grupo or grupo[0] not in ids: continue
+            de = ids.index(grupo[0])
+        elif (r, nome) in grupo_de and grupo_de[r, nome] in extras.get(r, {}):
+            de = grupo_de[r, nome]
+        else:
+            continue   # loja ainda sem leitura: fica o ponto mais perto
+        distritos.setdefault(nome, {})[r] = {"de": de, "loja": nome_da_loja(r, l["loja"]) if l["loja"] != "regiao nova" else ""}
+    print(f"distritos: {len(distritos)} com loja diferente da do ponto mais perto; lojas novas lidas: " + (", ".join(f"{r} {len(v)}" for r, v in extras.items()) or "nenhuma"))
+    return distritos, extras
 
 if __name__ == "__main__":
     args = sys.argv[1:]

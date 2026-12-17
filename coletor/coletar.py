@@ -676,9 +676,9 @@ REDES_DISTRITOS = ("hirota", "nagumo", "tenda")
 NAGUMO_POR_NOITE = 2
 
 
-def lojas_dos_distritos(hoje):
-    """rede -> lista de "CEPs" para ler hoje: um por loja nova (no Tenda, uma por regiao nova), com o CEP de um
-    distrito que ela atende. O cep_id e o nome do distrito (ex.: SAUDE), para nao confundir com os pontos C01 a C25."""
+def grupos_dos_distritos():
+    """rede -> {loja nova (no Tenda, os precos da regiao nova): [linhas de distritos_lojas.csv]}. Tambem usado pelo
+    site (tools/montar_site.py), para saber de que leitura vem o preco de cada distrito."""
     grupos = {}
     for l in ler(os.path.join(RAIZ, "data", "distritos_lojas.csv")):
         if l["rede_id"] not in REDES_DISTRITOS or l["igual_ao_ponto"]: continue
@@ -690,11 +690,22 @@ def lojas_dos_distritos(hoje):
             if not l["loja"] or l["erro"]: continue
             chave = l["loja"]
         grupos.setdefault(l["rede_id"], {}).setdefault(chave, []).append(l)
+    return grupos
+
+
+def cep_id_do_grupo(linhas):
+    """o distrito cujo CEP a coleta usa para ler a loja do grupo (o primeiro em ordem alfabetica)"""
+    return min(linhas, key=lambda l: l["distrito"])
+
+
+def lojas_dos_distritos(hoje):
+    """rede -> lista de "CEPs" para ler hoje: um por loja nova (no Tenda, uma por regiao nova), com o CEP de um
+    distrito que ela atende. O cep_id e o nome do distrito (ex.: SAUDE), para nao confundir com os pontos C01 a C25."""
     saida = {}
-    for rede_id, por in grupos.items():
+    for rede_id, por in grupos_dos_distritos().items():
         lista = []
         for chave in sorted(por):
-            d = min(por[chave], key=lambda l: l["distrito"])
+            d = cep_id_do_grupo(por[chave])
             lista.append({"cep_id": d["distrito"], "cep": d["cep"], "zona": "Distritos", "bairro": d["distrito"]})
         if rede_id == "nagumo" and len(lista) > NAGUMO_POR_NOITE:
             ini = datetime.date.fromisoformat(hoje).toordinal() * NAGUMO_POR_NOITE % len(lista)
