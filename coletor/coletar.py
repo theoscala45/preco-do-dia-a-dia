@@ -4,6 +4,7 @@ Uso:
   python3 coletor/coletar.py                      -> todas as redes prontas, os 25 CEPs
   python3 coletor/coletar.py --ceps C06,C18       -> so esses pontos
   python3 coletor/coletar.py --zona Sul           -> so os pontos de uma zona
+  python3 coletor/coletar.py --zona Distritos     -> so as lojas novas do mapa das lojas (ver lojas_dos_distritos)
   python3 coletor/coletar.py --limite 5           -> so os 5 primeiros produtos (para testar)
   python3 coletor/coletar.py --saida pasta        -> grava precos.csv e execucoes.csv nessa pasta, em vez de data/
   python3 coletor/coletar.py --diagnostico pasta  -> guarda foto e texto da pagina quando algo falha
@@ -308,8 +309,11 @@ class Hirota:
 
     def loja_do_cep(self, cep):
         pontos = json.load(open(os.path.join(RAIZ, "assets", "geo.json"), encoding="utf-8"))["pontos"]
-        p = next(x for x in pontos if x["cep"] == cep)
-        return self.loja_perto(p["lat"], p["lon"])
+        p = next((x for x in pontos if x["cep"] == cep), None)
+        if p: return self.loja_perto(p["lat"], p["lon"])
+        # zona Distritos: o CEP e o de um distrito (data/distritos_ceps.csv)
+        d = next(x for x in ler(os.path.join(RAIZ, "data", "distritos_ceps.csv")) if cep in (x["cep"], x["cep_reserva"]))
+        return self.loja_perto(float(d["lat"]), float(d["lon"]))
 
     def loja_perto(self, lat, lon):
         """a loja de retirada mais perto de um lugar, em linha reta (tambem usada pelo mapa das lojas)"""
@@ -664,6 +668,41 @@ def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refa
     print(f"[{rede.rede_id}] {resultado}: {len(linhas)}/{len(paginas)} lidos, {sem_preco} sem estoque, {time.time() - inicio:.0f} s" + (f" | {nota}" if nota else ""), flush=True)
 
 
+# Zona "Distritos": lojas que o mapa das lojas (coletor/mapa_lojas.py) achou para algum distrito e que nenhum dos 25
+# pontos le. Decidido pelo Theo em 17/12/2026: Hirota e Tenda todas as noites; o Nagumo, que e lento (pausa longa
+# para nao ser bloqueado), reveza: NAGUMO_POR_NOITE lojas novas por noite. O Atacadao fica de fora ate o mapa dele
+# ficar pronto (e ate o Theo decidir).
+REDES_DISTRITOS = ("hirota", "nagumo", "tenda")
+NAGUMO_POR_NOITE = 2
+
+
+def lojas_dos_distritos(hoje):
+    """rede -> lista de "CEPs" para ler hoje: um por loja nova (no Tenda, uma por regiao nova), com o CEP de um
+    distrito que ela atende. O cep_id e o nome do distrito (ex.: SAUDE), para nao confundir com os pontos C01 a C25."""
+    grupos = {}
+    for l in ler(os.path.join(RAIZ, "data", "distritos_lojas.csv")):
+        if l["rede_id"] not in REDES_DISTRITOS or l["igual_ao_ponto"]: continue
+        if l["rede_id"] == "tenda":
+            # regiao que nao bate com nenhuma regiao dos pontos: o erro guarda os precos dos produtos marcadores
+            if l["loja"] != "regiao nova" or not l["erro"].startswith("precos "): continue
+            chave = l["erro"]
+        else:
+            if not l["loja"] or l["erro"]: continue
+            chave = l["loja"]
+        grupos.setdefault(l["rede_id"], {}).setdefault(chave, []).append(l)
+    saida = {}
+    for rede_id, por in grupos.items():
+        lista = []
+        for chave in sorted(por):
+            d = min(por[chave], key=lambda l: l["distrito"])
+            lista.append({"cep_id": d["distrito"], "cep": d["cep"], "zona": "Distritos", "bairro": d["distrito"]})
+        if rede_id == "nagumo" and len(lista) > NAGUMO_POR_NOITE:
+            ini = datetime.date.fromisoformat(hoje).toordinal() * NAGUMO_POR_NOITE % len(lista)
+            lista = [lista[(ini + i) % len(lista)] for i in range(NAGUMO_POR_NOITE)]
+        saida[rede_id] = lista
+    return saida
+
+
 REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo()]
 
 
@@ -786,7 +825,7 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ceps", default="", help="ids separados por virgula (padrao: todos)")
-    ap.add_argument("--zona", default="", help="so os pontos desta zona (Centro, Oeste, Sul, Leste, Norte), ou Unico para so as redes de preco unico")
+    ap.add_argument("--zona", default="", help="so os pontos desta zona (Centro, Oeste, Sul, Leste, Norte), Unico para so as redes de preco unico ou Distritos para so as lojas novas do mapa das lojas")
     ap.add_argument("--limite", type=int, default=0, help="le so os N primeiros produtos")
     ap.add_argument("--saida", default="", help="pasta para precos.csv e execucoes.csv (padrao: data/)")
     ap.add_argument("--redes", default="", help="so estas redes (padrao: todas as prontas)")
@@ -798,6 +837,9 @@ def main():
     ceps = ler(os.path.join(RAIZ, "data", "ceps.csv"))
     if a.ceps: ceps = [c for c in ceps if c["cep_id"] in a.ceps.split(",")]
     if a.zona: ceps = [c for c in ceps if c["zona"].lower() == a.zona.lower()]
+    distritos = lojas_dos_distritos(hoje) if a.zona.lower() == "distritos" else None
+    if distritos is not None:
+        print("[distritos] " + "; ".join(f"{r}: {', '.join(c['cep_id'] for c in cs)}" for r, cs in distritos.items()), flush=True)
     if a.saida:
         arq_precos, arq_exec = os.path.join(a.saida, "precos.csv"), os.path.join(a.saida, "execucoes.csv")
     else:
@@ -808,6 +850,10 @@ def main():
             da_rede = [l for l in links if l["rede_id"] == rede.rede_id and l["status"] in LINKS_QUE_ENTRAM and l["url"]]
             print(f"[{rede.rede_id}] {len(da_rede)} paginas de produto, {len(ceps)} CEPs", flush=True)
             if not da_rede: continue   # rede ainda sem links conferidos
+            if distritos is not None:
+                if distritos.get(rede.rede_id):
+                    coletar_rede(pw, rede, da_rede, distritos[rede.rede_id], hoje, a.limite, a.diagnostico, arq_precos, arq_exec, a.refazer)
+                continue
             so_unico = a.zona.lower() == "unico"
             if getattr(rede, "preco_unico", False):
                 # preco unico: uma vez por noite. Na coleta por zona, estas redes ficam numa parte so delas ("Unico")

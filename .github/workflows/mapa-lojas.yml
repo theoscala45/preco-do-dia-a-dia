@@ -13,9 +13,6 @@ on:
     # dias 3, 4 e 5 de cada mês, 23h17 em São Paulo: de noite (de dia o Tenda às vezes iguala os preços das regiões
     # e o Atacadão não responde, 14/12/2026). As duas últimas noites só fazem o que faltou.
     - cron: "17 2 4,5,6 * *"
-    # primeira rodada completa: 15/12/2026 às 23h17, com a noite seguinte de reserva (em 14/12 o GitHub pulou o
-    # horário). Pedido do Theo: ver a tabela antes de mudar a coleta. Tirar depois.
-    - cron: "17 2 16,17 12 *"
   workflow_dispatch:
     inputs:
       redes:

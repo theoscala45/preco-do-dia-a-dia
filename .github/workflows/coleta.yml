@@ -2,7 +2,8 @@ name: Coleta noturna de preços
 
 # Cada zona da cidade (5 CEPs) é uma parte separada, e as redes de preço único (um preço só para a
 # cidade) têm uma parte própria, "Unico". No máximo 2 partes rodam ao mesmo tempo,
-# para o site da rede receber poucas visitas por vez. No fim, uma última parte junta tudo,
+# para o site da rede receber poucas visitas por vez. A parte "Distritos" lê as lojas novas que o mapa das lojas achou
+# para algum distrito (Hirota, Nagumo revezando e a região nova do Tenda; ver coletor/coletar.py). No fim, uma última parte junta tudo,
 # grava no repositório, monta o site de novo (tools/atualizar_site.py, conforme data/site.txt), pede ao GitHub
 # Pages para publicar e abre a issue "Falha na coleta" se algo deu errado.
 
@@ -18,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       zonas:
-        description: "Zonas, separadas por vírgula (Unico,Centro,Oeste,Sul,Leste,Norte). Vazio = todas"
+        description: "Zonas, separadas por vírgula (Unico,Centro,Oeste,Sul,Leste,Norte,Distritos). Vazio = todas"
         default: ""
       limite:
         description: "Ler só os N primeiros produtos (0 = todos)"
@@ -47,7 +48,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        zona: [Unico, Centro, Oeste, Sul, Leste, Norte]
+        zona: [Unico, Centro, Oeste, Sul, Leste, Norte, Distritos]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
