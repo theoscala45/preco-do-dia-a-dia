@@ -1,8 +1,8 @@
 // Página "Produtos": os 100 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, lugarSalvo, nomeDoLugar } from './base.js?v=20261215a';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, lugarSalvo, nomeDoLugar } from './base.js?v=20261217a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js?v=20261215a';
-import { bolinhas } from './bolinhas.js?v=20261215a';
+import { precosDoProduto } from './cesta.js?v=20261217a';
+import { bolinhas } from './bolinhas.js?v=20261217a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';
@@ -11,7 +11,7 @@ const lugar = pontoValido >= 0 ? nomeDoLugar(geo, pontoValido, lugarGuardado.dis
 
 // o mais barato de cada produto (com o bairro da pessoa, se ela já deu o CEP)
 const itens = dados.produtos.map((p, k) => {
-  const tem = precosDoProduto(dados, k, pontoValido).filter(l => l.v != null).sort((a, b) => a.v - b.v);
+  const tem = precosDoProduto(dados, k, pontoValido, lugarGuardado.distrito).filter(l => l.v != null).sort((a, b) => a.v - b.v);
   return { p, barato: tem[0] || null, caro: tem.at(-1) || null, redes: tem.length };
 });
 // as 100 bolinhas no alto da página (bolinhas.js). Só no computador (pedido do Theo em 12/12/2026): no celular a seção

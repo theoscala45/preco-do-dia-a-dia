@@ -1,7 +1,7 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
-import { aoAparecer } from './aparecer.js?v=20261215a';
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar, lugarSalvo, nomeDoLugar } from './base.js?v=20261215a';
-import { criarLista, precosDoProduto, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261215a';
+import { aoAparecer } from './aparecer.js?v=20261217a';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar, lugarSalvo, nomeDoLugar } from './base.js?v=20261217a';
+import { criarLista, precosDoProduto, lojasDoLugar, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261217a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 
@@ -41,7 +41,7 @@ if (k < 0) {
   $('prodSub').textContent = `${p.marca}, ${p.tam}. Preços lidos em ${dia}.`;
 
   // preço de cada rede: nas que mudam com o CEP, o do bairro da pessoa ou, sem CEP, a mediana dos bairros
-  const linhas = precosDoProduto(dados, k, bairro ? ponto : -1);
+  const linhas = precosDoProduto(dados, k, bairro ? ponto : -1, distrito);
   const tem = linhas.filter(l => l.v != null).sort((a, b) => a.v - b.v);
   const sem = linhas.filter(l => l.v == null);
 
@@ -59,7 +59,7 @@ if (k < 0) {
     const variam = linhas.filter(l => l.variaPorBairro).map(l => l.nome);
     $('prodRankNota').textContent = [
       sem.length ? `Sem preço lido: ${sem.map(l => l.nome).join(', ')}.` : '',
-      variam.length ? (bairro ? `${variam.join(', ')} mudam de preço com o bairro: aqui vale o de ${bairro}.` : `${variam.join(', ')} mudam de preço com o bairro: aqui vale a mediana dos ${geo.pontos.length} bairros. Digite seu CEP no início para ver o do seu bairro.`) : '',
+      variam.length ? (bairro ? `${variam.join(', ')} mudam de preço com o bairro: aqui vale o de ${bairro}.${lojasDoLugar(dados, distrito).texto ? ' ' + lojasDoLugar(dados, distrito).texto : ''}` : `${variam.join(', ')} mudam de preço com o bairro: aqui vale a mediana dos ${geo.pontos.length} bairros. Digite seu CEP no início para ver o do seu bairro.`) : '',
     ].filter(Boolean).join(' ');
     if (caro.v / barato.v > 2) {
       $('prodAviso').hidden = false;

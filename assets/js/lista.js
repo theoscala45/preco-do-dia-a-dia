@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito } from './base.js?v=20261215a';
-import { caixasDoCep, espera } from './cep-caixas.js?v=20261215a';
-import { criarLista, calcular, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261215a';
-import { aoAparecer } from './aparecer.js?v=20261215a';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261215a';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito } from './base.js?v=20261217a';
+import { caixasDoCep, espera } from './cep-caixas.js?v=20261217a';
+import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261217a';
+import { aoAparecer } from './aparecer.js?v=20261217a';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261217a';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -38,7 +38,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261215a').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261217a').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -65,7 +65,7 @@ function desenhar() {
   if (!tem) return;
 
   // o cartão de cima mostra o supermercado mais barato; o atacarejo mais barato vem numa linha embaixo do preço
-  const calc = calcular(dados, lista.itens, estado.ponto), { porRede } = calc;
+  const calc = calcular(dados, lista.itens, estado.ponto, estado.distrito), { porRede } = calc;
   const melhor = calc.melhorPor.supermercado ?? calc.melhor, atac = calc.melhorPor.atacarejo;
   const completas = calc.completas.filter(r => tipoDe(r.rede) === tipoDe(melhor.rede)), pior = completas.at(-1);
   calcAtual = calc; melhorAtual = melhor;
@@ -87,9 +87,12 @@ function desenhar() {
   const rota = rotaDe(melhor.k), loja = rota && rotas.lojas[rota.loja];
   // quando o distrito da pessoa não tem ponto de coleta, os preços e a loja são os do ponto mais perto, e o cartão diz qual
   $('vLoja').innerHTML = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km de carro</b><span>${loja.end || loja.nome}</span>${lugar.outro && !estado.rotasLugar ? `<span>a partir de ${lugar.coleta}</span>` : ''}` : '<span>Sem loja no mapa</span>';
+  // as redes com preço por loja usam a loja que atende o distrito (mapa das lojas); o cartão diz quais
+  const lojas = estado.cepDado ? lojasDoLugar(dados, estado.distrito) : { redes: [], texto: '' };
+  const deLojas = lojas.redes.length ? `<span class="lojas-distrito">${lojas.texto}</span>` : '';
   $('vPonto').innerHTML = lugar.outro
-    ? `<b>${lugar.nome}</b><span>Preços do ponto de coleta mais perto: ${lugar.coleta}</span>`
-    : `<b>${lugar.nome}</b><span>${pt.rua}, ${pt.cep}</span>`;
+    ? `<b>${lugar.nome}</b>${deLojas}<span>${lojas.redes.length ? 'Nas outras redes, preços' : 'Preços'} do ponto de coleta mais perto: ${lugar.coleta}</span>`
+    : `<b>${lugar.nome}</b><span>${pt.rua}, ${pt.cep}</span>${deLojas}`;
 
   // trocas que baixam a conta (na loja única mais barata)
   desenharTrocas(melhor);
@@ -203,7 +206,7 @@ function desenharMeu() {
 }
 
 function desenharTrocas(melhor) {
-  trocasAtuais = trocas(dados, lista.itens, melhor.k, estado.ponto);
+  trocasAtuais = trocas(dados, lista.itens, melhor.k, estado.ponto, estado.distrito);
   const nome = nomes[melhor.k], soma = trocasAtuais.reduce((t, x) => t + (x.economia || 0), 0);
   const tem = trocasAtuais.length > 0;
   $('tTitulo').textContent = !tem ? 'Não tem trocas' : soma > 0 ? `Troque e pague ${reais(soma)} a menos` : 'Troque e ache tudo no ' + nome;

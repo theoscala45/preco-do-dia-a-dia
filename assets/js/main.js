@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261215a';
-import { criarLista, calcular, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261215a';
-import { pulo } from './cards.js?v=20261215a';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261215a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261217a';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261217a';
+import { pulo } from './cards.js?v=20261217a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261217a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261215a';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261215a';
+import { aoAparecer } from './aparecer.js?v=20261217a';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261217a';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -59,22 +59,23 @@ $('maxNome').textContent = curto(geo.pontos[iMax].bairro); $('maxVal').textConte
 }
 
 // ---------- as redes em cada ponto: soma dos itens do índice que todas as redes têm ali
-const precoEm = (r, i, prod) => { const t = dados.precos[r.id]; return r.por_cep ? t[i][prod] : t[prod]; };
+const precoEm = (r, i, prod, d = null) => linhaDe(dados, r, i, d)[prod];
 const doIndice = dados.produtos.map((p, k) => (p.indice ? k : -1)).filter(k => k >= 0);
 // cada rede é comparada pelos itens do índice que ela vende no ponto: o preço de cada item é dividido pela
 // mediana das redes naquele ponto, e a média dessas razões (com o peso do item no IPCA) diz quanto a rede
 // cobra acima ou abaixo da mediana. O valor mostrado é a cesta do ponto vezes esse fator.
 const mediana = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-const redesNoPonto = dados.pontos.map((pt, i) => {
-  const med = {};
+// d: o distrito (com as lojas que o atendem, ver linhaDe em cesta.js); sem ele, o ponto de coleta
+function redesEm(i, d = null) {
+  const pt = dados.pontos[i], med = {};
   for (const k of doIndice) {
-    const v = dados.redes.map(r => precoEm(r, i, k)).filter(x => x != null);
+    const v = dados.redes.map(r => precoEm(r, i, k, d)).filter(x => x != null);
     if (v.length >= 3) med[k] = mediana(v);   // com menos de 3 redes a mediana não diz muito
   }
-  const itens = dados.redes.map(r => doIndice.filter(k => med[k] && precoEm(r, i, k) != null));
+  const itens = dados.redes.map(r => doIndice.filter(k => med[k] && precoEm(r, i, k, d) != null));
   const fatores = dados.redes.map((r, j) => {
     const peso = itens[j].reduce((s, k) => s + (dados.produtos[k].peso ?? 1), 0);
-    return peso ? itens[j].reduce((s, k) => s + (dados.produtos[k].peso ?? 1) * precoEm(r, i, k) / med[k], 0) / peso : null;
+    return peso ? itens[j].reduce((s, k) => s + (dados.produtos[k].peso ?? 1) * precoEm(r, i, k, d) / med[k], 0) / peso : null;
   });
   const base = pt.cesta || Object.values(med).reduce((s, x) => s + x, 0);
   const totais = fatores.map(f => (f == null ? null : base * f));
@@ -82,7 +83,17 @@ const redesNoPonto = dados.pontos.map((pt, i) => {
   // o mais barato de cada tipo (supermercado e atacarejo), para quem não compra em atacarejo
   const melhorPor = Object.fromEntries(GRUPOS.map(([tipo]) => [tipo, ordem.find(k => tipoDe(dados.redes[k]) === tipo)]));
   return { itens: itens.map(x => x.length), fatores, totais, ordem, melhor: ordem[0], melhorPor };
-});
+}
+const redesNoPonto = dados.pontos.map((_, i) => redesEm(i));
+// o distrito com loja própria em alguma rede tem a sua conta; os outros usam a do ponto de coleta
+const doDistrito = new Map();
+const redesNoLugar = (i, d) => {
+  if (!d || !dados.redes.some(r => fonteDe(dados, r, d))) return redesNoPonto[i];
+  if (!doDistrito.has(d)) doDistrito.set(d, redesEm(i, d));
+  return doDistrito.get(d);
+};
+// o ponto escolhido usa o distrito da pessoa (no mapa do bairro, no resultado e no que se compartilha)
+const redesDe = i => (estado.cepDado && i === estado.ponto ? redesNoLugar(i, estado.distrito) : redesNoPonto[i]);
 // ---------- "Hoje na cidade": redes, bairros e zonas (só contas que o resto da página já faz)
 {
   const barra = v => `<span class="barra"><i style="--v:${v.toFixed(3)}"></i></span>`;
@@ -156,12 +167,12 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261215a').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261217a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
-      var: normal(vars), ordem: i => redesNoPonto[i].ordem, preco: (i, k) => (redesNoPonto[i].totais[k] == null ? null : reais(redesNoPonto[i].totais[k])),
+      var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
       tipo: k => tipoDe(dados.redes[k]),
-      vencedoras: i => GRUPOS.map(([tipo]) => redesNoPonto[i].melhorPor[tipo]).filter(k => k != null),   // a mais barata de cada grupo; a primeira é a dos supermercados
+      vencedoras: i => GRUPOS.map(([tipo]) => redesDe(i).melhorPor[tipo]).filter(k => k != null),   // a mais barata de cada grupo; a primeira é a dos supermercados
     }, { calmo, foto: naTela });
     ligarMapa(vivo);
     vivo.ativo(ultimo.ativo);
@@ -203,7 +214,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261215a');
+  l('modulepreload', 'assets/js/mapa.js?v=20261217a');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
@@ -222,7 +233,7 @@ function ligarMapa(m) {
       dicaDe = chave;
       dica.classList.toggle('on', hover >= 0);
       if (hover >= 0) {
-        const r = redesNoPonto[hover], k = r.melhor, l = nomeDoLugar(geo, hover, distrito);
+        const r = redesNoLugar(hover, distrito), k = r.melhor, l = nomeDoLugar(geo, hover, distrito);
         const linha = ([tipo]) => { const j = r.melhorPor[tipo]; return j == null ? '' : `<span class="dica-linha"><i>${tipo[0].toUpperCase() + tipo.slice(1)}</i><strong>${nomes[j]}</strong> ${reais(r.totais[j])}</span>`; };
         dica.innerHTML = `<b>${l.nome}</b>${k == null ? '' : `<span class="dica-rot">Mais baratos${l.outro ? `, preços de ${l.coleta}` : ''}</span>${GRUPOS.map(linha).join('')}`}<small>Clique para ver todos</small>`;
       }
@@ -475,7 +486,7 @@ function transicaoDeVolta() {
 // a distância do caminho que o mapa mostra: quando o mais barato de cada grupo iria pelas mesmas ruas, um deles vai por outras
 // (desvios em rotas.json) e a lista mostra a distância desse caminho
 function kmNoMapa(i, k) {
-  const rota = rotaDe(i, k), ganham = GRUPOS.map(([tipo]) => redesNoPonto[i].ordem.find(j => tipoDe(dados.redes[j]) === tipo)).filter(j => j != null);
+  const rota = rotaDe(i, k), ganham = GRUPOS.map(([tipo]) => redesDe(i).ordem.find(j => tipoDe(dados.redes[j]) === tipo)).filter(j => j != null);
   const outro = ganham.includes(k) ? ganham.find(j => j !== k) : null;
   return (outro != null && rota.desvios?.[dados.redes[outro].id]) ? rota.desvios[dados.redes[outro].id].km : rota.km;
 }
@@ -489,7 +500,7 @@ async function escolher(i, viaCep, distrito = null) {
   estado.ponto = i; estado.cepDado = true;
   estado.distrito = d; estado.rotasLugar = rotasLugar;
   guarda.gravar('ponto', i); guarda.gravar('distrito', estado.distrito);
-  const p = geo.pontos[i], r = redesNoPonto[i], lugar = nomeDoLugar(geo, i, estado.distrito);
+  const p = geo.pontos[i], r = redesDe(i), lugar = nomeDoLugar(geo, i, estado.distrito);
   $('resBairro').textContent = lugar.nome;
   // dois grupos, cada um com o seu mais barato: supermercados e atacarejos (o "?" explica o que é atacarejo)
   $('redesLista').innerHTML = GRUPOS.map(([tipo, titulo]) => {
@@ -508,9 +519,11 @@ async function escolher(i, viaCep, distrito = null) {
   }).join('');
   $('resLegenda').hidden = !GRUPOS.every(([tipo]) => r.melhorPor[tipo] != null);   // só com os dois grupos no bairro
   // o distrito da pessoa sem ponto de coleta: os preços são do ponto mais perto, e a nota diz qual
+  // as redes com preço por loja usam a loja que atende o distrito (mapa das lojas); a nota diz qual
+  const lojas = lojasDoLugar(dados, estado.distrito), outras = lojas.redes.length ? 'Nas outras redes, os preços' : 'Os preços';
   $('resNota').textContent = lugar.outro
-    ? `${viaCep ? 'Seu CEP fica em' : 'Você escolheu'} ${lugar.nome}. As rotas saem de lá; os preços são do ponto de coleta mais perto, em ${lugar.coleta}: ${p.rua}, ${p.cep}.`
-    : `${viaCep ? 'Bairro do seu CEP' : 'Bairro escolhido no mapa'}: ${p.rua}, ${p.cep}.`;
+    ? `${viaCep ? 'Seu CEP fica em' : 'Você escolheu'} ${lugar.nome}. As rotas saem de lá. ${lojas.texto ? lojas.texto + ' ' : ''}${outras} são do ponto de coleta mais perto, em ${lugar.coleta}: ${p.rua}, ${p.cep}.`
+    : `${viaCep ? 'Bairro do seu CEP' : 'Bairro escolhido no mapa'}: ${p.rua}, ${p.cep}.${lojas.texto ? ' ' + lojas.texto : ''}`;
   const novo = $('resultado').hidden;
   if (novo && !calmo) transicaoParaResultado();
   else {
@@ -555,7 +568,7 @@ $('mapa').addEventListener('ponto', e => escolher(e.detail.ponto ?? e.detail, fa
 // ---------- compartilhar o resultado do CEP e salvar como foto
 {
   const resumo = () => {
-    const i = estado.ponto, r = redesNoPonto[i], bairro = nomeDoLugar(geo, i, estado.distrito).nome, k = r.melhor;
+    const i = estado.ponto, r = redesDe(i), bairro = nomeDoLugar(geo, i, estado.distrito).nome, k = r.melhor;
     const maior = Math.max(...r.ordem.map(j => r.totais[j]));
     const dia = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR');
     return { i, r, bairro, k, maior, dia };
@@ -618,7 +631,7 @@ function desenharCupom() {
   $('cupomSemCep').hidden = !tem || estado.cepDado;
   $('cupomSemCepTexto').innerHTML = `Exemplo com os preços da <b>${curto(pt.bairro)}</b>. Para ver os do seu bairro, digite seu CEP.`;
   if (!tem) { calc = null; return; }
-  calc = calcular(dados, lista.itens, estado.ponto);
+  calc = calcular(dados, lista.itens, estado.ponto, estado.cepDado ? estado.distrito : null);
   // o total grande é o do supermercado mais barato; o atacarejo mais barato vem numa linha embaixo
   calc.loja = calc.melhorPor.supermercado ?? calc.melhor;
   const { loja: melhor } = calc, atac = calc.melhorPor.atacarejo;

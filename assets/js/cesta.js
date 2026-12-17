@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais, registrar } from './base.js?v=20261215a';
+import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais, registrar } from './base.js?v=20261217a';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 // Produtos da cesta que fazem o mesmo papel (o mesmo item de outra marca, ou a variação comum dele). Usados pelas
@@ -50,8 +50,37 @@ export function criarLista(dados, { exemplo = true } = {}) {
 // um item que falta entra no total pelo preço do meio vezes esse fator. Assim a rede que tem mais itens não ganha só por isso.
 // Rede com menos da metade da lista não entra na disputa (fica no fim, à parte).
 const mediana = v => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
-export function calcular(dados, itens, ponto) {
-  const preco = (r, prod) => { const t = dados.precos[r.id]; return r.por_cep ? t[ponto][prod] : t[prod]; };
+// preços de uma rede num lugar. Nas redes em que o preço muda por loja (Atacadão, Hirota, Nagumo, Tenda), o distrito da
+// pessoa usa a loja que atende o distrito (dados.distritos, do mapa das lojas): a de outro ponto de coleta (número da
+// linha) ou uma loja que só a parte "Distritos" da coleta lê (dados.extras). Sem isso, vale o ponto de coleta mais perto.
+export function fonteDe(dados, r, distrito) {
+  return (r.por_cep && distrito && dados.distritos?.[distrito]?.[r.id]) || null;
+}
+export function linhaDe(dados, r, ponto, distrito = null) {
+  const t = dados.precos[r.id];
+  if (!r.por_cep) return t;
+  const f = fonteDe(dados, r, distrito);
+  if (!f) return t[ponto];
+  return typeof f.de === 'number' ? t[f.de] : dados.extras[r.id][f.de].precos;
+}
+// a frase que diz de que loja vêm os preços das redes que usam a loja do distrito ("" se nenhuma)
+// ex.: "Hirota e Nagumo usam a loja que atende seu distrito: Hirota, loja Nazaré (Av. Nazaré, 1299); Nagumo, loja da Rua Leonilda, 265."
+export function lojasDoLugar(dados, distrito) {
+  const ult = dados.datas.at(-1), dia = d => d.split('-').reverse().slice(0, 2).join('/');
+  const itens = dados.redes.map(r => {
+    const f = fonteDe(dados, r, distrito);
+    if (!f) return null;
+    const nome = r.nome.replace(' Atacado', ''), data = typeof f.de === 'string' ? dados.extras[r.id][f.de].data : ult;
+    const loja = !f.loja ? 'região de preço do seu distrito' : r.id === 'nagumo' ? `loja da ${f.loja}` : `loja ${f.loja}`;
+    return { nome, texto: `${nome}, ${loja}${data !== ult ? ` (preços de ${dia(data)})` : ''}` };
+  }).filter(Boolean);
+  if (!itens.length) return { redes: [], texto: '' };
+  const nomes = itens.map(x => x.nome), e = nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : nomes[0];
+  return { redes: nomes, texto: `${e} ${nomes.length > 1 ? 'usam' : 'usa'} a loja que atende seu distrito: ${itens.map(x => x.texto).join('; ')}.` };
+}
+export function calcular(dados, itens, ponto, distrito = null) {
+  const linhas = Object.fromEntries(dados.redes.map(r => [r.id, linhaDe(dados, r, ponto, distrito)]));
+  const preco = (r, prod) => linhas[r.id][prod];
   const precos = dados.redes.map(r => itens.map(i => preco(r, i)));
   const vendem = itens.map((_, n) => precos.map(v => v[n]).filter(x => x != null));
   const meio = vendem.map(a => (a.length ? mediana(a) : null));
@@ -179,11 +208,11 @@ export function ligarItens(dados, lista, ul, preencher = () => {}) {
 }
 
 // preço de um produto em cada rede. Nas redes que mudam com o CEP vale o do ponto (se houver) ou, sem ponto, a mediana dos bairros.
-export function precosDoProduto(dados, k, ponto = -1) {
+export function precosDoProduto(dados, k, ponto = -1, distrito = null) {
   return dados.redes.map((r, j) => {
     const t = dados.precos[r.id];
     let v;
-    if (r.por_cep) v = ponto >= 0 ? t[ponto][k] : (() => { const a = t.map(x => x[k]).filter(x => x != null); return a.length ? mediana(a) : null; })();
+    if (r.por_cep) v = ponto >= 0 ? linhaDe(dados, r, ponto, distrito)[k] : (() => { const a = t.map(x => x[k]).filter(x => x != null); return a.length ? mediana(a) : null; })();
     else v = t[k];
     return { j, nome: r.nome.replace(' Atacado', ''), v, variaPorBairro: !!r.por_cep };
   });
@@ -212,10 +241,10 @@ export function quantidade(tam) {
 // Trocas que baixam a conta numa rede (k) e num ponto de coleta: para cada item da lista, o parecido mais barato.
 // Vale a troca quando o parecido custa menos e também não é mais caro por kg, litro ou unidade (um pacote menor não conta
 // como economia). Se o item não tem preço nessa rede e o parecido tem, a troca resolve a falta.
-export function trocas(dados, itens, k, ponto) {
+export function trocas(dados, itens, k, ponto, distrito = null) {
   const idx = Object.fromEntries(dados.produtos.map((p, i) => [p.id, i]));
-  const r = dados.redes[k], tabela = dados.precos[r.id];
-  const preco = i => (r.por_cep ? tabela[ponto][i] : tabela[i]);
+  const r = dados.redes[k], linha = linhaDe(dados, r, ponto, distrito);
+  const preco = i => linha[i];
   const saida = [];
   itens.forEach(i => {
     const grupo = PARECIDOS.find(g => g.includes(dados.produtos[i].id));

@@ -441,6 +441,7 @@ button.ajuda:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
 .comparar:has(.sem-meu){grid-auto-rows:auto;align-content:start}
 .comparar .sem-meu{order:2;background:transparent;border-style:dashed}
 .comparar .sem-meu dd span{margin-top:0;max-width:30em}
+.comparar dd .lojas-distrito{font-size:13px}
 .comparar .link-meu{margin-top:12px}
 .onde{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin:0;padding-top:16px;border-top:1px solid var(--linha)}
 .vencedor .onde + .acoes-resultado{border-top:0;padding-top:0;margin-top:4px}
