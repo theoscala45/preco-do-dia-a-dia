@@ -5,6 +5,8 @@ Uso:
   python3 coletor/coletar.py --ceps C06,C18       -> so esses pontos
   python3 coletor/coletar.py --zona Sul           -> so os pontos de uma zona
   python3 coletor/coletar.py --zona Distritos     -> so as lojas novas do mapa das lojas (ver lojas_dos_distritos)
+  python3 coletor/coletar.py --redes nagumo --com-distritos -> uma rede so, nos 25 pontos e nas lojas novas (o que a
+                                                    coleta da noite faz: uma parte por rede, todas ao mesmo tempo)
   python3 coletor/coletar.py --limite 5           -> so os 5 primeiros produtos (para testar)
   python3 coletor/coletar.py --saida pasta        -> grava precos.csv e execucoes.csv nessa pasta, em vez de data/
   python3 coletor/coletar.py --diagnostico pasta  -> guarda foto e texto da pagina quando algo falha
@@ -668,12 +670,16 @@ def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refa
     print(f"[{rede.rede_id}] {resultado}: {len(linhas)}/{len(paginas)} lidos, {sem_preco} sem estoque, {time.time() - inicio:.0f} s" + (f" | {nota}" if nota else ""), flush=True)
 
 
-# Zona "Distritos": lojas que o mapa das lojas (coletor/mapa_lojas.py) achou para algum distrito e que nenhum dos 25
-# pontos le. Decidido pelo Theo em 17/12/2026: Hirota e Tenda todas as noites; o Nagumo, que e lento (pausa longa
-# para nao ser bloqueado), reveza: NAGUMO_POR_NOITE lojas novas por noite. O Atacadao fica de fora ate o mapa dele
-# ficar pronto (e ate o Theo decidir).
+# Parte das lojas dos distritos (17/12/2026): lojas que o mapa das lojas (coletor/mapa_lojas.py) achou para algum
+# distrito e que nenhum dos 25 pontos le. Entram na parte da propria rede (--com-distritos), depois dos pontos.
+# O Atacadao fica de fora ate o mapa dele ficar pronto (e ate o Theo decidir).
 REDES_DISTRITOS = ("hirota", "nagumo", "tenda")
-NAGUMO_POR_NOITE = 2
+# Plano 1 (escolhido pelo Theo em 17/12/2026): o Nagumo e lento (pausa longa para nao ser bloqueado), entao cada loja
+# dele e lida a cada REVEZAR noites. O site usa a leitura mais nova de ate 2 dias (tools/montar_site.py).
+REVEZAR = {"nagumo": 2}
+# Tenda: o preco muda por regiao, e cada regiao tem varios pontos. A regiao e lida inteira num ponto; nos outros, o
+# coletor confere estes produtos (os que mais separam as regioes) e, se forem iguais, repete os precos.
+MARCADORES_TENDA = 5
 
 
 def grupos_dos_distritos():
@@ -698,20 +704,53 @@ def cep_id_do_grupo(linhas):
     return min(linhas, key=lambda l: l["distrito"])
 
 
-def lojas_dos_distritos(hoje):
-    """rede -> lista de "CEPs" para ler hoje: um por loja nova (no Tenda, uma por regiao nova), com o CEP de um
-    distrito que ela atende. O cep_id e o nome do distrito (ex.: SAUDE), para nao confundir com os pontos C01 a C25."""
+def lojas_dos_distritos():
+    """rede -> "CEPs" a ler alem dos pontos: um por loja nova (no Tenda, uma por regiao nova), com o CEP de um
+    distrito que ela atende. O cep_id e o nome do distrito (ex.: SAUDE), para nao confundir com os pontos C01 a C25.
+    "chave" e a loja (ou a regiao) esperada, usada no revezamento e para nao ler a mesma loja duas vezes."""
     saida = {}
     for rede_id, por in grupos_dos_distritos().items():
-        lista = []
+        saida[rede_id] = []
         for chave in sorted(por):
             d = cep_id_do_grupo(por[chave])
-            lista.append({"cep_id": d["distrito"], "cep": d["cep"], "zona": "Distritos", "bairro": d["distrito"]})
-        if rede_id == "nagumo" and len(lista) > NAGUMO_POR_NOITE:
-            ini = datetime.date.fromisoformat(hoje).toordinal() * NAGUMO_POR_NOITE % len(lista)
-            lista = [lista[(ini + i) % len(lista)] for i in range(NAGUMO_POR_NOITE)]
-        saida[rede_id] = lista
+            saida[rede_id].append({"cep_id": d["distrito"], "cep": d["cep"], "zona": "Distritos", "bairro": d["distrito"], "chave": limpar(chave)})
     return saida
+
+
+def chaves_dos_pontos(rede, links, hoje):
+    """cep_id -> a loja (no Tenda, a regiao) que deve atender cada ponto, sem abrir o site. Vazio = nao se sabe.
+    Hirota: a loja de retirada mais perto (conta fixa). Tenda: as regioes das ultimas noites (as mesmas do mapa das
+    lojas). Nagumo e Atacadao: a loja que o site deu para o ponto na ultima noite em que ele foi lido (ate 7 dias)."""
+    ceps = ler(os.path.join(RAIZ, "data", "ceps.csv"))
+    if rede.rede_id == "hirota":
+        return {c["cep_id"]: limpar(rede.ENDERECOS[rede.loja_do_cep(c["cep"])]) for c in ceps}
+    if rede.rede_id == "tenda":
+        try:
+            from mapa_lojas import regioes_tenda
+            regioes, _, _ = regioes_tenda(links)
+            return {c: "regiao " + "+".join(g) for g in regioes for c in g}
+        except Exception as e:
+            print(f"[tenda] regioes nao calculadas ({e}); cada ponto e lido inteiro", flush=True)
+            return {}
+    if getattr(rede, "por_loja", False):
+        desde = (datetime.date.fromisoformat(hoje) - datetime.timedelta(days=7)).isoformat()
+        saida = {}
+        for e in ler(os.path.join(RAIZ, "data", "execucoes.csv")):   # em ordem de data: a mais nova fica
+            if e["rede_id"] == rede.rede_id and desde <= e["data"] < hoje and e["loja"] and e["resultado"] in ("ok", "parcial"):
+                saida[e["cep_id"]] = e["loja"]
+        return saida
+    return {}
+
+
+def marcadores_tenda(links, paginas):
+    try:
+        from mapa_lojas import regioes_tenda
+        _, candidatos, _ = regioes_tenda(links)
+    except Exception as e:
+        print(f"[tenda] sem marcadores ({e}); cada ponto e lido inteiro", flush=True)
+        return []
+    ids = {p["produto_id"] for p in paginas}
+    return [p for p in paginas if p["produto_id"] in [c["produto_id"] for c in candidatos if c["produto_id"] in ids][:MARCADORES_TENDA]]
 
 
 REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo()]
@@ -741,7 +780,55 @@ def limpar(texto):
     return re.sub(r'[,"\n]', ";", texto)[:300]   # a tabela usa virgula como separador
 
 
+def ler_paginas(pg, rede, cep, paginas, hoje, diag, cep_dado, parar=None):
+    """Le as paginas num CEP, uma por vez, com a pausa da rede. Devolve (linhas, lidos, sem_preco, erros, cep_dado,
+    parou). parar(): chamada depois da primeira pagina; se der True, para ali (a loja deste CEP ja foi lida).
+    A primeira pagina que falha derruba o CEP (RuntimeError). Bloqueio sobe com o que ja foi lido em e.linhas."""
+    linhas, lidos, sem_preco, erros = [], 0, 0, []
+    for n, link in enumerate(paginas):
+        for tentativa in (1, 2):
+            try:
+                resposta = pg.goto(link["url"], wait_until="domcontentloaded", timeout=60000)
+                conferir_bloqueio(resposta, pg)
+                if (resposta is not None and resposta.status == 404) or "nao encontrada" in semacento(pg.title()):
+                    raise RuntimeError("pagina nao existe mais (404)")
+                p, cep_dado = rede.ler_produto(pg, cep["cep"], cep_dado)
+                linhas.append({"data": hoje, "rede_id": rede.rede_id, "produto_id": link["produto_id"], "cep_id": cep["cep_id"],
+                               "preco_reais": p["preco"] or "", "unidade_de_venda": p["unidade"], "disponivel": "sim" if p["disponivel"] else "nao",
+                               "nome_na_pagina": p["nome"], "tamanho_na_pagina": p["tamanho"], "lido_em": agora().strftime("%Y-%m-%dT%H:%M:%S%z")})
+                lidos += 1
+                sem_preco += 0 if p["disponivel"] else 1
+                break
+            except Bloqueio as e:
+                e.linhas, e.lidos = linhas, lidos
+                raise
+            except Exception as e:
+                if tentativa == 2:
+                    erros.append(f"{link['produto_id']}: {str(e).splitlines()[0][:90]}")
+                    if diag:
+                        os.makedirs(diag, exist_ok=True)
+                        base = os.path.join(diag, f"{rede.rede_id}-{cep['cep_id']}-{link['produto_id']}")
+                        try:
+                            pg.screenshot(path=base + ".png")
+                            open(base + ".txt", "w", encoding="utf-8").write(pg.url + "\n" + pg.locator("body").inner_text()[:4000])
+                        except Exception: pass
+                else:
+                    time.sleep(5)
+        if n == 0 and not lidos:
+            raise RuntimeError("a primeira pagina falhou: " + (erros[-1] if erros else ""))
+        if n == 0 and parar and parar():
+            return linhas, lidos, sem_preco, erros, cep_dado, True
+        time.sleep(random.uniform(*getattr(rede, "pausa", PAUSA)))
+    return linhas, lidos, sem_preco, erros, cep_dado, False
+
+
 def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec, refazer=False):
+    """Le uma rede em todos os CEPs, sem ler a mesma loja (ou, no Tenda, a mesma regiao) duas vezes na noite:
+    - Nagumo, Hirota e Atacadao: quando a loja do CEP ja foi lida esta noite, os precos sao repetidos. A loja esperada
+      (chaves_dos_pontos) evita ate abrir o site; se nao se sabe, o coletor abre a primeira pagina e ve a loja.
+    - Tenda: o primeiro ponto de cada regiao e lido inteiro; nos outros, os produtos marcadores sao conferidos e, se
+      baterem, os precos sao repetidos. Se nao baterem, o ponto e lido inteiro.
+    - Redes em REVEZAR: cada loja e lida a cada N noites; a loja que nao e da vez fica para outra noite."""
     falhas_seguidas = 0
     # so pula o CEP que ja terminou bem hoje (uma coleta interrompida no meio e refeita)
     ja = set() if refazer else {(e["rede_id"], e["cep_id"]) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")) if e["data"] == hoje and e["resultado"] == "ok"}
@@ -752,6 +839,17 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
         return
     paginas = [l for l in links if rp.can_fetch("*", l["url"])]
     if limite: paginas = paginas[:limite]
+    por_loja = getattr(rede, "por_loja", False)
+    pontos = chaves_dos_pontos(rede, links, hoje)
+    chave = lambda c: c.get("chave") or pontos.get(c["cep_id"], "")
+    marcadores = marcadores_tenda(links, paginas) if rede.rede_id == "tenda" else []
+    da_vez = None
+    if rede.rede_id in REVEZAR:
+        n = REVEZAR[rede.rede_id]
+        todas = sorted({chave(c) for c in ceps if chave(c)})
+        k = datetime.date.fromisoformat(hoje).toordinal() % n
+        da_vez = {l for i, l in enumerate(todas) if i % n == k}
+        print(f"[{rede.rede_id}] revezamento: {len(da_vez)} de {len(todas)} lojas esta noite (cada loja a cada {n} noites)", flush=True)
 
     # no computador de teste da para apontar outro navegador e um proxy; no GitHub nao precisa
     opcoes = {}
@@ -760,72 +858,73 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
     navegador = pw.chromium.launch(**opcoes)
     hosts = rede.hosts
     feitas = {}   # loja -> o que foi lido nela nesta noite (redes com preco por loja)
+    regioes = {}  # Tenda: regiao -> leituras inteiras desta noite (uma regiao das ultimas noites pode ter se dividido)
+
+    def gravar(cep, linhas, lidos, sem_preco, erros, resultado, loja, nota_extra, inicio):
+        acrescentar(arq_precos, COLUNAS, linhas)
+        nota = "; ".join(erros[:6]) + (f"; e mais {len(erros) - 6}" if len(erros) > 6 else "")
+        if nota_extra: nota = nota_extra + (f"; {nota}" if nota else "")
+        acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": cep["cep_id"], "produtos_tentados": len(paginas), "produtos_lidos": lidos, "resultado": resultado, "erro": limpar(nota), "loja": limpar(loja)}])
+        print(f"[{rede.rede_id} {cep['cep_id']}] {resultado}: {lidos}/{len(paginas)} lidos, {sem_preco} sem preco na regiao, {time.time() - inicio:.0f} s" + (f" | loja {loja}" if loja else "") + (f" | {nota}" if nota else ""), flush=True)
+
+    def copiar(cep, o, nota, inicio):
+        linhas = [{**l, "cep_id": cep["cep_id"]} for l in o["linhas"]]
+        gravar(cep, linhas, o["lidos"], o["sem_preco"], list(o["erros"]), o["resultado"], o["loja"], nota, inicio)
+
     try:
         for cep in ceps:
             if (rede.rede_id, cep["cep_id"]) in ja:
                 print(f"[{rede.rede_id} {cep['cep_id']}] ja lido hoje, pulando", flush=True); continue
-            inicio = time.time()
+            inicio, ch = time.time(), chave(cep)
+            # a loja esperada ja foi lida esta noite: repete sem abrir o site
+            if por_loja and ch and ch in feitas:
+                copiar(cep, feitas[ch], f"mesma loja do {feitas[ch]['cep']}: precos repetidos", inicio); continue
+            if da_vez is not None and ch and ch not in da_vez:
+                print(f"[{rede.rede_id} {cep['cep_id']}] loja {ch} fica para a outra noite (revezamento)", flush=True); continue
             ctx = navegador.new_context(locale="pt-BR", viewport={"width": 1280, "height": 900})
             pg = ctx.new_page()
             # so o que a pagina precisa para mostrar o preco: nada de fotos, fontes ou rastreadores
             pg.route("**/*", lambda rota: rota.abort() if rota.request.resource_type in ("image", "media", "font") or not any(h in rota.request.url.split("/")[2] for h in hosts) else rota.continue_())
-            linhas, lidos, sem_preco, erros, cep_dado = [], 0, 0, [], False
             rede.loja = ""
-            copiado_de = ""
+            linhas, lidos, sem_preco, erros, nota_extra, copia = [], 0, 0, [], "", None
             try:
-                for n, link in enumerate(paginas):
-                    for tentativa in (1, 2):
-                        try:
-                            resposta = pg.goto(link["url"], wait_until="domcontentloaded", timeout=60000)
-                            conferir_bloqueio(resposta, pg)
-                            if (resposta is not None and resposta.status == 404) or "nao encontrada" in semacento(pg.title()):
-                                raise RuntimeError("pagina nao existe mais (404)")
-                            p, cep_dado = rede.ler_produto(pg, cep["cep"], cep_dado)
-                            linhas.append({"data": hoje, "rede_id": rede.rede_id, "produto_id": link["produto_id"], "cep_id": cep["cep_id"],
-                                           "preco_reais": p["preco"] or "", "unidade_de_venda": p["unidade"], "disponivel": "sim" if p["disponivel"] else "nao",
-                                           "nome_na_pagina": p["nome"], "tamanho_na_pagina": p["tamanho"], "lido_em": agora().strftime("%Y-%m-%dT%H:%M:%S%z")})
-                            lidos += 1
-                            sem_preco += 0 if p["disponivel"] else 1
-                            break
-                        except Bloqueio:
-                            raise
-                        except Exception as e:
-                            if tentativa == 2:
-                                erros.append(f"{link['produto_id']}: {str(e).splitlines()[0][:90]}")
-                                if diag:
-                                    os.makedirs(diag, exist_ok=True)
-                                    base = os.path.join(diag, f"{rede.rede_id}-{cep['cep_id']}-{link['produto_id']}")
-                                    try:
-                                        pg.screenshot(path=base + ".png")
-                                        open(base + ".txt", "w", encoding="utf-8").write(pg.url + "\n" + pg.locator("body").inner_text()[:4000])
-                                    except Exception: pass
-                            else:
-                                time.sleep(5)
-                    if n == 0 and not lidos:
-                        raise RuntimeError("a primeira pagina falhou: " + (erros[-1] if erros else ""))
-                    if n == 0 and getattr(rede, "por_loja", False) and rede.loja in feitas:
-                        # a loja deste CEP ja foi lida esta noite: os precos sao os mesmos
-                        o = feitas[rede.loja]
-                        linhas = [{**l, "cep_id": cep["cep_id"]} for l in o["linhas"]]
-                        lidos, sem_preco, erros, copiado_de = o["lidos"], o["sem_preco"], list(o["erros"]), o["cep"]
-                        break
-                    time.sleep(random.uniform(*getattr(rede, "pausa", PAUSA)))
+                if marcadores and ch and regioes.get(ch):
+                    # Tenda, regiao ja lida esta noite: confere os marcadores contra cada leitura inteira da regiao
+                    linhas, lidos, sem_preco, erros, cep_dado, _ = ler_paginas(pg, rede, cep, marcadores, hoje, diag, False)
+                    def bate(o):
+                        base = {l["produto_id"]: l["preco_reais"] for l in o["linhas"]}
+                        return lidos == len(marcadores) and all(l["preco_reais"] == base.get(l["produto_id"]) for l in linhas)
+                    igual = next((o for o in regioes[ch] if bate(o)), None)
+                    if igual:
+                        copia = (igual, f"mesma regiao do {igual['cep']} ({len(marcadores)} produtos conferidos): precos repetidos")
+                    else:
+                        resto = [p for p in paginas if p not in marcadores]
+                        l2, li2, s2, e2, _, _ = ler_paginas(pg, rede, cep, resto, hoje, diag, cep_dado)
+                        linhas, lidos, sem_preco, erros = linhas + l2, lidos + li2, sem_preco + s2, erros + e2
+                        nota_extra = f"precos diferentes de {', '.join(o['cep'] for o in regioes[ch])}: lido inteiro"
+                else:
+                    parar = (lambda: limpar(rede.loja) in feitas) if por_loja else None
+                    linhas, lidos, sem_preco, erros, _, parou = ler_paginas(pg, rede, cep, paginas, hoje, diag, False, parar)
+                    if parou:
+                        o = feitas[limpar(rede.loja)]
+                        copia = (o, f"mesma loja do {o['cep']}: precos repetidos")
                 resultado = "ok" if lidos == len(paginas) else "parcial" if lidos else "falha"
             except Bloqueio as e:
-                acrescentar(arq_precos, COLUNAS, linhas)
-                acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": cep["cep_id"], "produtos_tentados": len(paginas), "produtos_lidos": lidos, "resultado": "bloqueado", "erro": limpar(str(e)), "loja": limpar(rede.loja)}])
+                acrescentar(arq_precos, COLUNAS, getattr(e, "linhas", []))
+                acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": cep["cep_id"], "produtos_tentados": len(paginas), "produtos_lidos": getattr(e, "lidos", 0), "resultado": "bloqueado", "erro": limpar(str(e)), "loja": limpar(rede.loja)}])
                 print(f"[{rede.rede_id} {cep['cep_id']}] BLOQUEADO: {e}. Parando a rede.", flush=True)
                 ctx.close(); return
             except Exception as e:
-                resultado, erros = "falha", [str(e).splitlines()[0][:160]]
+                resultado, erros, linhas, lidos = "falha", [str(e).splitlines()[0][:160]], [], 0
             ctx.close()
-            acrescentar(arq_precos, COLUNAS, linhas)
-            if getattr(rede, "por_loja", False) and rede.loja and not copiado_de and resultado != "falha":
-                feitas[rede.loja] = {"linhas": linhas, "lidos": lidos, "sem_preco": sem_preco, "erros": erros, "cep": cep["cep_id"]}
-            nota = "; ".join(erros[:6]) + (f"; e mais {len(erros) - 6}" if len(erros) > 6 else "")
-            if copiado_de: nota = f"mesma loja do {copiado_de}: precos repetidos" + (f"; {nota}" if nota else "")
-            acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": cep["cep_id"], "produtos_tentados": len(paginas), "produtos_lidos": lidos, "resultado": resultado, "erro": limpar(nota), "loja": limpar(rede.loja)}])
-            print(f"[{rede.rede_id} {cep['cep_id']}] {resultado}: {lidos}/{len(paginas)} lidos, {sem_preco} sem preco na regiao, {time.time() - inicio:.0f} s" + (f" | loja {rede.loja}" if rede.loja else "") + (f" | {nota}" if nota else ""), flush=True)
+            if copia:
+                copiar(cep, copia[0], copia[1], inicio); falhas_seguidas = 0; continue
+            loja = rede.loja
+            gravar(cep, linhas, lidos, sem_preco, erros, resultado, loja, nota_extra, inicio)
+            if resultado != "falha":
+                o = {"linhas": linhas, "lidos": lidos, "sem_preco": sem_preco, "erros": erros, "cep": cep["cep_id"], "resultado": resultado, "loja": loja}
+                if por_loja and loja: feitas[limpar(loja)] = o
+                elif rede.rede_id == "tenda": regioes.setdefault(ch or cep["cep_id"], []).append(o)
             falhas_seguidas = falhas_seguidas + 1 if resultado == "falha" else 0
             if falhas_seguidas >= 3:
                 print(f"[{rede.rede_id}] 3 CEPs seguidos falharam. Parando a rede.", flush=True); break
@@ -842,15 +941,17 @@ def main():
     ap.add_argument("--redes", default="", help="so estas redes (padrao: todas as prontas)")
     ap.add_argument("--diagnostico", default="", help="pasta para guardar foto e texto das paginas que falharem")
     ap.add_argument("--refazer", action="store_true", help="le de novo mesmo o que ja terminou bem hoje (a leitura nova substitui a antiga)")
+    ap.add_argument("--com-distritos", action="store_true", help="depois dos pontos, le tambem as lojas novas do mapa das lojas (lojas_dos_distritos)")
     a = ap.parse_args()
     from playwright.sync_api import sync_playwright
     hoje = agora().strftime("%Y-%m-%d")
     ceps = ler(os.path.join(RAIZ, "data", "ceps.csv"))
     if a.ceps: ceps = [c for c in ceps if c["cep_id"] in a.ceps.split(",")]
     if a.zona: ceps = [c for c in ceps if c["zona"].lower() == a.zona.lower()]
-    distritos = lojas_dos_distritos(hoje) if a.zona.lower() == "distritos" else None
-    if distritos is not None:
-        print("[distritos] " + "; ".join(f"{r}: {', '.join(c['cep_id'] for c in cs)}" for r, cs in distritos.items()), flush=True)
+    extras = lojas_dos_distritos() if a.com_distritos or a.zona.lower() == "distritos" else {}
+    distritos = extras if a.zona.lower() == "distritos" else None
+    if extras:
+        print("[distritos] " + "; ".join(f"{r}: {', '.join(c['cep_id'] for c in cs)}" for r, cs in extras.items()), flush=True)
     if a.saida:
         arq_precos, arq_exec = os.path.join(a.saida, "precos.csv"), os.path.join(a.saida, "execucoes.csv")
     else:
@@ -872,7 +973,7 @@ def main():
                     coletar_unico(rede, da_rede, hoje, a.limite, arq_precos, arq_exec, pw, a.refazer)
                 continue
             if so_unico: continue
-            coletar_rede(pw, rede, da_rede, ceps, hoje, a.limite, a.diagnostico, arq_precos, arq_exec, a.refazer)
+            coletar_rede(pw, rede, da_rede, ceps + (extras.get(rede.rede_id, []) if a.com_distritos else []), hoje, a.limite, a.diagnostico, arq_precos, arq_exec, a.refazer)
     print("fim", flush=True)
 
 

@@ -97,7 +97,7 @@
           <p>Algumas redes mostram na internet um preço diferente para cada CEP. Por isso o site consulta os preços em 25 CEPs da capital, cinco por zona: centro, oeste, sul, leste e norte. Cada CEP representa um bairro.</p>
           <p>Quando você digita o seu CEP, o site mostra o distrito onde ele fica, entre os 96 da cidade. Uma tabela liga cerca de 7.800 CEPs ao seu distrito, com os CEPs das ruas no OpenStreetMap e o contorno oficial dos distritos. Um CEP que não está na tabela usa o CEP de número mais parecido: CEPs vizinhos ficam na mesma região, e num teste isso acertou o distrito 9 em cada 10 vezes. Essa conta é feita no seu aparelho.</p>
           <p>Os preços de cada distrito vêm do ponto de coleta mais perto dele. Quando o seu distrito não tem ponto de coleta, o site diz de qual ponto vêm os preços. Exemplo: o Itaim Bibi usa os preços do Planalto Paulista.</p>
-          <p>No Atacadão, no Hirota, no Nagumo e no Tenda o preço muda de loja para loja (no Tenda, de região para região). Uma vez por mês, o coletor confere no site de cada rede qual loja atende cada um dos 96 distritos. Nessas redes, o seu distrito usa a loja que o atende, mesmo quando ela é diferente da do ponto de coleta mais perto. As lojas que nenhum ponto de coleta usa também são lidas: o Hirota e o Tenda toda noite; o Nagumo a cada quatro dias, mais ou menos, e o site mostra a data desses preços. O resultado diz quais redes usam a loja do seu distrito e qual é a loja.</p>
+          <p>No Atacadão, no Hirota, no Nagumo e no Tenda o preço muda de loja para loja (no Tenda, de região para região). Uma vez por mês, o coletor confere no site de cada rede qual loja atende cada um dos 96 distritos. Nessas redes, o seu distrito usa a loja que o atende, mesmo quando ela é diferente da do ponto de coleta mais perto. As lojas que nenhum ponto de coleta usa também são lidas: o Hirota e o Tenda toda noite; o Nagumo a cada duas noites, e o site mostra a data desses preços. O resultado diz quais redes usam a loja do seu distrito e qual é a loja.</p>
         </div>
         <details class="abre-lista" data-surge>
           <summary>Como a renda de cada bairro foi definida</summary>
@@ -145,7 +145,7 @@
         <p class="passo" data-surge>04</p>
         <h2 data-titulo>Como os preços são lidos</h2>
         <div class="prosa" data-surge>
-          <p>Um programa, o coletor, abre a página de cada produto no site da rede e anota o preço que a página mostra. Nas redes em que o preço muda por CEP ou por loja, ele antes informa o CEP do bairro ou escolhe a loja mais perto. Ele roda toda noite, de madrugada. As regras dele são estas:</p>
+          <p>Um programa, o coletor, abre a página de cada produto no site da rede e anota o preço que a página mostra. Nas redes em que o preço muda por CEP ou por loja, ele antes informa o CEP do bairro ou escolhe a loja mais perto. Ele roda toda noite, de madrugada. Cada loja é lida uma vez por noite: quando dois CEPs usam a mesma loja, o preço vale para os dois. No Tenda, o coletor confere em cada CEP alguns produtos que mudam de região para região; se eles batem com um CEP já lido, os outros preços também valem. O Nagumo, que pede mais calma entre uma página e outra, lê cada loja a cada duas noites; na noite sem leitura, o site usa o preço da noite anterior. As regras dele são estas:</p>
         </div>
         <ul class="regras" data-fila>
           <li><b>Só páginas normais de produto.</b> As mesmas que qualquer pessoa abre no navegador.</li>

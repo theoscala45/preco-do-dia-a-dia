@@ -1,9 +1,11 @@
 name: Coleta noturna de preços
 
-# Cada zona da cidade (5 CEPs) é uma parte separada, e as redes de preço único (um preço só para a
-# cidade) têm uma parte própria, "Unico". No máximo 2 partes rodam ao mesmo tempo,
-# para o site da rede receber poucas visitas por vez. A parte "Distritos" lê as lojas novas que o mapa das lojas achou
-# para algum distrito (Hirota, Nagumo revezando e a região nova do Tenda; ver coletor/coletar.py). No fim, uma última parte junta tudo,
+# Uma parte por rede (Plano 1, escolhido pelo Theo em 17/12/2026): cada rede com preço por loja ou por região (Tenda,
+# Nagumo, Atacadão, Hirota) tem a sua parte, com os 25 pontos e as lojas novas do mapa das lojas; as redes de preço único
+# (um preço só para a cidade) ficam juntas na parte "Unico". As partes rodam ao mesmo tempo, mas cada site recebe uma
+# visita por vez (cada parte lê uma rede só, uma página por vez). Dentro da parte, a mesma loja (ou região do Tenda) não
+# é lida duas vezes na noite, e o Nagumo lê cada loja a cada 2 noites (ver coletar_rede em coletor/coletar.py).
+# No fim, uma última parte junta tudo,
 # grava no repositório, monta o site de novo (tools/atualizar_site.py, conforme data/site.txt), pede ao GitHub
 # Pages para publicar e abre a issue "Falha na coleta" se algo deu errado.
 
@@ -18,8 +20,11 @@ on:
     - cron: "43 15 * * *"  # 12h43 em São Paulo
   workflow_dispatch:
     inputs:
+      partes:
+        description: "Partes, separadas por vírgula (Unico,tenda,nagumo,atacadao,hirota). Vazio = todas"
+        default: ""
       zonas:
-        description: "Zonas, separadas por vírgula (Unico,Centro,Oeste,Sul,Leste,Norte,Distritos). Vazio = todas"
+        description: "Nome antigo de \"partes\" (antes de 18/12/2026 a coleta era por zona). Não usado; fica para disparos antigos não darem erro"
         default: ""
       limite:
         description: "Ler só os N primeiros produtos (0 = todos)"
@@ -46,28 +51,31 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 5
       matrix:
-        zona: [Unico, Centro, Oeste, Sul, Leste, Norte, Distritos]
+        parte: [Unico, tenda, nagumo, atacadao, hirota]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Instalar o navegador automático
-        if: ${{ !inputs.zonas || contains(inputs.zonas, matrix.zona) }}
+        if: ${{ (!inputs.partes || contains(inputs.partes, matrix.parte)) && (matrix.parte == 'Unico' || !inputs.redes || contains(inputs.redes, matrix.parte)) }}
         run: |
           pip install playwright==1.49.1
           python -m playwright install --with-deps chromium
-      - name: Coletar a zona ${{ matrix.zona }}
-        if: ${{ !inputs.zonas || contains(inputs.zonas, matrix.zona) }}
-        run: python coletor/coletar.py --zona "${{ matrix.zona }}" --limite "${{ inputs.limite || '0' }}" --redes "${{ inputs.redes || '' }}" ${{ inputs.refazer == 'sim' && '--refazer' || '' }} --saida "saida/${{ matrix.zona }}" --diagnostico "saida/${{ matrix.zona }}/diagnostico"
-      - name: Entregar o resultado da zona
+      - name: Coletar a parte ${{ matrix.parte }}
+        if: ${{ (!inputs.partes || contains(inputs.partes, matrix.parte)) && (matrix.parte == 'Unico' || !inputs.redes || contains(inputs.redes, matrix.parte)) }}
+        run: |
+          if [ "${{ matrix.parte }}" = "Unico" ]; then qual=(--zona Unico --redes "${{ inputs.redes || '' }}")
+          else qual=(--redes "${{ matrix.parte }}" --com-distritos); fi
+          python coletor/coletar.py "${qual[@]}" --limite "${{ inputs.limite || '0' }}" ${{ inputs.refazer == 'sim' && '--refazer' || '' }} --saida "saida/${{ matrix.parte }}" --diagnostico "saida/${{ matrix.parte }}/diagnostico"
+      - name: Entregar o resultado da parte
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: zona-${{ matrix.zona }}
-          path: saida/${{ matrix.zona }}
+          name: zona-${{ matrix.parte }}
+          path: saida/${{ matrix.parte }}
           if-no-files-found: ignore
           retention-days: 7
 

@@ -1,0 +1,188 @@
+# Plano 5: candidatos
+
+Lista para o Theo escolher. Nada disso está na coleta ainda.
+
+## Mercados candidatos (escolher 3)
+
+Conferido em 17/12/2026: o site tem loja na internet com preço na página e o robots.txt não bloqueia páginas de produto.
+Antes de entrar, ainda falta conferir os termos de uso, se o preço muda por CEP ou por loja e quantos produtos da cesta cada um tem.
+
+| Mercado | Tipo | O que vi | Chance de ter a cesta |
+|---|---|---|---|
+| Dia | supermercado de bairro | loja na internet, robots libera produtos, tem mapa do site | alta |
+| Sam's Club | atacarejo (clube de compras) | loja na internet com preços na página, robots libera produtos | média (só embalagens grandes) |
+| Oba Hortifruti | hortifrúti com mercearia | loja na internet, sem robots.txt (tudo liberado) | baixa fora de frutas, verduras e frios |
+| Natural da Terra | hortifrúti com mercearia | loja na internet, robots libera produtos | baixa fora de frutas, verduras e frios |
+
+Ficaram de fora:
+- Extra: o site mostra uma verificação de segurança para programas, e a regra é não contornar.
+- Assaí: o site recusa a visita (403), e a compra pela internet é só pelo aplicativo.
+- Roldão e Shibata: o site não vende pela internet.
+- Swift: só carnes e congelados.
+
+**Atenção à regra da cesta.** Com 13 mercados, cada produto precisa estar em todos menos 1 ou 2. Mercados que vendem
+pouca coisa (Oba, Natural da Terra) virariam exceção em quase tudo, como o Santa Luzia nas carnes. A sugestão é escolher
+mercados completos, e o Dia é o mais completo da lista.
+
+## Produtos candidatos (escolher 100 de 120)
+
+Escolhidos pelo peso no IPCA: primeiro os itens que o IPCA pesa e a cesta ainda não tem; depois, segundas marcas dos itens
+que mais pesam. "Chance" é a chance de achar o mesmo produto (mesma marca) em pelo menos 8 mercados:
+alta = marca nacional embalada; média = sem marca, vendido por kg (carnes, frutas, verduras); baixa = marca muda de
+mercado para mercado.
+
+### Padaria e café da manhã
+| # | Produto | Marca e tamanho | Subitem do IPCA | Chance |
+|---|---|---|---|---|
+| 1 | Pão francês | sem marca, kg | Pão francês | média |
+| 2 | Bisnaguinha | Seven Boys, 300 g | Pão doce | alta |
+| 3 | Bolo pronto de chocolate | Bauducco, 250 g | Bolo | alta |
+| 4 | Pão de queijo congelado | Forno de Minas, 400 g | Pão de queijo | alta |
+| 5 | Pão de forma integral | Wickbold, 500 g | Pão de forma | alta |
+| 6 | Cereal de milho | Sucrilhos Kellogg's, 300 g | Flocos de milho | alta |
+| 7 | Biscoito maisena | Vitarella, 350 g | Biscoito | alta |
+| 8 | Biscoito recheado | Oreo, 90 g | Biscoito | alta |
+| 9 | Café solúvel | Nescafé Tradição, 160 g | Café solúvel | alta |
+| 10 | Chá mate | Matte Leão, 250 g | Chá mate | alta |
+| 11 | Café torrado e moído | Melitta, 500 g | Café moído | alta |
+| 12 | Leite fermentado | Yakult, 6 x 80 g | Leite fermentado | alta |
+
+### Bebidas
+| # | Produto | Marca e tamanho | Subitem do IPCA | Chance |
+|---|---|---|---|---|
+| 13 | Cerveja lata | Skol, 350 ml | Cerveja | alta |
+| 14 | Cerveja lata | Brahma Duplo Malte, 350 ml | Cerveja | alta |
+| 15 | Cerveja long neck | Heineken, 330 ml | Cerveja | alta |
+| 16 | Cerveja lata | Itaipava, 350 ml | Cerveja | média |
+| 17 | Vinho tinto suave | Pérgola, 1 L | Vinho | média |
+| 18 | Cachaça | 51, 965 ml | Outras bebidas alcoólicas | alta |
+| 19 | Suco de uva | Del Valle, 1 L | Suco de frutas | alta |
+| 20 | Suco de uva integral | Aurora, 1,5 L | Suco de frutas | média |
+| 21 | Suco em pó laranja | Tang, 18 g | Suco em pó | alta |
+| 22 | Refrigerante guaraná | Guaraná Antarctica, 2 L | Refrigerante | alta |
+| 23 | Refrigerante laranja | Fanta, 2 L | Refrigerante | alta |
+| 24 | Água com gás | Crystal, 500 ml | Água mineral | alta |
+
+### Doces
+| # | Produto | Marca e tamanho | Subitem do IPCA | Chance |
+|---|---|---|---|---|
+| 25 | Chocolate ao leite | Lacta, 80 g | Chocolate em barra e bombom | alta |
+| 26 | Chocolate ao leite | Nestlé Classic, 80 g | Chocolate em barra e bombom | alta |
+| 27 | Caixa de bombons | Garoto, 250 g | Chocolate em barra e bombom | alta |
+| 28 | Sorvete de creme | Kibon, 1,5 L | Sorvete | média |
+| 29 | Bala | Halls Extra Forte, 28 g | Balas | alta |
+| 30 | Goiabada | Predilecta, 300 g | Doce de frutas em pasta | média |
+
+### Mercearia
+| # | Produto | Marca e tamanho | Subitem do IPCA | Chance |
+|---|---|---|---|---|
+| 31 | Macarrão instantâneo | Nissin Lámen galinha, 85 g | Macarrão instantâneo | alta |
+| 32 | Óleo de soja | Liza, 900 ml | Óleo de soja | alta |
+| 33 | Arroz branco tipo 1 | Prato Fino, 5 kg | Arroz | média |
+| 34 | Feijão carioca | Kicaldo, 1 kg | Feijão carioca | média |
+| 35 | Feijão fradinho | Camil, 500 g | Feijão macáçar | média |
+| 36 | Milho de pipoca | Yoki, 500 g | Milho em grão | alta |
+| 37 | Açúcar refinado | Guarani, 1 kg | Açúcar refinado | média |
+| 38 | Macarrão espaguete | Barilla, 500 g | Macarrão | alta |
+| 39 | Molho de tomate | Quero, 300 g | Molho de tomate | alta |
+| 40 | Atum em pedaços | Gomes da Costa, 170 g | Atum | alta |
+| 41 | Leite de coco | Sococo, 200 ml | Leite de coco | alta |
+| 42 | Fermento em pó | Royal, 100 g | Fermento | alta |
+| 43 | Azeitona verde | Vale Fértil, 200 g | Azeitona | baixa |
+| 44 | Palmito em conserva | Hemmer, 300 g | Palmito em conserva | baixa |
+| 45 | Farinha de milho flocada | Yoki, 500 g | Farinha de milho | alta |
+| 46 | Tempero completo | Sazón, 60 g | Tempero | alta |
+| 47 | Maionese | Heinz, 390 g | Maionese | alta |
+| 48 | Mostarda | Hemmer, 200 g | Condimento | média |
+
+### Laticínios e frios
+| # | Produto | Marca e tamanho | Subitem do IPCA | Chance |
+|---|---|---|---|---|
+| 49 | Leite integral UHT | Parmalat, 1 L | Leite longa vida | alta |
+| 50 | Queijo parmesão ralado | Faixa Azul, 50 g | Queijo | alta |
+| 51 | Requeijão cremoso | Catupiry, 200 g | Requeijão | alta |
+| 52 | Margarina | Doriana, 500 g | Margarina | alta |
+| 53 | Manteiga | Président, 200 g | Manteiga | média |
+| 54 | Creme de leite | Piracanjuba, 200 g | Creme de leite | alta |
+| 55 | Iogurte grego | Vigor, 100 g | Iogurte | alta |
+| 56 | Mortadela fatiada | Sadia, 200 g | Mortadela | alta |
+| 57 | Salame italiano | Sadia, 100 g | Salame | alta |
+| 58 | Bacon em cubos | Seara, 250 g | Carne de porco salgada e defumada | alta |
+| 59 | Peito de peru fatiado | Sadia, 200 g | Frios | alta |
+| 60 | Linguiça calabresa | Sadia, 1 kg | Linguiça | alta |
+| 61 | Hambúrguer bovino | Sadia, 672 g | Carnes industrializadas | alta |
+| 62 | Empanado de frango | Sadia Nuggets, 300 g | Frango em pedaços | alta |
+
+### Carnes e peixes (sem marca, por kg)
+| # | Produto | Subitem do IPCA | Chance |
+|---|---|---|---|
+| 63 | Alcatra | Alcatra | média |
+| 64 | Costela bovina | Costela | média |
+| 65 | Coxão mole | Chã de dentro | média |
+| 66 | Pernil suíno | Carne de porco | média |
+| 67 | Bisteca suína | Carne de porco | média |
+| 68 | Músculo | Músculo | média |
+| 69 | Paleta bovina | Pá | média |
+| 70 | Lagarto | Lagarto comum | média |
+| 71 | Picanha | Picanha | média |
+| 72 | Filé-mignon | Filé-mignon | média |
+| 73 | Fígado bovino | Fígado | média |
+| 74 | Cupim | Cupim | média |
+| 75 | Carne-seca | Carne-seca e de sol | baixa |
+| 76 | Filé de merluza congelado | Peixe merluza | média |
+| 77 | Filé de salmão | Peixe salmão | média |
+| 78 | Filé de pescada | Peixe pescada | média |
+| 79 | Camarão congelado | Camarão | baixa |
+| 80 | Bacalhau saithe | Bacalhau | baixa |
+
+### Frutas, verduras e legumes (sem marca, por kg ou unidade)
+| # | Produto | Subitem do IPCA | Chance |
+|---|---|---|---|
+| 81 | Banana nanica | Banana d'água | média |
+| 82 | Tangerina ponkan | Tangerina | média |
+| 83 | Uva sem semente | Uva | média |
+| 84 | Manga palmer | Manga | média |
+| 85 | Melancia | Melancia | média |
+| 86 | Melão amarelo | Melão | média |
+| 87 | Pera | Pera | média |
+| 88 | Abacaxi pérola | Abacaxi | média |
+| 89 | Morango, 250 g | Morango | média |
+| 90 | Maracujá | Maracujá | média |
+| 91 | Abacate | Abacate | média |
+| 92 | Goiaba | Goiaba | média |
+| 93 | Batata-doce | Batata-doce | média |
+| 94 | Mandioca | Mandioca | média |
+| 95 | Brócolis | Brócolis | média |
+| 96 | Cheiro-verde, maço | Cheiro-verde | média |
+| 97 | Couve, maço | Couve | média |
+| 98 | Repolho verde | Repolho | média |
+| 99 | Couve-flor | Couve-flor | média |
+| 100 | Pepino japonês | Pepino | média |
+
+### Higiene e beleza
+| # | Produto | Marca e tamanho | Subitem do IPCA | Chance |
+|---|---|---|---|---|
+| 101 | Colônia infantil | Giovanna Baby, 200 ml | Perfume | média |
+| 102 | Hidratante corporal | Nivea Milk, 200 ml | Produto para pele | alta |
+| 103 | Protetor solar FPS 50 | Sundown, 120 ml | Produto para pele | alta |
+| 104 | Aparelho de barbear | Gillette Prestobarba, 2 unidades | Produto para barba | alta |
+| 105 | Esmalte | Risqué, 8 ml | Produto para unha | média |
+| 106 | Desodorante roll-on | Nivea, 50 ml | Desodorante | alta |
+| 107 | Shampoo | Pantene, 350 ml | Xampu | alta |
+| 108 | Creme dental | Sorriso, 90 g | Creme dental | alta |
+| 109 | Lenço umedecido | Huggies, 48 unidades | Fralda | alta |
+| 110 | Sabonete líquido | Protex, 250 ml | Sabonete | alta |
+
+### Limpeza
+| # | Produto | Marca e tamanho | Subitem do IPCA | Chance |
+|---|---|---|---|---|
+| 111 | Sabão em pó | Brilhante, 1,6 kg | Sabão em pó | alta |
+| 112 | Detergente | Limpol, 500 ml | Detergente | alta |
+| 113 | Amaciante | Downy, 500 ml | Amaciante | alta |
+| 114 | Limpador perfumado | Veja, 1 L | Desinfetante | alta |
+| 115 | Saponáceo cremoso | Cif, 450 ml | Limpador | alta |
+| 116 | Lustra-móveis | Poliflor, 200 ml | Limpador | alta |
+| 117 | Esponja de aço | Bombril, 8 unidades | Esponja | alta |
+| 118 | Água sanitária | Qboa, 2 L | Água sanitária | alta |
+| 119 | Papel higiênico | Mili, 12 rolos | Papel higiênico | alta |
+| 120 | Guardanapo de papel | Snob, 50 unidades | Papel toalha | alta |

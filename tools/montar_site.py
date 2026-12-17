@@ -84,6 +84,18 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
         v = preco_comparavel(l, l["produto_id"] in por_kg, tam_cesta.get(l["produto_id"], "")) if modo != "exemplo" else float(l["preco_reais"])
         if v is None: fora += 1; continue
         tab.setdefault(l["data"], {}).setdefault(l["rede_id"], {}).setdefault(l["cep_id"], {})[l["produto_id"]] = v
+    # Revezamento (Plano 1, 17/12/2026): o Nagumo le cada loja a cada 2 noites, e uma rede pode falhar num ponto numa
+    # noite. Nas redes com preco por ponto, o ponto sem leitura numa data usa a leitura mais nova de ate DIAS_ATRAS dias.
+    # So os 25 pontos: as lojas novas dos distritos ("extras") ja guardam a data da propria leitura.
+    import datetime
+    dia = lambda d: datetime.date.fromisoformat(d)
+    ultima_real = {}
+    for d in sorted(tab):
+        for r, por_cep in tab[d].items():
+            for c in [c for c in por_cep if c in cid]: ultima_real[r, c] = d
+        for (r, c), dr in list(ultima_real.items()):
+            if c not in tab[d].get(r, {}) and dr != d and (dia(d) - dia(dr)).days <= DIAS_ATRAS:
+                tab[d].setdefault(r, {})[c] = tab[dr][r][c]
     def no_ponto(data, rede, cep, prod):
         r = tab[data].get(rede, {})
         return r.get(cep, {}).get(prod, r.get("", {}).get(prod))
@@ -147,7 +159,8 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     if sem: print(f"fora da cesta por falta de preco em algum ponto: {len(sem)} produtos ({', '.join(sem[:12])}{'...' if len(sem) > 12 else ''})")
     print("variacao 12m por ponto: de", min(p["var"] for p in pontos), "a", max(p["var"] for p in pontos), "| ipca", ipca[-1])
 
-DIAS_EXTRAS = 14   # leitura de loja nova mais velha que isso fica de fora (o Nagumo reveza: cada loja a cada ~4 dias)
+DIAS_ATRAS = 2     # ponto sem leitura numa noite (revezamento ou falha) usa a leitura de ate 2 dias antes
+DIAS_EXTRAS = 14   # leitura de loja nova mais velha que isso fica de fora (o Nagumo reveza: cada loja a cada 2 noites)
 
 def nome_da_loja(rede, loja):
     """nome curto da loja para a tela: "Nazaré (Av. Nazaré, 1299)", "Avenida Sapopemba, 4431" (Nagumo)"""
