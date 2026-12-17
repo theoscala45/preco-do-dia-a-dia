@@ -2,6 +2,17 @@
 
 Lista para o Theo escolher. Nada disso está na coleta ainda.
 
+## Escolha do Theo (17/12/2026)
+
+- Mercados: **Dia, Sam's Club e Oba Hortifruti**.
+- Produtos: os 120 abaixo menos estes 20 = 100 novos. Saem: 16 Itaipava, 17 vinho Pérgola, 20 suco Aurora,
+  30 goiabada, 33 arroz Prato Fino, 34 feijão Kicaldo, 37 açúcar Guarani, 43 azeitona, 44 palmito, 48 mostarda,
+  53 manteiga Président, 75 carne-seca, 79 camarão, 80 bacalhau, 91 abacate, 92 goiaba, 99 couve-flor, 100 pepino,
+  101 colônia, 105 esmalte.
+- Ordem: primeiro uma noite com o Plano 1 para medir o tempo real; depois os mercados e os produtos.
+- O Oba vende pouco fora de frutas, verduras e frios: o que ele não vende pela internet conta como exceção (como o
+  Santa Luzia nas carnes), e o site avisa.
+
 ## Mercados candidatos (escolher 3)
 
 Conferido em 17/12/2026: o site tem loja na internet com preço na página e o robots.txt não bloqueia páginas de produto.
