@@ -5,6 +5,7 @@ Lista para o Theo escolher. Nada disso está na coleta ainda.
 ## Escolha do Theo (17/12/2026)
 
 - Mercados: **Sam's Club, Oba Hortifruti e Barbosa** (o Dia saiu: o site não vende; Barbosa no lugar, confirmado pelo Theo em 17/12/2026).
+- 18/12/2026: o **Sam's Club saiu** (escolha do Theo). Conferido produto a produto: só 22 dos 100 da cesta têm preço no tamanho certo. O resto ele vende em pacote grande (6 leites, 4 cremes dentais, 40 rolos) ou mostra sem estoque; sem CEP, frutas, verduras e carnes aparecem todas sem estoque, e com o clube de Santo Amaro escolhido o óleo Soya de 900 ml também. **Barbosa entrou** na coleta. O Oba ainda falta.
 - Produtos: os 120 abaixo menos estes 20 = 100 novos. Saem: 16 Itaipava, 17 vinho Pérgola, 20 suco Aurora,
   30 goiabada, 33 arroz Prato Fino, 34 feijão Kicaldo, 37 açúcar Guarani, 43 azeitona, 44 palmito, 48 mostarda,
   53 manteiga Président, 75 carne-seca, 79 camarão, 80 bacalhau, 91 abacate, 92 goiaba, 99 couve-flor, 100 pepino,

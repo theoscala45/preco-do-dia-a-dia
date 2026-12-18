@@ -520,6 +520,54 @@ class Mambo:
         return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": f"{float(valor.replace('.', '').replace(',', '.')):.2f}", "unidade": "kg" if kg else "un", "disponivel": True}
 
 
+class Barbosa:
+    """Barbosa Supermercados (barbosasupermercados.com.br). A loja da internet vende de uma loja so (Taboao,
+    Guarulhos), entao o preco e unico; o campo de CEP do site so mostra a loja fisica mais perto. A pagina de
+    produto (endereco com "?produto=") abre o produto numa janela e monta o preco depois de abrir, entao a leitura
+    usa o navegador automatico. O robots.txt libera tudo para todos os programas (so fecha para robos de
+    inteligencia artificial, que o coletor nao e); os termos de uso nao falam de leitura automatica.
+    Preco de clube: alguns produtos tem o selo "Clube Barbosa" e um preco menor so para quem e do clube. Pela regra
+    do projeto (so o preco que a pagina mostra para qualquer pessoa), nesses entra o preco cheio, o riscado.
+    Nas outras promocoes, que valem para todos, entra o preco atual. Nos produtos vendidos por peso, vale o preco do
+    quilo. Sem sitemap, os links foram achados pela busca do site."""
+    rede_id = "barbosa"
+    site = "https://www.barbosasupermercados.com.br"
+    preco_unico = True
+    navegador = True
+    hosts = ("barbosasupermercados.com.br", "applay.tech")
+    loja = ""
+    pg = None
+    # so o bloco do produto aberto (.image-price): as sugestoes, mais abaixo, tem seus proprios precos e selos
+    JS = """() => { const b = document.querySelector('.image-price'); if (!b) return null;
+                    const n = b.querySelector('p.name'), pc = b.querySelector('.prices-container');
+                    const t = s => (pc && pc.querySelector(s) ? pc.querySelector(s).innerText.trim() : '');
+                    return {nome: n ? n.textContent.trim() : '', preco: t('p.price'), antigo: t('p.old-price'),
+                            unidade: t('.product-unity'), clube: !!b.querySelector('.clube img[alt*="clube" i]'),
+                            texto: b.innerText}; }"""
+
+    def ler_pagina(self, url):
+        pg = self.pg
+        resposta = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+        conferir_bloqueio(resposta, pg)
+        v = None
+        for _ in range(20):   # ate ~25 s para a janela do produto abrir com o preco
+            if "produto=" not in pg.url:
+                raise RuntimeError("pagina nao existe mais (o site mandou para a pagina inicial)")
+            v = pg.evaluate(self.JS)
+            if v and v["nome"] and re.search(r"R\$", v["preco"]): break
+            pg.wait_for_timeout(1300)
+        if not v or not v["nome"]:
+            raise RuntimeError("pagina sem produto")
+        nome = v["nome"]
+        m = re.search(r"R\$\s*([\d.]+,\d{2})", v["antigo"] if v["clube"] and v["antigo"] else v["preco"])
+        if not m:
+            if re.search(r"indispon|avise-me|esgotad", v["texto"], re.I):
+                return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": None, "unidade": "", "disponivel": False}
+            raise RuntimeError("preco nao encontrado na pagina")
+        return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": f"{float(m.group(1).replace('.', '').replace(',', '.')):.2f}",
+                "unidade": "kg" if v["unidade"].lower() == "kg" else "un", "disponivel": True}
+
+
 def ler_schema(url, marca_de_produto):
     """Le uma pagina de produto sem navegador e pega nome, preco e estoque nos dados padronizados (schema.org)."""
     req = urllib.request.Request(urllib.parse.quote(url, safe=":/%"), headers={"User-Agent": "Mozilla/5.0 (preco-do-dia-a-dia)"})
@@ -753,7 +801,7 @@ def marcadores_tenda(links, paginas):
     return [p for p in paginas if p["produto_id"] in [c["produto_id"] for c in candidatos if c["produto_id"] in ids][:MARCADORES_TENDA]]
 
 
-REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo()]
+REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa()]
 
 
 def robots(rede):
