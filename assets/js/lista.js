@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito } from './base.js?v=20261217a';
-import { caixasDoCep, espera } from './cep-caixas.js?v=20261217a';
-import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261217a';
-import { aoAparecer } from './aparecer.js?v=20261217a';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261217a';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito } from './base.js?v=20261218a';
+import { caixasDoCep, espera } from './cep-caixas.js?v=20261218a';
+import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261218a';
+import { aoAparecer } from './aparecer.js?v=20261218a';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261218a';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
@@ -27,7 +27,7 @@ const estado = { ponto: 0, distrito: null, cepDado: false, rotasLugar: null };
 const salvo = lugarSalvo(geo);
 if (salvo.ponto >= 0) { estado.ponto = salvo.ponto; estado.distrito = salvo.distrito; estado.cepDado = true; }
 // as rotas saem do distrito da pessoa (assets/rotas-distritos/), não do ponto de coleta (pedido do Theo em 15/12/2026)
-if (estado.cepDado) estado.rotasLugar = await rotasDoDistrito(estado.distrito);
+if (estado.cepDado) estado.rotasLugar = await rotasDoDistrito(estado.distrito, rotas);
 $('cep').value = guarda.ler('cep', '');
 
 const rotaDe = k => (estado.rotasLugar?.redes ?? rotas.pontos.find(p => p.id === geo.pontos[estado.ponto].id)?.redes)?.[dados.redes[k].id];
@@ -38,7 +38,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261217a').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261218a').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -168,7 +168,7 @@ $('limpar').addEventListener('click', () => lista.limpar());
 let vezDoCep = 0;
 ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), async (i, cep, distrito) => {
   registrar('cep', { ponto: geo.pontos[i].id });
-  const vez = ++vezDoCep, rl = await rotasDoDistrito(distrito);
+  const vez = ++vezDoCep, rl = await rotasDoDistrito(distrito, rotas);
   if (vez !== vezDoCep) return;   // outro CEP chegou enquanto este esperava
   estado.ponto = i; estado.distrito = distrito; estado.rotasLugar = rl; estado.cepDado = true; desenhar();
 });

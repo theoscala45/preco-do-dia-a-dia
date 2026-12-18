@@ -7,6 +7,8 @@ Passos (rodar nesta ordem, um por vez):
   python3 tools/buscar_lojas_e_rotas.py rotas    -> assets/rotas.json    (caminho de carro de cada ponto ate a loja mais proxima de cada rede)
   python3 tools/buscar_lojas_e_rotas.py desvios  -> assets/rotas.json    (outro caminho do supermercado quando ele divide as ruas com o atacarejo)
   python3 tools/buscar_lojas_e_rotas.py distritos -> assets/rotas-distritos/ (as mesmas rotas e desvios saindo de cada um dos 96 distritos)
+  python3 tools/buscar_lojas_e_rotas.py rede barbosa -> rede nova: acrescenta so as lojas, rotas e desvios dela em
+                                                      assets/rotas.json e assets/rotas-distritos/ (as outras redes ficam como estao)
 
 Fontes: Nominatim (busca do OpenStreetMap) para lojas e enderecos, OSRM (servidor de demonstracao) para as rotas.
 Dados (c) colaboradores do OpenStreetMap, licenca ODbL.
@@ -131,18 +133,18 @@ def pontos():
         w.writeheader(); w.writerows(saida)
 
 
-def rotas_de(P, todas):
+def rotas_de(P, todas, redes=REDES):
     """caminho de carro de um lugar P (lat, lon) ate a loja mais proxima de cada rede. todas: lojas com rede_id, lat, lon"""
     # 3 lojas mais proximas em linha reta de cada rede; depois a mais proxima pelas ruas
     cand = []
-    for rede in REDES:
+    for rede in redes:
         da = sorted((i for i, l in enumerate(todas) if l["rede_id"] == rede), key=lambda i: metros(P, (todas[i]["lat"], todas[i]["lon"])))[:3]
         cand += da
     coords = ";".join([f"{P[1]:.6f},{P[0]:.6f}"] + [f"{todas[i]['lon']:.6f},{todas[i]['lat']:.6f}" for i in cand])
     tab = pedir(f"https://router.project-osrm.org/table/v1/driving/{coords}?sources=0&annotations=distance")
     dist = tab["distances"][0][1:]
     por_rede = {}
-    for rede in REDES:
+    for rede in redes:
         ops = [(dist[k], i) for k, i in enumerate(cand) if todas[i]["rede_id"] == rede and dist[k] is not None]
         if not ops: continue
         _, i = min(ops)
@@ -269,12 +271,15 @@ def desvios(so=None):
         json.dump(saida, open(arq, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))   # grava a cada ponto
 
 
-def desvios_de(P, saida, rapido=False):
-    """os desvios de um lugar P (lat, lon, redes, e id ou nome para o registro). saida: o rotas.json, pelas lojas"""
-    for rs in P["redes"].values(): rs.pop("desvios", None)
+def desvios_de(P, saida, rapido=False, so_rede=None):
+    """os desvios de um lugar P (lat, lon, redes, e id ou nome para o registro). saida: o rotas.json, pelas lojas.
+    so_rede: refaz so os desvios entre essa rede (um supermercado) e os atacarejos; os outros ficam como estao."""
+    for k, rs in P["redes"].items():
+        if not so_rede or k == so_rede: rs.pop("desvios", None)
+        elif so_rede in rs.get("desvios", {}): rs["desvios"].pop(so_rede)
     L = {k: denso(abrir(v["linha"])) for k, v in P["redes"].items()}
     for s in P["redes"]:
-        if s in ATACAREJOS: continue
+        if s in ATACAREJOS or (so_rede and s != so_rede): continue
         for a in ATACAREJOS:
             if a not in L: continue
             m = juntos(L[s], L[a])
@@ -331,7 +336,38 @@ def distritos(so=None):
         gravar(d, saida)
 
 
+# ---- rede nova (18/12/2026, Barbosa) ----
+# Acrescenta uma rede sem refazer as outras: as lojas dela (de data/lojas.csv) entram no fim da lista de lojas de
+# assets/rotas.json (os numeros das lojas antigas nao mudam), e cada ponto e cada distrito ganha a rota ate a loja mais
+# perto dela e os desvios dela com os atacarejos. Rodar antes "lojas <rede>".
+def rede_nova(rede):
+    arq = os.path.join(RAIZ, "assets", "rotas.json")
+    saida = json.load(open(arq, encoding="utf-8"))
+    ja = {(round(l["lat"], 5), round(l["lon"], 5)) for l in saida["lojas"] if l["rede"] == rede}
+    for l in csv.DictReader(open(os.path.join(RAIZ, "data", "lojas.csv"), encoding="utf-8")):
+        if l["rede_id"] == rede and (round(float(l["lat"]), 5), round(float(l["lon"]), 5)) not in ja:
+            saida["lojas"].append({"rede": rede, "nome": l["nome"], "end": l["endereco"], "lat": float(l["lat"]), "lon": float(l["lon"])})
+    todas = [{"rede_id": l["rede"], "lat": l["lat"], "lon": l["lon"]} for l in saida["lojas"]]
+    for P in saida["pontos"]:
+        P["redes"].update(rotas_de((P["lat"], P["lon"]), todas, [rede]))
+        if rede not in ATACAREJOS: desvios_de(P, saida, so_rede=rede)
+        print(P["id"], rede, P["redes"].get(rede, {}).get("km"), flush=True)
+    json.dump(saida, open(arq, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    pasta = os.path.join(RAIZ, "assets", "rotas-distritos")
+    for d in csv.DictReader(open(os.path.join(RAIZ, "data", "distritos_ceps.csv"), encoding="utf-8")):
+        f = os.path.join(pasta, nome_de_arquivo(d["distrito"]) + ".json")
+        dist = json.load(open(f, encoding="utf-8"))
+        if d["ponto"]:   # distrito com ponto de coleta: as rotas sao as do ponto
+            dist["redes"] = next(p for p in saida["pontos"] if p["id"] == d["ponto"])["redes"]
+        else:
+            dist["redes"].update(rotas_de((dist["lat"], dist["lon"]), todas, [rede]))
+            if rede not in ATACAREJOS: desvios_de({"id": d["distrito"], **dist}, saida, rapido=True, so_rede=rede)
+        json.dump(dist, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(d["distrito"], rede, dist["redes"].get(rede, {}).get("km"), flush=True)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "rede": rede_nova(sys.argv[2]); sys.exit()
     if sys.argv[1] == "lojas": lojas(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
     elif sys.argv[1] == "desvios": desvios(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
     elif sys.argv[1] == "distritos": distritos(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
