@@ -3139,7 +3139,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-17,tenda,C25,80,80,ok,,
 2026-12-18,atacadao,C01,81,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 20000ms exceeded.,
 2026-12-18,atacadao,C02,81,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 20000ms exceeded.,
-2026-12-18,atacadao,C03,81,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 20000ms exceeded.,
+2026-12-18,atacadao,C03,81,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 25000ms exceeded.,
 2026-12-18,carrefour,,88,79,parcial,P002: HTTP Error 404: Not Found; P008: HTTP Error 404: Not Found; P029: HTTP Error 404: Not Found; P033: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; e mais 3,preco unico do site
 2026-12-18,hirota,,0,0,falha,robots.txt inacessivel: HTTP Error 403: Forbidden,
 2026-12-18,hirota,C01,70,70,ok,,Santa Cecília (Av. Gen. Olímpio da Silveira; 39)
@@ -3191,7 +3191,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-18,nagumo,JARDIM HELENA,97,97,ok,,043-OLFREIRE2 (Avenida Oliveira Freire; 1189; Sao Paulo)
 2026-12-18,nagumo,MARSILAC,97,0,falha,a primeira pagina falhou: P001: Locator.wait_for: Timeout 25000ms exceeded.,
 2026-12-18,pao-de-acucar,,91,90,parcial,P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
-2026-12-18,santa-luzia,,46,44,parcial,P049: pagina sem dados de produto; P064: pagina sem dados de produto,preco unico do site
+2026-12-18,santa-luzia,,46,44,parcial,P002: pagina sem dados de produto; P049: pagina sem dados de produto,preco unico do site
 2026-12-18,sonda,,74,74,ok,,preco unico do site
 2026-12-18,st-marche,,85,85,ok,,preco unico do site
 2026-12-18,tenda,C01,80,80,ok,,
