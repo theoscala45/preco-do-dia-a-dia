@@ -145191,179 +145191,179 @@ data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_p
 2026-12-19,barbosa,P097,,,,nao,Alface Crespa Coelho Hidroponico Mc,,2026-12-19T03:09:30-0300
 2026-12-19,barbosa,P098,,8.99,kg,sim,Mamão Formosa Kg,,2026-12-19T03:09:35-0300
 2026-12-19,barbosa,P100,,20.99,kg,sim,Pimentão Verde Kg,,2026-12-19T03:09:41-0300
-2026-12-19,carrefour,P001,,24.99,un,sim,Arroz Branco Camil Tipo 1 5kg,5kg,2026-12-19T11:06:21-0300
-2026-12-19,carrefour,P003,,9.38,un,sim,Feijão Carioca Camil 1kg,1kg,2026-12-19T11:06:33-0300
-2026-12-19,carrefour,P005,,7.79,un,sim,Óleo de Soja Soya 900ml,900ml,2026-12-19T11:06:37-0300
-2026-12-19,carrefour,P006,,36.79,un,sim,Azeite Português Extra Virgem Tradicional Gallo 500ml,500ml,2026-12-19T11:06:41-0300
-2026-12-19,carrefour,P007,,4.18,un,sim,Açúcar Refinado União 1kg,1kg,2026-12-19T11:06:44-0300
+2026-12-19,carrefour,P001,,24.99,un,sim,Arroz Branco Camil Tipo 1 5kg,5kg,2026-12-19T13:02:25-0300
+2026-12-19,carrefour,P003,,9.38,un,sim,Feijão Carioca Camil 1kg,1kg,2026-12-19T13:02:37-0300
+2026-12-19,carrefour,P005,,7.79,un,sim,Óleo de Soja Soya 900ml,900ml,2026-12-19T13:02:40-0300
+2026-12-19,carrefour,P006,,36.79,un,sim,Azeite Português Extra Virgem Tradicional Gallo 500ml,500ml,2026-12-19T13:02:43-0300
+2026-12-19,carrefour,P007,,4.18,un,sim,Açúcar Refinado União 1kg,1kg,2026-12-19T13:02:47-0300
 2026-12-19,carrefour,P008,,3.48,un,sim,Açúcar Cristal União 1Kg,1Kg,2026-12-19T02:18:00-0300
-2026-12-19,carrefour,P009,,35.48,un,sim,Café Torrado e Moído Extraforte Pilão Pacote 500g,500g,2026-12-19T11:06:57-0300
-2026-12-19,carrefour,P010,,23.98,un,sim,Café em Pó Tradicional 3 Corações 500g,500g,2026-12-19T11:07:01-0300
-2026-12-19,carrefour,P011,,4.99,un,sim,Farinha de Trigo Tradicional Dona Benta 1kg,1kg,2026-12-19T11:07:04-0300
-2026-12-19,carrefour,P012,,5.98,un,sim,Farinha de Mandioca Tipo 1 Fina Yoki Pacote 500g,500g,2026-12-19T11:07:07-0300
-2026-12-19,carrefour,P013,,4.19,un,sim,Macarrão Espaguete Renata com Ovos Nº 9 500g,500g,2026-12-19T11:07:11-0300
-2026-12-19,carrefour,P015,,3.59,un,sim,Molho de Tomate Tradicional Pomarola Sachê 300g,300g,2026-12-19T11:07:15-0300
-2026-12-19,carrefour,P016,,9.99,un,sim,Extrato de Tomate Tradicional Elefante Pote 300g,300g,2026-12-19T11:07:19-0300
-2026-12-19,carrefour,P019,,15.39,un,sim,Aveia em Flocos Regulares Quaker Embalagem Econômica 450g,450g,2026-12-19T11:07:21-0300
-2026-12-19,carrefour,P020,,11.84,un,sim,Achocolatado em Pó Nescau 350g,350g,2026-12-19T11:07:25-0300
-2026-12-19,carrefour,P021,,8.89,un,sim,Biscoito Cream Cracker Amanteigado Vitarella 350g,350g,2026-12-19T11:07:28-0300
-2026-12-19,carrefour,P022,,3.42,un,sim,Biscoito Passatempo Recheado Chocolate 130g,130g,2026-12-19T11:07:32-0300
-2026-12-19,carrefour,P023,,8.48,un,sim,Pão de Forma Pullman 480g,480g,2026-12-19T11:07:36-0300
-2026-12-19,carrefour,P024,,8.99,un,sim,Margarina Cremosa com Sal Qualy 500g,500g,2026-12-19T11:07:40-0300
-2026-12-19,carrefour,P025,,8.99,un,sim,Maionese Hellmann's Tradicional 500g,500g,2026-12-19T11:07:42-0300
-2026-12-19,carrefour,P026,,12.99,un,sim,Ketchup Heinz Tradicional 397g,397g,2026-12-19T11:07:45-0300
-2026-12-19,carrefour,P028,,10.99,un,sim,Atum Ralado em Óleo Gomes da Costa 170g,170g,2026-12-19T11:07:49-0300
-2026-12-19,carrefour,P030,,4.99,un,sim,Ervilha Quero Lata 170g,170g,2026-12-19T11:07:59-0300
-2026-12-19,carrefour,P031,,5.69,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-12-19T11:08:03-0300
-2026-12-19,carrefour,P032,,7.09,un,sim,Tempero Pronto para Frango com Sal Sazon 60g,60g,2026-12-19T11:08:07-0300
-2026-12-19,carrefour,P034,,8.99,un,sim,Leite Condensado Moça Tradicional Lata Abre Fácil 395g,395g,2026-12-19T11:08:18-0300
-2026-12-19,carrefour,P035,,5.48,un,sim,Creme de Leite NESTLÉ 200g,200g,2026-12-19T11:08:22-0300
-2026-12-19,carrefour,P037,,3.19,un,sim,"Água Mineral Crystal Sem Gás 1,5L","1,5L",2026-12-19T11:08:34-0300
-2026-12-19,carrefour,P038,,11.99,un,sim,Refrigerante Coca-Cola Garrafa 2 L,2 L,2026-12-19T11:08:37-0300
-2026-12-19,carrefour,P039,,4.93,un,sim,Leite Integral UHT Italac 1 Litro,,2026-12-19T11:08:41-0300
-2026-12-19,carrefour,P040,,4.49,un,sim,Leite Integral Piracanjuba 1 Litro,,2026-12-19T11:08:44-0300
-2026-12-19,carrefour,P041,,4.49,un,sim,Leite Desnatado Piracanjuba 1 Litro,,2026-12-19T11:08:47-0300
-2026-12-19,carrefour,P042,,27.09,un,sim,Leite em Pó Ninho Integral Lata 380g,380g,2026-12-19T11:08:50-0300
-2026-12-19,carrefour,P043,,14.49,un,sim,Manteiga com Sal Aviação 200g,200g,2026-12-19T11:08:54-0300
-2026-12-19,carrefour,P044,,14.59,un,sim,Queijo Muçarela Fatiada Tirolez 150g,150g,2026-12-19T11:08:58-0300
-2026-12-19,carrefour,P045,,17.29,un,sim,Queijo Muçarela Fatiada Light sem Lactose Tirolez 150g,150g,2026-12-19T11:09:02-0300
-2026-12-19,carrefour,P046,,10.39,un,sim,Requeijão Cremoso Vigor 200g,200g,2026-12-19T11:09:06-0300
-2026-12-19,carrefour,P047,,4.29,un,sim,Iogurte Integral Nestlé Tradicional 170g,170g,2026-12-19T11:09:09-0300
-2026-12-19,carrefour,P048,,18.49,un,sim,"Iogurte Parcialmente Desnatado Morango Batavo Probio2 Garrafa 1,15kg Embalagem Econômica","1,15kg",2026-12-19T11:09:12-0300
-2026-12-19,carrefour,P049,,18.89,un,sim,Presunto Cozido Fatiado Soltíssimo Sadia 200 g,200 g,2026-12-19T11:09:15-0300
-2026-12-19,carrefour,P051,,13.99,un,sim,Ovos Brancos Carrefour 20 Unidades,20 Unidades,2026-12-19T11:09:19-0300
-2026-12-19,carrefour,P052,,15.69,un,sim,Ovos Vermelhos Carrefour 20 Unidades,20 Unidades,2026-12-19T11:09:22-0300
-2026-12-19,carrefour,P053,,19.99,un,sim,Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30 Metros Leve 12 Pague 11 Unidades,11 Unidades,2026-12-19T11:09:25-0300
-2026-12-19,carrefour,P055,,6.29,un,sim,Sabonete em Barra Dove Original 90g,90g,2026-12-19T11:09:29-0300
-2026-12-19,carrefour,P056,,2.49,un,sim,Sabonete em Barra Corporal Lux Botanicals Lavanda 85g,85g,2026-12-19T11:09:33-0300
-2026-12-19,carrefour,P057,,15.39,un,sim,Creme Dental Original Mint Colgate Total Prevenção Ativa Caixa 90g,90g,2026-12-19T11:09:35-0300
-2026-12-19,carrefour,P058,,6.69,un,sim,Creme Dental Colgate Máxima Proteção Anticáries 90g,90g,2026-12-19T11:09:38-0300
-2026-12-19,carrefour,P060,,15.19,un,sim,Shampoo Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-12-19T11:09:50-0300
-2026-12-19,carrefour,P061,,17.19,un,sim,Condicionador Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-12-19T11:09:54-0300
-2026-12-19,carrefour,P062,,21.90,un,sim,Desodorante Antitranspirante Aerosol Rexona Clinical Invisible 96h 150ml,150ml,2026-12-19T11:09:57-0300
-2026-12-19,carrefour,P063,,18.89,un,sim,Fio Dental Oral-B Essential Floss Sabor Menta 50m,50m,2026-12-19T11:10:01-0300
-2026-12-19,carrefour,P064,,5.89,un,sim,Absorvente Always Dia Ultra Suave com Abas 8 Unidades,8 Unidades,2026-12-19T11:10:05-0300
-2026-12-19,carrefour,P065,,74.89,un,sim,"Fralda Descartável Infantil Huggies Máxima Proteção M 5,5 a 9,5kg Pacote 66 Unidades Leve Mais Pague Menos",66 Unidades,2026-12-19T11:10:08-0300
-2026-12-19,carrefour,P067,,52.29,un,sim,Lava-Roupas Líquido Omo Lavagem Perfeita Galão 3L,3L,2026-12-19T11:10:11-0300
-2026-12-19,carrefour,P068,,16.29,un,sim,Amaciante Concentrado Comfort Frescor Intenso 500 ml,500 ml,2026-12-19T11:10:14-0300
-2026-12-19,carrefour,P069,,2.29,un,sim,Detergente Ypê Clear 500ml,500ml,2026-12-19T11:10:17-0300
-2026-12-19,carrefour,P070,,8.39,un,sim,Água Sanitária Super Candida 2L,2L,2026-12-19T11:10:20-0300
-2026-12-19,carrefour,P071,,8.49,un,sim,Desinfetante Pinho Sol Original Refil Leve 500ml Pague 450ml,500ml Pague 450ml,2026-12-19T11:10:24-0300
-2026-12-19,carrefour,P072,,6.69,un,sim,Limpador Multiuso Veja O Original Clássico 500ml Oferta,500ml,2026-12-19T11:10:28-0300
-2026-12-19,carrefour,P074,,44.99,un,sim,Saco de Lixo Dover Roll Super Forte Azul com 20 Unidades de 50 Litros,20 Unidades,2026-12-19T11:10:32-0300
+2026-12-19,carrefour,P009,,35.48,un,sim,Café Torrado e Moído Extraforte Pilão Pacote 500g,500g,2026-12-19T13:03:00-0300
+2026-12-19,carrefour,P010,,23.98,un,sim,Café em Pó Tradicional 3 Corações 500g,500g,2026-12-19T13:03:04-0300
+2026-12-19,carrefour,P011,,4.99,un,sim,Farinha de Trigo Tradicional Dona Benta 1kg,1kg,2026-12-19T13:03:08-0300
+2026-12-19,carrefour,P012,,5.98,un,sim,Farinha de Mandioca Tipo 1 Fina Yoki Pacote 500g,500g,2026-12-19T13:03:11-0300
+2026-12-19,carrefour,P013,,4.19,un,sim,Macarrão Espaguete Renata com Ovos Nº 9 500g,500g,2026-12-19T13:03:19-0300
+2026-12-19,carrefour,P015,,3.59,un,sim,Molho de Tomate Tradicional Pomarola Sachê 300g,300g,2026-12-19T13:03:23-0300
+2026-12-19,carrefour,P016,,9.99,un,sim,Extrato de Tomate Tradicional Elefante Pote 300g,300g,2026-12-19T13:03:27-0300
+2026-12-19,carrefour,P019,,15.39,un,sim,Aveia em Flocos Regulares Quaker Embalagem Econômica 450g,450g,2026-12-19T13:03:30-0300
+2026-12-19,carrefour,P020,,11.84,un,sim,Achocolatado em Pó Nescau 350g,350g,2026-12-19T13:03:33-0300
+2026-12-19,carrefour,P021,,8.89,un,sim,Biscoito Cream Cracker Amanteigado Vitarella 350g,350g,2026-12-19T13:03:37-0300
+2026-12-19,carrefour,P022,,3.42,un,sim,Biscoito Passatempo Recheado Chocolate 130g,130g,2026-12-19T13:03:40-0300
+2026-12-19,carrefour,P023,,8.48,un,sim,Pão de Forma Pullman 480g,480g,2026-12-19T13:03:43-0300
+2026-12-19,carrefour,P024,,8.99,un,sim,Margarina Cremosa com Sal Qualy 500g,500g,2026-12-19T13:03:48-0300
+2026-12-19,carrefour,P025,,8.99,un,sim,Maionese Hellmann's Tradicional 500g,500g,2026-12-19T13:03:51-0300
+2026-12-19,carrefour,P026,,12.99,un,sim,Ketchup Heinz Tradicional 397g,397g,2026-12-19T13:03:54-0300
+2026-12-19,carrefour,P028,,10.99,un,sim,Atum Ralado em Óleo Gomes da Costa 170g,170g,2026-12-19T13:03:58-0300
+2026-12-19,carrefour,P030,,4.99,un,sim,Ervilha Quero Lata 170g,170g,2026-12-19T13:04:11-0300
+2026-12-19,carrefour,P031,,5.69,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-12-19T13:04:15-0300
+2026-12-19,carrefour,P032,,7.09,un,sim,Tempero Pronto para Frango com Sal Sazon 60g,60g,2026-12-19T13:04:18-0300
+2026-12-19,carrefour,P034,,8.99,un,sim,Leite Condensado Moça Tradicional Lata Abre Fácil 395g,395g,2026-12-19T13:04:30-0300
+2026-12-19,carrefour,P035,,5.48,un,sim,Creme de Leite NESTLÉ 200g,200g,2026-12-19T13:04:35-0300
+2026-12-19,carrefour,P037,,3.19,un,sim,"Água Mineral Crystal Sem Gás 1,5L","1,5L",2026-12-19T13:04:48-0300
+2026-12-19,carrefour,P038,,11.99,un,sim,Refrigerante Coca-Cola Garrafa 2 L,2 L,2026-12-19T13:04:51-0300
+2026-12-19,carrefour,P039,,6.02,un,sim,Leite Integral UHT Italac 1 Litro,,2026-12-19T13:04:54-0300
+2026-12-19,carrefour,P040,,5.75,un,sim,Leite Integral Piracanjuba 1 Litro,,2026-12-19T13:04:58-0300
+2026-12-19,carrefour,P041,,4.49,un,sim,Leite Desnatado Piracanjuba 1 Litro,,2026-12-19T13:05:02-0300
+2026-12-19,carrefour,P042,,27.09,un,sim,Leite em Pó Ninho Integral Lata 380g,380g,2026-12-19T13:05:05-0300
+2026-12-19,carrefour,P043,,14.49,un,sim,Manteiga com Sal Aviação 200g,200g,2026-12-19T13:05:09-0300
+2026-12-19,carrefour,P044,,14.59,un,sim,Queijo Muçarela Fatiada Tirolez 150g,150g,2026-12-19T13:05:12-0300
+2026-12-19,carrefour,P045,,17.29,un,sim,Queijo Muçarela Fatiada Light sem Lactose Tirolez 150g,150g,2026-12-19T13:05:16-0300
+2026-12-19,carrefour,P046,,10.39,un,sim,Requeijão Cremoso Vigor 200g,200g,2026-12-19T13:05:20-0300
+2026-12-19,carrefour,P047,,4.29,un,sim,Iogurte Integral Nestlé Tradicional 170g,170g,2026-12-19T13:05:24-0300
+2026-12-19,carrefour,P048,,18.49,un,sim,"Iogurte Parcialmente Desnatado Morango Batavo Probio2 Garrafa 1,15kg Embalagem Econômica","1,15kg",2026-12-19T13:05:28-0300
+2026-12-19,carrefour,P049,,18.89,un,sim,Presunto Cozido Fatiado Soltíssimo Sadia 200 g,200 g,2026-12-19T13:05:32-0300
+2026-12-19,carrefour,P051,,13.99,un,sim,Ovos Brancos Carrefour 20 Unidades,20 Unidades,2026-12-19T13:05:35-0300
+2026-12-19,carrefour,P052,,15.69,un,sim,Ovos Vermelhos Carrefour 20 Unidades,20 Unidades,2026-12-19T13:05:38-0300
+2026-12-19,carrefour,P053,,19.99,un,sim,Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30 Metros Leve 12 Pague 11 Unidades,11 Unidades,2026-12-19T13:05:41-0300
+2026-12-19,carrefour,P055,,6.29,un,sim,Sabonete em Barra Dove Original 90g,90g,2026-12-19T13:05:45-0300
+2026-12-19,carrefour,P056,,2.49,un,sim,Sabonete em Barra Corporal Lux Botanicals Lavanda 85g,85g,2026-12-19T13:05:48-0300
+2026-12-19,carrefour,P057,,15.39,un,sim,Creme Dental Original Mint Colgate Total Prevenção Ativa Caixa 90g,90g,2026-12-19T13:05:51-0300
+2026-12-19,carrefour,P058,,6.69,un,sim,Creme Dental Colgate Máxima Proteção Anticáries 90g,90g,2026-12-19T13:05:54-0300
+2026-12-19,carrefour,P060,,16.79,un,sim,Shampoo Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-12-19T13:06:07-0300
+2026-12-19,carrefour,P061,,19.39,un,sim,Condicionador Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml,325ml,2026-12-19T13:06:11-0300
+2026-12-19,carrefour,P062,,21.90,un,sim,Desodorante Antitranspirante Aerosol Rexona Clinical Invisible 96h 150ml,150ml,2026-12-19T13:06:15-0300
+2026-12-19,carrefour,P063,,18.89,un,sim,Fio Dental Oral-B Essential Floss Sabor Menta 50m,50m,2026-12-19T13:06:19-0300
+2026-12-19,carrefour,P064,,5.89,un,sim,Absorvente Always Dia Ultra Suave com Abas 8 Unidades,8 Unidades,2026-12-19T13:06:23-0300
+2026-12-19,carrefour,P065,,74.89,un,sim,"Fralda Descartável Infantil Huggies Máxima Proteção M 5,5 a 9,5kg Pacote 66 Unidades Leve Mais Pague Menos",66 Unidades,2026-12-19T13:06:26-0300
+2026-12-19,carrefour,P067,,52.29,un,sim,Lava-Roupas Líquido Omo Lavagem Perfeita Galão 3L,3L,2026-12-19T13:06:29-0300
+2026-12-19,carrefour,P068,,16.29,un,sim,Amaciante Concentrado Comfort Frescor Intenso 500 ml,500 ml,2026-12-19T13:06:32-0300
+2026-12-19,carrefour,P069,,2.29,un,sim,Detergente Ypê Clear 500ml,500ml,2026-12-19T13:06:36-0300
+2026-12-19,carrefour,P070,,8.39,un,sim,Água Sanitária Super Candida 2L,2L,2026-12-19T13:06:39-0300
+2026-12-19,carrefour,P071,,8.49,un,sim,Desinfetante Pinho Sol Original Refil Leve 500ml Pague 450ml,500ml Pague 450ml,2026-12-19T13:06:44-0300
+2026-12-19,carrefour,P072,,6.69,un,sim,Limpador Multiuso Veja O Original Clássico 500ml Oferta,500ml,2026-12-19T13:06:47-0300
+2026-12-19,carrefour,P074,,44.99,un,sim,Saco de Lixo Dover Roll Super Forte Azul com 20 Unidades de 50 Litros,20 Unidades,2026-12-19T13:06:51-0300
 2026-12-19,carrefour,P078,,17.99,un,sim,Inseticida Multi Insetos SBP Aerosol Ultra 360ml,360ml,2026-12-19T07:49:25-0300
-2026-12-19,carrefour,P079,,25.99,un,sim,Filé de Frango Peito Congelado sem Osso Sadia 1Kg,1Kg,2026-12-19T11:10:53-0300
-2026-12-19,carrefour,P080,,17.99,un,sim,Pedaços de Sobrecoxa de Frango Congelado Sadia 1Kg,1Kg,2026-12-19T11:10:56-0300
-2026-12-19,carrefour,P082,,55.90,un,sim,Carne Moída de Patinho Swift 1Kg,1Kg,2026-12-19T11:11:09-0300
-2026-12-19,carrefour,P083,,44.99,un,sim,Acém Bovina Carrefour Aproximadamente 900 g,900 g,2026-12-19T11:11:12-0300
-2026-12-19,carrefour,P084,,69.90,un,sim,Bife de Contra Filé Swift 1Kg,1Kg,2026-12-19T11:11:16-0300
-2026-12-19,carrefour,P086,,18.39,un,sim,Salsicha Tradicional Perdigão Hot Dog 500 g,500 g,2026-12-19T11:11:20-0300
-2026-12-19,carrefour,P087,,30.08,un,sim,Filé De Tilápia Sem Pele Congelado Carrefour Classic 400g,400g,2026-12-19T11:11:23-0300
-2026-12-19,carrefour,P088,,6.83,un,sim,Banana Prata Carrefour  600g,600g,2026-12-19T11:11:26-0300
-2026-12-19,carrefour,P090,,2.99,un,sim,Laranja Pêra Carrefour Aprox. 600g,600g,2026-12-19T11:11:39-0300
-2026-12-19,carrefour,P091,,12.00,un,sim,Limão Tahiti Único 700g,700g,2026-12-19T11:11:42-0300
+2026-12-19,carrefour,P079,,25.99,un,sim,Filé de Frango Peito Congelado sem Osso Sadia 1Kg,1Kg,2026-12-19T13:07:12-0300
+2026-12-19,carrefour,P080,,17.99,un,sim,Pedaços de Sobrecoxa de Frango Congelado Sadia 1Kg,1Kg,2026-12-19T13:07:15-0300
+2026-12-19,carrefour,P082,,55.90,un,sim,Carne Moída de Patinho Swift 1Kg,1Kg,2026-12-19T13:07:28-0300
+2026-12-19,carrefour,P083,,44.99,un,sim,Acém Bovina Carrefour Aproximadamente 900 g,900 g,2026-12-19T13:07:32-0300
+2026-12-19,carrefour,P084,,69.90,un,sim,Bife de Contra Filé Swift 1Kg,1Kg,2026-12-19T13:07:36-0300
+2026-12-19,carrefour,P086,,18.39,un,sim,Salsicha Tradicional Perdigão Hot Dog 500 g,500 g,2026-12-19T13:07:39-0300
+2026-12-19,carrefour,P087,,30.08,un,sim,Filé De Tilápia Sem Pele Congelado Carrefour Classic 400g,400g,2026-12-19T13:07:43-0300
+2026-12-19,carrefour,P088,,6.83,un,sim,Banana Prata Carrefour  600g,600g,2026-12-19T13:07:46-0300
+2026-12-19,carrefour,P090,,2.99,un,sim,Laranja Pêra Carrefour Aprox. 600g,600g,2026-12-19T13:07:59-0300
+2026-12-19,carrefour,P091,,12.00,un,sim,Limão Tahiti Único 700g,700g,2026-12-19T13:08:02-0300
 2026-12-19,carrefour,P092,,18.00,un,sim,Tomate Salada Único 1Kg,1Kg,2026-12-19T07:50:18-0300
-2026-12-19,carrefour,P093,,9.00,un,sim,Cebola Único Carrefour 1Kg,1Kg,2026-12-19T11:11:55-0300
-2026-12-19,carrefour,P094,,,,nao,Alho Granel Carrefour Aprox. 75g,75g,2026-12-19T11:11:58-0300
+2026-12-19,carrefour,P093,,9.00,un,sim,Cebola Único Carrefour 1Kg,1Kg,2026-12-19T13:08:13-0300
+2026-12-19,carrefour,P094,,,,nao,Alho Granel Carrefour Aprox. 75g,75g,2026-12-19T13:08:17-0300
 2026-12-19,carrefour,P095,,6.00,un,sim,Batata Lavada Único Carrefour 1Kg,1Kg,2026-12-19T11:12:01-0300
-2026-12-19,carrefour,P096,,4.00,un,sim,Cenoura Único 1Kg,1Kg,2026-12-19T11:12:04-0300
-2026-12-19,carrefour,P097,,4.99,un,sim,Alface Crespa Carrefour Mercado Em Unidade,,2026-12-19T11:12:07-0300
-2026-12-19,carrefour,P098,,22.22,un,sim,"Mamão Formosa Garantia de Origem Aprox. 1,6 Kg","1,6 Kg",2026-12-19T11:12:11-0300
-2026-12-19,carrefour,P099,,3.31,un,sim,Abobrinha Italiana Carrefour Aprox. 400g,400g,2026-12-19T11:12:15-0300
-2026-12-19,carrefour,P100,,3.72,un,sim,Pimentão Verde Carrefour Aprox. 250g,250g,2026-12-19T11:12:18-0300
-2026-12-19,mambo,P001,,31.49,un,sim,Arroz Polido Longo Fino Tipo 1 Camil 5kg,5kg,2026-12-19T11:25:32-0300
-2026-12-19,mambo,P003,,10.49,un,sim,Feijão Carioca Tipo 1 Camil 1kg,1kg,2026-12-19T11:25:39-0300
-2026-12-19,mambo,P004,,9.69,un,sim,Feijão Preto Tipo 1 Camil 1kg,1kg,2026-12-19T11:25:46-0300
-2026-12-19,mambo,P005,,9.89,un,sim,Óleo de Soja Soya 900ml,900ml,2026-12-19T11:25:53-0300
-2026-12-19,mambo,P006,,31.99,un,sim,Azeite Português Extra Virgem Clássico Gallo 500ml,500ml,2026-12-19T11:26:01-0300
-2026-12-19,mambo,P007,,3.99,un,sim,Açúcar Refinado União 1kg,1kg,2026-12-19T11:26:08-0300
-2026-12-19,mambo,P008,,4.39,un,sim,Açúcar Cristal União 1kg,1kg,2026-12-19T11:26:15-0300
-2026-12-19,mambo,P009,,24.90,un,sim,Café Torrado e Moído Extra Forte a Vácuo Pilão 500g,500g,2026-12-19T11:26:23-0300
-2026-12-19,mambo,P010,,23.99,un,sim,Café Torrado e Moído Tradicional 3 Corações 500g,500g,2026-12-19T11:26:30-0300
-2026-12-19,mambo,P011,,6.49,un,sim,Farinha de Trigo Dona Benta 1kg,1kg,2026-12-19T11:26:36-0300
-2026-12-19,mambo,P012,,8.19,un,sim,Farinha de Mandioca Crua Yoki 500g,500g,2026-12-19T11:26:44-0300
-2026-12-19,mambo,P013,,5.39,un,sim,Macarrão Espaguete com Ovos Renata 500g,500g,2026-12-19T11:26:51-0300
-2026-12-19,mambo,P014,,5.89,un,sim,Macarrão Parafuso com Ovos Barilla 500g,500g,2026-12-19T11:26:59-0300
-2026-12-19,mambo,P016,,6.99,un,sim,Extrato de Tomate Tradicional Elefante 300g,300g,2026-12-19T11:27:06-0300
-2026-12-19,mambo,P017,,4.19,un,sim,Sal Refinado Cisne 1kg,1kg,2026-12-19T11:27:13-0300
-2026-12-19,mambo,P018,,6.19,un,sim,Fubá Yoki 500g,500g,2026-12-19T11:27:21-0300
-2026-12-19,mambo,P019,,13.58,un,sim,Aveia em Flocos Regulares Embalagem Econômica Quaker 450g,450g,2026-12-19T11:27:29-0300
-2026-12-19,mambo,P020,,20.98,un,sim,Achocolatado em Pó 33% Menos Açúcares Nescau Cilíndrico 350g,350g,2026-12-19T11:27:38-0300
-2026-12-19,mambo,P021,,5.49,un,sim,Biscoito Cream Cracker Amanteigado Tradicional Vitarella 350g,350g,2026-12-19T11:27:46-0300
-2026-12-19,mambo,P022,,4.59,un,sim,Biscoito Recheado de Chocolate Passatempo 130g,130g,2026-12-19T11:27:53-0300
-2026-12-19,mambo,P023,,11.98,un,sim,Pão de Forma Pullman 480g,480g,2026-12-19T11:28:00-0300
-2026-12-19,mambo,P024,,8.79,un,sim,Margarina com Sal Qualy 500g,500g,2026-12-19T11:28:08-0300
-2026-12-19,mambo,P025,,8.99,un,sim,Maionese Tradicional Hellmann's 500g,500g,2026-12-19T11:28:17-0300
-2026-12-19,mambo,P026,,16.49,un,sim,Ketchup Tradicional Heinz 397g,397g,2026-12-19T11:28:23-0300
-2026-12-19,mambo,P027,,,,nao,Sardinha com Óleo Gomes da Costa 125g,125g,2026-12-19T11:28:48-0300
-2026-12-19,mambo,P028,,13.49,un,sim,Atum Ralado em Óleo Gomes da Costa 170g,170g,2026-12-19T11:28:56-0300
-2026-12-19,mambo,P029,,2.99,un,sim,Milho Verde Quero Lata 170g,170g,2026-12-19T11:29:03-0300
-2026-12-19,mambo,P030,,4.29,un,sim,Ervilha Quero Lata 170g,170g,2026-12-19T11:29:10-0300
-2026-12-19,mambo,P031,,5.59,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-12-19T11:29:18-0300
-2026-12-19,mambo,P032,,7.69,un,sim,Tempero para Frango Sazón 60g,60g,2026-12-19T11:29:26-0300
-2026-12-19,mambo,P033,,3.69,un,sim,Caldo de Galinha Knorr 57g com 6 Cubos,57g,2026-12-19T11:29:34-0300
-2026-12-19,mambo,P034,,12.98,un,sim,Leite Condensado Tradicional Moça Lata 395g,395g,2026-12-19T11:29:41-0300
-2026-12-19,mambo,P035,,,,nao,Creme de Leite Original Nestlé 200g,200g,2026-12-19T11:30:05-0300
-2026-12-19,mambo,P036,,15.49,un,sim,Mistura para Bolo de Chocolate Dona Benta 450g,450g,2026-12-19T11:30:13-0300
-2026-12-19,mambo,P037,,4.49,un,sim,"Água Mineral Natural sem Gás Crystal Garrafa 1,5L","1,5L",2026-12-19T11:30:21-0300
-2026-12-19,mambo,P038,,14.98,un,sim,Refrigerante Original Coca-Cola Garrafa 2L,2L,2026-12-19T11:30:28-0300
-2026-12-19,mambo,P039,,6.49,un,sim,Leite Longa Vida Integral Italac 1L,1L,2026-12-19T11:30:36-0300
-2026-12-19,mambo,P040,,7.09,un,sim,Leite Integral Longa Vida Piracanjuba 1 Litro,,2026-12-19T11:30:42-0300
-2026-12-19,mambo,P041,,7.09,un,sim,Leite Longa Vida Desnatado Piracanjuba 1 Litro,,2026-12-19T11:30:49-0300
-2026-12-19,mambo,P042,,27.98,un,sim,Leite em Pó Integral Instantâneo Ninho Lata 380g,380g,2026-12-19T11:30:57-0300
-2026-12-19,mambo,P043,,14.98,un,sim,Manteiga com Sal Aviação Pote 200g,200g,2026-12-19T11:31:05-0300
-2026-12-19,mambo,P044,,59.90,kg,sim,Queijo Mussarela Fatiado Tirolez Kg,,2026-12-19T11:31:12-0300
-2026-12-19,mambo,P045,,59.90,kg,sim,Queijo Prato Fatiado Tirolez kg,,2026-12-19T11:31:20-0300
-2026-12-19,mambo,P046,,8.99,un,sim,Requeijão Vigor 200g,200g,2026-12-19T11:31:27-0300
-2026-12-19,mambo,P047,,3.29,un,sim,Iogurte Integral Natural Nestlé 170g,170g,2026-12-19T11:31:34-0300
-2026-12-19,mambo,P048,,23.98,un,sim,"Iogurte de Morango ProBio2 Batavo 1,15kg","1,15kg",2026-12-19T11:31:42-0300
-2026-12-19,mambo,P049,,18.98,un,sim,Presunto Cozido Soltíssimo Fatiado Sadia 200g,200g,2026-12-19T11:31:50-0300
-2026-12-19,mambo,P050,,54.90,kg,sim,Queijo Minas Frescal Tirolez Kg,,2026-12-19T11:31:56-0300
-2026-12-19,mambo,P051,,14.98,un,sim,Ovos Brancos Extra Asa Pvc Bandeja com 20 Unidades,20 Unidades,2026-12-19T11:32:04-0300
-2026-12-19,mambo,P052,,15.98,un,sim,Ovos Grandes Vermelhos Happy Eggs Mantiqueira com 20 Unidades,20 Unidades,2026-12-19T11:32:12-0300
-2026-12-19,mambo,P055,,6.49,un,sim,Sabonete em Barra Pele Sensível Dove 90g,90g,2026-12-19T11:32:19-0300
-2026-12-19,mambo,P056,,2.99,un,sim,Sabonete Lux Botanicals Buque de Jasmim 85gr,85gr,2026-12-19T11:32:26-0300
-2026-12-19,mambo,P057,,14.49,un,sim,Creme Dental Total Prevenção Ativa Fresh Mint Colgate 90g,90g,2026-12-19T11:32:33-0300
-2026-12-19,mambo,P060,,18.98,un,sim,Shampoo Seda Ceramidas 325ml,325ml,2026-12-19T11:32:40-0300
-2026-12-19,mambo,P061,,21.98,un,sim,Condicionador Seda Ceramidas 325ml,325ml,2026-12-19T11:32:48-0300
-2026-12-19,mambo,P062,,24.49,un,sim,Desodorante Aerosol Invisible Clinical Rexona 91g,91g,2026-12-19T11:32:55-0300
-2026-12-19,mambo,P063,,32.98,un,sim,Fio Dental com Cera Oral-B 50M,50M,2026-12-19T11:33:01-0300
-2026-12-19,mambo,P064,,7.89,un,sim,Absorvente Super Proteção Suave com Abas Always com 8 Unidades,8 Unidades,2026-12-19T11:33:08-0300
-2026-12-19,mambo,P065,,102.98,un,sim,Fralda Supreme Care Mega M Huggies com 40 Unidades,40 Unidades,2026-12-19T11:33:16-0300
-2026-12-19,mambo,P067,,40.98,un,sim,Lava Roupas Líquido Omo Lavagem Perfeita 3L,3L,2026-12-19T11:33:33-0300
-2026-12-19,mambo,P068,,16.49,un,sim,Amaciante Concentrado Puro Cuidado Comfort 500 ml,500 ml,2026-12-19T11:33:39-0300
-2026-12-19,mambo,P069,,2.98,un,sim,Detergente Líquido Neutro Ypê 500ml,500ml,2026-12-19T11:33:46-0300
-2026-12-19,mambo,P070,,6.49,un,sim,Água Sanitária Super Candida 2 Litros,,2026-12-19T11:33:53-0300
-2026-12-19,mambo,P071,,11.49,un,sim,Desinfetante Original Pinho Sol 500ml,500ml,2026-12-19T11:34:00-0300
-2026-12-19,mambo,P072,,7.89,un,sim,Limpador Multiuso Original Veja Gold 500ml,500ml,2026-12-19T11:34:07-0300
-2026-12-19,mambo,P073,,,,nao,Esponja Scotch Brite Não Risca Laranja com 3 unidades,3 unidades,2026-12-19T11:34:31-0300
-2026-12-19,mambo,P074,,40.49,un,sim,Saco para Lixo Resist Dover Roll 50L 20 Unidades,20 Unidades,2026-12-19T11:34:38-0300
-2026-12-19,mambo,P075,,8.49,un,sim,Toalha Papel Snob 120 Folhas com 2 Unidades,2 Unidades,2026-12-19T11:34:47-0300
-2026-12-19,mambo,P076,,22.49,un,sim,Sabão em Barra Ypê Neutro 800g,800g,2026-12-19T11:34:55-0300
-2026-12-19,mambo,P077,,20.98,un,sim,Álcool Líquido Bacfree 46° INPM Brisa de Eucalipto Coperalcool 1 Litro,,2026-12-19T11:35:02-0300
-2026-12-19,mambo,P078,,18.90,un,sim,Inseticida Aerosol Ultra SBP 360ml,360ml,2026-12-19T11:35:09-0300
-2026-12-19,mambo,P079,,35.98,un,sim,Filé de Peito de Frango Congelado Bandeja Sadia 1kg,1kg,2026-12-19T11:35:17-0300
-2026-12-19,mambo,P080,,12.98,un,sim,Sobrecoxa de Frango Congelada Sadia 1kg,1kg,2026-12-19T11:35:24-0300
-2026-12-19,mambo,P081,,14.90,kg,sim,Frango Inteiro Tradicional Resfriado Mambo Kg,,2026-12-19T11:35:31-0300
-2026-12-19,mambo,P082,,79.98,kg,sim,Carne Moída de Patinho Bovina Resfriada Kg,,2026-12-19T11:35:38-0300
-2026-12-19,mambo,P083,,69.98,kg,sim,Acém Bovino Resfriado Tradicional Pedaço Bandeja Kg,,2026-12-19T11:35:46-0300
-2026-12-19,mambo,P084,,99.98,kg,sim,Bife Ancho Resfriado Kg,,2026-12-19T11:35:53-0300
-2026-12-19,mambo,P085,,31.98,un,sim,Linguiça Toscana Seara 600g,600g,2026-12-19T11:36:02-0300
-2026-12-19,mambo,P086,,9.99,un,sim,Salsicha Hot Dog Perdigão 500g,500g,2026-12-19T11:36:10-0300
-2026-12-19,mambo,P087,,39.98,un,sim,Filé de tilápia Congelado Seara 600g,600g,2026-12-19T11:36:17-0300
-2026-12-19,mambo,P088,,12.98,kg,sim,Banana Prata Kg,,2026-12-19T11:36:25-0300
-2026-12-19,mambo,P089,,14.49,un,sim,Maçã Gala Garden 750g,750g,2026-12-19T11:36:33-0300
-2026-12-19,mambo,P090,,7.99,kg,sim,Laranja Pêra Kg,,2026-12-19T11:36:40-0300
-2026-12-19,mambo,P091,,7.99,kg,sim,Limão Tahiti Kg,,2026-12-19T11:36:47-0300
-2026-12-19,mambo,P092,,19.98,kg,sim,Tomate Extra Kg,,2026-12-19T11:36:55-0300
-2026-12-19,mambo,P093,,15.98,kg,sim,Cebola Nacional Kg,,2026-12-19T11:37:02-0300
-2026-12-19,mambo,P094,,47.49,kg,sim,Alho Roxo Kg,,2026-12-19T11:37:10-0300
-2026-12-19,mambo,P095,,21.98,un,sim,Batata Lavada Pacote 2kg,2kg,2026-12-19T11:37:17-0300
-2026-12-19,mambo,P096,,8.99,kg,sim,Cenoura Kg,,2026-12-19T11:37:25-0300
-2026-12-19,mambo,P097,,7.89,un,sim,Alface Crespa Hidropônica Hasegawa 300g,300g,2026-12-19T11:37:33-0300
-2026-12-19,mambo,P098,,12.98,kg,sim,Mamão Formosa Especial Kg,,2026-12-19T11:37:40-0300
-2026-12-19,mambo,P099,,10.98,kg,sim,Abobrinha Italiana Kg,,2026-12-19T11:37:48-0300
-2026-12-19,mambo,P100,,17.98,kg,sim,Pimentão Verde Kg,,2026-12-19T11:37:55-0300
+2026-12-19,carrefour,P096,,4.00,un,sim,Cenoura Único 1Kg,1Kg,2026-12-19T13:08:30-0300
+2026-12-19,carrefour,P097,,5.19,un,sim,Alface Crespa Carrefour Mercado Em Unidade,,2026-12-19T13:08:33-0300
+2026-12-19,carrefour,P098,,22.22,un,sim,"Mamão Formosa Garantia de Origem Aprox. 1,6 Kg","1,6 Kg",2026-12-19T13:08:37-0300
+2026-12-19,carrefour,P099,,3.31,un,sim,Abobrinha Italiana Carrefour Aprox. 400g,400g,2026-12-19T13:08:41-0300
+2026-12-19,carrefour,P100,,3.72,un,sim,Pimentão Verde Carrefour Aprox. 250g,250g,2026-12-19T13:08:44-0300
+2026-12-19,mambo,P001,,31.49,un,sim,Arroz Polido Longo Fino Tipo 1 Camil 5kg,5kg,2026-12-19T13:21:59-0300
+2026-12-19,mambo,P003,,10.49,un,sim,Feijão Carioca Tipo 1 Camil 1kg,1kg,2026-12-19T13:22:05-0300
+2026-12-19,mambo,P004,,9.69,un,sim,Feijão Preto Tipo 1 Camil 1kg,1kg,2026-12-19T13:22:11-0300
+2026-12-19,mambo,P005,,9.89,un,sim,Óleo de Soja Soya 900ml,900ml,2026-12-19T13:22:20-0300
+2026-12-19,mambo,P006,,31.99,un,sim,Azeite Português Extra Virgem Clássico Gallo 500ml,500ml,2026-12-19T13:22:28-0300
+2026-12-19,mambo,P007,,3.99,un,sim,Açúcar Refinado União 1kg,1kg,2026-12-19T13:22:36-0300
+2026-12-19,mambo,P008,,4.39,un,sim,Açúcar Cristal União 1kg,1kg,2026-12-19T13:22:43-0300
+2026-12-19,mambo,P009,,24.90,un,sim,Café Torrado e Moído Extra Forte a Vácuo Pilão 500g,500g,2026-12-19T13:22:50-0300
+2026-12-19,mambo,P010,,23.99,un,sim,Café Torrado e Moído Tradicional 3 Corações 500g,500g,2026-12-19T13:22:58-0300
+2026-12-19,mambo,P011,,6.49,un,sim,Farinha de Trigo Dona Benta 1kg,1kg,2026-12-19T13:23:05-0300
+2026-12-19,mambo,P012,,8.19,un,sim,Farinha de Mandioca Crua Yoki 500g,500g,2026-12-19T13:23:13-0300
+2026-12-19,mambo,P013,,5.39,un,sim,Macarrão Espaguete com Ovos Renata 500g,500g,2026-12-19T13:23:19-0300
+2026-12-19,mambo,P014,,5.89,un,sim,Macarrão Parafuso com Ovos Barilla 500g,500g,2026-12-19T13:23:26-0300
+2026-12-19,mambo,P016,,6.99,un,sim,Extrato de Tomate Tradicional Elefante 300g,300g,2026-12-19T13:23:34-0300
+2026-12-19,mambo,P017,,4.19,un,sim,Sal Refinado Cisne 1kg,1kg,2026-12-19T13:23:43-0300
+2026-12-19,mambo,P018,,6.19,un,sim,Fubá Yoki 500g,500g,2026-12-19T13:23:56-0300
+2026-12-19,mambo,P019,,13.58,un,sim,Aveia em Flocos Regulares Embalagem Econômica Quaker 450g,450g,2026-12-19T13:24:04-0300
+2026-12-19,mambo,P020,,20.98,un,sim,Achocolatado em Pó 33% Menos Açúcares Nescau Cilíndrico 350g,350g,2026-12-19T13:24:11-0300
+2026-12-19,mambo,P021,,5.49,un,sim,Biscoito Cream Cracker Amanteigado Tradicional Vitarella 350g,350g,2026-12-19T13:24:18-0300
+2026-12-19,mambo,P022,,4.59,un,sim,Biscoito Recheado de Chocolate Passatempo 130g,130g,2026-12-19T13:24:25-0300
+2026-12-19,mambo,P023,,11.98,un,sim,Pão de Forma Pullman 480g,480g,2026-12-19T13:24:34-0300
+2026-12-19,mambo,P024,,8.79,un,sim,Margarina com Sal Qualy 500g,500g,2026-12-19T13:24:40-0300
+2026-12-19,mambo,P025,,8.99,un,sim,Maionese Tradicional Hellmann's 500g,500g,2026-12-19T13:24:48-0300
+2026-12-19,mambo,P026,,16.49,un,sim,Ketchup Tradicional Heinz 397g,397g,2026-12-19T13:24:55-0300
+2026-12-19,mambo,P027,,,,nao,Sardinha com Óleo Gomes da Costa 125g,125g,2026-12-19T13:25:19-0300
+2026-12-19,mambo,P028,,13.49,un,sim,Atum Ralado em Óleo Gomes da Costa 170g,170g,2026-12-19T13:25:26-0300
+2026-12-19,mambo,P029,,2.99,un,sim,Milho Verde Quero Lata 170g,170g,2026-12-19T13:25:34-0300
+2026-12-19,mambo,P030,,4.29,un,sim,Ervilha Quero Lata 170g,170g,2026-12-19T13:25:42-0300
+2026-12-19,mambo,P031,,5.59,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-12-19T13:25:51-0300
+2026-12-19,mambo,P032,,7.69,un,sim,Tempero para Frango Sazón 60g,60g,2026-12-19T13:25:59-0300
+2026-12-19,mambo,P033,,3.69,un,sim,Caldo de Galinha Knorr 57g com 6 Cubos,57g,2026-12-19T13:26:06-0300
+2026-12-19,mambo,P034,,12.98,un,sim,Leite Condensado Tradicional Moça Lata 395g,395g,2026-12-19T13:26:14-0300
+2026-12-19,mambo,P035,,,,nao,Creme de Leite Original Nestlé 200g,200g,2026-12-19T13:26:37-0300
+2026-12-19,mambo,P036,,15.49,un,sim,Mistura para Bolo de Chocolate Dona Benta 450g,450g,2026-12-19T13:26:44-0300
+2026-12-19,mambo,P037,,4.49,un,sim,"Água Mineral Natural sem Gás Crystal Garrafa 1,5L","1,5L",2026-12-19T13:26:51-0300
+2026-12-19,mambo,P038,,14.98,un,sim,Refrigerante Original Coca-Cola Garrafa 2L,2L,2026-12-19T13:27:00-0300
+2026-12-19,mambo,P039,,6.49,un,sim,Leite Longa Vida Integral Italac 1L,1L,2026-12-19T13:27:13-0300
+2026-12-19,mambo,P040,,7.09,un,sim,Leite Integral Longa Vida Piracanjuba 1 Litro,,2026-12-19T13:27:20-0300
+2026-12-19,mambo,P041,,7.09,un,sim,Leite Longa Vida Desnatado Piracanjuba 1 Litro,,2026-12-19T13:27:28-0300
+2026-12-19,mambo,P042,,27.98,un,sim,Leite em Pó Integral Instantâneo Ninho Lata 380g,380g,2026-12-19T13:27:35-0300
+2026-12-19,mambo,P043,,14.98,un,sim,Manteiga com Sal Aviação Pote 200g,200g,2026-12-19T13:27:42-0300
+2026-12-19,mambo,P044,,59.90,kg,sim,Queijo Mussarela Fatiado Tirolez Kg,,2026-12-19T13:27:50-0300
+2026-12-19,mambo,P045,,59.90,kg,sim,Queijo Prato Fatiado Tirolez kg,,2026-12-19T13:27:56-0300
+2026-12-19,mambo,P046,,8.99,un,sim,Requeijão Vigor 200g,200g,2026-12-19T13:28:04-0300
+2026-12-19,mambo,P047,,3.29,un,sim,Iogurte Integral Natural Nestlé 170g,170g,2026-12-19T13:28:12-0300
+2026-12-19,mambo,P048,,23.98,un,sim,"Iogurte de Morango ProBio2 Batavo 1,15kg","1,15kg",2026-12-19T13:28:20-0300
+2026-12-19,mambo,P049,,18.98,un,sim,Presunto Cozido Soltíssimo Fatiado Sadia 200g,200g,2026-12-19T13:28:28-0300
+2026-12-19,mambo,P050,,54.90,kg,sim,Queijo Minas Frescal Tirolez Kg,,2026-12-19T13:28:35-0300
+2026-12-19,mambo,P051,,14.98,un,sim,Ovos Brancos Extra Asa Pvc Bandeja com 20 Unidades,20 Unidades,2026-12-19T13:28:43-0300
+2026-12-19,mambo,P052,,15.98,un,sim,Ovos Grandes Vermelhos Happy Eggs Mantiqueira com 20 Unidades,20 Unidades,2026-12-19T13:28:51-0300
+2026-12-19,mambo,P055,,6.49,un,sim,Sabonete em Barra Pele Sensível Dove 90g,90g,2026-12-19T13:29:04-0300
+2026-12-19,mambo,P056,,2.99,un,sim,Sabonete Lux Botanicals Buque de Jasmim 85gr,85gr,2026-12-19T13:29:12-0300
+2026-12-19,mambo,P057,,14.49,un,sim,Creme Dental Total Prevenção Ativa Fresh Mint Colgate 90g,90g,2026-12-19T13:29:19-0300
+2026-12-19,mambo,P060,,18.98,un,sim,Shampoo Seda Ceramidas 325ml,325ml,2026-12-19T13:29:27-0300
+2026-12-19,mambo,P061,,21.98,un,sim,Condicionador Seda Ceramidas 325ml,325ml,2026-12-19T13:29:34-0300
+2026-12-19,mambo,P062,,24.49,un,sim,Desodorante Aerosol Invisible Clinical Rexona 91g,91g,2026-12-19T13:29:41-0300
+2026-12-19,mambo,P063,,32.98,un,sim,Fio Dental com Cera Oral-B 50M,50M,2026-12-19T13:29:50-0300
+2026-12-19,mambo,P064,,7.89,un,sim,Absorvente Super Proteção Suave com Abas Always com 8 Unidades,8 Unidades,2026-12-19T13:29:56-0300
+2026-12-19,mambo,P065,,102.98,un,sim,Fralda Supreme Care Mega M Huggies com 40 Unidades,40 Unidades,2026-12-19T13:30:03-0300
+2026-12-19,mambo,P067,,40.98,un,sim,Lava Roupas Líquido Omo Lavagem Perfeita 3L,3L,2026-12-19T13:30:20-0300
+2026-12-19,mambo,P068,,16.49,un,sim,Amaciante Concentrado Puro Cuidado Comfort 500 ml,500 ml,2026-12-19T13:30:27-0300
+2026-12-19,mambo,P069,,2.98,un,sim,Detergente Líquido Neutro Ypê 500ml,500ml,2026-12-19T13:30:33-0300
+2026-12-19,mambo,P070,,6.49,un,sim,Água Sanitária Super Candida 2 Litros,,2026-12-19T13:30:40-0300
+2026-12-19,mambo,P071,,11.49,un,sim,Desinfetante Original Pinho Sol 500ml,500ml,2026-12-19T13:30:47-0300
+2026-12-19,mambo,P072,,7.89,un,sim,Limpador Multiuso Original Veja Gold 500ml,500ml,2026-12-19T13:30:55-0300
+2026-12-19,mambo,P073,,,,nao,Esponja Scotch Brite Não Risca Laranja com 3 unidades,3 unidades,2026-12-19T13:31:19-0300
+2026-12-19,mambo,P074,,40.49,un,sim,Saco para Lixo Resist Dover Roll 50L 20 Unidades,20 Unidades,2026-12-19T13:31:27-0300
+2026-12-19,mambo,P075,,8.49,un,sim,Toalha Papel Snob 120 Folhas com 2 Unidades,2 Unidades,2026-12-19T13:31:34-0300
+2026-12-19,mambo,P076,,22.49,un,sim,Sabão em Barra Ypê Neutro 800g,800g,2026-12-19T13:31:41-0300
+2026-12-19,mambo,P077,,20.98,un,sim,Álcool Líquido Bacfree 46° INPM Brisa de Eucalipto Coperalcool 1 Litro,,2026-12-19T13:31:48-0300
+2026-12-19,mambo,P078,,18.90,un,sim,Inseticida Aerosol Ultra SBP 360ml,360ml,2026-12-19T13:31:54-0300
+2026-12-19,mambo,P079,,35.98,un,sim,Filé de Peito de Frango Congelado Bandeja Sadia 1kg,1kg,2026-12-19T13:32:03-0300
+2026-12-19,mambo,P080,,12.98,un,sim,Sobrecoxa de Frango Congelada Sadia 1kg,1kg,2026-12-19T13:32:09-0300
+2026-12-19,mambo,P081,,14.90,kg,sim,Frango Inteiro Tradicional Resfriado Mambo Kg,,2026-12-19T13:32:17-0300
+2026-12-19,mambo,P082,,79.98,kg,sim,Carne Moída de Patinho Bovina Resfriada Kg,,2026-12-19T13:32:24-0300
+2026-12-19,mambo,P083,,69.98,kg,sim,Acém Bovino Resfriado Tradicional Pedaço Bandeja Kg,,2026-12-19T13:32:37-0300
+2026-12-19,mambo,P084,,99.98,kg,sim,Bife Ancho Resfriado Kg,,2026-12-19T13:32:46-0300
+2026-12-19,mambo,P085,,31.98,un,sim,Linguiça Toscana Seara 600g,600g,2026-12-19T13:32:53-0300
+2026-12-19,mambo,P086,,9.99,un,sim,Salsicha Hot Dog Perdigão 500g,500g,2026-12-19T13:33:01-0300
+2026-12-19,mambo,P087,,39.98,un,sim,Filé de tilápia Congelado Seara 600g,600g,2026-12-19T13:33:09-0300
+2026-12-19,mambo,P088,,12.98,kg,sim,Banana Prata Kg,,2026-12-19T13:33:16-0300
+2026-12-19,mambo,P089,,14.49,un,sim,Maçã Gala Garden 750g,750g,2026-12-19T13:33:29-0300
+2026-12-19,mambo,P090,,7.99,kg,sim,Laranja Pêra Kg,,2026-12-19T13:33:36-0300
+2026-12-19,mambo,P091,,7.99,kg,sim,Limão Tahiti Kg,,2026-12-19T13:33:44-0300
+2026-12-19,mambo,P092,,19.98,kg,sim,Tomate Extra Kg,,2026-12-19T13:33:52-0300
+2026-12-19,mambo,P093,,15.98,kg,sim,Cebola Nacional Kg,,2026-12-19T13:33:59-0300
+2026-12-19,mambo,P094,,47.49,kg,sim,Alho Roxo Kg,,2026-12-19T13:34:06-0300
+2026-12-19,mambo,P095,,21.98,un,sim,Batata Lavada Pacote 2kg,2kg,2026-12-19T13:34:14-0300
+2026-12-19,mambo,P096,,8.99,kg,sim,Cenoura Kg,,2026-12-19T13:34:20-0300
+2026-12-19,mambo,P097,,7.89,un,sim,Alface Crespa Hidropônica Hasegawa 300g,300g,2026-12-19T13:34:33-0300
+2026-12-19,mambo,P098,,12.98,kg,sim,Mamão Formosa Especial Kg,,2026-12-19T13:34:41-0300
+2026-12-19,mambo,P099,,,,nao,Abobrinha Italiana Kg,,2026-12-19T13:34:48-0300
+2026-12-19,mambo,P100,,17.98,kg,sim,Pimentão Verde Kg,,2026-12-19T13:34:56-0300
 2026-12-19,oba,P005,C01,9.99,un,sim,Óleo de Soja Soya 900ml,900ml,2026-12-19T02:17:46-0300
 2026-12-19,oba,P007,C01,5.99,un,sim,Açúcar Refinado Especial União 1kg,1kg,2026-12-19T02:17:51-0300
 2026-12-19,oba,P010,C01,29.99,un,sim,Café Tradicional 3 Corações 500g,500g,2026-12-19T02:17:57-0300
@@ -146435,141 +146435,141 @@ data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_p
 2026-12-19,oba,P098,C24,19.99,kg,sim,Mamão Formosa Oba Bem Querer Unidade,,2026-12-19T03:58:11-0300
 2026-12-19,oba,P099,C24,12.99,kg,sim,Abobrinha Italiana Oba,,2026-12-19T03:58:17-0300
 2026-12-19,oba,P100,C24,19.99,kg,sim,Pimentão Verde Oba,,2026-12-19T03:58:23-0300
-2026-12-19,pao-de-acucar,P001,,32.99,un,sim,Arroz Agulhinha Tipo 1 CAMIL Pacote 5kg,5kg,2026-12-19T11:12:24-0300
-2026-12-19,pao-de-acucar,P002,,38.99,un,sim,Arroz Agulhinha Tipo 1 TIO JOÃO Pacote 5kg,5kg,2026-12-19T11:12:31-0300
-2026-12-19,pao-de-acucar,P003,,10.49,un,sim,Feijão Carioca Tipo 1 CAMIL Pacote 1kg,1kg,2026-12-19T11:12:37-0300
-2026-12-19,pao-de-acucar,P004,,8.79,un,sim,Feijão Preto Tipo 1 Camil Pacote 1kg,1kg,2026-12-19T11:12:42-0300
-2026-12-19,pao-de-acucar,P005,,9.29,un,sim,Óleo De Soja SOYA Garrafa 900ml,900ml,2026-12-19T11:12:49-0300
-2026-12-19,pao-de-acucar,P006,,32.99,un,sim,Azeite de Oliva Extra Virgem Clássico Português Gallo Vidro 500ml,500ml,2026-12-19T11:12:55-0300
-2026-12-19,pao-de-acucar,P007,,4.89,un,sim,Açúcar Refinado União Pacote 1kg,1kg,2026-12-19T11:13:01-0300
-2026-12-19,pao-de-acucar,P008,,4.29,un,sim,Açúcar Cristalçúcar UNIÃO Pacote 1kg,1kg,2026-12-19T11:13:07-0300
-2026-12-19,pao-de-acucar,P009,,24.99,un,sim,Café Torrado e Moído Extraforte Pilão Pacote 500g,500g,2026-12-19T11:13:13-0300
-2026-12-19,pao-de-acucar,P010,,30.99,un,sim,Café Torrado e Moído Tradicional 3 Corações Pacote 500g,500g,2026-12-19T11:13:19-0300
-2026-12-19,pao-de-acucar,P011,,6.49,un,sim,Farinha de Trigo Tradicional DONA BENTA Pacote 1kg,1kg,2026-12-19T11:13:25-0300
-2026-12-19,pao-de-acucar,P012,,8.79,un,sim,Farinha de Mandioca Crua YOKI Pacote 500g,500g,2026-12-19T11:13:31-0300
-2026-12-19,pao-de-acucar,P013,,4.79,un,sim,Macarrão de Sêmola com Ovos Espaguete 8 Renata Pacote 500g,500g,2026-12-19T11:13:37-0300
-2026-12-19,pao-de-acucar,P014,,6.29,un,sim,Macarrão com Ovos Parafuso Barilla Pacote 500g,500g,2026-12-19T11:13:43-0300
-2026-12-19,pao-de-acucar,P015,,4.09,un,sim,Molho de Tomate Pomarola Tradicional 300g,300g,2026-12-19T11:13:48-0300
-2026-12-19,pao-de-acucar,P016,,10.49,un,sim,Extrato de Tomate Elefante Pote 300g,300g,2026-12-19T11:13:55-0300
-2026-12-19,pao-de-acucar,P017,,4.29,un,sim,Sal Refinado CISNE Tradicional Pacote 1Kg,1Kg,2026-12-19T11:14:01-0300
-2026-12-19,pao-de-acucar,P018,,5.79,un,sim,Fubá de Milho YOKI Pacote 500g,500g,2026-12-19T11:14:07-0300
-2026-12-19,pao-de-acucar,P019,,9.99,un,sim,Aveia Em Flocos Regulares Quaker Caixa 450G Embalagem Econômica,450G,2026-12-19T11:14:13-0300
-2026-12-19,pao-de-acucar,P020,,17.49,un,sim,Achocolatado Pó Nescau Lata 350g,350g,2026-12-19T11:14:18-0300
-2026-12-19,pao-de-acucar,P022,,3.29,un,sim,Biscoito Recheio Chocolate Passatempo Pacote 130g,130g,2026-12-19T11:14:24-0300
-2026-12-19,pao-de-acucar,P023,,8.99,un,sim,Pão de Forma Tradicional Pullman 480g,480g,2026-12-19T11:14:31-0300
-2026-12-19,pao-de-acucar,P024,,9.99,un,sim,Margarina Cremosa com Sal Qualy Pote 500g,500g,2026-12-19T11:14:37-0300
-2026-12-19,pao-de-acucar,P025,,9.90,un,sim,Maionese Hellmanns Tradicional 500g,500g,2026-12-19T11:14:43-0300
-2026-12-19,pao-de-acucar,P026,,18.49,un,sim,Ketchup Heinz Tradicional 397g,397g,2026-12-19T11:14:49-0300
-2026-12-19,pao-de-acucar,P028,,12.99,un,sim,Atum Ralado ao Natural Gomes da Costa Lata 170g,170g,2026-12-19T11:14:55-0300
-2026-12-19,pao-de-acucar,P029,,4.99,un,sim,Milho Verde em Conserva Quero Lata 170g,170g,2026-12-19T11:15:04-0300
-2026-12-19,pao-de-acucar,P030,,5.29,un,sim,Ervilha em Conserva Quero Lata 170g,170g,2026-12-19T11:15:09-0300
-2026-12-19,pao-de-acucar,P031,,5.29,un,sim,Vinagre de Álcool CASTELO 750ml,750ml,2026-12-19T11:15:15-0300
-2026-12-19,pao-de-acucar,P032,,7.79,un,sim,Tempero Pó para Frango Sazón Pacote 60g 12 Unidades,12 Unidades,2026-12-19T11:15:21-0300
-2026-12-19,pao-de-acucar,P034,,12.29,un,sim,Leite Condensado Integral Moça Lata 395g,395g,2026-12-19T11:15:28-0300
-2026-12-19,pao-de-acucar,P035,,6.49,un,sim,Creme de Leite UHT Leve Homogeneizado Nestlé Caixa 200g,200g,2026-12-19T11:15:34-0300
-2026-12-19,pao-de-acucar,P036,,12.49,un,sim,Mistura para Bolo de Chocolate Dona Benta Pacote 450g,450g,2026-12-19T11:15:40-0300
-2026-12-19,pao-de-acucar,P037,,3.29,un,sim,"Água Mineral Natural sem Gás Crystal Garrafa 1,5l","1,5l",2026-12-19T11:15:46-0300
-2026-12-19,pao-de-acucar,P038,,10.99,un,sim,Refrigerante Coca-Cola Original Garrafa 2l,2l,2026-12-19T11:15:52-0300
-2026-12-19,pao-de-acucar,P039,,4.99,un,sim,Leite Longa Vida Integral ITALAC 1 Litro,,2026-12-19T11:15:58-0300
-2026-12-19,pao-de-acucar,P040,,6.49,un,sim,Leite UHT Integral Piracanjuba Caixa com tampa 1L,1L,2026-12-19T11:16:03-0300
-2026-12-19,pao-de-acucar,P041,,6.49,un,sim,Leite Desnatado Piracanjuba 1L,1L,2026-12-19T11:16:09-0300
-2026-12-19,pao-de-acucar,P042,,24.99,un,sim,Leite Em Pó Ninho Integral Lata 380g,380g,2026-12-19T11:16:14-0300
-2026-12-19,pao-de-acucar,P043,,16.90,un,sim,Manteiga com Sal Aviação Pote 200g,200g,2026-12-19T11:16:19-0300
-2026-12-19,pao-de-acucar,P044,,10.90,un,sim,Queijo Mussarela Fatiado Tirolez 150g,150g,2026-12-19T11:16:25-0300
-2026-12-19,pao-de-acucar,P045,,10.90,un,sim,Queijo Prato Fatiado Tirolez 150g,150g,2026-12-19T11:16:32-0300
-2026-12-19,pao-de-acucar,P046,,10.50,un,sim,Requeijão Cremoso Tradicional Vigor Copo 200g,200g,2026-12-19T11:16:38-0300
-2026-12-19,pao-de-acucar,P048,,17.99,un,sim,"Iogurte Parcialmente Desnatado Morango Batavo Garrafa 1,15kg Embalagem Econômica","1,15kg",2026-12-19T11:16:43-0300
-2026-12-19,pao-de-acucar,P049,,,,nao,Presunto Cozido Fatiado Sadia Soltíssimo 200g,200g,2026-12-19T11:16:49-0300
-2026-12-19,pao-de-acucar,P050,,,,nao,Queijo Minas Frescal Tirolez 500g,500g,2026-12-19T11:16:55-0300
-2026-12-19,pao-de-acucar,P051,,,,nao,Ovos Brancos Grandes Bandeja com 20 Unidades,20 Unidades,2026-12-19T11:17:01-0300
-2026-12-19,pao-de-acucar,P053,,23.99,un,sim,Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30m Pacote Leve 12 Pague 11 Unidades,11 Unidades,2026-12-19T11:17:06-0300
-2026-12-19,pao-de-acucar,P054,,29.99,un,sim,Papel Higiênico Folha Dupla Neutro Personal Vip 30m Pacote Leve 12 Pague 11 Unidades,11 Unidades,2026-12-19T11:17:11-0300
-2026-12-19,pao-de-acucar,P055,,5.79,un,sim,Sabonete Barra Original Dove 90G,90G,2026-12-19T11:17:17-0300
-2026-12-19,pao-de-acucar,P056,,2.99,un,sim,Sabonete Barra Glicerinado Lavanda Lux Botanicals Envoltório 85g,85g,2026-12-19T11:17:23-0300
-2026-12-19,pao-de-acucar,P057,,9.99,un,sim,Creme Dental Colgate Total Original Mint Prevenção Ativa 90g,90g,2026-12-19T11:17:30-0300
-2026-12-19,pao-de-acucar,P059,,5.99,un,sim,Escova Dental Macia Colgate Classic Clean Cabeça Normal,,2026-12-19T11:17:36-0300
-2026-12-19,pao-de-acucar,P060,,16.99,un,sim,Shampoo Seda Ceramidas Frasco 325ml,325ml,2026-12-19T11:17:42-0300
-2026-12-19,pao-de-acucar,P061,,19.99,un,sim,Condicionador Seda Cachos Definidos Frasco 325ml,325ml,2026-12-19T11:17:49-0300
-2026-12-19,pao-de-acucar,P062,,20.99,un,sim,Desodorante Aerossol Rexona Clinical Invisible Spray 150ml,150ml,2026-12-19T11:17:53-0300
-2026-12-19,pao-de-acucar,P063,,25.99,un,sim,Fio Dental Encerado Oral-B 50m,50m,2026-12-19T11:17:59-0300
-2026-12-19,pao-de-acucar,P065,,69.90,un,sim,Fralda Huggies Supreme Care M - 40 Fraldas,,2026-12-19T11:18:05-0300
-2026-12-19,pao-de-acucar,P067,,55.90,un,sim,Lava Roupas Líquido Lavagem Perfeita Omo 3l,3l,2026-12-19T11:19:09-0300
-2026-12-19,pao-de-acucar,P068,,16.99,un,sim,Amaciante de Roupa Concentrado Frescor Intenso Comfort Frasco 500ml,500ml,2026-12-19T11:19:14-0300
-2026-12-19,pao-de-acucar,P069,,3.49,un,sim,Lava-Louças Líquido Clear Ypê Squeeze 500ml,500ml,2026-12-19T11:19:19-0300
-2026-12-19,pao-de-acucar,P070,,9.79,un,sim,Água Sanitária Super Candida Frasco 2l,2l,2026-12-19T11:19:26-0300
-2026-12-19,pao-de-acucar,P071,,10.49,un,sim,Desinfetante Uso Geral Original Pinho Sol Frasco 500ml,500ml,2026-12-19T11:19:31-0300
-2026-12-19,pao-de-acucar,P072,,7.49,un,sim,Limpador Multiuso Original Veja Gold Squeeze 500ml,500ml,2026-12-19T11:19:36-0300
-2026-12-19,pao-de-acucar,P073,,11.49,un,sim,Esponja Laranja Não Risca Louças Delicadas Scotch-Brite Antibac 3 Unidades,3 Unidades,2026-12-19T11:19:42-0300
-2026-12-19,pao-de-acucar,P075,,8.29,un,sim,Toalha de Papel SNOB Folha Dupla 2 Unidades,2 Unidades,2026-12-19T11:19:48-0300
-2026-12-19,pao-de-acucar,P076,,14.79,un,sim,Sabão Barra Neutro Original Ypê Pacote 800g 5 Unidades,5 Unidades,2026-12-19T11:19:53-0300
-2026-12-19,pao-de-acucar,P077,,17.99,un,sim,Álcool Líquido 46º INPM Clássico Coperalcool Bacfree Frasco 1l,1l,2026-12-19T11:19:59-0300
-2026-12-19,pao-de-acucar,P078,,24.99,un,sim,Inseticida Aerossol à Base de Água SBP Ultra Frasco 360ml Spray,360ml,2026-12-19T11:20:06-0300
-2026-12-19,pao-de-acucar,P079,,34.90,un,sim,Filé de Peito de Frango Congelado sem Pele sem Osso Sadia 1kg,1kg,2026-12-19T11:20:12-0300
-2026-12-19,pao-de-acucar,P080,,21.90,un,sim,Sobrecoxa de Frango Congelada Sadia 1kg,1kg,2026-12-19T11:20:17-0300
-2026-12-19,pao-de-acucar,P082,,54.90,un,sim,Carne Moída de Patinho Swift 1kg,1kg,2026-12-19T11:20:24-0300
-2026-12-19,pao-de-acucar,P083,,51.90,kg,sim,Acém Em Pedaço Resfriado Bandeja 800g,800g,2026-12-19T11:20:29-0300
-2026-12-19,pao-de-acucar,P084,,81.90,kg,sim,Contra Filé Bovino Kg,,2026-12-19T11:20:34-0300
-2026-12-19,pao-de-acucar,P085,,34.90,kg,sim,Linguiça Toscana Seara 600g,600g,2026-12-19T11:20:40-0300
-2026-12-19,pao-de-acucar,P086,,13.90,un,sim,Salsicha Hot-Dog Perdigão 500g 12 Unidades,12 Unidades,2026-12-19T11:20:46-0300
-2026-12-19,pao-de-acucar,P087,,35.90,un,sim,Filé De Tilapia Congelado  Qualitá 500g,500g,2026-12-19T11:20:52-0300
-2026-12-19,pao-de-acucar,P088,,14.98,kg,sim,Banana Prata Granel 700g (Aprox. 5 a 6 Unid),6 Unid,2026-12-19T11:20:58-0300
-2026-12-19,pao-de-acucar,P089,,19.98,kg,sim,Maçã Gala Granel 500g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T11:21:03-0300
-2026-12-19,pao-de-acucar,P090,,5.99,kg,sim,Laranja Pera Granel 1kg (Aprox. 4 a 5 Unid),5 Unid,2026-12-19T11:21:09-0300
-2026-12-19,pao-de-acucar,P091,,12.98,kg,sim,Limao Tahiti Granel 500g (Aprox. 4 a 5 Unid),5 Unid,2026-12-19T11:21:15-0300
-2026-12-19,pao-de-acucar,P092,,24.98,kg,sim,Tomate Granel 500g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T11:21:21-0300
-2026-12-19,pao-de-acucar,P093,,15.98,kg,sim,Cebola Granel 600g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T11:21:27-0300
-2026-12-19,pao-de-acucar,P094,,58.90,kg,sim,Alho Granel 200g (1 Cabeça),200g,2026-12-19T11:21:33-0300
-2026-12-19,pao-de-acucar,P095,,13.99,kg,sim,Batata Granel 1kg (Aprox. 5 a 6 Unid),6 Unid,2026-12-19T11:21:39-0300
-2026-12-19,pao-de-acucar,P096,,8.98,kg,sim,Cenoura Granel 500G (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T11:21:45-0300
-2026-12-19,pao-de-acucar,P097,,6.99,un,sim,Alface Crespa Naturalmente Fresca Qualitá,,2026-12-19T11:21:51-0300
-2026-12-19,pao-de-acucar,P098,,16.99,kg,sim,Mamão Formosa Granel 2kg (1 Unid),1 Unid,2026-12-19T11:21:57-0300
-2026-12-19,pao-de-acucar,P099,,11.98,kg,sim,Abobrinha Italiana Granel 800g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T11:22:03-0300
+2026-12-19,pao-de-acucar,P001,,32.99,un,sim,Arroz Agulhinha Tipo 1 CAMIL Pacote 5kg,5kg,2026-12-19T13:08:53-0300
+2026-12-19,pao-de-acucar,P002,,38.99,un,sim,Arroz Agulhinha Tipo 1 TIO JOÃO Pacote 5kg,5kg,2026-12-19T13:08:59-0300
+2026-12-19,pao-de-acucar,P003,,10.49,un,sim,Feijão Carioca Tipo 1 CAMIL Pacote 1kg,1kg,2026-12-19T13:09:04-0300
+2026-12-19,pao-de-acucar,P004,,8.79,un,sim,Feijão Preto Tipo 1 Camil Pacote 1kg,1kg,2026-12-19T13:09:10-0300
+2026-12-19,pao-de-acucar,P005,,9.29,un,sim,Óleo De Soja SOYA Garrafa 900ml,900ml,2026-12-19T13:09:16-0300
+2026-12-19,pao-de-acucar,P006,,32.99,un,sim,Azeite de Oliva Extra Virgem Clássico Português Gallo Vidro 500ml,500ml,2026-12-19T13:09:22-0300
+2026-12-19,pao-de-acucar,P007,,4.89,un,sim,Açúcar Refinado União Pacote 1kg,1kg,2026-12-19T13:09:28-0300
+2026-12-19,pao-de-acucar,P008,,4.29,un,sim,Açúcar Cristalçúcar UNIÃO Pacote 1kg,1kg,2026-12-19T13:09:33-0300
+2026-12-19,pao-de-acucar,P009,,24.99,un,sim,Café Torrado e Moído Extraforte Pilão Pacote 500g,500g,2026-12-19T13:09:40-0300
+2026-12-19,pao-de-acucar,P010,,30.99,un,sim,Café Torrado e Moído Tradicional 3 Corações Pacote 500g,500g,2026-12-19T13:09:46-0300
+2026-12-19,pao-de-acucar,P011,,6.49,un,sim,Farinha de Trigo Tradicional DONA BENTA Pacote 1kg,1kg,2026-12-19T13:09:51-0300
+2026-12-19,pao-de-acucar,P012,,8.79,un,sim,Farinha de Mandioca Crua YOKI Pacote 500g,500g,2026-12-19T13:09:58-0300
+2026-12-19,pao-de-acucar,P013,,4.79,un,sim,Macarrão de Sêmola com Ovos Espaguete 8 Renata Pacote 500g,500g,2026-12-19T13:10:04-0300
+2026-12-19,pao-de-acucar,P014,,6.29,un,sim,Macarrão com Ovos Parafuso Barilla Pacote 500g,500g,2026-12-19T13:10:10-0300
+2026-12-19,pao-de-acucar,P015,,4.09,un,sim,Molho de Tomate Pomarola Tradicional 300g,300g,2026-12-19T13:10:15-0300
+2026-12-19,pao-de-acucar,P016,,10.49,un,sim,Extrato de Tomate Elefante Pote 300g,300g,2026-12-19T13:10:21-0300
+2026-12-19,pao-de-acucar,P017,,4.29,un,sim,Sal Refinado CISNE Tradicional Pacote 1Kg,1Kg,2026-12-19T13:10:28-0300
+2026-12-19,pao-de-acucar,P018,,5.79,un,sim,Fubá de Milho YOKI Pacote 500g,500g,2026-12-19T13:10:34-0300
+2026-12-19,pao-de-acucar,P019,,9.99,un,sim,Aveia Em Flocos Regulares Quaker Caixa 450G Embalagem Econômica,450G,2026-12-19T13:10:40-0300
+2026-12-19,pao-de-acucar,P020,,17.49,un,sim,Achocolatado Pó Nescau Lata 350g,350g,2026-12-19T13:10:46-0300
+2026-12-19,pao-de-acucar,P022,,3.29,un,sim,Biscoito Recheio Chocolate Passatempo Pacote 130g,130g,2026-12-19T13:10:53-0300
+2026-12-19,pao-de-acucar,P023,,8.99,un,sim,Pão de Forma Tradicional Pullman 480g,480g,2026-12-19T13:11:00-0300
+2026-12-19,pao-de-acucar,P024,,9.99,un,sim,Margarina Cremosa com Sal Qualy Pote 500g,500g,2026-12-19T13:11:05-0300
+2026-12-19,pao-de-acucar,P025,,9.90,un,sim,Maionese Hellmanns Tradicional 500g,500g,2026-12-19T13:11:12-0300
+2026-12-19,pao-de-acucar,P026,,18.49,un,sim,Ketchup Heinz Tradicional 397g,397g,2026-12-19T13:11:18-0300
+2026-12-19,pao-de-acucar,P028,,12.99,un,sim,Atum Ralado ao Natural Gomes da Costa Lata 170g,170g,2026-12-19T13:11:24-0300
+2026-12-19,pao-de-acucar,P029,,4.99,un,sim,Milho Verde em Conserva Quero Lata 170g,170g,2026-12-19T13:11:30-0300
+2026-12-19,pao-de-acucar,P030,,5.29,un,sim,Ervilha em Conserva Quero Lata 170g,170g,2026-12-19T13:11:35-0300
+2026-12-19,pao-de-acucar,P031,,5.29,un,sim,Vinagre de Álcool CASTELO 750ml,750ml,2026-12-19T13:11:40-0300
+2026-12-19,pao-de-acucar,P032,,7.79,un,sim,Tempero Pó para Frango Sazón Pacote 60g 12 Unidades,12 Unidades,2026-12-19T13:11:47-0300
+2026-12-19,pao-de-acucar,P034,,12.29,un,sim,Leite Condensado Integral Moça Lata 395g,395g,2026-12-19T13:11:53-0300
+2026-12-19,pao-de-acucar,P035,,6.49,un,sim,Creme de Leite UHT Leve Homogeneizado Nestlé Caixa 200g,200g,2026-12-19T13:11:59-0300
+2026-12-19,pao-de-acucar,P036,,12.49,un,sim,Mistura para Bolo de Chocolate Dona Benta Pacote 450g,450g,2026-12-19T13:12:05-0300
+2026-12-19,pao-de-acucar,P037,,3.29,un,sim,"Água Mineral Natural sem Gás Crystal Garrafa 1,5l","1,5l",2026-12-19T13:12:11-0300
+2026-12-19,pao-de-acucar,P038,,10.99,un,sim,Refrigerante Coca-Cola Original Garrafa 2l,2l,2026-12-19T13:12:18-0300
+2026-12-19,pao-de-acucar,P039,,4.99,un,sim,Leite Longa Vida Integral ITALAC 1 Litro,,2026-12-19T13:12:24-0300
+2026-12-19,pao-de-acucar,P040,,6.49,un,sim,Leite UHT Integral Piracanjuba Caixa com tampa 1L,1L,2026-12-19T13:12:29-0300
+2026-12-19,pao-de-acucar,P041,,6.49,un,sim,Leite Desnatado Piracanjuba 1L,1L,2026-12-19T13:12:35-0300
+2026-12-19,pao-de-acucar,P042,,24.99,un,sim,Leite Em Pó Ninho Integral Lata 380g,380g,2026-12-19T13:12:42-0300
+2026-12-19,pao-de-acucar,P043,,16.90,un,sim,Manteiga com Sal Aviação Pote 200g,200g,2026-12-19T13:12:47-0300
+2026-12-19,pao-de-acucar,P044,,10.90,un,sim,Queijo Mussarela Fatiado Tirolez 150g,150g,2026-12-19T13:12:53-0300
+2026-12-19,pao-de-acucar,P045,,10.90,un,sim,Queijo Prato Fatiado Tirolez 150g,150g,2026-12-19T13:13:00-0300
+2026-12-19,pao-de-acucar,P046,,10.50,un,sim,Requeijão Cremoso Tradicional Vigor Copo 200g,200g,2026-12-19T13:13:05-0300
+2026-12-19,pao-de-acucar,P048,,17.99,un,sim,"Iogurte Parcialmente Desnatado Morango Batavo Garrafa 1,15kg Embalagem Econômica","1,15kg",2026-12-19T13:13:10-0300
+2026-12-19,pao-de-acucar,P049,,14.90,un,sim,Presunto Cozido Fatiado Sadia Soltíssimo 200g,200g,2026-12-19T13:13:17-0300
+2026-12-19,pao-de-acucar,P050,,,,nao,Queijo Minas Frescal Tirolez 500g,500g,2026-12-19T13:13:24-0300
+2026-12-19,pao-de-acucar,P051,,,,nao,Ovos Brancos Grandes Bandeja com 20 Unidades,20 Unidades,2026-12-19T13:13:30-0300
+2026-12-19,pao-de-acucar,P053,,23.99,un,sim,Papel Higiênico Folha Dupla Neutro Neve Toque da Seda 30m Pacote Leve 12 Pague 11 Unidades,11 Unidades,2026-12-19T13:13:35-0300
+2026-12-19,pao-de-acucar,P054,,29.99,un,sim,Papel Higiênico Folha Dupla Neutro Personal Vip 30m Pacote Leve 12 Pague 11 Unidades,11 Unidades,2026-12-19T13:13:41-0300
+2026-12-19,pao-de-acucar,P055,,5.79,un,sim,Sabonete Barra Original Dove 90G,90G,2026-12-19T13:13:47-0300
+2026-12-19,pao-de-acucar,P056,,2.99,un,sim,Sabonete Barra Glicerinado Lavanda Lux Botanicals Envoltório 85g,85g,2026-12-19T13:13:53-0300
+2026-12-19,pao-de-acucar,P057,,9.99,un,sim,Creme Dental Colgate Total Original Mint Prevenção Ativa 90g,90g,2026-12-19T13:13:59-0300
+2026-12-19,pao-de-acucar,P059,,5.99,un,sim,Escova Dental Macia Colgate Classic Clean Cabeça Normal,,2026-12-19T13:14:06-0300
+2026-12-19,pao-de-acucar,P060,,16.99,un,sim,Shampoo Seda Ceramidas Frasco 325ml,325ml,2026-12-19T13:14:11-0300
+2026-12-19,pao-de-acucar,P061,,19.99,un,sim,Condicionador Seda Cachos Definidos Frasco 325ml,325ml,2026-12-19T13:14:17-0300
+2026-12-19,pao-de-acucar,P062,,20.99,un,sim,Desodorante Aerossol Rexona Clinical Invisible Spray 150ml,150ml,2026-12-19T13:14:22-0300
+2026-12-19,pao-de-acucar,P063,,25.99,un,sim,Fio Dental Encerado Oral-B 50m,50m,2026-12-19T13:14:28-0300
+2026-12-19,pao-de-acucar,P065,,69.90,un,sim,Fralda Huggies Supreme Care M - 40 Fraldas,,2026-12-19T13:14:34-0300
+2026-12-19,pao-de-acucar,P067,,55.90,un,sim,Lava Roupas Líquido Lavagem Perfeita Omo 3l,3l,2026-12-19T13:15:38-0300
+2026-12-19,pao-de-acucar,P068,,16.99,un,sim,Amaciante de Roupa Concentrado Frescor Intenso Comfort Frasco 500ml,500ml,2026-12-19T13:15:45-0300
+2026-12-19,pao-de-acucar,P069,,3.49,un,sim,Lava-Louças Líquido Clear Ypê Squeeze 500ml,500ml,2026-12-19T13:15:51-0300
+2026-12-19,pao-de-acucar,P070,,9.79,un,sim,Água Sanitária Super Candida Frasco 2l,2l,2026-12-19T13:15:56-0300
+2026-12-19,pao-de-acucar,P071,,10.49,un,sim,Desinfetante Uso Geral Original Pinho Sol Frasco 500ml,500ml,2026-12-19T13:16:02-0300
+2026-12-19,pao-de-acucar,P072,,7.49,un,sim,Limpador Multiuso Original Veja Gold Squeeze 500ml,500ml,2026-12-19T13:16:08-0300
+2026-12-19,pao-de-acucar,P073,,11.49,un,sim,Esponja Laranja Não Risca Louças Delicadas Scotch-Brite Antibac 3 Unidades,3 Unidades,2026-12-19T13:16:14-0300
+2026-12-19,pao-de-acucar,P075,,8.29,un,sim,Toalha de Papel SNOB Folha Dupla 2 Unidades,2 Unidades,2026-12-19T13:16:20-0300
+2026-12-19,pao-de-acucar,P076,,14.79,un,sim,Sabão Barra Neutro Original Ypê Pacote 800g 5 Unidades,5 Unidades,2026-12-19T13:16:27-0300
+2026-12-19,pao-de-acucar,P077,,17.99,un,sim,Álcool Líquido 46º INPM Clássico Coperalcool Bacfree Frasco 1l,1l,2026-12-19T13:16:33-0300
+2026-12-19,pao-de-acucar,P078,,24.99,un,sim,Inseticida Aerossol à Base de Água SBP Ultra Frasco 360ml Spray,360ml,2026-12-19T13:16:39-0300
+2026-12-19,pao-de-acucar,P079,,34.90,un,sim,Filé de Peito de Frango Congelado sem Pele sem Osso Sadia 1kg,1kg,2026-12-19T13:16:45-0300
+2026-12-19,pao-de-acucar,P080,,21.90,un,sim,Sobrecoxa de Frango Congelada Sadia 1kg,1kg,2026-12-19T13:16:51-0300
+2026-12-19,pao-de-acucar,P082,,54.90,un,sim,Carne Moída de Patinho Swift 1kg,1kg,2026-12-19T13:16:57-0300
+2026-12-19,pao-de-acucar,P083,,51.90,kg,sim,Acém Em Pedaço Resfriado Bandeja 800g,800g,2026-12-19T13:17:02-0300
+2026-12-19,pao-de-acucar,P084,,81.90,kg,sim,Contra Filé Bovino Kg,,2026-12-19T13:17:07-0300
+2026-12-19,pao-de-acucar,P085,,34.90,kg,sim,Linguiça Toscana Seara 600g,600g,2026-12-19T13:17:13-0300
+2026-12-19,pao-de-acucar,P086,,13.90,un,sim,Salsicha Hot-Dog Perdigão 500g 12 Unidades,12 Unidades,2026-12-19T13:17:20-0300
+2026-12-19,pao-de-acucar,P087,,35.90,un,sim,Filé De Tilapia Congelado  Qualitá 500g,500g,2026-12-19T13:17:25-0300
+2026-12-19,pao-de-acucar,P088,,14.98,kg,sim,Banana Prata Granel 700g (Aprox. 5 a 6 Unid),6 Unid,2026-12-19T13:17:32-0300
+2026-12-19,pao-de-acucar,P089,,19.98,kg,sim,Maçã Gala Granel 500g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T13:17:39-0300
+2026-12-19,pao-de-acucar,P090,,5.99,kg,sim,Laranja Pera Granel 1kg (Aprox. 4 a 5 Unid),5 Unid,2026-12-19T13:17:46-0300
+2026-12-19,pao-de-acucar,P091,,12.98,kg,sim,Limao Tahiti Granel 500g (Aprox. 4 a 5 Unid),5 Unid,2026-12-19T13:17:52-0300
+2026-12-19,pao-de-acucar,P092,,24.98,kg,sim,Tomate Granel 500g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T13:17:58-0300
+2026-12-19,pao-de-acucar,P093,,15.98,kg,sim,Cebola Granel 600g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T13:18:04-0300
+2026-12-19,pao-de-acucar,P094,,58.90,kg,sim,Alho Granel 200g (1 Cabeça),200g,2026-12-19T13:18:10-0300
+2026-12-19,pao-de-acucar,P095,,13.99,kg,sim,Batata Granel 1kg (Aprox. 5 a 6 Unid),6 Unid,2026-12-19T13:18:16-0300
+2026-12-19,pao-de-acucar,P096,,8.98,kg,sim,Cenoura Granel 500G (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T13:18:21-0300
+2026-12-19,pao-de-acucar,P097,,6.99,un,sim,Alface Crespa Naturalmente Fresca Qualitá,,2026-12-19T13:18:27-0300
+2026-12-19,pao-de-acucar,P098,,16.99,kg,sim,Mamão Formosa Granel 2kg (1 Unid),1 Unid,2026-12-19T13:18:32-0300
+2026-12-19,pao-de-acucar,P099,,11.98,kg,sim,Abobrinha Italiana Granel 800g (Aprox. 2 a 3 Unid),3 Unid,2026-12-19T13:18:38-0300
 2026-12-19,pao-de-acucar,P100,,20.00,kg,sim,Pimentão Verde Extra Granel 300g (2 Unidades),2 Unidades,2026-12-19T11:22:09-0300
-2026-12-19,santa-luzia,P001,,31.50,un,sim,Arroz Camil Tipo 1 5kg,5kg,2026-12-19T11:22:13-0300
-2026-12-19,santa-luzia,P002,,38.90,un,sim,Arroz Tipo 1 Tio João 5Kg,5Kg,2026-12-19T11:22:18-0300
-2026-12-19,santa-luzia,P003,,11.50,un,sim,Feijão Carioca Camil 1Kg,1Kg,2026-12-19T11:22:21-0300
-2026-12-19,santa-luzia,P006,,43.00,un,sim,Azeite de Oliva Extravirgem Gallo 500ml,500ml,2026-12-19T11:22:24-0300
-2026-12-19,santa-luzia,P007,,5.90,un,sim,Açúcar Refinado União 1kg,1kg,2026-12-19T11:22:28-0300
-2026-12-19,santa-luzia,P008,,6.30,un,sim,Açúcar Cristalizado União 1kg,1kg,2026-12-19T11:22:30-0300
-2026-12-19,santa-luzia,P009,,31.90,un,sim,Café Torrado e Moído Extra Forte Vácuo Pilão 500g,500g,2026-12-19T11:22:34-0300
-2026-12-19,santa-luzia,P011,,6.30,un,sim,Farinha De Trigo Dona Benta 1kg,1kg,2026-12-19T11:22:39-0300
-2026-12-19,santa-luzia,P012,,8.90,un,sim,Farinha de Mandioca Crua Yoki 500g,500g,2026-12-19T11:22:43-0300
-2026-12-19,santa-luzia,P013,,4.60,un,sim,Macarrão Renata Ovos Espaguete 8,,2026-12-19T11:22:47-0300
-2026-12-19,santa-luzia,P015,,4.20,un,sim,Molho de Tomate Tradicional Pomarola 300g,300g,2026-12-19T11:22:50-0300
-2026-12-19,santa-luzia,P016,,10.40,un,sim,Extrato de Tomate Elefante Cargill 300g,300g,2026-12-19T11:22:55-0300
-2026-12-19,santa-luzia,P017,,4.95,un,sim,Sal Refinado Tradicional Cisne 1kg,1kg,2026-12-19T11:22:58-0300
-2026-12-19,santa-luzia,P018,,5.20,un,sim,Fubá Mimoso de Milho Yoki 500g,500g,2026-12-19T11:23:03-0300
-2026-12-19,santa-luzia,P022,,4.20,un,sim,Biscoito Passatempo Sabor Chocolate Nestlé 130g,130g,2026-12-19T11:23:05-0300
-2026-12-19,santa-luzia,P025,,13.20,un,sim,Maionese Hellmann's 500g,500g,2026-12-19T11:23:09-0300
-2026-12-19,santa-luzia,P026,,14.90,un,sim,Ketchup Tradicional Heinz 397g,397g,2026-12-19T11:23:14-0300
-2026-12-19,santa-luzia,P028,,9.70,un,sim,Atum Ralado Em Óleo Gomes da Costa 170g,170g,2026-12-19T11:23:19-0300
-2026-12-19,santa-luzia,P031,,4.70,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-12-19T11:23:23-0300
-2026-12-19,santa-luzia,P032,,7.20,un,sim,Tempero Para Frango Sazón 12x5g,5g,2026-12-19T11:23:26-0300
-2026-12-19,santa-luzia,P033,,3.27,un,sim,Caldo de Galinha Knorr 57g,57g,2026-12-19T11:23:30-0300
-2026-12-19,santa-luzia,P034,,11.60,un,sim,Leite Condensado Integral Moça 395g,395g,2026-12-19T11:23:34-0300
-2026-12-19,santa-luzia,P035,,6.40,un,sim,Creme de Leite Original Nestlé 200g,200g,2026-12-19T11:23:38-0300
-2026-12-19,santa-luzia,P036,,8.80,un,sim,Mistura Para Bolo de Baunilha Dona Benta 450g,450g,2026-12-19T11:23:42-0300
-2026-12-19,santa-luzia,P038,,14.90,un,sim,Refrigerante Coca Cola Original - 2 litros,,2026-12-19T11:23:46-0300
-2026-12-19,santa-luzia,P039,,8.20,un,sim,Leite UHT Integral Italac - 1L,1L,2026-12-19T11:23:50-0300
-2026-12-19,santa-luzia,P041,,8.40,un,sim,Leite UHT Desnatado Piracanjuba – 1L,1L,2026-12-19T11:23:54-0300
-2026-12-19,santa-luzia,P043,,,,nao,Manteiga Aviação Lata 200 g,200 g,2026-12-19T11:23:59-0300
-2026-12-19,santa-luzia,P045,,,,nao,Queijo Prato Fatiado Light Tirolez - 150g,150g,2026-12-19T11:24:03-0300
-2026-12-19,santa-luzia,P046,,,,nao,Requeijão Tradicional Vigor - 200g,200g,2026-12-19T11:24:07-0300
-2026-12-19,santa-luzia,P055,,6.20,un,sim,Sabonete Orginal Cremoso Dove 90g,90g,2026-12-19T11:24:21-0300
-2026-12-19,santa-luzia,P057,,14.60,un,sim,Creme Dental Total 12 Original Mint Colgate – 90g,90g,2026-12-19T11:24:25-0300
-2026-12-19,santa-luzia,P058,,11.20,un,sim,Creme Dental Máxima Proteção Colgate – 90g,90g,2026-12-19T11:24:29-0300
-2026-12-19,santa-luzia,P062,,19.90,un,sim,Desodorante Aerosol Antibacterial Invisible Rexona – 150ml,150ml,2026-12-19T11:24:32-0300
-2026-12-19,santa-luzia,P064,,6.80,un,sim,Absorventes Pequenos Suave Com Abas Always 8 Unidades,8 Unidades,2026-12-19T11:24:37-0300
-2026-12-19,santa-luzia,P066,,27.90,un,sim,"Lava Roupas Omo Lavagem Perfeita 1,6kg","1,6kg",2026-12-19T11:24:41-0300
-2026-12-19,santa-luzia,P067,,49.90,un,sim,Sabão Liquído Puro Cuidado Omo 3L,3L,2026-12-19T11:24:45-0300
-2026-12-19,santa-luzia,P068,,15.60,un,sim,Amaciante Concentrado Energia Floral Comfort 500ml,500ml,2026-12-19T11:24:48-0300
+2026-12-19,santa-luzia,P001,,31.50,un,sim,Arroz Camil Tipo 1 5kg,5kg,2026-12-19T13:18:42-0300
+2026-12-19,santa-luzia,P002,,38.90,un,sim,Arroz Tipo 1 Tio João 5Kg,5Kg,2026-12-19T13:18:47-0300
+2026-12-19,santa-luzia,P003,,11.50,un,sim,Feijão Carioca Camil 1Kg,1Kg,2026-12-19T13:18:50-0300
+2026-12-19,santa-luzia,P006,,43.00,un,sim,Azeite de Oliva Extravirgem Gallo 500ml,500ml,2026-12-19T13:18:54-0300
+2026-12-19,santa-luzia,P007,,5.90,un,sim,Açúcar Refinado União 1kg,1kg,2026-12-19T13:18:58-0300
+2026-12-19,santa-luzia,P008,,6.30,un,sim,Açúcar Cristalizado União 1kg,1kg,2026-12-19T13:19:02-0300
+2026-12-19,santa-luzia,P009,,31.90,un,sim,Café Torrado e Moído Extra Forte Vácuo Pilão 500g,500g,2026-12-19T13:19:06-0300
+2026-12-19,santa-luzia,P011,,6.30,un,sim,Farinha De Trigo Dona Benta 1kg,1kg,2026-12-19T13:19:10-0300
+2026-12-19,santa-luzia,P012,,8.90,un,sim,Farinha de Mandioca Crua Yoki 500g,500g,2026-12-19T13:19:13-0300
+2026-12-19,santa-luzia,P013,,4.60,un,sim,Macarrão Renata Ovos Espaguete 8,,2026-12-19T13:19:18-0300
+2026-12-19,santa-luzia,P015,,4.20,un,sim,Molho de Tomate Tradicional Pomarola 300g,300g,2026-12-19T13:19:22-0300
+2026-12-19,santa-luzia,P016,,10.40,un,sim,Extrato de Tomate Elefante Cargill 300g,300g,2026-12-19T13:19:27-0300
+2026-12-19,santa-luzia,P017,,4.95,un,sim,Sal Refinado Tradicional Cisne 1kg,1kg,2026-12-19T13:19:30-0300
+2026-12-19,santa-luzia,P018,,5.20,un,sim,Fubá Mimoso de Milho Yoki 500g,500g,2026-12-19T13:19:35-0300
+2026-12-19,santa-luzia,P022,,4.20,un,sim,Biscoito Passatempo Sabor Chocolate Nestlé 130g,130g,2026-12-19T13:19:39-0300
+2026-12-19,santa-luzia,P025,,13.20,un,sim,Maionese Hellmann's 500g,500g,2026-12-19T13:19:43-0300
+2026-12-19,santa-luzia,P026,,14.90,un,sim,Ketchup Tradicional Heinz 397g,397g,2026-12-19T13:19:47-0300
+2026-12-19,santa-luzia,P028,,9.70,un,sim,Atum Ralado Em Óleo Gomes da Costa 170g,170g,2026-12-19T13:19:51-0300
+2026-12-19,santa-luzia,P031,,4.70,un,sim,Vinagre de Álcool Castelo 750ml,750ml,2026-12-19T13:19:54-0300
+2026-12-19,santa-luzia,P032,,7.20,un,sim,Tempero Para Frango Sazón 12x5g,5g,2026-12-19T13:19:57-0300
+2026-12-19,santa-luzia,P033,,3.27,un,sim,Caldo de Galinha Knorr 57g,57g,2026-12-19T13:20:01-0300
+2026-12-19,santa-luzia,P034,,11.60,un,sim,Leite Condensado Integral Moça 395g,395g,2026-12-19T13:20:06-0300
+2026-12-19,santa-luzia,P035,,6.40,un,sim,Creme de Leite Original Nestlé 200g,200g,2026-12-19T13:20:10-0300
+2026-12-19,santa-luzia,P036,,8.80,un,sim,Mistura Para Bolo de Baunilha Dona Benta 450g,450g,2026-12-19T13:20:14-0300
+2026-12-19,santa-luzia,P038,,14.90,un,sim,Refrigerante Coca Cola Original - 2 litros,,2026-12-19T13:20:18-0300
+2026-12-19,santa-luzia,P039,,8.20,un,sim,Leite UHT Integral Italac - 1L,1L,2026-12-19T13:20:22-0300
+2026-12-19,santa-luzia,P041,,8.40,un,sim,Leite UHT Desnatado Piracanjuba – 1L,1L,2026-12-19T13:20:25-0300
+2026-12-19,santa-luzia,P043,,,,nao,Manteiga Aviação Lata 200 g,200 g,2026-12-19T13:20:29-0300
+2026-12-19,santa-luzia,P045,,,,nao,Queijo Prato Fatiado Light Tirolez - 150g,150g,2026-12-19T13:20:34-0300
+2026-12-19,santa-luzia,P046,,,,nao,Requeijão Tradicional Vigor - 200g,200g,2026-12-19T13:20:38-0300
+2026-12-19,santa-luzia,P055,,6.20,un,sim,Sabonete Orginal Cremoso Dove 90g,90g,2026-12-19T13:20:50-0300
+2026-12-19,santa-luzia,P057,,14.60,un,sim,Creme Dental Total 12 Original Mint Colgate – 90g,90g,2026-12-19T13:20:53-0300
+2026-12-19,santa-luzia,P058,,11.20,un,sim,Creme Dental Máxima Proteção Colgate – 90g,90g,2026-12-19T13:20:57-0300
+2026-12-19,santa-luzia,P062,,19.90,un,sim,Desodorante Aerosol Antibacterial Invisible Rexona – 150ml,150ml,2026-12-19T13:21:00-0300
+2026-12-19,santa-luzia,P064,,6.80,un,sim,Absorventes Pequenos Suave Com Abas Always 8 Unidades,8 Unidades,2026-12-19T13:21:04-0300
+2026-12-19,santa-luzia,P066,,27.90,un,sim,"Lava Roupas Omo Lavagem Perfeita 1,6kg","1,6kg",2026-12-19T13:21:08-0300
+2026-12-19,santa-luzia,P067,,49.90,un,sim,Sabão Liquído Puro Cuidado Omo 3L,3L,2026-12-19T13:21:12-0300
+2026-12-19,santa-luzia,P068,,15.60,un,sim,Amaciante Concentrado Energia Floral Comfort 500ml,500ml,2026-12-19T13:21:15-0300
 2026-12-19,santa-luzia,P069,,3.70,un,sim,Detergente Neutro Ypê 500ml,500ml,2026-12-19T02:43:20-0300
-2026-12-19,santa-luzia,P070,,8.20,un,sim,Água Sanitária com Cloro Ativo Super Candida 2L,2L,2026-12-19T11:25:03-0300
-2026-12-19,santa-luzia,P071,,11.90,un,sim,Desinfetante Perfumado Original Pinho Sol 500ml,500ml,2026-12-19T11:25:07-0300
-2026-12-19,santa-luzia,P074,,41.00,un,sim,Saco de Lixo Super Forte Azul 50  Litros  Dover Roll - 20 unidades,20 unidades,2026-12-19T11:25:11-0300
-2026-12-19,santa-luzia,P075,,11.10,un,sim,Papel Toalha 2 Unidades  Snob - 120 Folhas,2 Unidades,2026-12-19T11:25:15-0300
-2026-12-19,santa-luzia,P076,,18.70,un,sim,Sabão em Barra Glicerinado Neutro Original Ypê 5x180g,180g,2026-12-19T11:25:19-0300
-2026-12-19,santa-luzia,P077,,18.60,un,sim,Alcool 46° INPM Coperalcool 1L,1L,2026-12-19T11:25:23-0300
+2026-12-19,santa-luzia,P070,,8.20,un,sim,Água Sanitária com Cloro Ativo Super Candida 2L,2L,2026-12-19T13:21:29-0300
+2026-12-19,santa-luzia,P071,,11.90,un,sim,Desinfetante Perfumado Original Pinho Sol 500ml,500ml,2026-12-19T13:21:35-0300
+2026-12-19,santa-luzia,P074,,41.00,un,sim,Saco de Lixo Super Forte Azul 50  Litros  Dover Roll - 20 unidades,20 unidades,2026-12-19T13:21:38-0300
+2026-12-19,santa-luzia,P075,,11.10,un,sim,Papel Toalha 2 Unidades  Snob - 120 Folhas,2 Unidades,2026-12-19T13:21:42-0300
+2026-12-19,santa-luzia,P076,,18.70,un,sim,Sabão em Barra Glicerinado Neutro Original Ypê 5x180g,180g,2026-12-19T13:21:46-0300
+2026-12-19,santa-luzia,P077,,18.60,un,sim,Alcool 46° INPM Coperalcool 1L,1L,2026-12-19T13:21:50-0300
 2026-12-19,sonda,P001,,32.98,un,sim,Arroz Branco Camil 5kg,5kg,2026-12-19T02:33:33-0300
 2026-12-19,sonda,P002,,28.90,un,sim,Arroz agulhinha Tio João 5kg,5kg,2026-12-19T02:33:47-0300
 2026-12-19,sonda,P003,,10.66,un,sim,Feijão Carioca Camil 1kg,1kg,2026-12-19T02:33:55-0300
