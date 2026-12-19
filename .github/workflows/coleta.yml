@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       partes:
-        description: "Partes, separadas por vírgula (Unico,tenda,nagumo,hirota,oba; atacadao pausado). Vazio = todas"
+        description: "Partes, separadas por vírgula (Unico,tenda,nagumo,oba; atacadao e hirota pausados). Vazio = todas"
         default: ""
       zonas:
         description: "Nome antigo de \"partes\" (antes de 18/12/2026 a coleta era por zona). Não usado; fica para disparos antigos não darem erro"
@@ -54,8 +54,9 @@ jobs:
       max-parallel: 6
       matrix:
         # Atacadão pausado em 19/12/2026 (escolha do Theo): recusou a coleta 6 noites seguidas ("Não foi possível consultar
-        # lojas para este CEP"). Para voltar, pôr "atacadao" de novo nesta lista.
-        parte: [Unico, tenda, nagumo, hirota, oba]
+        # lojas para este CEP"). Hirota pausado em 19/12/2026 (escolha do Theo): o site passou a recusar o navegador
+        # automático (erro 403), de noite e de dia. Para voltar, pôr "atacadao" ou "hirota" de novo nesta lista.
+        parte: [Unico, tenda, nagumo, oba]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
