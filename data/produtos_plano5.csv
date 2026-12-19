@@ -1,0 +1,24 @@
+produto_id,categoria,produto,marca,tamanho,compara_por,entra_no_indice
+P101,Alimentos básicos,Torrada tradicional,Bauducco,142 g,Pacote,nao
+P102,Alimentos básicos,Bisnaguinha,Seven Boys,300 g,Pacote,nao
+P103,Alimentos básicos,Biscoito wafer de chocolate,Bauducco,140 g,Pacote,nao
+P104,Alimentos básicos,Pão de queijo congelado tradicional,Forno de Minas,400 g,Pacote,nao
+P106,Alimentos básicos,Cereal de milho Sucrilhos original,Kellogg's,690 g,Caixa,nao
+P107,Alimentos básicos,Biscoito maisena,Piraquê,175 g,Pacote,nao
+P108,Alimentos básicos,Biscoito recheado original,Oreo,90 g,Pacote,nao
+P109,Alimentos básicos,Café solúvel Tradição,Nescafé,100 g,Pote,nao
+P110,Alimentos básicos,Chá mate natural,Matte Leão,250 g,Caixa,nao
+P111,Alimentos básicos,Café torrado e moído tradicional,Melitta,500 g,Pacote,nao
+P112,Laticínios e ovos,Leite fermentado,Yakult,6 x 80 g,Frasco,nao
+P113,Alimentos básicos,Cerveja pilsen,Skol,269 ml,Lata,nao
+P114,Alimentos básicos,Cerveja Duplo Malte,Brahma,350 ml,Lata,nao
+P115,Alimentos básicos,Cerveja long neck,Heineken,330 ml,Garrafa,nao
+P117,Alimentos básicos,Néctar de uva,Del Valle,1 L,Caixa,nao
+P118,Alimentos básicos,Refresco em pó sabor laranja,Tang,18 g,Sachê,nao
+P119,Alimentos básicos,Refrigerante guaraná,Antarctica,2 L,Garrafa,nao
+P120,Alimentos básicos,Refrigerante de laranja,Fanta,2 L,Garrafa,nao
+P121,Alimentos básicos,Água mineral com gás,Crystal,500 ml,Garrafa,nao
+P122,Alimentos básicos,Chocolate ao leite,Lacta,80 g,Unidade,nao
+P123,Alimentos básicos,Chocolate ao leite Classic,Nestlé,80 g,Unidade,nao
+P124,Alimentos básicos,Bombom sortido,Garoto,220 g,Caixa,nao
+P125,Laticínios e ovos,Sorvete de creme Cremosíssimo,Kibon,"1,5 L",Pote,nao

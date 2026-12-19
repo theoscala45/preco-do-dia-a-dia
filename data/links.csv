@@ -1199,3 +1199,279 @@ P097,oba,https://www.obahortifruti.com.br/alface-crespa-hidroponica-1558/p,achad
 P098,oba,https://www.obahortifruti.com.br/mamao-formosa-oba-bem-querer-6540/p,achado,Mamão Formosa Oba Bem Querer Unidade. Preço por kg.
 P099,oba,https://www.obahortifruti.com.br/abobrinha-italiana-kg-7262/p,achado,Abobrinha Italiana Oba. Preço por kg.
 P100,oba,https://www.obahortifruti.com.br/pimentao-verde-10815/p,achado,Pimentão Verde Oba. Preço por kg.
+P101,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P101,barbosa,https://www.barbosasupermercados.com.br/?produto=Torrada_Bauducco_142gTrad,achado,
+P101,carrefour,https://mercado.carrefour.com.br/torrada-tradicional-bauducco-142g-5696267/p,achado,
+P101,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P101,mambo,https://www.mambo.com.br/torrada-tradicional-bauducco-142g/p,achado,
+P101,nagumo,https://www.nagumo.com.br/categoria/departamentos/padaria/industrializada/torrada/torrada-tradicional-bauducco-142g-216549.html,achado,
+P101,oba,https://www.obahortifruti.com.br/torrada-bauducco-integral-142-g/p,variante,
+P101,pao-de-acucar,https://www.paodeacucar.com/produto/440909/torrada-tradicional-bauducco-pacote-142g,achado,
+P101,santa-luzia,https://www.santaluzia.com.br/torrada-bauducco-tradicional---142g-508462/p,achado,
+P101,sonda,https://www.sondadelivery.com.br/delivery/produto/torrada-tradicional-bauducco-142g/1000029672,achado,
+P101,st-marche,https://marche.com.br/products/torrada-tradicional-bauducco-142g,achado,
+P101,tenda,,nao_achado,Não apareceu no mapa do site nem na busca.
+P102,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P102,barbosa,https://www.barbosasupermercados.com.br/?produto=Bisnaguinha_Seven_BoysOriginal300g,achado,
+P102,carrefour,https://mercado.carrefour.com.br/bisnaguinha-seven-boys-300g-1006355/p,achado,
+P102,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P102,mambo,https://www.mambo.com.br/bisnaguinha-original-seven-boys-300g/p,achado,
+P102,nagumo,https://www.nagumo.com.br/categoria/departamentos/padaria/industrializada/paes-industrializados/bisnaguinha-seven-boys-300g-387422.html,achado,
+P102,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P102,pao-de-acucar,https://www.paodeacucar.com/produto/18351/pao-bisnaguinha-original-seven-boys-pacote-300g,achado,
+P102,santa-luzia,https://www.santaluzia.com.br/bisnaguinha-seven-boys-original-300g-1131613/p,achado,
+P102,sonda,https://www.sondadelivery.com.br/delivery/produto/bisnaguinha-original-seven-boys-300g/1000009064,achado,
+P102,st-marche,https://marche.com.br/products/bisnaguinha-seven-boys-tradicional-300g,achado,
+P102,tenda,https://www.tendaatacado.com.br/produto/bisnaguinha-seven-boys-300g-21219,achado,
+P103,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P103,barbosa,https://www.barbosasupermercados.com.br/?produto=Biscoito_Wafer_BauduccoTriploChocolate140g,variante,
+P103,carrefour,https://mercado.carrefour.com.br/wafer-de-chocolate-bauducco-140g-9141464/p,achado,
+P103,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P103,mambo,https://www.mambo.com.br/biscoito-de-chocolate-wafer-bauducco-140g/p,achado,
+P103,nagumo,https://www.nagumo.com.br/categoria/mercearia-doce/doce/biscoito/biscoito-wafer-de-chocolate-bauducco-140g-487726.html,achado,
+P103,oba,https://www.obahortifruti.com.br/wafer-triplo-chocolate-bauducco-140-g/p,variante,
+P103,pao-de-acucar,https://www.paodeacucar.com/produto/310906/biscoito-wafer-recheio-chocolate-bauducco-pacote-140g,achado,
+P103,santa-luzia,https://www.santaluzia.com.br/wafer-sabor-chocolate-bauducco-140g-833754/p,achado,
+P103,sonda,https://www.sondadelivery.com.br/delivery/produto/wafer-chocolate-bauducco-140g/1000005354,achado,
+P103,st-marche,https://marche.com.br/products/wafer-bauducco-chocolate-140g,achado,
+P103,tenda,https://www.tendaatacado.com.br/produto/biscoito-wafer-sabor-chocolate-bauducco-140g-5179,achado,
+P104,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P104,barbosa,https://www.barbosasupermercados.com.br/?produto=PAo_De_QueijoFornoMinas400g,achado,
+P104,carrefour,https://mercado.carrefour.com.br/pao-de-queijo-forno-de-minas-tradicional-congelado-400g-7612583/p,achado,
+P104,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P104,mambo,https://www.mambo.com.br/pao-de-queijo-forno-de-minas-400g/p,achado,
+P104,nagumo,https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/prato-pronto-congelado/pao-de-queijo/p%C3%A3o-de-queijo-receita-caseira-para-air-fry-forno-de-minas-400g-259932.html,variante,
+P104,oba,https://www.obahortifruti.com.br/pao-de-queijo-coquetel-forno-de-minas-400g/p,variante,
+P104,pao-de-acucar,https://www.paodeacucar.com/produto/48266/pao-de-queijo-congelado-tradicional-forno-de-minas-pacote-400g,achado,
+P104,santa-luzia,,nao_achado,Não apareceu no mapa do site nem na busca.
+P104,sonda,https://www.sondadelivery.com.br/delivery/produto/pao-de-queijo-receita-caseira-dona-dalva-forno-de-minas-pacote-400g/1000034854,variante,
+P104,st-marche,https://marche.com.br/products/pao-de-queijo-congelado-tradicional-forno-de-minas-pacote-400g,achado,
+P104,tenda,,nao_achado,O endereço leva a uma busca: o produto saiu do site.
+P106,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P106,barbosa,https://www.barbosasupermercados.com.br/?produto=Cereal_Kelloggs_SucrilhosOrig690g,achado,
+P106,carrefour,https://mercado.carrefour.com.br/cereal-sucrilhos-original-kelloggs-690g-6488951/p,achado,
+P106,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P106,mambo,https://www.mambo.com.br/cereal-original-sucrilhos-kelloggs-690g/p,achado,
+P106,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/matinais/cereal-matinal/cereal-sucrilhos-690g-245126.html,achado,
+P106,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P106,pao-de-acucar,https://www.paodeacucar.com/produto/670153/cereal-sucrilhos-original-kelloggs-690g,achado,
+P106,santa-luzia,https://www.santaluzia.com.br/sucrilhos-original-kelloggs-690g-3085970/p,achado,
+P106,sonda,https://www.sondadelivery.com.br/delivery/produto/cereal-matinal-original-kelloggs-sucrilhos-caixa-leve-690g-pague-540g/1000055726,achado,
+P106,st-marche,https://marche.com.br/products/cereal-kelloggs-sucrilhos-690g,achado,
+P106,tenda,,tamanho_diferente,Só há outro tamanho.
+P107,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P107,barbosa,https://www.barbosasupermercados.com.br/?produto=Biscoito_Maizena_PiraquE175g,achado,
+P107,carrefour,https://mercado.carrefour.com.br/biscoito-maizena-piraque-175g-3180034/p,achado,
+P107,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P107,mambo,https://www.mambo.com.br/biscoito-doce-maizena-piraque-175g/p,achado,
+P107,nagumo,,nao_achado,Não apareceu no mapa do site nem na busca.
+P107,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P107,pao-de-acucar,https://www.paodeacucar.com/produto/1606434/biscoito-maizena-piraque-pacote-175g,achado,
+P107,santa-luzia,,tamanho_diferente,Só há outro tamanho.
+P107,sonda,https://www.sondadelivery.com.br/delivery/produto/biscoito-maisena-piraque-175g/1000049596,achado,
+P107,st-marche,https://marche.com.br/products/biscoito-maisena-piraque-175g,achado,
+P107,tenda,https://www.tendaatacado.com.br/produto/biscoito-maisena-piraque-175g,achado,
+P108,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P108,barbosa,https://www.barbosasupermercados.com.br/?produto=Biscoito_Recheado_OreoOriginal90g,achado,
+P108,carrefour,https://mercado.carrefour.com.br/biscoito-recheado-oreo-original-90g-9403507/p,achado,
+P108,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P108,mambo,https://www.mambo.com.br/biscoito-recheado-original-oreo-90g/p,achado,
+P108,nagumo,https://www.nagumo.com.br/categoria/mercearia-doce/doce/biscoito/biscoito-rec.oreo-90g-original-372404.html,achado,
+P108,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P108,pao-de-acucar,https://www.paodeacucar.com/produto/301575/biscoito-original-oreo-pacote-90g,achado,
+P108,santa-luzia,https://www.santaluzia.com.br/biscoito-recheado-sabor-chocolate-oreo-90g-1120301/p,variante,
+P108,sonda,https://www.sondadelivery.com.br/delivery/produto/biscoito-recheado-chocolate-oreo-90g/1000005399,variante,
+P108,st-marche,https://marche.com.br/products/biscoito-chocolate-recheio-baunilha-oreo-pacote-90g,achado,
+P108,tenda,https://www.tendaatacado.com.br/produto/biscoito-recheado-oreo-original-90g,achado,
+P109,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P109,barbosa,https://www.barbosasupermercados.com.br/?produto=CafE_SolUvel_NescafETradiCAo100g,achado,
+P109,carrefour,https://mercado.carrefour.com.br/cafe-soluvel-nescafe-tradicao-100g-7663641/p,achado,
+P109,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P109,mambo,https://www.mambo.com.br/cafe-soluvel-tradicao-forte-nescafe-100g/p,achado,
+P109,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/cafe/caf%C3%A9-sol%C3%BAvel-tradi%C3%A7%C3%A3o-nescaf%C3%A9-100g-164450.html,achado,
+P109,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P109,pao-de-acucar,https://www.paodeacucar.com/produto/159455/cafe-soluvel-granulado-forte-nescafe-tradicao-vidro-100g,achado,
+P109,santa-luzia,https://www.santaluzia.com.br/nescafe-tradicao-forte-nestle-100g-788112/p,achado,
+P109,sonda,https://www.sondadelivery.com.br/delivery/produto/cafe-tradicional-nescafe-100g/1000004113,achado,
+P109,st-marche,https://marche.com.br/products/cafe-soluvel-nescafe-tradicao-forte-100g,achado,
+P109,tenda,https://www.tendaatacado.com.br/produto/cafe-soluvel-nescafe-tradicao-forte-100g,achado,
+P110,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P110,barbosa,https://www.barbosasupermercados.com.br/?produto=Cha_Leao_Mate250g,achado,
+P110,carrefour,https://mercado.carrefour.com.br/cha-matte-a-granel-leao-caixa-250g-7419104/p,achado,
+P110,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P110,mambo,https://www.mambo.com.br/cha-matte-leao-250g/p,achado,
+P110,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/cha/ch%C3%A1-matte-natural-le%C3%A3o-250g-784702.html,achado,
+P110,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P110,pao-de-acucar,https://www.paodeacucar.com/produto/157500/cha-mate-original-matte-leao-caixa-250g-embalagem-economica,achado,
+P110,santa-luzia,https://www.santaluzia.com.br/cha-matte-leao-tradicional-leao-250g-970620/p,achado,
+P110,sonda,https://www.sondadelivery.com.br/delivery/produto/cha-leao-matte-250g/1000003904,achado,
+P110,st-marche,https://marche.com.br/products/cha-matte-leao-granel-250g,achado,
+P110,tenda,,nao_achado,Não apareceu no mapa do site nem na busca.
+P111,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P111,barbosa,https://www.barbosasupermercados.com.br/?produto=Cafe_Melitta_Vacuo500gTrad,achado,
+P111,carrefour,https://mercado.carrefour.com.br/cafe-em-po-melitta-500g-295957/p,achado,
+P111,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P111,mambo,https://www.mambo.com.br/cafe-torrado-e-moido-tradicional-a-vacuo-melitta-500g/p,achado,
+P111,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/cafe/caf%C3%A9-torrado-e-mo%C3%ADdo-tradicional-v%C3%A1cuo-melitta-500g-153119.html,achado,
+P111,oba,https://www.obahortifruti.com.br/cafe-torrado-e-moido-tradicional-melitta-500g/p,achado,
+P111,pao-de-acucar,https://www.paodeacucar.com/produto/37565/cafe-torrado-e-moido-tradicional-melitta-caixa-500g,achado,
+P111,santa-luzia,https://www.santaluzia.com.br/cafe-tradicional-vacuo-torrado-e-moido-melitta-500g-500496/p,achado,
+P111,sonda,https://www.sondadelivery.com.br/delivery/produto/cafe-tradicional-melitta-vacuo-500g/1000001210,achado,
+P111,st-marche,https://marche.com.br/products/cafe-torrado-e-moido-tradicional-melitta-caixa-500g,achado,
+P111,tenda,https://www.tendaatacado.com.br/produto/cafe-melitta-tradicional-500g-486,achado,
+P112,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P112,barbosa,https://www.barbosasupermercados.com.br/?produto=Leite_Fermentado_Yakult80gCom6Un,achado,
+P112,carrefour,https://mercado.carrefour.com.br/leite-fermentado-desnatado-yakult-80g-6-unidades-3579506/p,achado,
+P112,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P112,mambo,https://www.mambo.com.br/leite-fermentado-yakult-80g-com-6-unidades/p,achado,
+P112,nagumo,https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/laticinios/iogurte/leite-fermentado-yakult-80g-6un-104548.html,achado,
+P112,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P112,pao-de-acucar,https://www.paodeacucar.com/produto/106572/pack-leite-fermentado-desnatado-yakult-frasco-480g-6-unidades,achado,
+P112,santa-luzia,https://www.santaluzia.com.br/yakult-leite-fermentado-pessego--6x80g-3262510/p,variante,
+P112,sonda,https://www.sondadelivery.com.br/delivery/produto/leite-fermentado-yakult-6x80g/1000011534,achado,
+P112,st-marche,https://marche.com.br/products/leite-fermentado-yakult-480g,achado,
+P112,tenda,https://www.tendaatacado.com.br/produto/leite-fermentado-yakult-6x80ml-675,achado,
+P113,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P113,barbosa,https://www.barbosasupermercados.com.br/?produto=Cerv_Skol_PilsLt269ml,achado,
+P113,carrefour,https://mercado.carrefour.com.br/cerveja-skol-pilsen-lata-269ml-9563105/p,achado,
+P113,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P113,mambo,https://www.mambo.com.br/cerveja-skol-lata-269ml/p,achado,
+P113,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/alcoolicas/cerveja/cerveja-pilsen-skol-269ml-733793.html,achado,
+P113,oba,https://www.obahortifruti.com.br/cerveja-pilsen-skol-lata-269-ml/p,achado,
+P113,pao-de-acucar,https://www.paodeacucar.com/produto/71229/cerveja-skol-pilsen-lata-269ml,achado,
+P113,santa-luzia,https://www.santaluzia.com.br/cerveja-skol-lata-269ml--784540/p,achado,
+P113,sonda,https://www.sondadelivery.com.br/delivery/produto/cerveja-skol-lata-269ml/1000008418,achado,
+P113,st-marche,https://marche.com.br/products/cerveja-skol-lata-269ml,achado,
+P113,tenda,https://www.tendaatacado.com.br/produto/cerveja-pilsen-skol-269ml-2688,achado,
+P114,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P114,barbosa,https://www.barbosasupermercados.com.br/?produto=Cerveja_Duplo_MalteBrahma350ml,achado,
+P114,carrefour,https://mercado.carrefour.com.br/cerveja-brahma-duplo-malte-puro-malte-350ml-lata-6643426/p,achado,
+P114,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P114,mambo,https://www.mambo.com.br/cerveja-puro-duplo-malte-brahma-lata-350ml/p,achado,
+P114,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/alcoolicas/cerveja/cerveja-brahma-duplo-malte-puro-malte-350ml-229688.html,achado,
+P114,oba,https://www.obahortifruti.com.br/cerveja-duplo-malte-brahma-350-ml/p,achado,
+P114,pao-de-acucar,https://www.paodeacucar.com/produto/462219/cerveja-pilsner-duplo-malte-brahma-lata-350ml,achado,
+P114,santa-luzia,https://www.santaluzia.com.br/cerveja-duplo-malte-brahma-350ml--1315021/p,achado,
+P114,sonda,https://www.sondadelivery.com.br/delivery/produto/cerveja-duplo-malte-brahma-lata-350ml/1000033919,achado,
+P114,st-marche,https://marche.com.br/products/cerveja-duplo-malte-brahma-350ml,achado,
+P114,tenda,,tamanho_diferente,Só há outro tamanho.
+P115,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P115,barbosa,https://www.barbosasupermercados.com.br/?produto=Cerveja_Heineken_LongNeck330Ml,achado,
+P115,carrefour,https://mercado.carrefour.com.br/cerveja-heineken-garrafa-330ml-9879943/p,achado,
+P115,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P115,mambo,https://www.mambo.com.br/cerveja-heineken-garrafa-330ml/p,achado,
+P115,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/alcoolicas/cerveja/cerveja-long-neck-heineken-330ml-590068.html,achado,
+P115,oba,https://www.obahortifruti.com.br/cerveja-puro-malte-heineken-long-neck-330-ml/p,achado,
+P115,pao-de-acucar,https://www.paodeacucar.com/produto/340565/cerveja-lager-heineken-garrafa-330ml,achado,
+P115,santa-luzia,https://www.santaluzia.com.br/cerveja-lager-heineken-330-1156454/p,achado,
+P115,sonda,,tamanho_diferente,Só há outro tamanho.
+P115,st-marche,https://marche.com.br/products/cerveja-heineken-long-neck-330ml,achado,
+P115,tenda,https://www.tendaatacado.com.br/produto/cerveja-heineken-garrafa-330ml,achado,
+P117,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P117,barbosa,https://www.barbosasupermercados.com.br/?produto=Suco_Pronto_DelValleNEctarDeUva1l,achado,
+P117,carrefour,https://mercado.carrefour.com.br/suco-del-valle-nectar-uva-1l-4308913/p,achado,
+P117,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P117,mambo,,nao_achado,"Só há o suco 100% de uva, que é outro produto."
+P117,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/nao-alcoolicas/bebida-fruta/suco-del-valle-n%C3%A9ctar-uva-1l-360760.html,achado,
+P117,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P117,pao-de-acucar,https://www.paodeacucar.com/produto/53077/nectar-uva-del-valle-caixa-1l,achado,
+P117,santa-luzia,https://www.santaluzia.com.br/nectar-sabor-uva-del-valle-1l-604526/p,achado,
+P117,sonda,https://www.sondadelivery.com.br/delivery/produto/nectar-uva-del-valle-1l/1000007140,achado,
+P117,st-marche,https://marche.com.br/products/nectar-de-uva-del-valle-tp-1-litro,achado,
+P117,tenda,https://www.tendaatacado.com.br/produto/nectar-sabor-uva-del-valle-1l-2702,achado,
+P118,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P118,barbosa,https://www.barbosasupermercados.com.br/?produto=Refresco_Em_POTangLaranja18g,achado,
+P118,carrefour,https://mercado.carrefour.com.br/suco-em-po-tang-laranja-18g-5391296/p,achado,
+P118,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P118,mambo,https://www.mambo.com.br/refresco-em-po-laranja-tang-18g/p,achado,
+P118,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/nao-alcoolicas/refresco-em-po/refresco-em-p%C3%B3-sabor-laranja-tang-18g-249848.html,achado,
+P118,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P118,pao-de-acucar,https://www.paodeacucar.com/produto/1433063/refresco-em-po-laranja-tang-pacote-18g,achado,
+P118,santa-luzia,,nao_achado,A página não mostra os dados do produto.
+P118,sonda,https://www.sondadelivery.com.br/delivery/produto/po-para-preparo-de-bebida-laranja-tang-18g/1000042181,achado,
+P118,st-marche,https://marche.com.br/products/refresco-po-tang-laranja-18g,achado,
+P118,tenda,https://www.tendaatacado.com.br/produto/refresco-po-tang-laranja-18g,achado,
+P119,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P119,barbosa,https://www.barbosasupermercados.com.br/?produto=Refri_Antarctica_Guarana2l,achado,
+P119,carrefour,https://mercado.carrefour.com.br/refrigerante-guarana-antarctica-garrafa-2l-156396/p,achado,
+P119,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P119,mambo,https://www.mambo.com.br/refrigerante-de-guarana-antarctica-pet-2l/p,achado,
+P119,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/nao-alcoolicas/refrigerante/refrigerante-guaran%C3%A1-antarctica-garrafa-2l-273251.html,achado,
+P119,oba,https://www.obahortifruti.com.br/refrigerante--guarana-antarctica-2-litros/p,achado,
+P119,pao-de-acucar,https://www.paodeacucar.com/produto/44656/refrigerante-guarana-antarctica-garrafa-2l,achado,
+P119,santa-luzia,https://www.santaluzia.com.br/refrigerante-guarana-antarctica-2l-550809/p,achado,
+P119,sonda,https://www.sondadelivery.com.br/delivery/produto/refrigerante-guarana-antarctica-2l/1000007208,achado,
+P119,st-marche,https://marche.com.br/products/refrigerante-antarctica-guarana-2-litros,achado,
+P119,tenda,,nao_achado,Não apareceu no mapa do site nem na busca.
+P120,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P120,barbosa,https://www.barbosasupermercados.com.br/?produto=Refrigerante_Fanta_Laranja2l,achado,
+P120,carrefour,https://mercado.carrefour.com.br/refrigerante-fanta-laranja-2l-157201/p,achado,
+P120,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P120,mambo,https://www.mambo.com.br/refrigerante-laranja-fanta-garrafa-2l/p,achado,
+P120,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/nao-alcoolicas/refrigerante/refrigerante-de-laranja-fanta-2l-284592.html,achado,
+P120,oba,https://www.obahortifruti.com.br/refrigerante-fanta-laranja-2-litros/p,achado,
+P120,pao-de-acucar,https://www.paodeacucar.com/produto/12767/refrigerante-laranja-fanta-garrafa-2l,achado,
+P120,santa-luzia,https://www.santaluzia.com.br/refrigerante-fanta-laranja-2l-515620/p,achado,
+P120,sonda,https://www.sondadelivery.com.br/delivery/produto/refrigerante-laranja-fanta-garrafa/1000007366,achado,
+P120,st-marche,https://marche.com.br/products/fanta-laranja-original-pet-2-litros,achado,
+P120,tenda,https://www.tendaatacado.com.br/produto/refrigerante-sabor-laranja-fanta-2l-322,achado,
+P121,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P121,barbosa,https://www.barbosasupermercados.com.br/?produto=Agua_Min_CrystalCgas500ml,achado,
+P121,carrefour,https://mercado.carrefour.com.br/agua-mineral-com-gas-crystal-500-ml-8812110/p,achado,
+P121,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P121,mambo,https://www.mambo.com.br/agua-mineral-com-gas-crystal-500ml/p,achado,
+P121,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/nao-alcoolicas/agua-mineral/%C3%A1gua-mineral-com-g%C3%A1s-crystal-500ml-132350.html,achado,
+P121,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P121,pao-de-acucar,https://www.paodeacucar.com/produto/12628/agua-mineral-natural-com-gas-crystal-garrafa-500ml,achado,
+P121,santa-luzia,,nao_achado,Não apareceu no mapa do site nem na busca.
+P121,sonda,https://www.sondadelivery.com.br/delivery/produto/agua-mineral-com-gas-crystal-500ml/1000007443,achado,
+P121,st-marche,https://marche.com.br/products/agua-mineral-com-gas-crystal-pet-500ml,achado,
+P121,tenda,https://www.tendaatacado.com.br/produto/agua-mineral-com-gas-crystal-500ml-6988,achado,
+P122,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P122,barbosa,https://www.barbosasupermercados.com.br/?produto=Chocolate_Lacta_AoLeite80g,achado,
+P122,carrefour,https://mercado.carrefour.com.br/chocolate-ao-leite-lacta-80g-6957951/p,achado,
+P122,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P122,mambo,https://www.mambo.com.br/chocolate-ao-leite-lacta-80g/p,achado,
+P122,nagumo,,nao_achado,Não apareceu no mapa do site nem na busca.
+P122,oba,https://www.obahortifruti.com.br/barra-de-chocolate-ao-leite-lacta-80-g/p,achado,
+P122,pao-de-acucar,https://www.paodeacucar.com/produto/1529610/chocolate-ao-leite-lacta-pacote-80g,achado,
+P122,santa-luzia,https://www.santaluzia.com.br/chocolate-ao-leite-lacta--80g-3146790/p,achado,
+P122,sonda,https://www.sondadelivery.com.br/delivery/produto/chocolate-ao-leite-lacta-80g/1000043943,achado,
+P122,st-marche,https://marche.com.br/products/chocolate-ao-leite-lacta-80g,achado,
+P122,tenda,https://www.tendaatacado.com.br/produto/choc-tab-lacta-ao-leite-80g,achado,
+P123,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P123,barbosa,https://www.barbosasupermercados.com.br/?produto=Chocolate_NestlE_ClassicAoLeite80g,achado,
+P123,carrefour,https://mercado.carrefour.com.br/chocolate-em-tablete-nestle-classic-ao-leite-80g-5404568/p,achado,
+P123,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P123,mambo,https://www.mambo.com.br/chocolate-ao-leite-classic-nestle-80g/p,achado,
+P123,nagumo,https://www.nagumo.com.br/categoria/mercearia-doce/bomboniere/chocolate/chocolate-ao-leite-nestle-classic-80g-250722.html,achado,
+P123,oba,https://www.obahortifruti.com.br/chocolate-classic-ao-leite-nestle-80-g/p,achado,
+P123,pao-de-acucar,https://www.paodeacucar.com/produto/1462253/chocolate-ao-leite-classic-pacote-80g,achado,
+P123,santa-luzia,https://www.santaluzia.com.br/chocolate-classic-ao-leite-nestle--80g-1298020/p,achado,
+P123,sonda,https://www.sondadelivery.com.br/delivery/produto/chocolate-ao-leite-nestle-classic-tablete-80g/1000043197,achado,
+P123,st-marche,https://marche.com.br/products/chocolate-nestle-classic-ao-leite-80g,achado,
+P123,tenda,https://www.tendaatacado.com.br/produto/chocolate-ao-leite-nestle-classic-tablete-80g,achado,
+P124,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P124,barbosa,https://www.barbosasupermercados.com.br/?produto=Bombom_Garoto_SortidoCaixa220g,achado,
+P124,carrefour,https://mercado.carrefour.com.br/chocolate-bombom-garoto-sortido-caixa-220g-4289781/p,achado,
+P124,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P124,mambo,https://www.mambo.com.br/bombom-sortidos-garoto-220g/p,achado,
+P124,nagumo,https://www.nagumo.com.br/categoria/mercearia-doce/bomboniere/chocolate/bombons-trufa-chocolate-tabletes-wafer-garoto-220g-sortidos-273325.html,variante,
+P124,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P124,pao-de-acucar,https://www.paodeacucar.com/produto/1646204/bombom-sortido-garoto-caixa-220g,achado,
+P124,santa-luzia,,tamanho_diferente,Só há outro tamanho.
+P124,sonda,https://www.sondadelivery.com.br/delivery/produto/bombom-sortidos-garoto-220g/1000054932,achado,
+P124,st-marche,https://marche.com.br/products/bombons-garoto-sortidos-caixa-220g,achado,
+P124,tenda,https://www.tendaatacado.com.br/produto/bombom-garoto-sortido-220g,achado,
+P125,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P125,barbosa,https://www.barbosasupermercados.com.br/?produto=Sorv_Kibon_Crem15lCr,achado,
+P125,carrefour,https://mercado.carrefour.com.br/sorvete-de-pote-kibon-creme-1-5-l-8603537/p,achado,
+P125,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
+P125,mambo,https://www.mambo.com.br/sorvete-cremosissimo-creme-kibon-15-litro/p,achado,
+P125,nagumo,https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/congelados/sorvetes/sorvete-cremos%C3%ADssimo-creme-kibon-1%2C5l-822374.html,achado,
+P125,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P125,pao-de-acucar,https://www.paodeacucar.com/produto/347350/sorvete-creme-kibon-cremosissimo-pote-1-5l,achado,
+P125,santa-luzia,,nao_achado,Não apareceu no mapa do site nem na busca.
+P125,sonda,https://www.sondadelivery.com.br/delivery/produto/sorvete-creme-kibon-cremosissimo-15-litros/1000013266,achado,
+P125,st-marche,https://marche.com.br/products/sorvete-pote-kibon-cremosissimo-creme-1-5-litros,achado,
+P125,tenda,,nao_achado,Não apareceu no mapa do site nem na busca.

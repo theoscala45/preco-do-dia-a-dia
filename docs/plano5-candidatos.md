@@ -213,3 +213,18 @@ mercado para mercado.
 | 118 | Água sanitária | Qboa, 2 L | Água sanitária | alta |
 | 119 | Papel higiênico | Mili, 12 rolos | Papel higiênico | alta |
 | 120 | Guardanapo de papel | Snob, 50 unidades | Papel toalha | alta |
+
+## 100 produtos novos: bloco 1 (19/12/2026)
+
+23 produtos (P101 a P125, sem P105 e P116) em `data/produtos_plano5.csv`, com links em `data/links.csv`. O coletor já lê; o
+site só mostra quando os 100 estiverem prontos. Links achados pelo mapa do site (Carrefour, Santa Luzia, Mambo, St Marche,
+Tenda, Oba), pela busca do site (Sonda, Nagumo, Barbosa) e pelas páginas de categoria (Pão de Açúcar, que proíbe a busca
+no robots.txt). Hirota não procurado: recusou o navegador automático (403) em 19/12. Atacadão não procurado: pausado.
+Testado com o coletor (C05 e preço único): 10 redes, 25 páginas lidas por rede, sem falha.
+
+- Trocas: pão francês saiu (cada mercado vende de um jeito) e virou torrada tradicional Bauducco 142 g; bolo Bauducco
+  250 g virou wafer de chocolate Bauducco 140 g; maisena Vitarella (só no Carrefour) virou maisena Piraquê 175 g.
+- Tamanhos pela maioria dos mercados: Sucrilhos 690 g, Nescafé Tradição 100 g, Skol lata 269 ml, bombom Garoto 220 g,
+  néctar de uva Del Valle 1 L.
+- Ficaram para o bloco 2 (menos de 8 mercados): P105 pão de forma integral Wickbold e P116 cachaça 51.
+- `entra_no_indice` = nao em todos por enquanto (sem histórico; decidir quando entrarem no site).

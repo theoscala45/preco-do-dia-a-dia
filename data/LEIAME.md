@@ -24,6 +24,8 @@ A tabela de preços é a grande. Cada linha é um preço de um produto, numa red
 
 **redes.csv** (10 linhas). `tipo_preco` diz se o preço muda por CEP, por loja, se é único ou se ainda falta confirmar. `situacao` resume o que a leitura das regras do site permitiu.
 
+**produtos_plano5.csv**. Os produtos novos do Plano 5 (mais 100 produtos), no mesmo formato de produtos.csv. O coletor já lê os links deles, mas o site ainda não os mostra: quando os 100 estiverem prontos, eles passam para produtos.csv (e os textos "100 produtos" do site mudam juntos).
+
 **links.csv**. Uma linha por produto e rede. Hoje tem o Tenda, o Atacadão, o Carrefour, o Pão de Açúcar, o Sonda, o Santa Luzia, a St Marche, o Hirota, o Nagumo, o Mambo, o Barbosa e o Oba. A coluna `observacao` explica cada decisão. `status` vale:
 - `achado`: a página confirma marca, tamanho e tipo. O coletor lê.
 - `variante`: mesma marca e mesmo tamanho, muda só a linha, o sabor, a fragrância ou a embalagem (Lux jasmim, Seda Ceramidas). Para carnes e hortifruti, que se comparam por kg, o tamanho da bandeja não importa. O coletor lê. Uma variante que custa 40% ou mais acima da mediana das outras redes, por ser outra linha do produto (com sabor, de outro tipo, mais cara), fica fora como `nao_achado`, para não distorcer a comparação.
