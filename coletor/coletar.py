@@ -906,9 +906,11 @@ def limpar(texto):
 
 def ler_paginas(pg, rede, cep, paginas, hoje, diag, cep_dado, parar=None):
     """Le as paginas num CEP, uma por vez, com a pausa da rede. Devolve (linhas, lidos, sem_preco, erros, cep_dado,
-    parou). parar(): chamada depois da primeira pagina; se der True, para ali (a loja deste CEP ja foi lida).
-    A primeira pagina que falha derruba o CEP (RuntimeError). Bloqueio sobe com o que ja foi lido em e.linhas."""
-    linhas, lidos, sem_preco, erros = [], 0, 0, []
+    parou). parar(): chamada depois da primeira pagina lida; se der True, para ali (a loja deste CEP ja foi lida).
+    O CEP so cai (RuntimeError) se as 3 primeiras paginas falharem, ou se a falha for no CEP (a pagina nao aceitou o
+    CEP: tentar de novo so repetiria o mesmo pedido). Antes de 19/12/2026 bastava a primeira: uma unica pagina do
+    Nagumo fora do ar (o arroz, erro 500) derrubou 3 lojas. Bloqueio sobe com o que ja foi lido em e.linhas."""
+    linhas, lidos, sem_preco, erros, conferiu = [], 0, 0, [], False
     for n, link in enumerate(paginas):
         for tentativa in (1, 2):
             try:
@@ -940,10 +942,13 @@ def ler_paginas(pg, rede, cep, paginas, hoje, diag, cep_dado, parar=None):
                         except Exception: pass
                 else:
                     time.sleep(5)
-        if n == 0 and not lidos:
-            raise RuntimeError("a primeira pagina falhou: " + (erros[-1] if erros else ""))
-        if n == 0 and parar and parar():
-            return linhas, lidos, sem_preco, erros, cep_dado, True
+        if not lidos:
+            if n >= 2 or n == len(paginas) - 1 or (erros and "cep" in erros[-1].lower()):
+                raise RuntimeError(("a primeira pagina falhou: " if n == 0 else f"as {n + 1} primeiras paginas falharam: ") + (erros[-1] if erros else ""))
+        elif not conferiu:
+            conferiu = True
+            if parar and parar():
+                return linhas, lidos, sem_preco, erros, cep_dado, True
         time.sleep(random.uniform(*getattr(rede, "pausa", PAUSA)))
     return linhas, lidos, sem_preco, erros, cep_dado, False
 
