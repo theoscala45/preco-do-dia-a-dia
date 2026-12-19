@@ -1099,3 +1099,103 @@ P097,barbosa,https://www.barbosasupermercados.com.br/?produto=Alface_Crespa_Hidr
 P098,barbosa,https://www.barbosasupermercados.com.br/?produto=Mamao_Formosa_AGranelKg,achado,Mamão Formosa Kg. Por kg.
 P099,barbosa,,nao_achado,A busca do site não mostra abobrinha.
 P100,barbosa,https://www.barbosasupermercados.com.br/?produto=PimentAo_Verde_AGranelKg,achado,Pimentão Verde Kg. Por kg.
+P001,oba,,tamanho_diferente,Só o arroz Camil de 1 kg.
+P002,oba,,nao_achado,O site não tem arroz Tio João.
+P003,oba,,nao_achado,"Da Camil só há feijão branco, jalo, bolinha, fradinho e rajado."
+P004,oba,,nao_achado,"Da Camil só há feijão branco, jalo, bolinha, fradinho e rajado."
+P005,oba,https://www.obahortifruti.com.br/oleo-de-soja-soya-900-ml-4422/p,achado,Óleo de Soja Soya 900ml.
+P006,oba,,nao_achado,O site não tem azeite Gallo.
+P007,oba,https://www.obahortifruti.com.br/acucar-refinado-especial-uniao-1kg-10598/p,achado,Açúcar Refinado Especial União 1kg.
+P008,oba,,nao_achado,Da União só há açúcar refinado e demerara.
+P009,oba,,nao_achado,O site não tem café Pilão.
+P010,oba,https://www.obahortifruti.com.br/cafe-tradicional-3-coracoes-500g-10041/p,achado,Café Tradicional 3 Corações 500g.
+P011,oba,https://www.obahortifruti.com.br/farinha-de-trigo-tradicional-dona-benta-1-kg-4353/p,achado,Farinha de Trigo Tradicional Tipo 1 Dona Benta 1kg.
+P012,oba,,nao_achado,O site não tem farinha de mandioca Yoki.
+P013,oba,,nao_achado,O site não tem macarrão Renata.
+P014,oba,,nao_achado,O site não tem macarrão Barilla.
+P015,oba,,nao_achado,O site não tem molho Pomarola.
+P016,oba,https://www.obahortifruti.com.br/extrato-de-tomate-elefante-300-g-100006966/p,achado,Extrato de Tomate Elefante 300g.
+P017,oba,https://www.obahortifruti.com.br/sal-cisne-refinado-1-kg-5463/p,achado,Sal Refinado Extra Iodado Cisne 1kg.
+P018,oba,,nao_achado,O site não tem fubá Yoki.
+P019,oba,,nao_achado,O site não tem aveia Quaker.
+P020,oba,,tamanho_diferente,Só o Nescau 2.0 de 370 g.
+P021,oba,,nao_achado,O site não tem biscoito Vitarella.
+P022,oba,,nao_achado,O site não tem biscoito Passatempo.
+P023,oba,,nao_achado,Da Pullman só há bisnaguinha e pães Artesano.
+P024,oba,https://www.obahortifruti.com.br/margarina-qualy-com-sal-500g-100009083/p,achado,Margarina Qualy Com Sal 500g.
+P025,oba,https://www.obahortifruti.com.br/maionese-hellmann-s-tradicional-500-g-4536/p,achado,Maionese Tradicional Hellmann's 500g.
+P026,oba,https://www.obahortifruti.com.br/ketchup-heinz-tradicional--397g-100001926/p,achado,Ketchup Tradicional Heinz 397g.
+P027,oba,https://www.obahortifruti.com.br/sardinha-em-oleo-gomes-da-costa-125-g-11665/p,achado,Sardinha em Óleo Gomes da Costa 125g.
+P028,oba,,tamanho_diferente,Só o atum ralado em óleo de 120 g.
+P029,oba,https://www.obahortifruti.com.br/milho-verde-em-conserva--quero-170-g-63/p,achado,Milho Verde em Conserva Quero 170g.
+P030,oba,https://www.obahortifruti.com.br/ervilha-em-conserva-quero-170g-1791/p,achado,Ervilha Em Conserva Quero 170g.
+P031,oba,https://www.obahortifruti.com.br/vinagre-de-alcool-castelo-750-ml-7246/p,achado,Vinagre de Álcool Incolor Castelo 750ml.
+P032,oba,,nao_achado,O site não tem Sazón.
+P033,oba,,nao_achado,O site não tem caldo Knorr.
+P034,oba,https://www.obahortifruti.com.br/lata-de-leite-condensado-moca-395-g-11428/p,achado,Leite Condensado Moça Nestlé Lata 395g.
+P035,oba,https://www.obahortifruti.com.br/creme-de-leite-leve-nestle-200g-225092/p,variante,"Creme de Leite Leve Nestlé 200g. Versão leve, 200 g; o tradicional de 200 g não aparece."
+P036,oba,,nao_achado,O site não tem mistura para bolo Dona Benta.
+P037,oba,,nao_achado,O site não tem água Crystal.
+P038,oba,,nao_achado,Da Coca-Cola só há lata.
+P039,oba,https://www.obahortifruti.com.br/leite-uht-integral-edge-italac-1l-100013770/p,variante,"Leite Uht Integral Edge Italac 1l. Linha Edge, 1 L."
+P040,oba,https://www.obahortifruti.com.br/leite-piracanjuba-1-l-integral-2606/p,achado,Leite UHT Integral Piracanjuba 1L.
+P041,oba,https://www.obahortifruti.com.br/leite-piracanjuba-desnatado-1-l-4256/p,achado,Leite UHT Desnatado Piracanjuba 1L.
+P042,oba,https://www.obahortifruti.com.br/leite-integral-ninho-380g-9049/p,achado,Leite em Pó Integral Ninho Forti+ 380g. Ninho Forti+ é o nome atual do Ninho integral de 380 g.
+P043,oba,https://www.obahortifruti.com.br/manteiga-pote-com-sal-aviacao-200g-100000910/p,achado,"COMPRE 2 UN, LEVE + 1 SELO."
+P044,oba,,nao_achado,O site não tem muçarela Tirolez fatiada.
+P045,oba,,nao_achado,"Da Tirolez só o prato light, vendido por kg."
+P046,oba,,nao_achado,"Só o requeijão Vigor light sem lactose de 200 g, que custava 41% acima da mediana das outras redes (R$ 12,99 contra R$ 9,19 em 18/12/2026)."
+P047,oba,,nao_achado,Da Nestlé só o iogurte natural com mel de 340 g.
+P048,oba,,nao_achado,O site não tem iogurte Batavo de morango.
+P049,oba,,tamanho_diferente,Presunto Sadia fatiado só vendido por kg.
+P050,oba,,nao_achado,O site não tem minas frescal Tirolez.
+P051,oba,https://www.obahortifruti.com.br/ovo-branco-oba-bem-querer-com-20-unidades-9424/p,achado,"Ovos Brancos Oba Bem Querer 20 Unidades. Marca da loja, 20 unidades."
+P052,oba,,nao_achado,"Só ovos vermelhos caipiras (20 unidades, marca da loja), que custavam 67% acima da mediana dos vermelhos comuns (R$ 29,99 contra R$ 17,99 em 18/12/2026)."
+P053,oba,https://www.obahortifruti.com.br/papel-higienico-neve-folha-dupla-12-rolos-100007020/p,achado,"COMPRE 2 UN, LEVE + 1 SELO."
+P054,oba,,nao_achado,O site não tem papel Personal.
+P055,oba,https://www.obahortifruti.com.br/sabonete-cremoso-branco-dove-90-g-1586/p,achado,Sabonete em Barra Cremoso Dove Original 90g.
+P056,oba,,nao_achado,O site não tem sabonete Lux.
+P057,oba,,nao_achado,Da Colgate só o Máxima Proteção.
+P058,oba,https://www.obahortifruti.com.br/creme-dental-com-fluor-maxima-protecao-anticaries-colgate-90-g-3419/p,achado,Creme Dental Colgate Máxima Proteção Anticáries 90g.
+P059,oba,,nao_achado,O site não tem escova Colgate.
+P060,oba,,nao_achado,O site não tem shampoo Seda.
+P061,oba,,nao_achado,O site não tem condicionador Seda.
+P062,oba,,nao_achado,O site não tem desodorante Rexona.
+P063,oba,,nao_achado,O site não tem fio dental Oral-B.
+P064,oba,,nao_achado,O site não tem absorvente Always.
+P065,oba,,nao_achado,O site não tem fralda Huggies.
+P066,oba,,tamanho_diferente,Só o Omo em pó de 800 g.
+P067,oba,https://www.obahortifruti.com.br/sab-liq-omo-3l-lavagem-perfeita-100008679/p,achado,Sabão Líquido OMO Lavagem Perfeita 3L.
+P068,oba,https://www.obahortifruti.com.br/amaciante-concentrado-original-comfort-500-ml-10342/p,achado,Amaciante Concentrado Comfort 500ml.
+P069,oba,https://www.obahortifruti.com.br/detergente-neutro-ype-500-ml-5280/p,achado,Detergente Líquido Neutro Ypê 500ml.
+P070,oba,,tamanho_diferente,Só a Super Cândida de 1 L.
+P071,oba,,nao_achado,O site não tem Pinho Sol.
+P072,oba,https://www.obahortifruti.com.br/veja-multi-uso-original-500-ml-11195/p,achado,Limpador Multiuso Veja Original 500ml.
+P073,oba,,nao_achado,O site não tem esponja Scotch-Brite.
+P074,oba,,nao_achado,O site não tem saco de lixo Dover Roll.
+P075,oba,https://www.obahortifruti.com.br/papel-toalha-2un-branco-com-120-folhas-snob-100007362/p,achado,Papel Toalha Snob Folha Dupla 2 Rolos 120 Folhas.
+P076,oba,https://www.obahortifruti.com.br/sabao-em-pedra-neutro-ype-900g-10891/p,achado,Sabão em Barra Neutro Ypê 5 Unidades 900g.
+P077,oba,https://www.obahortifruti.com.br/alcool-46o-mimo-coperalcool-1-l-11635/p,variante,Álcool Líquido Coperalcool Bacfree Mimo 46° INPM 1L. Coperalcool 46° 1 L com perfume (Mimo); o tradicional não aparece.
+P078,oba,,nao_achado,O site não tem inseticida SBP.
+P079,oba,https://www.obahortifruti.com.br/peito-frango-sem-osso-kg-8944/p,achado,"Peito de Frango sem Osso Oba. Peito de frango sem osso, por kg."
+P080,oba,https://www.obahortifruti.com.br/coxa-com-sobrecoxa-kg-6382/p,achado,Coxa com Sobrecoxa de Frango. Por kg.
+P081,oba,https://www.obahortifruti.com.br/frango-inteiro-kg-5197/p,variante,Frango Inteiro Oba. Frango inteiro por kg; o Sadia congelado não aparece.
+P082,oba,https://www.obahortifruti.com.br/patinho-bovino-moido-oba-100001147/p,achado,Patinho Bovino Moído Oba. Por kg.
+P083,oba,https://www.obahortifruti.com.br/acem-bovino-tradicional-kg-191/p,achado,Acém Bovino Tradicional. Por kg.
+P084,oba,https://www.obahortifruti.com.br/contra-file-bovino-bife-selecao-dia-a-dia-kg-6469/p,variante,"COMPRE 2 UN, LEVE + 2 SELOS. Contrafilé em bifes, por kg."
+P085,oba,,nao_achado,O site não tem linguiça toscana Seara.
+P086,oba,,nao_achado,O site não tem salsicha Perdigão.
+P087,oba,https://www.obahortifruti.com.br/file-de-tilapia-oba-1834/p,achado,Filé de Tilápia Oba. Por kg.
+P088,oba,https://www.obahortifruti.com.br/banana-prata-11047/p,achado,Banana Prata Oba Unidade. Preço por kg.
+P089,oba,https://www.obahortifruti.com.br/maca-gala-4770/p,achado,Maçã Gala. Preço por kg.
+P090,oba,https://www.obahortifruti.com.br/laranja-pera-rio-12748/p,achado,Laranja Pera Rio Oba. Preço por kg.
+P091,oba,https://www.obahortifruti.com.br/limao-tahiti-11144/p,achado,Limão Tahiti Oba. Preço por kg.
+P092,oba,https://www.obahortifruti.com.br/tomate-carmem-extra-kg-11373/p,achado,Tomate Carmem Extra Oba. Preço por kg.
+P093,oba,https://www.obahortifruti.com.br/cebola-kg-9701/p,achado,Cebola Oba. Preço por kg.
+P094,oba,https://www.obahortifruti.com.br/alho-roxo-4275/p,achado,Alho Roxo Oba. Preço por kg.
+P095,oba,https://www.obahortifruti.com.br/batata-inglesa/p,achado,"Batata inglesa, preço por kg."
+P096,oba,https://www.obahortifruti.com.br/cenoura-extra-1295/p,achado,Cenoura Extra Oba. Preço por kg.
+P097,oba,https://www.obahortifruti.com.br/alface-crespa-hidroponica-1558/p,achado,Alface Crespa Hidropônica Oba Unidade. 1 unidade.
+P098,oba,https://www.obahortifruti.com.br/mamao-formosa-oba-bem-querer-6540/p,achado,Mamão Formosa Oba Bem Querer Unidade. Preço por kg.
+P099,oba,https://www.obahortifruti.com.br/abobrinha-italiana-kg-7262/p,achado,Abobrinha Italiana Oba. Preço por kg.
+P100,oba,https://www.obahortifruti.com.br/pimentao-verde-10815/p,achado,Pimentão Verde Oba. Preço por kg.

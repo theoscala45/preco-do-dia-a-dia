@@ -1,7 +1,7 @@
 // Página de um produto: o preço dele em cada rede. O produto vem do endereço (produto.html?p=P001).
-import { aoAparecer } from './aparecer.js?v=20261218a';
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar, lugarSalvo, nomeDoLugar } from './base.js?v=20261218a';
-import { criarLista, precosDoProduto, lojasDoLugar, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261218a';
+import { aoAparecer } from './aparecer.js?v=20261218b';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, registrar, lugarSalvo, nomeDoLugar } from './base.js?v=20261218b';
+import { criarLista, precosDoProduto, lojasDoLugar, porMedida, quantidade, ligarSetas } from './cesta.js?v=20261218b';
 
 const [dados, geo] = await carregar('dados', 'geo');
 

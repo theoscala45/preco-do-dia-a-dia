@@ -49,6 +49,12 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
     kg = peso_kg(l.get("tamanho_na_pagina")) or peso_kg(l.get("nome_na_pagina"))
     return round(v / kg, 2) if kg else None
 
+# Redes que nao entram no preco de referencia de cada ponto (a mediana que compara um bairro com outro). Escolha do Theo
+# em 18/12/2026: o Oba e mais caro que a mediana (+17%) e nao entrega em todos os pontos (5 dos 25 em 12/2026); com ele,
+# a cesta subia uns R$ 5 so nos bairros onde ele entrega, e os outros pareciam mais baratos so por isso. Ele continua nas
+# listas, na comparacao entre mercados e no indice (cada rede contra ela mesma).
+FORA_DA_REFERENCIA = {"oba"}
+
 def config():
     """Le data/site.txt (linhas chave=valor; # comeca comentario)."""
     c = {}
@@ -100,7 +106,7 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
         r = tab[data].get(rede, {})
         return r.get(cep, {}).get(prod, r.get("", {}).get(prod))
     def referencia(data, cep, prod):
-        v = [x for x in (no_ponto(data, r, cep, prod) for r in redes) if x is not None]
+        v = [x for x in (no_ponto(data, r, cep, prod) for r in redes if r not in FORA_DA_REFERENCIA) if x is not None]
         return statistics.median(v) if v else None
     do_indice = [p["produto_id"] for p in produtos if p["entra_no_indice"] == "sim"]
     ref = {(d, c, p): referencia(d, c, p) for d in datas for c in cid for p in do_indice}

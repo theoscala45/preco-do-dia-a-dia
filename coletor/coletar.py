@@ -35,6 +35,10 @@ PAUSA = (2.0, 3.5)                             # segundos entre uma pagina e a p
 TAMANHO = re.compile(r"(\d+(?:[.,]\d+)?\s?(?:kg|g|gr|ml|l|lt|un|unid|unidades|rolos|m)\b(?:\s?pague\s?\d+\s?\w+)?)", re.I)
 
 
+class SemEntrega(Exception):
+    """a rede nao entrega no CEP (o Oba avisa na propria pagina): fica registrado, sem contar como falha"""
+
+
 class Bloqueio(Exception):
     """A rede recusou o coletor. Para tudo nessa rede."""
 
@@ -568,6 +572,78 @@ class Barbosa:
                 "unidade": "kg" if v["unidade"].lower() == "kg" else "un", "disponivel": True}
 
 
+class Oba:
+    """Oba Hortifruti (obahortifruti.com.br). O preco muda por regiao de entrega: em 18/12/2026, nos 25 pontos, a
+    cebola custava R$ 18,99/kg na Paulista e R$ 15,99/kg em Cidade Tiradentes, e alguns produtos so aparecem em
+    algumas regioes. Para cada CEP, o coletor abre a janela "Adicionar localizacao" da propria pagina, digita o CEP,
+    escolhe "Receber em casa" e "Entrega agendada" e continua. Em alguns CEPs o site avisa que ainda nao entrega
+    ali (em 18/12/2026: Capao Redondo, Grajau, Jardim Angela, Itaquera e Perus); o CEP fica registrado como
+    "sem_entrega", sem preco. O site nao tem robots.txt (nada proibido) nem termos de uso. Numa promocao vale o preco
+    atual, nao o antigo riscado; nos produtos vendidos por peso, o preco do quilo ("R$ 15,99/kg"). Os links vieram
+    da busca do proprio site. O Oba vende pouco fora de frutas, verduras, carnes e frios: 53 dos 100 produtos."""
+    rede_id = "oba"
+    site = "https://www.obahortifruti.com.br"
+    hosts = ("obahortifruti.com.br",)
+    pausa = (3.0, 5.0)
+    loja = ""
+    # o bloco do produto: sobe a partir do titulo ate o primeiro bloco que tem preco ou o aviso de indisponivel
+    JS = """() => { const h = document.querySelector('h1'); if (!h) return null;
+      let c = h; while (c && !c.querySelector('[data-fixed-price],[data-price-per-measurement],[data-discount-price]') && !/Indispon/.test(c.innerText)) c = c.parentElement;
+      if (!c) return {nome: h.innerText.trim(), kg: '', promo: '', fixo: '', texto: ''};
+      const kg = c.querySelector('[data-price-per-measurement]'), cheio = kg && kg.querySelector('[data-full-price]');
+      const t = e => (e ? e.textContent.trim() : '');
+      return {nome: h.innerText.trim(), kg: kg ? t(kg).replace(t(cheio), '') : '', promo: t(c.querySelector('[data-discount-price]')),
+              fixo: t(c.querySelector('[data-fixed-price]')), texto: c.innerText}; }"""
+
+    def escolher_cep(self, pg, cep):
+        pg.wait_for_timeout(2500)   # o botao do topo so responde depois que a pagina termina de montar
+        pg.locator("header button:has-text('localiza'), header button:has-text('Bairro')").first.click(timeout=20000)
+        campo = pg.locator("input[placeholder='99999-999']")
+        try:
+            campo.wait_for(state="visible", timeout=8000)
+        except Exception:
+            # ja havia um CEP: a janela abre no "Como deseja receber"; o lapis ao lado do CEP volta ao campo
+            pg.locator("text=/^\\d{5}-\\d{3}$/ >> visible=true").last.click()
+            campo.wait_for(state="visible", timeout=10000)
+        campo.fill("")
+        campo.type(re.sub(r"\D", "", cep), delay=100)
+        pg.locator("button[data-submit-btn]").click()
+        pg.locator("text=Como deseja receber sua compra?").wait_for(state="visible", timeout=20000)
+        pg.wait_for_timeout(1000)
+        if pg.locator("text=/ainda n.o conseguimos entregar/i").count():
+            raise SemEntrega("o site avisa que ainda nao entrega neste CEP")
+        pg.locator("text=Receber em casa >> visible=true").first.click()
+        pg.locator("text=Entrega agendada >> visible=true").first.click()
+        pg.wait_for_timeout(800)
+        pg.locator("button:has-text('Continuar') >> visible=true").first.click()
+        pg.wait_for_function("c => document.querySelector('header') && document.querySelector('header').innerText.includes(c)", arg=cep, timeout=20000)
+        pg.wait_for_timeout(2500)
+
+    def ler_produto(self, pg, cep, cep_dado):
+        pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        if not cep_dado:
+            url = pg.url
+            self.escolher_cep(pg, cep)
+            cep_dado = True
+            pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+            pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        # o preco chega depois do titulo
+        try:
+            pg.wait_for_function(self.JS.replace("() =>", "() => { const v = (") + ")(); return v && (v.kg || v.promo || v.fixo || /Indispon/.test(v.texto)); }", timeout=20000)
+        except Exception:
+            pass
+        v = pg.evaluate(self.JS)
+        if not v: raise RuntimeError("pagina sem produto (pode nao existir mais)")
+        nome = v["nome"]
+        if re.search(r"Indispon", v["texto"]) and not (v["kg"] or v["promo"] or v["fixo"]):
+            return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": None, "unidade": "", "disponivel": False}, cep_dado
+        kg = re.search(r"R\$\s*([\d.]+,\d{2})\s*/\s*kg", v["kg"], re.I)
+        m = kg or re.search(r"R\$\s*([\d.]+,\d{2})", v["promo"] or v["fixo"])
+        if not m: raise RuntimeError("preco nao encontrado na pagina")
+        preco = f"{float(m.group(1).replace('.', '').replace(',', '.')):.2f}"
+        return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": preco, "unidade": "kg" if kg else "un", "disponivel": True}, cep_dado
+
+
 def ler_schema(url, marca_de_produto):
     """Le uma pagina de produto sem navegador e pega nome, preco e estoque nos dados padronizados (schema.org)."""
     req = urllib.request.Request(urllib.parse.quote(url, safe=":/%"), headers={"User-Agent": "Mozilla/5.0 (preco-do-dia-a-dia)"})
@@ -801,7 +877,7 @@ def marcadores_tenda(links, paginas):
     return [p for p in paginas if p["produto_id"] in [c["produto_id"] for c in candidatos if c["produto_id"] in ids][:MARCADORES_TENDA]]
 
 
-REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa()]
+REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba()]
 
 
 def robots(rede):
@@ -850,6 +926,8 @@ def ler_paginas(pg, rede, cep, paginas, hoje, diag, cep_dado, parar=None):
             except Bloqueio as e:
                 e.linhas, e.lidos = linhas, lidos
                 raise
+            except SemEntrega:
+                raise
             except Exception as e:
                 if tentativa == 2:
                     erros.append(f"{link['produto_id']}: {str(e).splitlines()[0][:90]}")
@@ -879,7 +957,7 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
     - Redes em REVEZAR: cada loja e lida a cada N noites; a loja que nao e da vez fica para outra noite."""
     falhas_seguidas = 0
     # so pula o CEP que ja terminou bem hoje (uma coleta interrompida no meio e refeita)
-    ja = set() if refazer else {(e["rede_id"], e["cep_id"]) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")) if e["data"] == hoje and e["resultado"] == "ok"}
+    ja = set() if refazer else {(e["rede_id"], e["cep_id"]) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")) if e["data"] == hoje and e["resultado"] in ("ok", "sem_entrega")}
     try:
         rp = robots(rede)
     except Exception as e:
@@ -957,6 +1035,11 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
                         o = feitas[limpar(rede.loja)]
                         copia = (o, f"mesma loja do {o['cep']}: precos repetidos")
                 resultado = "ok" if lidos == len(paginas) else "parcial" if lidos else "falha"
+            except SemEntrega as e:
+                ctx.close()
+                acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": cep["cep_id"], "produtos_tentados": 0, "produtos_lidos": 0, "resultado": "sem_entrega", "erro": limpar(str(e)), "loja": ""}])
+                print(f"[{rede.rede_id} {cep['cep_id']}] sem entrega: {e}", flush=True)
+                falhas_seguidas = 0; continue
             except Bloqueio as e:
                 acrescentar(arq_precos, COLUNAS, getattr(e, "linhas", []))
                 acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": cep["cep_id"], "produtos_tentados": len(paginas), "produtos_lidos": getattr(e, "lidos", 0), "resultado": "bloqueado", "erro": limpar(str(e)), "loja": limpar(rede.loja)}])

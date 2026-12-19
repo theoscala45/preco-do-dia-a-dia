@@ -1,6 +1,6 @@
 // Página "Método e fontes": as tabelas vêm dos mesmos arquivos que o resto do site usa.
-import { aoAparecer } from './aparecer.js?v=20261218a';
-import { $, gsap, ScrollTrigger, calmo, carregar, iniciar, PREVIA } from './base.js?v=20261218a';
+import { aoAparecer } from './aparecer.js?v=20261218b';
+import { $, gsap, ScrollTrigger, calmo, carregar, iniciar, PREVIA } from './base.js?v=20261218b';
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
 // tabela CSV simples (sem vírgula dentro dos campos) -> lista de objetos
@@ -36,7 +36,7 @@ $('estadoColeta').textContent = dados.exemplo
     : 'A coleta ainda não está rodando. Por isso os preços que o site mostra hoje são inventados, e a faixa no topo avisa. Ela some sozinha quando o site passar a usar os preços reais.')
   : `Os preços do site vêm da coleta. A última data lida é ${new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR')}.`;
 if (links.length) {
-  const nomes = { tenda: 'Tenda', atacadao: 'Atacadão', carrefour: 'Carrefour', 'pao-de-acucar': 'Pão de Açúcar', sonda: 'Sonda', 'santa-luzia': 'Santa Luzia', hirota: 'Hirota', 'st-marche': 'St Marche', nagumo: 'Nagumo', mambo: 'Mambo', barbosa: 'Barbosa' };
+  const nomes = { tenda: 'Tenda', atacadao: 'Atacadão', carrefour: 'Carrefour', 'pao-de-acucar': 'Pão de Açúcar', sonda: 'Sonda', 'santa-luzia': 'Santa Luzia', hirota: 'Hirota', 'st-marche': 'St Marche', nagumo: 'Nagumo', mambo: 'Mambo', barbosa: 'Barbosa', oba: 'Oba' };
   const frases = Object.keys(nomes).filter(r => links.some(l => l.rede_id === r)).map(r => {
     const n = st => links.filter(l => l.rede_id === r && l.status === st).length;
     const lidos = n('achado') + n('variante');

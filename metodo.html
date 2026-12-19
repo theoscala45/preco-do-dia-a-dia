@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261218b">
 <link rel="stylesheet" href="assets/css/etiqueta.css?v=20261206b">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261218a" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261218b" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-metodo">
@@ -116,7 +116,7 @@
         <h2 data-titulo>As redes e as regras de cada uma</h2>
         <div class="prosa" data-surge>
           <p>Antes de ler qualquer preço de uma rede, o projeto leu o arquivo robots.txt e os termos de uso dela. O robots.txt é o arquivo em que um site diz o que programas automáticos podem ou não podem ler. O coletor obedece a esse arquivo e nunca contorna um bloqueio.</p>
-          <p>As onze redes aparecem no site. A St Marche proíbe, nos termos de uso, copiar ou republicar conteúdo sem autorização por escrito. O projeto pediu essa autorização por e-mail e a St Marche autorizou, sem condições.</p>
+          <p>As doze redes aparecem no site. A St Marche proíbe, nos termos de uso, copiar ou republicar conteúdo sem autorização por escrito. O projeto pediu essa autorização por e-mail e a St Marche autorizou, sem condições.</p>
         </div>
         <details class="abre-lista" data-surge>
           <summary>Ver a tabela das redes</summary>
@@ -135,6 +135,7 @@
                 <tr><th scope="row">Mambo</th><td>Preço único (igual em todas as lojas)</td><td>Libera produto</td><td>Só regras de compra</td><td><span class="selo ok">Liberado</span></td></tr>
                 <tr><th scope="row">Nagumo</th><td>Loja</td><td>Não tem robots.txt</td><td>Só regras de compra</td><td><span class="selo ok">Liberado</span></td></tr>
                 <tr><th scope="row">Barbosa</th><td>Preço único (a loja da internet é uma só)</td><td>Libera tudo</td><td>Nada sobre programas automáticos</td><td><span class="selo ok">Liberado</span></td></tr>
+                <tr><th scope="row">Oba</th><td>CEP</td><td>Não tem robots.txt</td><td>Não tem termos de uso no site</td><td><span class="selo ok">Liberado</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -171,6 +172,7 @@
             <p>No Mambo, o preço é o mesmo em todas as lojas: o projeto conferiu seis produtos em quatro lojas e só o estoque mudava. Por isso ele entra com preço único, lido na página de cada produto. Numa promoção, vale o preço atual, não o antigo riscado; nos produtos vendidos por peso, o do quilo. Os links vieram da lista pública de produtos do site (sitemap).</p>
             <p>No Hirota, o preço muda um pouco de loja para loja: a maioria dos produtos custa o mesmo, mas carnes e alguns itens mudam. O site oferece cinco lojas de retirada (Nazaré, Morumbi, Santa Cecília, Vila Formosa e Campo Belo). Para cada CEP, o coletor escolhe a mais perto do ponto, em linha reta, e guarda o preço dela. Para Perus, por exemplo, é a de Santa Cecília, a 17 km.</p>
             <p>No Barbosa, a loja da internet vende de uma loja só, em Guarulhos, então o preço é único. O campo de CEP do site só mostra a loja física mais perto. A página de cada produto monta o preço depois de abrir, então o coletor usa o navegador automático. Alguns produtos têm um preço menor só para quem é do Clube Barbosa; nesses entra o preço cheio, porque o site só usa o preço que a página mostra para qualquer pessoa. Nas outras promoções, que valem para todos, entra o preço atual. O site não tem lista pública de produtos, e os links foram achados pela busca do próprio site.</p>
+            <p>No Oba Hortifruti, o preço muda conforme a região de entrega. Para cada ponto de coleta, o coletor digita o CEP na janela da própria página e escolhe a entrega agendada, como faria uma pessoa. Em alguns pontos (em dezembro de 2026, Capão Redondo, Grajaú, Jardim Ângela, Itaquera e Perus) o site avisa que ainda não entrega ali, e nesses bairros o Oba fica de fora. Por isso o Oba não entra no preço de referência que compara um bairro com outro: como ele cobra mais que a mediana, os bairros sem Oba pareceriam mais baratos só pela ausência dele. Ele aparece nas listas de cada bairro e na comparação entre os mercados. O Oba vende pouco além de frutas, verduras, carnes e frios: tem 51 dos 100 produtos da cesta. Os que ele não vende pela internet entram na conta como em qualquer mercado que não tem um produto (ver "Quando um mercado não tem um produto", abaixo). Nas promoções vale o preço atual; nos produtos vendidos por peso, o preço do quilo. Os links foram achados pela busca do próprio site.</p>
           </div>
         </details>
         <div class="prosa" data-surge>
@@ -295,6 +297,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/metodo.js?v=20261218a"></script>
+<script type="module" src="assets/js/metodo.js?v=20261218b"></script>
 </body>
 </html>

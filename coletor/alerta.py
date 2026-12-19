@@ -24,7 +24,8 @@ def grave(l):
     tentados, lidos = int(l["produtos_tentados"] or 0), int(l["produtos_lidos"] or 0)
     return l["resultado"] in ("falha", "bloqueado") or (tentados and lidos < 0.9 * tentados)
 ruins = [l for l in linhas if grave(l)]
-avisos = [l for l in linhas if l["resultado"] != "ok" and not grave(l)]
+# "sem_entrega": a rede avisa que nao entrega no CEP (o Oba em alguns pontos). E um fato, nao um problema
+avisos = [l for l in linhas if l["resultado"] not in ("ok", "sem_entrega") and not grave(l)]
 lidos = sum(int(l["produtos_lidos"] or 0) for l in linhas)
 tentados = sum(int(l["produtos_tentados"] or 0) for l in linhas)
 

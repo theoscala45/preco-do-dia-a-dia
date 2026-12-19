@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261218a';
-import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261218a';
-import { pulo } from './cards.js?v=20261218a';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261218a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261218b';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261218b';
+import { pulo } from './cards.js?v=20261218b';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261218b';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261218a';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261218a';
+import { aoAparecer } from './aparecer.js?v=20261218b';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261218b';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -167,7 +167,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261218a').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261218b').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
       var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
@@ -214,7 +214,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261218a');
+  l('modulepreload', 'assets/js/mapa.js?v=20261218b');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
@@ -603,6 +603,8 @@ function desenharRanking() {
   // em dois grupos, supermercados e atacarejos, cada um com o seu mais barato em laranja
   $('rankLista').innerHTML = GRUPOS.map(([tipo, titulo]) => {
     const doTipo = redes.filter(r => tipoDe(r.rede) === tipo), entram = doTipo.filter(r => r.entra), fora = doTipo.filter(r => !r.entra);
+    // grupo sem nenhuma rede com preço no ponto (na Sé, em 12/2026, nenhum atacarejo): o grupo não aparece
+    if (!doTipo.length) return '';
     const min = (entram[0] ?? doTipo[0]).total, l = linha(min);
     return doTipo.length ? `<h4 class="grupo-titulo">${titulo}</h4><ol>${entram.map(l).join('')}${fora.length ? `<li class="divisa">Têm menos da metade da lista</li>${fora.map((r, i) => l(r, i + 1)).join('')}` : ''}</ol>` : '';
   }).join('');
