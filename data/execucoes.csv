@@ -3287,7 +3287,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-19,tenda,C25,80,80,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
 2026-12-19,tenda,CIDADE ADEMAR,80,80,ok,,
 2026-12-20,barbosa,,110,0,falha,P001: pagina sem produto; P003: pagina sem produto; P004: pagina sem produto; P005: pagina sem produto; P006: pagina sem produto; P007: pagina sem produto; e mais 104,preco unico do site
-2026-12-20,carrefour,,111,102,parcial,P002: HTTP Error 404: Not Found; P008: HTTP Error 404: Not Found; P029: HTTP Error 404: Not Found; P033: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; e mais 3,preco unico do site
+2026-12-20,carrefour,,111,97,parcial,P002: HTTP Error 404: Not Found; P008: HTTP Error 404: Not Found; P029: HTTP Error 404: Not Found; P033: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P059: HTTP Error 404: Not Found; e mais 8,preco unico do site
 2026-12-20,mambo,,116,115,parcial,P066: pagina nao existe mais (404),preco unico do site
 2026-12-20,nagumo,AGUA RASA,118,117,parcial,P001: Locator.wait_for: Timeout 25000ms exceeded.,029-VL DIVA2 (Avenida Sapopemba; 4431; Sao Paulo)
 2026-12-20,nagumo,ARICANDUVA,118,117,parcial,P001: Locator.wait_for: Timeout 25000ms exceeded.,021-BARREIRA (Avenida Da Barreira Grande; 2905; Sao Paulo)
