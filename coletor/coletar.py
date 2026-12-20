@@ -799,8 +799,8 @@ def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refa
 # O Atacadao fica de fora ate o mapa dele ficar pronto (e ate o Theo decidir).
 REDES_DISTRITOS = ("hirota", "nagumo", "tenda")
 # Plano 1 (escolhido pelo Theo em 17/12/2026): o Nagumo e lento (pausa longa para nao ser bloqueado), entao cada loja
-# dele e lida a cada REVEZAR noites. O site usa a leitura mais nova de ate 2 dias (tools/montar_site.py).
-REVEZAR = {"nagumo": 2}
+# dele e lida a cada REVEZAR noites. O site usa a leitura mais nova de ate DIAS_ATRAS dias (tools/montar_site.py).
+REVEZAR = {"nagumo": 3}   # 20/12/2026: de 2 para 3 noites, com os produtos novos do Plano 5 (a parte levou 4 h 30 com 2)
 # Tenda: o preco muda por regiao, e cada regiao tem varios pontos. A regiao e lida inteira num ponto; nos outros, o
 # coletor confere estes produtos (os que mais separam as regioes) e, se forem iguais, repete os precos.
 MARCADORES_TENDA = 5

@@ -228,3 +228,18 @@ Testado com o coletor (C05 e preço único): 10 redes, 25 páginas lidas por red
   néctar de uva Del Valle 1 L.
 - Ficaram para o bloco 2 (menos de 8 mercados): P105 pão de forma integral Wickbold e P116 cachaça 51.
 - `entra_no_indice` = nao em todos por enquanto (sem histórico; decidir quando entrarem no site).
+
+## 100 produtos novos: bloco 2 (20/12/2026)
+
+24 produtos (P126 a P150, sem P143) em `data/produtos_plano5.csv`, todos em 8 a 10 das 10 redes procuradas (Hirota e
+Atacadão pausados, não procurados). Mesmo caminho do bloco 1. Testado com o coletor: Carrefour, Mambo, Pão de Açúcar,
+Santa Luzia, St Marche, Tenda e Oba sem falha; Barbosa lido página por página na hora de achar os links. Sonda e Nagumo
+não foram testados: no teste de 20/12 à tarde o Sonda mostrou página de bloqueio depois de 4 páginas e o Nagumo não abriu
+as 3 primeiras (o computador de teste tinha feito muitas buscas nos dois naquele dia). A coleta da noite confere.
+
+- Trocas: feijão fradinho Camil (só 5 redes) virou grão-de-bico Yoki 400 g; espaguete Barilla virou lentilha Yoki 400 g;
+  molho Quero virou leite condensado Piracanjuba 395 g; atum em pedaços Gomes da Costa virou ketchup Hellmann's 380 g;
+  leite Parmalat virou Toddy 370 g; mortadela Sadia virou batata palha Yoki 105 g; peito de peru Sadia virou amido de
+  milho Maizena 200 g. O iogurte grego Vigor saiu (cada rede vende outro sabor ou tamanho).
+- Regra dos 40%: o milho de pipoca do Oba (só o premium, 43% acima da mediana) ficou nao_achado.
+- Carrefour: maionese Heinz 390 g e Maizena 200 g estão no mapa do site, mas a página dá 404 (só há outro tamanho).
