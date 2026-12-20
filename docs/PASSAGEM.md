@@ -474,3 +474,4 @@ O projeto passou de "O Preço do Dia a Dia" para **Preço Aberto** (escolha do T
 - 20/12/2026: Plano 5, **bloco 2** (24 produtos, P126 a P150 sem P143) em `data/produtos_plano5.csv` e `data/links.csv`; detalhes no fim de `docs/plano5-candidatos.md`. Total de produtos novos: 47.
 - 20/12/2026: **Nagumo a cada 3 noites** (`REVEZAR`), porque a parte levou 4 h 30 com 2 noites; `DIAS_ATRAS` no site foi de 2 para 3; Método atualizado.
 - 20/12/2026: avisos para o Theo: (1) o **Barbosa falhou inteiro** na coleta de 20/12 no GitHub ("pagina sem produto" nos 110), mas no computador de teste leu normal à tarde; (2) o **Sonda** mostrou página de bloqueio no teste da tarde, no computador de teste (na coleta da noite leu 96 de 96). Ver a coleta de 21/12 antes de mexer.
+- 20/12/2026: Plano 5, **bloco 3 em andamento**: 9 produtos com links em 8 redes; faltam as linhas do Sonda e do Nagumo (ver `docs/plano5-candidatos.md`). Total de produtos novos na coleta: 56.

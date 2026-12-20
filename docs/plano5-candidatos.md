@@ -243,3 +243,17 @@ as 3 primeiras (o computador de teste tinha feito muitas buscas nos dois naquele
   milho Maizena 200 g. O iogurte grego Vigor saiu (cada rede vende outro sabor ou tamanho).
 - Regra dos 40%: o milho de pipoca do Oba (só o premium, 43% acima da mediana) ficou nao_achado.
 - Carrefour: maionese Heinz 390 g e Maizena 200 g estão no mapa do site, mas a página dá 404 (só há outro tamanho).
+
+## 100 produtos novos: bloco 3 (20/12/2026, em andamento)
+
+9 produtos de limpeza e mercearia (P156, P159 a P161, P163 a P167): cotonetes Johnson's 75, Tixan Ypê primavera 800 g,
+Limpol neutro 500 ml, Downy brisa de verão 500 ml, Cif cremoso original 450 ml, Poliflor lavanda 200 ml, lã de aço
+Assolan 8 unidades, água sanitária Ypê 2 L e azeite Andorinha 500 ml. Links em 8 redes (Carrefour, Santa Luzia, Mambo,
+St Marche, Tenda, Oba, Barbosa, Pão de Açúcar), testados com o coletor. **Falta procurar no Sonda e no Nagumo** (não
+procurados em 20/12 porque os dois reclamaram das buscas do computador de teste nesse dia); P159, P161 e P163 só ficam se
+aparecerem nos dois.
+
+- Saíram por aparecer em poucas redes (cada uma vende outra linha ou tamanho): hidratante Nivea, protetor Sundown,
+  Prestobarba, absorvente Intimus, shampoo Pantene, sabonete líquido Protex, creme dental Sorriso, lenço Huggies, sabão
+  Brilhante, Qboa, papel Mili, guardanapo Snob, Veja; sabonete Protex aveia e água de coco Sococo 1 L (5 de 8).
+  Pinho Sol 1 L saiu porque a cesta já tem o Pinho Sol 500 ml.
