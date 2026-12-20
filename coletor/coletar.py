@@ -115,6 +115,10 @@ class Tenda:
         try:
             pg.locator(self.BLOCO + ":not(.price-blur)").first.wait_for(state="visible", timeout=25000)
         except Exception:
+            # Se (C04), conferido em 20/12/2026: a janela "Modalidade de entrega" diz "Nao localizamos nenhuma loja
+            # proxima ao CEP informado" e so oferece retirar na loja. Nao e falha: o Tenda nao entrega ali.
+            if pg.get_by_text(re.compile(r"localizamos nenhuma loja", re.I)).count():
+                raise SemEntrega("o site avisa que nenhuma loja entrega neste CEP (so retirada na loja)")
             erro = (pg.locator(".error-cep").first.inner_text() if pg.locator(".error-cep").count() else "").strip()
             raise RuntimeError("a pagina nao aceitou o CEP" + (f": {erro}" if erro else ""))
 
@@ -561,7 +565,12 @@ class Barbosa:
             if v and v["nome"] and re.search(r"R\$", v["preco"]): break
             pg.wait_for_timeout(1300)
         if not v or not v["nome"]:
-            raise RuntimeError("pagina sem produto")
+            # em 20/12/2026 todas as paginas falharam assim no GitHub e abriram normais no computador de teste:
+            # o erro leva o titulo e o comeco do texto da pagina, para saber o que o site mostrou
+            texto = re.sub(r"\s+", " ", pg.evaluate("() => document.body ? document.body.innerText : ''") or "")
+            if re.search(r"captcha|acesso negado|access denied|bloque|verifica.{0,20}(humano|seguran)", texto, re.I):
+                raise Bloqueio(f"pagina de bloqueio: {texto[:80]}")
+            raise RuntimeError(f"pagina sem produto (titulo: {pg.title()[:40]}; texto: {texto[:60]})")
         nome = v["nome"]
         m = re.search(r"R\$\s*([\d.]+,\d{2})", v["antigo"] if v["clube"] and v["antigo"] else v["preco"])
         if not m:
@@ -744,9 +753,21 @@ class PaoDeAcucar:
         return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": f"{preco:.2f}", "unidade": "kg" if m.group(2) else "un", "disponivel": True}
 
 
+def terminou_bem(e):
+    """A leitura do dia conta como feita (a coleta de reserva nao le de novo): ok, sem entrega, ou parcial com 95% ou
+    mais dos produtos lidos. Antes de 20/12/2026 o parcial era lido de novo em toda reserva: o arroz do Nagumo saiu
+    do site e as 21 lojas foram relidas inteiras 3 vezes no dia, por um produto que nao ia voltar."""
+    if e["resultado"] in ("ok", "sem_entrega"):
+        return True
+    try:
+        return e["resultado"] == "parcial" and int(e["produtos_lidos"]) >= 0.95 * int(e["produtos_tentados"])
+    except (KeyError, ValueError):
+        return False
+
+
 def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refazer=False):
     """Redes de preco unico: uma leitura por noite, sem CEP (cep_id vazio), sem navegador."""
-    ja = not refazer and any(e["rede_id"] == rede.rede_id and e["data"] == hoje and e["resultado"] == "ok" for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")))
+    ja = not refazer and any(e["rede_id"] == rede.rede_id and e["data"] == hoje and terminou_bem(e) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")))
     if ja:
         print(f"[{rede.rede_id}] ja lido hoje, pulando", flush=True); return
     rp = robots(rede)
@@ -780,8 +801,13 @@ def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refa
                 except Bloqueio:
                     raise
                 except Exception as e:
-                    if tentativa == 2: erros.append(f"{link['produto_id']}: {str(e).splitlines()[0][:90]}")
+                    if tentativa == 2: erros.append(f"{link['produto_id']}: {str(e).splitlines()[0][:150]}")
                     else: time.sleep(5)
+            if not linhas and len(erros) >= 5:
+                # 5 paginas seguidas sem nada lido: o problema e o site, nao a pagina. Para ali e nao insiste
+                # (em 20/12/2026 o Barbosa falhou nas 110 paginas, cada uma tentada 2 vezes)
+                erros.insert(0, "as 5 primeiras paginas falharam; a rede parou")
+                break
             time.sleep(random.uniform(*PAUSA))
         resultado = "ok" if len(linhas) == len(paginas) else "parcial" if linhas else "falha"
     except Bloqueio as e:
@@ -962,7 +988,7 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
     - Redes em REVEZAR: cada loja e lida a cada N noites; a loja que nao e da vez fica para outra noite."""
     falhas_seguidas = 0
     # so pula o CEP que ja terminou bem hoje (uma coleta interrompida no meio e refeita)
-    ja = set() if refazer else {(e["rede_id"], e["cep_id"]) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")) if e["data"] == hoje and e["resultado"] in ("ok", "sem_entrega")}
+    ja = set() if refazer else {(e["rede_id"], e["cep_id"]) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")) if e["data"] == hoje and terminou_bem(e)}
     try:
         rp = robots(rede)
     except Exception as e:

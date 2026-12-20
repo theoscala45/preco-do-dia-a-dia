@@ -200,7 +200,7 @@ P098,atacadao,https://www.atacadao.com.br/mamao-formosa-quilo-4786/p,achado,"Mam
 P099,atacadao,https://www.atacadao.com.br/abobrinha-brasileira-1891/p,tamanho_diferente,Abobrinha só em caixa. Fica fora.
 P100,atacadao,,nao_achado,"A página está no sitemap, mas o site responde ""Página não encontrada"": o Atacadão não vende esse hortifrúti pela internet."
 P001,carrefour,https://mercado.carrefour.com.br/arroz-branco-camil-tipo-1-5kg-115789/p,achado,Arroz Branco Camil Tipo 1 5kg.
-P002,carrefour,https://mercado.carrefour.com.br/arroz-branco-longo-fino-tipo-1-tio-joao-5-kg/p,achado,Arroz Branco Longo-fino Tipo 1 Tio João 5 Kg.
+P002,carrefour,,nao_achado,O arroz Tio João tipo 1 de 5 kg não abre no site desde 13/12/2026.
 P003,carrefour,https://mercado.carrefour.com.br/feijao-carioca-camil-1kg-871281/p,achado,Feijão Carioca Camil 1kg.
 P004,carrefour,,nao_achado,Feijão preto Camil não está no sitemap.
 P005,carrefour,https://mercado.carrefour.com.br/oleo-de-soja-soya-900ml-141836/p,achado,Óleo de Soja Soya 900ml.
@@ -227,11 +227,11 @@ P025,carrefour,https://mercado.carrefour.com.br/maionese-hellmanns-tradicional-5
 P026,carrefour,https://mercado.carrefour.com.br/ketchup-heinz-tradicional-397g-8883300/p,achado,Ketchup Heinz Tradicional 397g.
 P027,carrefour,,nao_achado,Sardinha Gomes da Costa em óleo não está no sitemap.
 P028,carrefour,https://mercado.carrefour.com.br/atum-ralado-em-oleo-gomes-da-costa-170g-325040/p,achado,Atum Ralado em Óleo Gomes da Costa 170g.
-P029,carrefour,https://mercado.carrefour.com.br/milho-verde-quero-lata-170g-5784913/p,achado,Milho Verde Quero Lata 170g.
+P029,carrefour,,nao_achado,O milho Quero de 170 g não abre no site desde 13/12/2026.
 P030,carrefour,https://mercado.carrefour.com.br/ervilha-quero-lata-170g-5783941/p,achado,Ervilha Quero Lata 170g.
 P031,carrefour,https://mercado.carrefour.com.br/vinagre-de-alcool-castelo-750ml-204986/p,achado,Vinagre de Álcool Castelo 750ml.
 P032,carrefour,https://mercado.carrefour.com.br/tempero-pronto-para-frango-com-sal-sazon-60g-204056/p,achado,Tempero Pronto para Frango Sazón 60g.
-P033,carrefour,https://mercado.carrefour.com.br/caldo-knorr-galinha-57g-6-cubos-3054128/p,achado,Caldo Knorr Galinha 57g 6 cubos.
+P033,carrefour,https://mercado.carrefour.com.br/produto/caldo-knorr-galinha-114g-12-cubos-2584,tamanho_diferente,Caldo Knorr Galinha 12 cubos 114g. A caixa de 57g não abre desde 10/12/2026. Fica fora.
 P034,carrefour,https://mercado.carrefour.com.br/leite-condensado-moca-tradicional-lata-abre-facil-395g-429244/p,achado,Leite Condensado Moça Tradicional Lata Abre Fácil 395g. Lata.
 P035,carrefour,https://mercado.carrefour.com.br/creme-de-leite-nestle-200g-515647/p,achado,Creme de Leite NESTLÉ 200g.
 P036,carrefour,https://mercado.carrefour.com.br/mistura-para-bolo-de-chocolate-dona-benta-450g-8619565/p,variante,"Mistura para Bolo de Chocolate Dona Benta 450g. Sabor chocolate, como no Tenda e no Atacadão."
@@ -257,7 +257,7 @@ P055,carrefour,https://mercado.carrefour.com.br/sabonete-em-barra-dove-original-
 P056,carrefour,https://mercado.carrefour.com.br/sabonete-em-barra-corporal-lux-botanicals-lavanda-85g-5459834/p,variante,Sabonete em Barra Corporal Lux Botanicals Lavanda 85g. Lux Botanicals Lavanda 85g (o Buquê de Jasmim só em pacote com 6).
 P057,carrefour,https://mercado.carrefour.com.br/creme-dental-original-mint-colgate-total-prevencao-ativa-caixa-90g-3958663/p,variante,Creme Dental Original Mint Colgate Total Prevenção Ativa Caixa 90g. Mesmo produto do Tenda.
 P058,carrefour,https://mercado.carrefour.com.br/creme-dental-colgate-maxima-protecao-anticaries-90g-184071/p,achado,Creme Dental Colgate Máxima Proteção Anticáries 90g.
-P059,carrefour,https://mercado.carrefour.com.br/escova-dental-colgate-classic-clean-3405036/p,variante,"Escova Dental Colgate Classic Clean, 1 unidade, como no Pão de Açúcar e no Nagumo. Achada na lista nova do site em 19/11/2026."
+P059,carrefour,https://mercado.carrefour.com.br/produto/escova-de-dente-colgate-classic-clean-3-unidades-4816,tamanho_diferente,"Escova Colgate Classic Clean, pacote com 3. A de 1 unidade não abre desde o começo de 12/2026. Entra quando o site comparar por unidade."
 P060,carrefour,https://mercado.carrefour.com.br/shampoo-seda-ceramidas-infusao-ativa-retinol-e-colageno-325ml-9761497/p,variante,"Shampoo Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml. Linha Ceramidas, como no Tenda."
 P061,carrefour,https://mercado.carrefour.com.br/condicionador-seda-ceramidas-infusao-ativa-retinol-e-colageno-325ml-9943641/p,variante,"Condicionador Seda Ceramidas Infusão Ativa Retinol e Colágeno 325ml. Linha Ceramidas, como no Tenda."
 P062,carrefour,https://mercado.carrefour.com.br/desodorante-antitranspirante-aerosol-rexona-clinical-invisible-96h-150ml-3995615/p,variante,"Desodorante Antitranspirante Aerosol Rexona Clinical Invisible 96h 150ml. Linha Clinical, como no Tenda."
@@ -275,11 +275,11 @@ P073,carrefour,https://mercado.carrefour.com.br/esponja-limpeza-extrema-scotch-b
 P074,carrefour,https://mercado.carrefour.com.br/saco-de-lixo-dover-roll-super-forte-azul-com-20-unidades-de-50-litros-8625697/p,achado,"Saco de Lixo Dover Roll Super Forte Azul com 20 Unidades de 50 Litros. Azul, 20 sacos de 50L."
 P075,carrefour,,nao_achado,Snob não está no sitemap.
 P076,carrefour,https://mercado.carrefour.com.br/sabao-em-barra-ype-neutro-800g-6571026/p,tamanho_diferente,Sabão em Barra Ypê Neutro 800g. Só barra de 800g. Fica fora.
-P077,carrefour,https://mercado.carrefour.com.br/alcool-coperalcool-bacfree-1-litro-5601215/p,achado,Álcool Coperalcool Bacfree 1L.
+P077,carrefour,https://mercado.carrefour.com.br/produto/alcool-liquido-46-inpm-cha-branco-coperalcool-bacfree-1l-334580520,variante,Álcool Líquido 46º Coperalcool Bacfree Chá Branco 1L. O comum não abre desde 10/12/2026.
 P078,carrefour,https://mercado.carrefour.com.br/inseticida-multi-insetos-sbp-aerosol-ultra-360ml-5412013/p,achado,Inseticida Multi Insetos SBP Aerosol Ultra 360ml.
 P079,carrefour,https://mercado.carrefour.com.br/file-de-frango-peito-congelado-sem-osso-sadia-1kg-7087942/p,variante,"Filé de Frango Peito Congelado sem Osso Sadia 1Kg. Filé de peito congelado Sadia 1kg, como no Tenda e no Atacadão. Comparar por kg."
 P080,carrefour,https://mercado.carrefour.com.br/pedacos-de-sobrecoxa-de-frango-congelado-sadia-1kg-8619808/p,variante,Pedaços de Sobrecoxa de Frango Congelado Sadia 1Kg. Pedaços de sobrecoxa Sadia 1kg. Comparar por kg.
-P081,carrefour,https://mercado.carrefour.com.br/frango-inteiro-congelado-carrefour-classic-aprox-2-8-kg-344702/p,variante,"Frango Inteiro Congelado Carrefour Classic, cerca de 2,8kg (a cesta pede Sadia, que não está no sitemap). Comparar por kg, como no Tenda."
+P081,carrefour,https://mercado.carrefour.com.br/produto/frango-inteiro-swift-aprox-2kg-7315630,variante,"Frango Inteiro Swift, cerca de 2 kg (a cesta pede Sadia; o Carrefour não tem). O Carrefour Classic não abre desde o começo de 12/2026."
 P082,carrefour,https://mercado.carrefour.com.br/carne-moida-de-patinho-swift-1kg-3229190/p,achado,Carne Moída de Patinho Swift 1Kg. Moída de patinho Swift 1kg.
 P083,carrefour,https://mercado.carrefour.com.br/acem-bovina-carrefour-aproximadamente-900-g-21938/p,variante,"Acém Bovina Carrefour Aproximadamente 900 g. Acém Carrefour, peça de cerca de 900g vendida por peso. Comparar por kg."
 P084,carrefour,https://mercado.carrefour.com.br/bife-de-contra-file-swift-1kg-3229238/p,variante,Bife de Contra Filé Swift 1Kg. Bife de contrafilé Swift 1kg. Comparar por kg.
@@ -447,7 +447,7 @@ P045,santa-luzia,https://www.santaluzia.com.br/queijo-prato-fatiado-light-tirole
 P046,santa-luzia,https://www.santaluzia.com.br/requeijao-tradicional-vigor---200g-1010328/p,achado,Requeijão Tradicional Vigor 200g.
 P047,santa-luzia,,nao_achado,Iogurte natural Nestlé 170g. O site tirou o produto da loja online em 20/11/2026 (a página abre vazia e o produto saiu da lista do site).
 P048,santa-luzia,,nao_achado,"Iogurte de morango Batavo 1,15kg. O site tirou o produto da loja online em 20/11/2026 (a página abre vazia e o produto saiu da lista do site). Só há o Probio2 de 510g."
-P049,santa-luzia,https://www.santaluzia.com.br/presunto-cozido-fatiado-soltissimo-sadia--200g-1109138/p,achado,Presunto Cozido Fatiado Soltíssimo Sadia 200g.
+P049,santa-luzia,,nao_achado,A página do presunto Sadia Soltíssimo saiu do site em 20/12/2026.
 P050,santa-luzia,,nao_achado,Não há queijo minas frescal Tirolez; só creme de queijo minas.
 P051,santa-luzia,,nao_achado,Ovos brancos grandes 20 unidades. O site tirou o produto da loja online em 20/11/2026 (a página abre vazia e o produto saiu da lista do site). Só há ovos caipiras.
 P052,santa-luzia,,nao_achado,Ovos vermelhos grandes 20 unidades. O site tirou o produto da loja online em 20/11/2026 (a página abre vazia e o produto saiu da lista do site). Só há ovos caipiras.
@@ -799,7 +799,7 @@ P097,st-marche,https://marche.com.br/products/alface-crespa-tomita,variante,"Alf
 P098,st-marche,https://marche.com.br/products/mamao-formosa,achado,"Mamão Formosa, por kg."
 P099,st-marche,https://marche.com.br/products/abobrinha-italiana-selecionada,achado,"Abobrinha Italiana Selecionada, por kg."
 P100,st-marche,https://marche.com.br/products/pimentao-verde-a-granel-st-marche-kg,achado,"Pimentão Verde a Granel, por kg."
-P001,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/arroz/arroz-branco-tipo-1-camil-5kg-293303.html,achado,Arroz Branco Tipo 1 Camil 5kg.
+P001,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/arroz/arroz-branco-tipo-1-camil-sele%C3%A7%C3%B5es-5kg-fronteira-oeste-rio-grande-do-sul-276109.html,achado,Arroz Branco Tipo 1 Camil Seleções 5kg (o mesmo do Tenda). O link antigo saiu do site em 20/12/2026.
 P002,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/arroz/arroz-branco-tio-jo%C3%A3o-t1-5kg-279901.html,achado,Arroz Branco Tio João Tipo 1 5kg.
 P003,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/feijao/feijao-carioca-tipo-1-camil-1kg-139151.html,achado,Feijão Carioca Tipo 1 Camil 1kg.
 P004,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/commodities/feijao/feijao-preto-tipo-1-camil-1kg-194549.html,achado,Feijão Preto Tipo 1 Camil 1kg.
@@ -964,7 +964,7 @@ P062,mambo,https://www.mambo.com.br/desodorante-aerosol-invisible-clinical-rexon
 P063,mambo,https://www.mambo.com.br/fio-dental-com-cera-oral-b-50m/p,achado,Fio Dental com Cera Oral-B 50m.
 P064,mambo,https://www.mambo.com.br/absorvente-super-protecao-suave-com-abas-always-com-8-unidades/p,variante,"Absorvente Always Super Proteção Suave com Abas 8 unidades, como no Nagumo."
 P065,mambo,https://www.mambo.com.br/fralda-supreme-care-mega-m-huggies-com-40-unidades/p,variante,"Fralda Huggies Supreme Care M 40 unidades, como no Pão de Açúcar."
-P066,mambo,https://www.mambo.com.br/lava-roupas-em-po-lavanda-omo-1-6kg/p,variante,"Lava-Roupas em Pó Omo Lavanda 1,6kg."
+P066,mambo,,nao_achado,"O Omo de 1,6 kg saiu do site em 20/12/2026; só há caixas de 800 g, 1,4 kg e 2 kg."
 P067,mambo,https://www.mambo.com.br/lava-roupas-liquido-omo-lavagem-perfeita-3l/p,achado,Lava-Roupas Líquido Omo Lavagem Perfeita 3L.
 P068,mambo,https://www.mambo.com.br/amaciante-concentrado-puro-cuidado-comfort-500-ml/p,variante,Amaciante Concentrado Comfort Puro Cuidado 500ml.
 P069,mambo,https://www.mambo.com.br/detergente-liquido-neutro-ype-500ml/p,achado,Detergente Líquido Neutro Ypê 500ml.
