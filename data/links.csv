@@ -2093,3 +2093,213 @@ P201,pao-de-acucar,https://www.paodeacucar.com/produto/2853/repolho-verde-1-8kg,
 P201,santa-luzia,,nao_achado,"O site não vende carnes, frutas e verduras frescas pela internet."
 P201,st-marche,https://marche.com.br/products/repolho-verde,variante,"Vendido por unidade, sem peso: o preço é lido, mas fica fora da comparação por kg."
 P201,tenda,https://www.tendaatacado.com.br/produto/repolho-verde-liso-kg,variante,"Vendido por unidade, sem peso: o preço é lido, mas fica fora da comparação por kg."
+P202,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P202,barbosa,https://www.barbosasupermercados.com.br/?produto=Beb_Lactea_ToddynhoChoc200ml,achado,
+P202,carrefour,https://mercado.carrefour.com.br/bebida-lactea-instantanea-toddynho-200ml-149314/p,achado,
+P202,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P202,mambo,https://www.mambo.com.br/bebida-lactea-de-chocolate-toddynho-200ml/p,achado,
+P202,oba,https://www.obahortifruti.com.br/achocolatado-toddynho-200-ml/p,achado,
+P202,pao-de-acucar,https://www.paodeacucar.com/produto/91384/bebida-lactea-uht-chocolate-toddynho-caixa-200ml,achado,
+P202,santa-luzia,https://www.santaluzia.com.br/toddynho-chocolate-200ml--564028/p,achado,
+P202,st-marche,https://marche.com.br/products/bebida-lactea-uht-toddynho-chocolate-200ml,achado,
+P202,tenda,https://www.tendaatacado.com.br/produto/bebida-lactea-uht-chocolate-toddynho-caixa-200ml,achado,
+P203,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P203,barbosa,https://www.barbosasupermercados.com.br/?produto=Refrigerante_Sprite_2l,achado,
+P203,carrefour,https://mercado.carrefour.com.br/refrigerante-sprite-original-2l-5473969/p,achado,
+P203,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P203,mambo,https://www.mambo.com.br/refrigerante-limao-sprite-garrafa-2l/p,achado,
+P203,oba,https://www.obahortifruti.com.br/refrigerante-sprite-2l/p,achado,
+P203,pao-de-acucar,https://www.paodeacucar.com/produto/412933/refrigerante-limao-sprite-garrafa-2l,achado,
+P203,santa-luzia,https://www.santaluzia.com.br/refrigerante-sprite-2l-3164659/p,achado,
+P203,st-marche,https://marche.com.br/products/sprite-original-pet-2-litros,achado,
+P203,tenda,https://www.tendaatacado.com.br/produto/refrigerante-sabor-limao-sprite-2l-257,achado,
+P204,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P204,barbosa,https://www.barbosasupermercados.com.br/?produto=Oleo_Liza_GirassolPet900ml,achado,
+P204,carrefour,https://mercado.carrefour.com.br/oleo-girassol-liza-pet-900-ml-714682/p,achado,
+P204,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P204,mambo,https://www.mambo.com.br/oleo-de-girassol-liza-especiais-900ml/p,achado,
+P204,oba,https://www.obahortifruti.com.br/oleio-de-girassol-liza-900-ml/p,achado,
+P204,pao-de-acucar,https://www.paodeacucar.com/produto/7614/oleo-de-girassol-tipo-1-liza-especiais-garrafa-900ml,achado,
+P204,santa-luzia,https://www.santaluzia.com.br/oleo-de-girassol-liza-especiais-900ml--678104/p,achado,
+P204,st-marche,https://marche.com.br/products/oleo-de-girassol-liza-pet-900ml,achado,
+P204,tenda,https://www.tendaatacado.com.br/produto/oleo-de-girassol-liza-pet-900ml-878,achado,
+P205,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P205,barbosa,https://www.barbosasupermercados.com.br/?produto=Cerveja_Budweiser_Pilsen330ml,achado,
+P205,carrefour,https://mercado.carrefour.com.br/cerveja-budweiser-american-lager-330ml-long-neck-5513286/p,achado,
+P205,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P205,mambo,https://www.mambo.com.br/cerveja-budweiser-long-neck-330ml/p,achado,
+P205,oba,https://www.obahortifruti.com.br/cerveja-budweiser-long-neck-330ml/p,achado,
+P205,pao-de-acucar,https://www.paodeacucar.com/produto/424019/cerveja-budweiser-american-lager-330ml-long-neck,achado,
+P205,santa-luzia,https://www.santaluzia.com.br/cerveja-budweiser-ow-330ml-1271920/p,achado,
+P205,st-marche,https://marche.com.br/products/cerveja-budweiser-long-neck-330ml,achado,
+P205,tenda,https://www.tendaatacado.com.br/produto/cerveja-budweiser-american-lager-330ml-long-neck,achado,
+P206,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P206,barbosa,https://www.barbosasupermercados.com.br/?produto=EnergEtico_Red_BullLata250ml,achado,
+P206,carrefour,https://mercado.carrefour.com.br/energetico-red-bull-energy-drink-250ml-136239/p,achado,
+P206,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P206,mambo,https://www.mambo.com.br/energetico-energy-drink-red-bull-250ml/p,achado,
+P206,oba,https://www.obahortifruti.com.br/energetico-energy-drink-red-bull-250-ml/p,achado,
+P206,pao-de-acucar,https://www.paodeacucar.com/produto/150403/energetico-red-bull-energy-drink-250ml,achado,
+P206,santa-luzia,https://www.santaluzia.com.br/energetico-red-bull-energy-drink-250ml-677604/p,achado,
+P206,st-marche,https://marche.com.br/products/energetico-red-bull-energy-drink-250ml,achado,
+P206,tenda,https://www.tendaatacado.com.br/produto/energetico-red-bull-250ml-1020,achado,
+P207,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P207,barbosa,https://www.barbosasupermercados.com.br/?produto=AGua_TOnica_SchweppesLata350ml,achado,
+P207,carrefour,https://mercado.carrefour.com.br/agua-tonica-schweppes-350ml-9475338/p,achado,
+P207,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P207,mambo,https://www.mambo.com.br/agua-tonica-schweppes-lata-350ml/p,achado,
+P207,oba,,tamanho_diferente,Só há outro tamanho.
+P207,pao-de-acucar,https://www.paodeacucar.com/produto/14598/agua-tonica-schweppes-lata-350ml,achado,
+P207,santa-luzia,https://www.santaluzia.com.br/agua-tonica-schweppes-350ml-649694/p,achado,
+P207,st-marche,https://marche.com.br/products/agua-tonica-schweppes-lata-350ml,achado,
+P207,tenda,https://www.tendaatacado.com.br/produto/agua-tonica-schweppes-350ml-5870,achado,
+P210,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P210,barbosa,https://www.barbosasupermercados.com.br/?produto=Limp_Vidrex_VidrosCristalPulv500ml,variante,
+P210,carrefour,https://mercado.carrefour.com.br/limpa-vidros-spray-veja-vidrex-cristal-500ml-322164/p,achado,
+P210,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P210,mambo,https://www.mambo.com.br/limpa-vidros-vidrex-cristal-spray-veja-500ml-/p,achado,
+P210,oba,https://www.obahortifruti.com.br/limpa-vidro-veja-vidrex-500-ml/p,variante,
+P210,pao-de-acucar,https://www.paodeacucar.com/produto/116340/limpa-vidro-liquido-cristal-veja-vidrex-frasco-500ml-borrifador,achado,
+P210,santa-luzia,https://www.santaluzia.com.br/limpa-vidros-vidrex-cristal-veja-500ml--640026/p,achado,
+P210,st-marche,https://marche.com.br/products/limpa-vidro-liquido-cristal-veja-vidrex-frasco-500ml-borrifador,achado,
+P210,tenda,https://www.tendaatacado.com.br/produto/limpa-vidros-spray-veja-vidrex-cristal-500ml-oferta,achado,
+P212,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P212,barbosa,https://www.barbosasupermercados.com.br/?produto=Pipoca_Yoki_Manteiga100g,achado,
+P212,carrefour,https://mercado.carrefour.com.br/pipoca-para-microondas-manteiga-yoki-pacote-100g-713210/p,achado,
+P212,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P212,mambo,https://www.mambo.com.br/milho-de-pipoca-para-micro-ondas-manteiga-yoki-100g/p,achado,
+P212,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P212,pao-de-acucar,https://www.paodeacucar.com/produto/149267/pipoca-para-microondas-manteiga-yoki-100g,achado,
+P212,santa-luzia,https://www.santaluzia.com.br/milho-de-pipoca-para-micro-ondas-sabor-manteiga-yoki-100g-547263/p,achado,
+P212,st-marche,https://marche.com.br/products/pipoca-para-micro-ondas-manteiga-yoki-100g,achado,
+P212,tenda,https://www.tendaatacado.com.br/produto/milho-para-pipoca-popcorn-manteiga-yoki-100g-631,achado,
+P213,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P213,barbosa,https://www.barbosasupermercados.com.br/?produto=Creme_De_AvelaNutella350g,achado,
+P213,carrefour,https://mercado.carrefour.com.br/nutella-creme-de-avela-350g-8193460/p,achado,
+P213,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P213,mambo,https://www.mambo.com.br/creme-de-avela-nutella-350g/p,achado,
+P213,oba,https://www.obahortifruti.com.br/creme-de-avela-nutella-350g/p,achado,
+P213,pao-de-acucar,https://www.paodeacucar.com/produto/41146/creme-de-avela-com-cacau-nutella-pote-350g,achado,
+P213,santa-luzia,https://www.santaluzia.com.br/nutella-ferrero-350g-834947/p,achado,
+P213,st-marche,https://marche.com.br/products/creme-de-avela-nutella-pote-350g,achado,
+P213,tenda,,tamanho_diferente,Só há outro tamanho.
+P215,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P215,barbosa,https://www.barbosasupermercados.com.br/?produto=Gelatina_Royal_Mor25g,achado,
+P215,carrefour,https://mercado.carrefour.com.br/gelatina-em-po-royal-morango-25g-9693432/p,achado,
+P215,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P215,mambo,https://www.mambo.com.br/gelatina-em-po-morango-royal-25g/p,achado,
+P215,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P215,pao-de-acucar,https://www.paodeacucar.com/produto/144792/gelatina-em-po-royal-morango-25g,achado,
+P215,santa-luzia,https://www.santaluzia.com.br/gelatina-de-morango-royal-25g-895512/p,achado,
+P215,st-marche,https://marche.com.br/products/gelatina-em-po-morango-royal-25g,achado,
+P215,tenda,https://www.tendaatacado.com.br/produto/gelatina-em-po-sabor-morango-royal-25g-19559,achado,
+P216,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P216,barbosa,https://www.barbosasupermercados.com.br/?produto=Farofa_Yoki_MandiocaTemperada400g,achado,
+P216,carrefour,https://mercado.carrefour.com.br/farofa-de-mandioca-tradicional-yoki-pacote-400g-317381/p,achado,
+P216,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P216,mambo,https://www.mambo.com.br/farofa-pronta-temperada-yoki-400g/p,achado,
+P216,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P216,pao-de-acucar,https://www.paodeacucar.com/produto/1567245/farofa-de-mandioca-tradicional-yoki-pacote-400g,achado,
+P216,santa-luzia,https://www.santaluzia.com.br/farofa-tradicional-yoki-400g-1432443/p,achado,
+P216,st-marche,https://marche.com.br/products/farofa-de-mandioca-yoki-temperada-tradicional-400g,achado,
+P216,tenda,https://www.tendaatacado.com.br/produto/farofa-pronta-mand-trad-yoki-400g,achado,
+P217,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P217,barbosa,https://www.barbosasupermercados.com.br/?produto=Suco_Pronto_DelValleNEctarDeLaranja1l,achado,
+P217,carrefour,https://mercado.carrefour.com.br/suco-del-valle-nectar-laranja-1l-4308956/p,achado,
+P217,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P217,mambo,https://www.mambo.com.br/nectar-de-laranja-del-valle-1-litro/p,achado,
+P217,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P217,pao-de-acucar,https://www.paodeacucar.com/produto/29497/nectar-laranja-del-valle-caixa-1l,achado,
+P217,santa-luzia,https://www.santaluzia.com.br/nectar-de-laranja-del-valle-1l-639273/p,achado,
+P217,st-marche,https://marche.com.br/products/del-valle-mais-nectar-laranja-tp-1-litro,variante,
+P217,tenda,https://www.tendaatacado.com.br/produto/nectar-sabor-laranja-del-valle-1l-2698,achado,
+P218,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P218,barbosa,https://www.barbosasupermercados.com.br/?produto=Refrigerante_Zero_ACUcarCocacolaGarrafa2l,achado,
+P218,carrefour,https://mercado.carrefour.com.br/cocacola-sem-acucar-pet-2-l-7822456/p,achado,
+P218,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P218,mambo,https://www.mambo.com.br/refrigerante-sem-acucar-coca-cola-garrafa-2l/p,achado,
+P218,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P218,pao-de-acucar,https://www.paodeacucar.com/produto/59785/refrigerante-zero-acucar-coca-cola-garrafa-2l,achado,
+P218,santa-luzia,,tamanho_diferente,Só há outro tamanho.
+P218,st-marche,https://marche.com.br/products/coca-cola-sabor-sem-acucar-pet-2-litros,achado,
+P218,tenda,https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-2l,achado,
+P219,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P219,barbosa,https://www.barbosasupermercados.com.br/?produto=Biscoito_Salgado_ClubSocialOriginal144g,achado,
+P219,carrefour,https://mercado.carrefour.com.br/biscoito-salgado-club-social-original-multipack-144g-9923357/p,achado,
+P219,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P219,mambo,https://www.mambo.com.br/biscoito-salgado-original-club-social-144g/p,achado,
+P219,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P219,pao-de-acucar,https://www.paodeacucar.com/produto/343902/pack-biscoito-original-club-social-pacote-144g-6-unidades,achado,
+P219,santa-luzia,https://www.santaluzia.com.br/biscoito-original-club-social-144g-1146505/p,achado,
+P219,st-marche,https://marche.com.br/products/biscoito-club-social-original-pacote-144g,achado,
+P219,tenda,https://www.tendaatacado.com.br/produto/biscoito-salgado-original-club-social-144g-15470,achado,
+P220,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P220,barbosa,https://www.barbosasupermercados.com.br/?produto=Amendoim_Elma_ChipsJapones145g,achado,
+P220,carrefour,https://mercado.carrefour.com.br/amendoim-japones-elma-chips-145g-5771463/p,achado,
+P220,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P220,mambo,https://www.mambo.com.br/amendoim-japones-elma-chips-145g/p,achado,
+P220,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P220,pao-de-acucar,,nao_achado,Não apareceu no mapa do site nem na busca.
+P220,santa-luzia,https://www.santaluzia.com.br/amendoim-japones-elma-chips-145g-1308432/p,achado,
+P220,st-marche,https://marche.com.br/products/amendoim-japones-elma-chips-pacote-145g,achado,
+P220,tenda,https://www.tendaatacado.com.br/produto/amendoim-japones-elma-chips-pacote-145g,achado,
+P221,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P221,barbosa,https://www.barbosasupermercados.com.br/?produto=Adoc_Zero_CalSucral100ml,achado,
+P221,carrefour,https://mercado.carrefour.com.br/adocante-liquido-sucralose-zero-cal-100ml-9269355/p,achado,
+P221,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P221,mambo,https://www.mambo.com.br/adocante-liquido-sucralose-zero-cal-100ml/p,achado,
+P221,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P221,pao-de-acucar,https://www.paodeacucar.com/produto/269828/zero-cal-sucralose-adocante-liquido-100ml,achado,
+P221,santa-luzia,https://www.santaluzia.com.br/adocante-sucralose-zero-cal-100ml-1017446/p,achado,
+P221,st-marche,https://marche.com.br/products/adocante-liquido-sucralose-zero-cal-100ml,achado,
+P221,tenda,https://www.tendaatacado.com.br/produto/adocante-liquido-sucralose-zero-cal-100ml-7243,achado,
+P222,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P222,barbosa,https://www.barbosasupermercados.com.br/?produto=Enx_Bucal_ListerineCoolMintL500p350ml,achado,
+P222,carrefour,https://mercado.carrefour.com.br/enxaguante-bucal-listerine-cool-mint-hortela-500ml-4462947/p,achado,
+P222,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P222,mambo,https://www.mambo.com.br/enxaguante-bucal-listerine-hortela-leve-500-pague-350ml/p,achado,
+P222,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
+P222,pao-de-acucar,https://www.paodeacucar.com/produto/1630820/enxaguante-bucal-hortela-listerine-cool-mint-frasco-500ml-leve-mais-pague-menos,achado,
+P222,santa-luzia,https://www.santaluzia.com.br/enxaguante-bucal-cool-mint-listerine--500ml-1291726/p,achado,
+P222,st-marche,https://marche.com.br/products/enxague-bucal-listerine-cool-mint-sabor-hortela-leve-500ml-pague-350ml,achado,
+P222,tenda,https://www.tendaatacado.com.br/produto/solucao-bucal-listerine-cool-mint-l500p-350ml-1514,achado,
+P223,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P223,barbosa,https://www.barbosasupermercados.com.br/?produto=Beb_Gas_H2ohLim500ml,achado,
+P223,carrefour,https://mercado.carrefour.com.br/refrigerante-h2oh-limao-garrafa-500ml-7694008/p,achado,
+P223,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P223,mambo,https://www.mambo.com.br/refrigerante-de-limao-h2oh-pet-500ml/p,achado,
+P223,oba,,nao_achado,"A página que aparece é a do H2OH! Citrus zero açúcar, outro produto."
+P223,pao-de-acucar,https://www.paodeacucar.com/produto/116962/refrigerante-h2oh-limao-garrafa-500ml,achado,
+P223,santa-luzia,https://www.santaluzia.com.br/refrigerante-de-limao-natural-h2oh-500ml-808989/p,achado,
+P223,st-marche,https://marche.com.br/products/refrigerante-h2oh-limao-garrafa-500ml,achado,
+P223,tenda,https://www.tendaatacado.com.br/produto/refrigerante-de-limao-h2oh-500ml-2161,achado,
+P224,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P224,barbosa,https://www.barbosasupermercados.com.br/?produto=Cereal_Matinal_Nescau210g,achado,
+P224,carrefour,https://mercado.carrefour.com.br/cereal-matinal-nescau-210g-5640873/p,achado,
+P224,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P224,mambo,https://www.mambo.com.br/cereal-nescau-nestle-210g/p,achado,
+P224,oba,https://www.obahortifruti.com.br/cereal-matinal-nescau-nestle-210g/p,achado,
+P224,pao-de-acucar,,nao_achado,Não apareceu no mapa do site nem na busca.
+P224,santa-luzia,https://www.santaluzia.com.br/cereal-matinal-nescau-nestle-210g-1286617/p,achado,
+P224,st-marche,https://marche.com.br/products/cereal-matinal-nescau-210g,achado,
+P224,tenda,,tamanho_diferente,Só há outro tamanho.
+P225,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P225,barbosa,,nao_achado,Não apareceu no mapa do site nem na busca.
+P225,carrefour,https://mercado.carrefour.com.br/molho-barbecue-heinz-397g-6118836/p,achado,
+P225,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P225,mambo,https://www.mambo.com.br/molho-barbecue-heinz-397g/p,achado,
+P225,oba,https://www.obahortifruti.com.br/molho-barbecue-heinz-397-g/p,achado,
+P225,pao-de-acucar,https://www.paodeacucar.com/produto/424889/molho-barbecue-original-heinz-squeeze-397g,achado,
+P225,santa-luzia,https://www.santaluzia.com.br/molho-barbecue-original-heinz-397g-3120619/p,achado,
+P225,st-marche,https://marche.com.br/products/molho-heinz-barbecue-397g,achado,
+P225,tenda,https://www.tendaatacado.com.br/produto/molho-barbecue-original-heinz-397g,achado,
+P226,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
+P226,barbosa,https://www.barbosasupermercados.com.br/?produto=Salgadinho_Queijo_NachoDoritos75g,achado,
+P226,carrefour,https://mercado.carrefour.com.br/salgadinho-de-milho-queijo-nacho-doritos-75g-3427439/p,achado,
+P226,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
+P226,mambo,https://www.mambo.com.br/salgadinho-de-queijo-nacho-doritos-75g/p,achado,
+P226,oba,https://www.obahortifruti.com.br/salgado-doritos-queijo-nacho-75-g/p,achado,
+P226,pao-de-acucar,https://www.paodeacucar.com/produto/1623328/salgadinho-de-milho-queijo-nacho-doritos-pacote-75g,achado,
+P226,santa-luzia,https://www.santaluzia.com.br/salgadinho-doritos-queijo-nacho-elma-chips--75g-3200175/p,achado,
+P226,st-marche,https://marche.com.br/products/salgadinho-de-milho-queijo-nacho-doritos-pacote-75g,achado,
+P226,tenda,https://www.tendaatacado.com.br/produto/salgadinho-queijo-nacho-doritos-75g,achado,

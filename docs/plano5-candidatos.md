@@ -274,3 +274,21 @@ Nagumo**, como no bloco 3.
 - Saíram por aparecer em poucas redes: costela, paleta, tangerina, melancia, pera portuguesa (a página do Carrefour
   saiu do ar), filé de merluza e filé de pescada (St Marche e Oba só têm marcas bem mais caras, acima da regra dos 40%).
 - Com 80 prontos, faltam 20 produtos para os 100 (bloco 5).
+
+## 100 produtos novos: bloco 5 (20/12/2026, em andamento)
+
+21 produtos de mercearia, bebidas e limpeza (P202 a P226, com buracos): Toddynho 200 ml, Sprite 2 L, óleo de girassol
+Liza 900 ml, Budweiser long neck 330 ml, Red Bull 250 ml, tônica Schweppes lata 350 ml, Veja Vidrex cristal 500 ml,
+pipoca de micro-ondas Yoki manteiga 100 g, Nutella 350 g, gelatina Royal morango 25 g, farofa Yoki tradicional 400 g,
+néctar Del Valle laranja 1 L, Coca-Cola sem açúcar 2 L, Club Social original 144 g, amendoim japonês Elma Chips 145 g,
+adoçante Zero-Cal sucralose 100 ml, Listerine Cool Mint 500 ml, H2OH! limão 500 ml, cereal Nescau 210 g, barbecue
+Heinz 397 g e Doritos queijo nacho 75 g. Links em 8 redes, testados com o coletor (todas as redes sem falha).
+**Falta procurar no Sonda e no Nagumo.**
+
+- Um a mais de propósito (101 no total): os que estão em 6 de 8 redes (P159, P161 e P163 do bloco 3; P218, P220 e
+  P224 deste) só ficam se aparecerem no Sonda e no Nagumo. No fim, sai o mais fraco para fechar 100.
+- Saíram por aparecer em poucas redes: polvilho Yoki, KitKat, Ovomaltine, cappuccino 3 Corações, Bis, chá Leão, shoyu
+  Sakura, molho inglês, papel-alumínio Wyda, Bom Ar. Leite Moça, Nescau em pó e Ninho já estão na cesta.
+- Oba: a página do H2OH! limão mostra o H2OH! Citrus zero; ficou nao_achado.
+- Pão de Açúcar: a leitura de várias categorias seguidas na mesma aba voltava vazia; abrindo uma aba nova por categoria
+  voltou ao normal (não era bloqueio: a página abre e mostra os produtos).
