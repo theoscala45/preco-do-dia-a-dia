@@ -257,3 +257,20 @@ aparecerem nos dois.
   Prestobarba, absorvente Intimus, shampoo Pantene, sabonete líquido Protex, creme dental Sorriso, lenço Huggies, sabão
   Brilhante, Qboa, papel Mili, guardanapo Snob, Veja; sabonete Protex aveia e água de coco Sococo 1 L (5 de 8).
   Pinho Sol 1 L saiu porque a cesta já tem o Pinho Sol 500 ml.
+
+## 100 produtos novos: bloco 4 (20/12/2026, em andamento)
+
+24 carnes, peixes, frutas e verduras (P171 a P201, com buracos), sem marca e comparados pelo preço do kg (abacaxi,
+brócolis, cheiro-verde e couve por unidade). Links em 7 redes (Carrefour, Mambo, St Marche, Tenda, Oba, Barbosa, Pão de
+Açúcar), testados com o coletor; o Santa Luzia não vende frescos pela internet (exceção). **Falta procurar no Sonda e no
+Nagumo**, como no bloco 3.
+
+- Carnes: alcatra, coxão mole, pernil sem osso, bisteca suína, músculo, lagarto, picanha, filé-mignon, fígado, cupim,
+  filé de salmão.
+- Frutas e verduras: banana nanica, uva sem semente (vitória), manga palmer, melão amarelo, abacaxi pérola, morango
+  250 g, maracujá azedo, batata-doce rosada, mandioca descascada, brócolis ninja, cheiro-verde, couve manteiga, repolho.
+- A Tenda vende banana, manga, maracujá, batata-doce e repolho por unidade, sem peso: o preço é lido, mas fica fora da
+  comparação por kg (como o mamão formosa da cesta).
+- Saíram por aparecer em poucas redes: costela, paleta, tangerina, melancia, pera portuguesa (a página do Carrefour
+  saiu do ar), filé de merluza e filé de pescada (St Marche e Oba só têm marcas bem mais caras, acima da regra dos 40%).
+- Com 80 prontos, faltam 20 produtos para os 100 (bloco 5).
