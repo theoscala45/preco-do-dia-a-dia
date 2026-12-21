@@ -246,6 +246,8 @@ class Sonda:
     Carrefour. O sitemap do site e de 2023 e quase nao tem produtos, entao os links foram achados percorrendo as
     paginas de categoria."""
     rede_id = "sonda"
+    # 21/12/2026: bloqueou depois de ~100 paginas; volta em 23/12 com pausa maior e so a cesta nova (~95 paginas)
+    pausa = (6.0, 10.0)
     site = "https://www.sondadelivery.com.br"
     preco_unico = True
     loja = ""
@@ -690,6 +692,8 @@ class PaoDeAcucar:
     como no Tenda e no Atacadao. Sem sitemap e com a busca bloqueada pelo robots.txt, os links foram achados
     percorrendo as paginas de categoria."""
     rede_id = "pao-de-acucar"
+    # 21/12/2026: bloqueou depois de ~100 paginas; volta em 23/12 com pausa maior e so a cesta nova (~95 paginas)
+    pausa = (6.0, 10.0)
     site = "https://www.paodeacucar.com"
     preco_unico = True
     navegador = True
@@ -817,7 +821,7 @@ def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refa
                 # (em 20/12/2026 o Barbosa falhou nas 110 paginas, cada uma tentada 2 vezes)
                 erros.insert(0, "as 5 primeiras paginas falharam; a rede parou")
                 break
-            time.sleep(random.uniform(*PAUSA))
+            time.sleep(random.uniform(*getattr(rede, "pausa", PAUSA)))
         resultado = "ok" if len(linhas) == len(paginas) else "parcial" if linhas else "falha"
     except Bloqueio as e:
         resultado, erros = "bloqueado", [str(e)] + erros
@@ -914,12 +918,16 @@ def marcadores_tenda(links, paginas):
 
 # Redes pausadas: a coleta da noite pula. So entram quando pedidas pelo nome (--redes), para um teste combinado com o
 # Theo. Pela regra do projeto, rede que bloqueia para e o Theo e avisado.
+# Valor: (data em que volta, ou None para ficar fora; motivo).
 PAUSADAS = {
-    "pao-de-acucar": "21/12/2026: respondeu 403 depois de ~100 paginas, na noite e de novo na reserva da manha",
-    "sonda": "21/12/2026: mostrou a pagina de bloqueio depois de 100 paginas",
-    "barbosa": "21/12/2026: desde 20/12 a pagina nao abre o produto nos servidores do GitHub (no Brasil abre normal); "
-               "o site passou a usar a verificacao da Cloudflare",
+    "pao-de-acucar": ("2026-12-23", "21/12/2026: respondeu 403 depois de ~100 paginas, na noite e de novo na reserva da manha"),
+    "sonda": ("2026-12-23", "21/12/2026: mostrou a pagina de bloqueio depois de 100 paginas"),
+    "barbosa": (None, "fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos "
+                      "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
 }
+# Cesta lida pela coleta. Desde 21/12/2026 (escolha do Theo) so a cesta nova do Plano 5: com a antiga junto, cada rede
+# lia ~190 paginas por noite e o Pao de Acucar e o Sonda bloquearam perto da pagina 100.
+CESTA = os.path.join(RAIZ, "data", "produtos_plano5.csv")
 REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba()]
 
 
@@ -1137,11 +1145,13 @@ def main():
         arq_precos, arq_exec = os.path.join(a.saida, "precos.csv"), os.path.join(a.saida, "execucoes.csv")
     else:
         arq_precos, arq_exec = os.path.join(RAIZ, "data", "precos", f"{hoje[:7]}.csv"), os.path.join(RAIZ, "data", "execucoes.csv")
-    links = ler(os.path.join(RAIZ, "data", "links.csv"))
+    cesta = {p["produto_id"] for p in ler(CESTA)}
+    links = [l for l in ler(os.path.join(RAIZ, "data", "links.csv")) if l["produto_id"] in cesta]
     with sync_playwright() as pw:
         for rede in [r for r in REDES if not a.redes or r.rede_id in a.redes.split(",")]:
-            if rede.rede_id in PAUSADAS and not a.redes:
-                print(f"[{rede.rede_id}] pausada ({PAUSADAS[rede.rede_id]})", flush=True); continue
+            volta, motivo = PAUSADAS.get(rede.rede_id, ("", ""))
+            if motivo and not a.redes and (volta is None or hoje < volta):
+                print(f"[{rede.rede_id}] pausada ({motivo})" + (f"; volta em {volta}" if volta else ""), flush=True); continue
             da_rede = [l for l in links if l["rede_id"] == rede.rede_id and l["status"] in LINKS_QUE_ENTRAM and l["url"]]
             print(f"[{rede.rede_id}] {len(da_rede)} paginas de produto, {len(ceps)} CEPs", flush=True)
             if not da_rede: continue   # rede ainda sem links conferidos
