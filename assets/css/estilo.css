@@ -37,7 +37,7 @@ html.lenis,html.lenis body{height:auto}
 /* o que o GSAP faz surgir fica escondido até ele assumir. Se o script falhar, tudo aparece depois de 5 s. */
 .anima [data-surge],.anima [data-titulo],.anima [data-subtitulo],.anima [data-depois]{visibility:hidden}
 .mostra [data-surge],.mostra [data-titulo],.mostra [data-subtitulo],.mostra [data-depois],.mostra .pg-inicio #mapa{visibility:visible}
-/* produto que abre a partir do card tocado (assets/js/abrir.js, ideia do Theo em 11/12/2026): só essa troca de página tem transição */
+/* produto que abre a partir do card tocado (assets/js/abrir.js, ideia do autor em 11/12/2026): só essa troca de página tem transição */
 @view-transition{navigation:auto}
 .do-card .pg-topo [data-titulo],.do-card .pg-topo [data-subtitulo]{visibility:visible}
 .do-card #prodNome{width:fit-content}
@@ -373,7 +373,7 @@ button.ajuda:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
   .cartao{padding:20px;border-radius:20px}
   .marca-loja > span{font-size:11.5px;padding:5px 8px}
   .marca-loja.melhor > span{font-size:12.5px;padding:6px 9px}
-  /* na disputa do celular as etiquetas são menores, para caberem mais mercados antes de sobrarem os dois (Theo, 10 e 11/12/2026):
+  /* na disputa do celular as etiquetas são menores, para caberem mais mercados antes de sobrarem os dois (o autor, 10 e 11/12/2026):
      nome em cima e preço embaixo, uma etiqueta estreita cabe em mais lugares em volta do ponto */
   .marca-loja.disputa:not(.melhor) > span{flex-direction:column;align-items:center;font-size:10.5px;line-height:1.05;padding:4px 7px;gap:2px}
   .marca-loja.disputa:not(.melhor) i{font-size:9.5px}
@@ -554,7 +554,7 @@ button.ajuda:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
 .pagina .infl-dupla .cartao + .cartao{margin-top:0}
 .infl-dupla .mapa-cartao{padding:26px 28px}
 .infl-dupla .mapa-caixa{height:clamp(380px,48vw,640px);margin-top:6px}
-/* celular: o lugar escolhido no mapa aparece logo abaixo dele, sem cobrir o mapa (pedido do Theo em 08/12/2026) */
+/* celular: o lugar escolhido no mapa aparece logo abaixo dele, sem cobrir o mapa (pedido em 08/12/2026) */
 .mapa-toque{display:none}
 @media (hover:none){
   .mapa-toque{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:12px 2px 0;font:400 14px/1.35 var(--corpo);color:var(--texto-2)}
@@ -632,7 +632,7 @@ code{font:500 .92em var(--mono);background:var(--sup-2);padding:2px 6px;border-r
 .abre-lista summary::-webkit-details-marker{display:none}
 .abre-lista summary::after{content:"+";font:400 22px/1 var(--corpo);color:var(--azul);transition:transform .3s var(--curva)}
 .abre-lista[open] summary::after{transform:rotate(45deg)}
-/* a caixa abre deslizando e o texto aparece junto (pedido do Theo em 11/12/2026); nos navegadores sem ::details-content abre como antes */
+/* a caixa abre deslizando e o texto aparece junto (pedido em 11/12/2026); nos navegadores sem ::details-content abre como antes */
 details.abre-lista{interpolate-size:allow-keywords}
 details.abre-lista::details-content{height:0;overflow:clip;opacity:0;transition:height .28s cubic-bezier(.23,1,.32,1),opacity .2s ease-out,content-visibility .28s allow-discrete}
 details.abre-lista[open]::details-content{height:auto;opacity:1}

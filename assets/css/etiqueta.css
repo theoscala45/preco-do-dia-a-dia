@@ -41,7 +41,7 @@ h3{font-weight:800}
   74%{transform:rotate(2deg)}
   100%{transform:none}
 }
-/* abertura ao entrar no site (opção B, escolha do Theo em 05/12/2026): a cesta surge crescendo, a alça balança como um pêndulo
+/* abertura ao entrar no site (opção B, escolha do autor em 05/12/2026): a cesta surge crescendo, a alça balança como um pêndulo
    e o nome aparece da esquerda para a direita. Toca ao chegar de fora do site ou ao recarregar (classe logo-intro, posta no <head>),
    e só começa quando a página está pronta: antes, a tela de espera podia cobrir o logo e a animação acabava escondida.
    Se o script falhar (nunca fica pronta), o .mostra (5 s) só mostra o logo parado. */
@@ -354,7 +354,7 @@ a.seta.volta:hover::before{transform:translateX(-5px)}
 .topo nav a[aria-current]{background:transparent;color:var(--texto)}
 @media (max-width:860px){.nav-linha{display:none}}
 
-/* ---------- cabeçalho: fundo de vidro, pouco translúcido (o Theo pediu mais opaco em 05/12/2026: era .38, depois .66) ---------- */
+/* ---------- cabeçalho: fundo de vidro, pouco translúcido (o autor pediu mais opaco em 05/12/2026: era .38, depois .66) ---------- */
 .topo.rolou{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
 
 /* ---------- as etiquetas de números pousam: furo que estoura e brilho que cruza ---------- */
@@ -976,7 +976,7 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 @keyframes item-trocado{0%{background:rgba(242,106,15,.12)}100%{background:rgba(242,106,15,0)}}
 @media (prefers-reduced-motion:reduce){.cupom-itens li.trocado > div{animation:none}}
 
-/* avisos (escolha do Theo em 27/11/2026): barra laranja do lado e a palavra "Aviso" em cima do texto */
+/* avisos (escolha do autor em 27/11/2026): barra laranja do lado e a palavra "Aviso" em cima do texto */
 .aviso-preco{margin:14px 0 0;border-left:3px solid var(--laranja);padding:2px 0 2px 12px;font:400 13.5px/1.45 var(--corpo);color:var(--texto-2);max-width:40em}
 .aviso-preco::before{content:"Aviso";display:block;font:600 11px/1.3 var(--mono);letter-spacing:.06em;color:#B44E08;margin-bottom:3px}
 .pg-topo .aviso-preco{margin-top:12px}
@@ -1029,14 +1029,14 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .contato-estado:empty{display:none}
 .contato-estado[data-tipo=ok]{color:#1E7A46}
 .contato-estado[data-tipo=erro]{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#FBEAE6;border:1px solid rgba(200,64,42,.28);color:#9E2F1C;font-weight:600;text-wrap:pretty;animation:cep-erro .22s cubic-bezier(.23,1,.32,1)}
-/* erro no Contato (pedido do Theo em 11/12/2026): o mesmo card vermelho com ! dos outros erros, e o botão chacoalha */
+/* erro no Contato (pedido em 11/12/2026): o mesmo card vermelho com ! dos outros erros, e o botão chacoalha */
 .contato-estado[data-tipo=erro]::before{content:"!";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--erro);color:#fff;font:700 13px/20px var(--corpo);text-align:center}
 .contato-form #cEnviar.treme{animation:ct-treme .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes ct-treme{15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
 @media (prefers-reduced-motion:reduce){.contato-estado[data-tipo=erro]{animation:none}.contato-form #cEnviar.treme{animation:none}}
 .contato-form button:disabled{opacity:.6;cursor:progress}
 @media (max-width:860px){.contato-form{padding:20px}.contato-fim button{width:100%}}
-/* Contato (opção C1, escolha do Theo em 05/12/2026): os dois textos em cima, lado a lado; o card do formulário embaixo deles;
+/* Contato (opção C1, escolha do autor em 05/12/2026): os dois textos em cima, lado a lado; o card do formulário embaixo deles;
    e as perguntas comuns no fim. No celular, tudo um embaixo do outro. */
 .pg-contato .pg-topo,.pg-contato .texto{max-width:960px}
 .contato-duas{display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -1047,12 +1047,12 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .contato-perguntas .abre-lista .prosa{padding:0 20px 18px}
 .contato-perguntas .abre-lista .prosa p{margin:0}
 @media (max-width:860px){.contato-duas{grid-template-columns:1fr;gap:40px}}
-/* o card do formulário um pouco mais alto (pedido do Theo em 05/12/2026): mais respiro e caixa de mensagem maior */
+/* o card do formulário um pouco mais alto (pedido em 05/12/2026): mais respiro e caixa de mensagem maior */
 .pg-contato .contato-form{padding:36px;gap:26px}
 .pg-contato .contato-form textarea{min-height:240px}
 @media (max-width:860px){.pg-contato .contato-form{padding:22px;gap:22px}.pg-contato .contato-form textarea{min-height:200px}}
 
-/* ---------- Contato: animação ao enviar (escolha do Theo em 05/12/2026: botão verde + envelope pequeno que voa) ----------
+/* ---------- Contato: animação ao enviar (escolha do autor em 05/12/2026: botão verde + envelope pequeno que voa) ----------
    enviando: rodinha no botão. enviada: botão verde com ✓ "Enviada". foi: os campos somem, um envelope aparece e voa, e a
    confirmação toma o card. Quem pede menos movimento vê só a troca, sem o voo. */
 .contato-form{position:relative}
@@ -1095,15 +1095,15 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
   .bt-roda{animation-duration:1.6s}
 }
 @media (max-width:860px){.contato-form.foi{overflow:hidden}}   /* no celular o envelope some dentro do card: não cria rolagem para o lado */
-/* Contato: botão da largura do card e o aviso do e-mail embaixo dele (pedido do Theo em 06/12/2026) */
+/* Contato: botão da largura do card e o aviso do e-mail embaixo dele (pedido em 06/12/2026) */
 .pg-contato .contato-fim{flex-direction:column;align-items:stretch;gap:12px}
 .pg-contato .contato-fim button{width:100%}
 .pg-contato .contato-nota{flex:none;text-align:center}
 
-/* Preço do kg, do litro ou da unidade embaixo de cada mercado, na página do produto (pedido do Theo em 06/12/2026) */
+/* Preço do kg, do litro ou da unidade embaixo de cada mercado, na página do produto (pedido em 06/12/2026) */
 .por-medida{display:block;margin-top:3px;font:500 11px/1.2 var(--mono);color:var(--texto-3);white-space:nowrap}
 
-/* Busca do mais barato no mapa (06/12/2026; em 07/12 o Theo trocou o risco por "descer e sumir"): na disputa cada
+/* Busca do mais barato no mapa (06/12/2026; em 07/12 o autor trocou o risco por "descer e sumir"): na disputa cada
    loja mostra o preço; a loja eliminada desce um pouco e some. Ao passar o ponteiro na lista, ela volta. */
 .marca-loja.disputa i{display:inline}
 .marca-loja.disputa{z-index:2}

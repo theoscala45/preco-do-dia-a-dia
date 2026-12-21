@@ -1,6 +1,6 @@
-// Contagem anônima de uso (página de estatísticas do Theo, 10/12/2026). Ver supabase/preco-aberto.sql e a página Privacidade.
+// Contagem anônima de uso (página de estatísticas do autor, 10/12/2026). Ver supabase/preco-aberto.sql e a página Privacidade.
 // Cada navegador ganha um código aleatório, guardado só nele. Não vai nome, e-mail, CEP digitado nem endereço:
-// só "abriu tal página", "viu tal bairro", "pôs tal produto na lista" e afins. O navegador do Theo (marcado ao entrar
+// só "abriu tal página", "viu tal bairro", "pôs tal produto na lista" e afins. O navegador do autor (marcado ao entrar
 // na página de estatísticas) não é contado. Fora do site publicado (no computador, em testes) nada é enviado.
 
 // Endereço e chave pública do projeto no Supabase. A chave "anon/publishable" é pública por natureza: ela só deixa

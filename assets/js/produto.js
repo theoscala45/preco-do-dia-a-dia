@@ -51,7 +51,7 @@ if (k < 0) {
     $('tagCaro').textContent = reais(caro.v); $('tagCaroRede').textContent = `mais caro, no ${caro.nome}`;
     $('tagDif').textContent = reais(dif); $('tagDifTxt').textContent = tem.length > 1 ? `de diferença entre os dois, ${pct}% a mais` : 'só uma rede com preço';
     const maior = caro.v;
-    // preço do kg, do litro ou da unidade em cada mercado (pedido do Theo em 06/12/2026). Não aparece quando o tamanho
+    // preço do kg, do litro ou da unidade em cada mercado (pedido em 06/12/2026). Não aparece quando o tamanho
     // da cesta já é 1 kg, 1 L ou 1 unidade: aí o preço mostrado já é esse.
     const q = quantidade(p.tam), unico = !q || q.n === (q.u === 'un' ? 1 : 1000);
     const medida = v => (unico ? '' : porMedida(v, p.tam, 1, reais));
@@ -90,7 +90,7 @@ if (k < 0) {
     ver.textContent = lista.itens.length ? `Ver a lista (${lista.itens.length} ${lista.itens.length === 1 ? 'item' : 'itens'})` : '';
     ver.href = 'lista.html' + (PREVIA ? '?previa' : '');
   };
-  // ao adicionar (pedido do Theo em 11/12/2026): o botão dá um pulinho, um "+1" sobe dele, e o link da lista entra
+  // ao adicionar (pedido em 11/12/2026): o botão dá um pulinho, um "+1" sobe dele, e o link da lista entra
   // deslizando (ou, se já estava lá, o número de itens dá um pulo). Ao tirar, só um toque leve no botão.
   const festa = (entrou, linkNovo) => {
     if (calmo) return;

@@ -12,8 +12,8 @@ document.querySelectorAll('a.email').forEach(a => {
   a.textContent = endereco;
 });
 
-// Formulário de Contato: a mensagem vai pelo Web3Forms (escolha do Theo em 05/12/2026), que a entrega por e-mail, e desde
-// 10/12/2026 também fica guardada no banco, para o Theo ler e responder na página de estatísticas. Vale se um dos dois der certo.
+// Formulário de Contato: a mensagem vai pelo Web3Forms (escolha do autor em 05/12/2026), que a entrega por e-mail, e desde
+// 10/12/2026 também fica guardada no banco, para o autor ler e responder na página de estatísticas. Vale se um dos dois der certo.
 // A chave abaixo é pública por natureza (o Web3Forms foi feito para ela ficar no código da página) e não mostra o e-mail.
 const CHAVE_WEB3FORMS = 'b4e59720-1924-4e34-bd8f-0c77019f2b10';
 const form = document.getElementById('contatoForm');
@@ -23,7 +23,7 @@ if (form) {
   const espera = ms => new Promise(r => setTimeout(r, calmo ? 0 : ms));
   // estados do botão (classe no form): enviando = rodinha; enviada = verde com ✓; foi = os campos somem, o envelope voa e vem a confirmação
   const fase = f => { form.classList.remove('enviando', 'enviada', 'foi'); if (f) form.classList.add(...f.split(' ')); };
-  // erro: o card vermelho entra de novo a cada tentativa e o botão chacoalha (pedido do Theo em 11/12/2026)
+  // erro: o card vermelho entra de novo a cada tentativa e o botão chacoalha (pedido em 11/12/2026)
   const dizer = (texto, tipo = '') => {
     estado.textContent = texto; estado.dataset.tipo = tipo;
     if (tipo !== 'erro') return;

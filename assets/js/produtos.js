@@ -14,7 +14,7 @@ const itens = dados.produtos.map((p, k) => {
   const tem = precosDoProduto(dados, k, pontoValido, lugarGuardado.distrito).filter(l => l.v != null).sort((a, b) => a.v - b.v);
   return { p, barato: tem[0] || null, caro: tem.at(-1) || null, redes: tem.length };
 });
-// as 100 bolinhas no alto da página (bolinhas.js). Só no computador (pedido do Theo em 12/12/2026): no celular a seção
+// as 100 bolinhas no alto da página (bolinhas.js). Só no computador (pedido em 12/12/2026): no celular a seção
 // fica escondida pelo CSS e só é montada se a tela ficar larga
 const telaLarga = matchMedia('(min-width: 861px)');
 const montarBolinhas = () => {
@@ -74,7 +74,7 @@ $('pGrupos').addEventListener('segmento', e => {
   grupo = e.detail.botao.dataset.g;
   e.detail.botao.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });   // em tela estreita a fileira rola
   desenhar();
-  // a lista nova entra: as primeiras linhas sobem um pouco, uma depois da outra (pedido do Theo em 11/12/2026).
+  // a lista nova entra: as primeiras linhas sobem um pouco, uma depois da outra (pedido em 11/12/2026).
   // Só ao trocar de grupo; enquanto a pessoa digita na busca, a lista troca sem animação.
   if (!calmo) gsap.fromTo([...$('pLista').children].slice(0, 12), { autoAlpha: 0, y: 8 },
     { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.02, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' });

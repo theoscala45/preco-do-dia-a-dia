@@ -1,5 +1,5 @@
-// Produto que abre a partir do card tocado (ideia do Theo em 11/12/2026): ao tocar num produto, o nome dele voa e cresce até
-// virar o título da página do produto (em 12/12/2026 o Theo pediu sem o retângulo laranja: só o nome se move). Usa a transição entre páginas do navegador (Chrome e
+// Produto que abre a partir do card tocado (ideia do autor em 11/12/2026): ao tocar num produto, o nome dele voa e cresce até
+// virar o título da página do produto (em 12/12/2026 o autor pediu sem o retângulo laranja: só o nome se move). Usa a transição entre páginas do navegador (Chrome e
 // Safari recentes); nos outros, a página abre como antes. As outras trocas de página continuam sem transição.
 // O lado da página do produto (pagereveal) está no <head> de produto.html, porque precisa rodar antes do primeiro quadro.
 if ('onpageswap' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

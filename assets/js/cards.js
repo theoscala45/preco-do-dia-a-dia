@@ -23,7 +23,7 @@ function entrar(c, i) {
   const lado = i % 2 ? 1 : -1, ladoPx = estreito ? 10 : 28;
   linhas.get(c)?.kill();
   const tl = gsap.timeline({ delay: i * (estreito ? 0.04 : 0.05), onComplete: () => liberar(c) });
-  // mais curta: 1,6x no computador e 1,8x no celular (pedidos do Theo em 08/12 e 10/12/2026: os cards demoravam a aparecer)
+  // mais curta: 1,6x no computador e 1,8x no celular (pedidos em 08/12 e 10/12/2026: os cards demoravam a aparecer)
   tl.timeScale(estreito ? 1.8 : 1.6);
   linhas.set(c, tl);
   tl.fromTo(c, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.36, ease: 'power1.out' }, 0)
@@ -45,7 +45,7 @@ function zerar(c) {
 // Liga os cards da página. Pode ser chamada de novo: só liga os que ainda não foram ligados.
 // Quem decide quando o card entra e sai é o observador de tela (aparecer.js), que também vê os cards que começam escondidos
 // (como o resultado da lista, antes de ter produtos) e aparecem depois.
-// No celular (pedido do Theo em 08/12/2026) só as etiquetas de números entram (as de preço do produto, as da inflação e
+// No celular (pedido em 08/12/2026) só as etiquetas de números entram (as de preço do produto, as da inflação e
 // a do 404), e uma vez só: depois de entrar, o card fica no lugar, para a rolagem continuar lisa.
 export const ETIQUETAS = '.resumo .cartao[data-surge], .numeros .cartao[data-surge]';
 export function ligarCards({ alvos = ALVOS, umaVez = false } = {}) {

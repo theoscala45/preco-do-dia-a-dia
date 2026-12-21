@@ -79,7 +79,7 @@ function desenharGrafico(animar = true) {
     + (estado.vista === 'zona' ? ' Cada zona é a média dos seus 5 bairros.' : estado.vista === 'perfil' ? ' Renda do distrito pelo Censo 2022 (IBGE).' : '');
 
   if (animar && !calmo && visto) {
-    const r = matchMedia('(max-width: 860px)').matches ? 0.65 : 1;   // no celular o desenho é mais curto (pedido do Theo em 08/12/2026)
+    const r = matchMedia('(max-width: 860px)').matches ? 0.65 : 1;   // no celular o desenho é mais curto (pedido em 08/12/2026)
     gsap.fromTo('#corteR', { attr: { width: 0 } }, { attr: { width: W }, duration: (primeira ? 1.8 : 1.1) * r, ease: 'power2.inOut' });
     gsap.fromTo('#graf .pontas', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, delay: (primeira ? 1.6 : 0.95) * r });
     primeira = false;
@@ -92,7 +92,7 @@ const esvaziaNaSaida = () => { visto = false; desenharGrafico(); };
 aoAparecer(caixa, desenhaNaEntrada, esvaziaNaSaida, { margem: '0px 0px -22% 0px' });
 
 // passar o ponteiro: valores do mês.
-// Computador (gráfico largo): uma caixa flutuante ao lado da linha-guia. Celular e gráfico estreito (pedido do Theo em
+// Computador (gráfico largo): uma caixa flutuante ao lado da linha-guia. Celular e gráfico estreito (pedido em
 // 08/12/2026): nada cobre o gráfico. Tocar ou arrastar o dedo mostra a linha-guia com o mês no alto, e a legenda de baixo
 // passa a mostrar quanto cada linha subiu até aquele mês. Tocar fora do gráfico volta ao último mês.
 function mostrarMes(e) {
@@ -162,14 +162,14 @@ else {
 const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 // O mapa (e a biblioteca MapLibre) só é baixado quando a pessoa chega perto dele, uma tela antes de ele aparecer
-// (pedido do Theo em 08/12/2026: site mais leve e rápido). Assim o resto da página não espera por ele.
+// (pedido em 08/12/2026: site mais leve e rápido). Assim o resto da página não espera por ele.
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
   const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261218b');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
-  // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido do Theo em 08/12/2026).
+  // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido em 08/12/2026).
   // Girar continua desligado. A página rola tocando fora do mapa.
   if (matchMedia('(max-width: 860px)').matches) {
     mapa.dragPan.enable(); mapa.touchZoomRotate.enable(); mapa.touchZoomRotate.disableRotation();
@@ -183,11 +183,11 @@ try {
     geo.distritos.features.forEach(f => { f.properties.v = (vars[f.properties.ponto] - mn) / (mx - mn || 1); });
     mapa.addSource('distritos', { type: 'geojson', data: geo.distritos });
     mapa.addLayer({ id: 'distritos', type: 'fill', source: 'distritos', paint: { 'fill-color': ['interpolate', ['linear'], ['get', 'v'], 0, '#F1ECE6', 0.5, '#F7B27A', 1, LARANJA], 'fill-opacity': 0.9 } }, antes);
-    // a divisa de cada distrito (pedido do Theo em 15/12/2026): vizinhos com os preços do mesmo ponto de coleta têm a mesma
+    // a divisa de cada distrito (pedido em 15/12/2026): vizinhos com os preços do mesmo ponto de coleta têm a mesma
     // cor, e sem a linha viravam uma mancha só. Cada um dos 96 aparece sozinho, com o seu nome na dica.
     mapa.addLayer({ id: 'divisas', type: 'line', source: 'distritos', paint: { 'line-color': '#FFFFFF', 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 0.5, 13, 1.4] } }, antes);
     mapa.addLayer({ id: 'escolhido', type: 'line', source: 'distritos', filter: filtroEscolhido(), paint: { 'line-color': '#16161A', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.2, 13, 2] } });   // fino de longe, um pouco mais grosso de perto
-    // Destaque ao passar o mouse (computador; ideia 1 escolhida pelo Theo em 08/12/2026): o distrito sob o cursor ganha
+    // Destaque ao passar o mouse (computador; ideia 1 escolhida pelo o autor em 08/12/2026): o distrito sob o cursor ganha
     // uma borda branca com um fio escuro por dentro e fica um pouco mais escuro. No celular não existe "passar o mouse".
     const NENHUM = ['==', ['get', 'nome'], ''];
     mapa.addLayer({ id: 'sob-mouse', type: 'fill', source: 'distritos', filter: NENHUM, paint: { 'fill-color': '#16161A', 'fill-opacity': 0.12 } });
@@ -210,7 +210,7 @@ try {
       nomeDica.style.transform = `translate(${Math.max(8, e.point.x + dx)}px,calc(${Math.max(nomeDica.offsetHeight + 8, e.point.y - 12)}px - 100%))`;
     };
     // tocar (ou clicar) num distrito escolhe o bairro; no celular a dica fica uns segundos, porque lá não existe "passar o mouse"
-    // Escolher pelo toque sem falhar (pedido do Theo em 08/12/2026): o toque vale mesmo com o dedo tremendo um pouco
+    // Escolher pelo toque sem falhar (pedido em 08/12/2026): o toque vale mesmo com o dedo tremendo um pouco
     // (até 14 px) e mesmo caindo na borda entre dois distritos (procura num quadradinho em volta do dedo). O toque é
     // reconhecido aqui mesmo, sem esperar o "clique" que o navegador às vezes não manda depois que o mapa passou a se arrastar.
     const escolherEm = (x, y) => {
@@ -249,7 +249,7 @@ try {
 }
 
 // ---------- escolher um ponto atualiza tudo
-// Escolher um lugar (pedido do Theo em 08/12/2026: dá para escolher um distrito só, no computador e no celular).
+// Escolher um lugar (pedido em 08/12/2026: dá para escolher um distrito só, no computador e no celular).
 // Cada distrito usa os preços de um dos 25 bairros da coleta. Tocar ou clicar num distrito marca só ele no mapa; escolher
 // pela lista, pelo CEP ou pelo ranking marca o distrito do próprio bairro (Jardim Íris fica em Pirituba, Planalto
 // Paulista em Moema).

@@ -48,7 +48,7 @@ export function criarMapaDeRota(el, geo, rotas, { calmo = false } = {}) {
 
   return {
     // redes: [{ id, nome }], a primeira é o destaque. Devolve false se não houver rota para o destaque.
-    // lugar (opcional): { nome, lat, lon, redes }, o distrito da pessoa com as rotas saindo dele (pedido do Theo em 15/12/2026)
+    // lugar (opcional): { nome, lat, lon, redes }, o distrito da pessoa com as rotas saindo dele (pedido em 15/12/2026)
     mostrar(ponto, redes, lugar = null) {
       const r = lugar || rotas.pontos.find(q => q.id === geo.pontos[ponto].id) || { redes: {} };
       const achadas = redes.slice(0, ids.length).map(rd => r.redes[rd.id] || null);

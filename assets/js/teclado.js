@@ -1,4 +1,4 @@
-// Celular: quando o teclado abre, a página sobe até o campo aparecer (pedido do Theo em 11/12/2026: às vezes o teclado
+// Celular: quando o teclado abre, a página sobe até o campo aparecer (pedido em 11/12/2026: às vezes o teclado
 // cobria o campo do CEP). Vale para todos os campos de digitar do site. Mostra o campo junto com o resto do formulário
 // (o botão de enviar, o aviso de erro) quando cabe; nas buscas, põe o campo logo abaixo do topo, para as sugestões
 // aparecerem embaixo dele. Só age em tela de toque e só rola o que falta.

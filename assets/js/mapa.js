@@ -3,7 +3,7 @@
 // A sequência das rotas é uma linha do tempo do GSAP.
 import { aguardar } from './espera.js?v=20261127l';
 // A biblioteca do mapa (MapLibre, uns 270 KB pela rede e 1 MB para o navegador ler) não vem mais no começo da página:
-// ela é baixada aqui, quando algum mapa vai ser usado (pedido do Theo em 08/12/2026: site mais leve e rápido).
+// ela é baixada aqui, quando algum mapa vai ser usado (pedido em 08/12/2026: site mais leve e rápido).
 // O CSS dela entra antes do CSS do site, como antes, para o site continuar mandando nas regras.
 if (!window.maplibregl) await new Promise((ok, erro) => {
   if (!document.querySelector('link[href$="maplibre-gl.css"]')) {
@@ -16,7 +16,7 @@ if (!window.maplibregl) await new Promise((ok, erro) => {
   document.head.append(js);
 });
 const { gsap } = window;
-// AZUL: a rota e a etiqueta do atacarejo mais barato (a do supermercado fica laranja), pedido do Theo em 09/12/2026
+// AZUL: a rota e a etiqueta do atacarejo mais barato (a do supermercado fica laranja), pedido em 09/12/2026
 export const LARANJA = '#F26A0F', AZUL = '#2448E0', CLARO = '#7A7A82', NADA = 'rgba(0,0,0,0)';
 export const ESTILO = 'assets/mapa-estilo.json';
 const DEMO = 5;   // sem CEP, a cena das redes mostra Pinheiros
@@ -33,7 +33,7 @@ export function abrir(txt) {
 }
 // A rota da rua começa e termina num ponto da rua que nem sempre é o mais perto, e às vezes passa um pouco e volta.
 // ligar() acha, nos primeiros e nos últimos 400 m, o lugar da rua mais perto do ponto de saída e do ponto da loja (e pula
-// o vaivém de rua que vai e volta perto do ponto), corta a rota ali e emenda um trecho reto até cada ponto: a linha encosta nos dois, sem ganchinho (pedido do Theo em 08/12/2026).
+// o vaivém de rua que vai e volta perto do ponto), corta a rota ali e emenda um trecho reto até cada ponto: a linha encosta nos dois, sem ganchinho (pedido em 08/12/2026).
 function ligar(linha, de, loja) {
   if (linha.length < 2) return linha;
   const KX = 102000, KY = 111000;   // metros por grau, aproximado para São Paulo
@@ -188,7 +188,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   // Celular: o mapa ao vivo pesava demais com a rolagem e, no iPhone, segurava o dedo. Lá a abertura mostra uma foto fixa do mapa
   // (assets/mapa/celular-cidade.jpg, pelo CSS, com a cidade no meio) e o mapa ao vivo aparece só no resultado do CEP.
   // A foto não é mais trocada por uma tirada na hora: a troca fazia a cidade pular de lugar ao abrir o site (26/11/2026).
-  // Os capítulos, no celular, não têm mapa (pedido do Theo em 25/11/2026: a rolagem tem de ser lisa).
+  // Os capítulos, no celular, não têm mapa (pedido em 25/11/2026: a rolagem tem de ser lisa).
   const FOTO = celular() && !calmo;
   let fotoPronta = false, cenaFoto = 0, caixaFotos = null;
   if (FOTO) {
@@ -213,7 +213,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     };
   };
   const porPonto = geo.pontos.map(p => montarD(rotas.pontos.find(q => q.id === p.id) || { redes: {} }, p));
-  // O lugar da pessoa (pedido do Theo em 15/12/2026: quem é do Itaim Bibi vê o Itaim Bibi, não o Planalto Paulista): o
+  // O lugar da pessoa (pedido em 15/12/2026: quem é do Itaim Bibi vê o Itaim Bibi, não o Planalto Paulista): o
   // distrito dela, com as rotas saindo dele (assets/rotas-distritos/, de tools/buscar_lojas_e_rotas.py distritos). Os preços
   // continuam os do ponto de coleta (lugar.ponto). Sem lugar, tudo sai do ponto de coleta, como antes.
   let lugar = null;
@@ -226,7 +226,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   const origem = new ml.Marker({ element: marcar('marca-origem', '<i></i><b></b>'), anchor: 'center' });
   const marcas = redes.map(rd => new ml.Marker({ element: marcar('marca-loja', `<span><b>${rd.nome}</b><i></i></span>`), anchor: 'bottom', offset: [0, -6] }));
 
-  // Etiquetas das lojas (pedidos do Theo em 06 e 07/12/2026). O lugar de cada etiqueta é decidido uma vez, quando elas
+  // Etiquetas das lojas (pedidos em 06 e 07/12/2026). O lugar de cada etiqueta é decidido uma vez, quando elas
   // aparecem, e não muda mais: quando uma some, as outras ficam onde estão. Só aparecem as que cabem sem cobrir outra
   // (quantas couberem): a mais barata sempre, depois as mais baratas. O ponto da loja não sai do
   // lugar (o CSS desloca a caixa com --dx/--dy e devolve o ponto).
@@ -245,7 +245,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     if (!celular() || !est.dentro) return q;
     return { left: q.left, right: q.right, top: q.top, bottom: q.bottom - margem().bottom - 20 };
   }
-  // a rota das lojas dadas, na tela, em pedacinhos: a etiqueta não deve cobrir o caminho (pedido do Theo, 10/12/2026)
+  // a rota das lojas dadas, na tela, em pedacinhos: a etiqueta não deve cobrir o caminho (pedido, 10/12/2026)
   function daRotas(ks) {
     const q = el.getBoundingClientRect(), o = [];
     ks.forEach(k => {
@@ -260,9 +260,9 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     });
     return o;
   }
-  // Um lugar livre para a etiqueta, sempre encostada no ponto da loja (até 16 px dele; sem fio, o Theo achou o traço sem
+  // Um lugar livre para a etiqueta, sempre encostada no ponto da loja (até 16 px dele; sem fio, o autor achou o traço sem
   // sentido em 11/12/2026). Testa todas as posições em volta do ponto, de 6 em 6 px (antes eram 13 lugares fixos, e muita
-  // etiqueta ficava de fora ou cobria o caminho; pedido do Theo em 11/12/2026). Entre as livres, a preferida é em cima do
+  // etiqueta ficava de fora ou cobria o caminho; pedido em 11/12/2026). Entre as livres, a preferida é em cima do
   // ponto, centrada. Sem lugar livre: null, ou (forcar) a que cobre menos.
   function lugarPara(e, ocupado, forcar = false) {
     const r = e.getBoundingClientRect(), w = r.width, h = r.height, q = areaEtiquetas();
@@ -288,7 +288,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   function escolherEtiquetas(lojas) {
     const pontoDaLoja = new Map(lojas.map(k => [k, pontoDe(marcas[k].getElement())]));
     // as duas mais baratas primeiro; depois, as lojas mais isoladas antes das que estão num grupo de pontos (assim cabem mais
-    // etiquetas: num grupo apertado, uma etiqueta acaba cobrindo os pontos vizinhos). Pedido do Theo em 11/12/2026: mais mercados.
+    // etiquetas: num grupo apertado, uma etiqueta acaba cobrindo os pontos vizinhos). Pedido do autor em 11/12/2026: mais mercados.
     const vizinhos = k => { const a = pontoDaLoja.get(k); return lojas.filter(j => j !== k && Math.hypot(pontoDaLoja.get(j).l - a.l, pontoDaLoja.get(j).t - a.t) < 70).length; };
     const outras = lojas.filter(k => !ganha(k)).map((k, n) => [k, vizinhos(k), n]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]);
     const rotulos = daOrigem(), pontos = [], mostrar = [], fila = [...lojas.filter(ganha), ...outras];
@@ -323,7 +323,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
 
   function corDistritos() {
     if (est.cena === 3) return ['interpolate', ['linear'], ['get', 'v'], 0, '#F1ECE6', 0.5, '#F7B27A', 1, LARANJA];
-    // um distrito por vez (pedido do Theo em 15/12/2026): o escolhido e o que está sob o ponteiro, cada um com o seu nome
+    // um distrito por vez (pedido em 15/12/2026): o escolhido e o que está sob o ponteiro, cada um com o seu nome
     const sel = est.selNome ? ['==', ['get', 'nome'], est.selNome] : ['==', ['get', 'ponto'], est.sel];
     return ['case', sel, '#F7A464', ['==', ['get', 'nome'], est.hoverNome ?? ''], '#D6D6D0', '#E6E6E1'];
   }
@@ -388,7 +388,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     if (v) mapa.resize();
   }
 
-  // Celular (pedido do Theo em 11/12/2026: "tente deixar a animação pelo menos igual ao computador"). O mapa ao vivo fica
+  // Celular (pedido em 11/12/2026: "tente deixar a animação pelo menos igual ao computador"). O mapa ao vivo fica
   // embaixo da foto da cidade, com a câmera igual à da foto: o mesmo ponto no mesmo lugar da tela e no mesmo tamanho (mede
   // quantos pixels tem 0,01 grau ali e acerta o zoom). Ao apertar "Ver meu bairro", a foto some (os dois mostram a mesma coisa)
   // e o próprio mapa voa até o bairro, como no computador.
@@ -430,13 +430,13 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
   const parar = () => { tl?.kill(); luz?.kill(); tl = luz = null; };
 
   // primeiro enquadramento do bairro: as rotas de tamanho normal e a mais barata. Loja muito longe sai da tela.
-  // a disputa mostra todas as lojas com rota (pedido do Theo em 10/12/2026: mais mercados no começo, depois sobram as duas)
+  // a disputa mostra todas as lojas com rota (pedido em 10/12/2026: mais mercados no começo, depois sobram as duas)
   function linhasDoBairro(i, tem) {
     const D = dadosDe(i), P = origemDe(i);
     return D.linhas.filter((l, k) => l && tem(k)).concat([[[P.lon, P.lat]]]);
   }
 
-  // Celular, no veredito (pedido do Theo em 11/12/2026: a etiqueta do Carrefour cobria metade do caminho dele e um pouco do
+  // Celular, no veredito (pedido em 11/12/2026: a etiqueta do Carrefour cobria metade do caminho dele e um pouco do
   // azul): entre os giros que mostram o caminho grande e alguns zooms um pouco mais abertos, escolhe o enquadramento em que
   // as etiquetas das duas mais baratas cabem encostadas no ponto da loja sem cobrir os caminhos nem o nome do bairro.
   // A conta é feita no papel (o mapa ainda não se mexeu): onde cada ponto e cada pedaço de caminho cairia na tela.
@@ -477,7 +477,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     return fim;
   }
 
-  // Celular, na disputa (pedido do Theo em 11/12/2026: mais mercados na disputa): entre os giros e alguns zooms um pouco mais
+  // Celular, na disputa (pedido em 11/12/2026: mais mercados na disputa): entre os giros e alguns zooms um pouco mais
   // abertos, escolhe o enquadramento em que mais lojas ganham etiqueta (cada etiqueta encostada no ponto dela, sem cobrir
   // outra etiqueta, outro ponto nem o nome do bairro). O tamanho de cada etiqueta é estimado pelo nome da rede.
   function maisEtiquetas(todas, melhor, { pad, W, H, h, po, nome, disputa }) {
@@ -549,7 +549,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     parar();
     fecharRotulo();
     ordem = valores.ordem(i).slice().reverse();          // do mais caro ao mais barato
-    // Quando as duas mais baratas iriam pelas mesmas ruas, uma delas vai por outras (pedido do Theo em 11/12/2026; os desvios
+    // Quando as duas mais baratas iriam pelas mesmas ruas, uma delas vai por outras (pedido em 11/12/2026; os desvios
     // vêm de tools/buscar_lojas_e_rotas.py desvios)
     D.linhas = D.base.slice();
     const vs = (valores.vencedoras?.(i) ?? []).filter(k => D.linhas[k]);
@@ -585,7 +585,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     aoMudar({ fase: 'rotas', foco: i, melhor });
 
     // As rotas se desenham juntas, cada loja mostra o preço da cesta, e as lojas saem (descem e somem) da mais cara à
-    // mais barata, cada vez mais rápido. Sobra a mais barata. (Ideia B do Theo, 06/12/2026; sem o risco desde 07/12.)
+    // mais barata, cada vez mais rápido. Sobra a mais barata. (Ideia B do autor, 06/12/2026; sem o risco desde 07/12.)
     const p = redes.map(() => ({ v: 0 }));
     desarrumar();
     const comRota = ordem.filter(tem), baratas = comRota.slice().reverse();   // baratas: da mais barata à mais cara
@@ -641,7 +641,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     } else caminho(id, enquadrar, luzSempre);
     aoMudar({ fase: 'veredito', foco: i, melhor });
   }
-  // O caminho laranja (ideia 4 do Theo, 07/12/2026): a laranja vai pintando por cima da rota cinza da loja mais barata,
+  // O caminho laranja (ideia 4 do autor, 07/12/2026): a laranja vai pintando por cima da rota cinza da loja mais barata,
   // a mesma que apareceu no começo, enquanto a câmera enquadra. Depois o mapa gira devagar, como uma câmera passeando.
   function pintar(id, p, cor = LARANJA) {
     mapa.setPaintProperty(id, 'line-gradient', p >= 1 ? ['step', ['line-progress'], cor, 2, NADA]
@@ -856,7 +856,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
       });
     },
     ativo(v) { est.ativo = v; luz?.paused(!v); },
-    // celular, com o resultado do CEP na tela (pedido do Theo em 11/12/2026): o dedo arrasta o mapa só para os lados, para cima
+    // celular, com o resultado do CEP na tela (pedido em 11/12/2026): o dedo arrasta o mapa só para os lados, para cima
     // e para baixo continua rolando a página (touch-action: pan-y no CSS), e dois dedos aproximam ou afastam
     gestos(v) { if (celular()) deslizar(!!v); },
     aoMudar(fn) { aoMudar = fn; },

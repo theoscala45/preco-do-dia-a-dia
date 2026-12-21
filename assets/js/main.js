@@ -150,7 +150,7 @@ const rotaDe = (i, k) => (estado.rotasLugar && i === estado.ponto ? estado.rotas
 
 // ---------- mapa
 // O mapa ao vivo (a biblioteca MapLibre, as ruas e as rotas) é a parte mais pesada da página. Ele não segura mais o resto
-// (pedido do Theo em 08/12/2026: site mais leve e rápido). No computador ele começa a baixar logo, em paralelo com o resto.
+// (pedido em 08/12/2026: site mais leve e rápido). No computador ele começa a baixar logo, em paralelo com o resto.
 // No celular a abertura é uma foto da cidade, então o mapa ao vivo só é baixado quando a pessoa toca no campo do CEP
 // (para já estar pronto quando o CEP for aceito) ou quando um bairro é escolhido.
 // "mapa" guarda o que foi pedido antes de o mapa chegar (cena, CEP escolhido, gestos) e repassa quando ele chega.
@@ -203,7 +203,7 @@ function naTela(lon, lat) {
   const [u, v] = naFoto(lon, lat), [u2, v2] = naFoto(lon + 0.01, lat);
   return { lon, lat, x: u * W, y: 0.13 * H - 0.2077 * innerWidth + v * W, esc: Math.hypot(u2 - u, v2 - v) * W };
 }
-// Celular: montar o mapa ao vivo trava a tela por um instante (no celular, até mais de 1 s). Pedido do Theo em 11/12/2026
+// Celular: montar o mapa ao vivo trava a tela por um instante (no celular, até mais de 1 s). Pedido do autor em 11/12/2026
 // ("tente deixar a animação pelo menos igual ao computador"): o mapa ao vivo é montado assim que a pessoa toca no campo do CEP
 // (enquanto ela digita) e fica desenhado embaixo da foto da cidade, igual a ela. Ao apertar "Ver meu bairro" já é o mapa de
 // verdade que voa até o bairro, como no computador. Se o CEP chegar antes de o mapa ficar pronto, a foto espera parada.
@@ -226,7 +226,7 @@ function ligarMapa(m) {
   });
   const dica = $('dica');
   let dicaDe = -2;
-  // cada distrito com o seu nome (pedido do Theo em 15/12/2026); os preços são os do ponto de coleta dele, e a dica diz qual
+  // cada distrito com o seu nome (pedido em 15/12/2026); os preços são os do ponto de coleta dele, e a dica diz qual
   m.aoPassar((hover, pt, distrito) => {
     const chave = hover >= 0 ? distrito ?? hover : -1;
     if (chave !== dicaDe) {
@@ -354,7 +354,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       const rotulo = el.querySelector('span');
       const limpar = () => { gsap.set([el, rotulo], { clearProps: 'all' }); el.classList.remove('pousou'); if (--faltam === 0) faixa.classList.remove('entrando'); };
       const tl = gsap.timeline({ delay: leve ? 0.05 + k * 0.1 : 0.15 + k * 0.16, onComplete: limpar });
-      if (leve) tl.timeScale(1.35);   // no celular a queda é mais curta (pedido do Theo em 08/12/2026)
+      if (leve) tl.timeScale(1.35);   // no celular a queda é mais curta (pedido em 08/12/2026)
       linhasDoTempo.push(tl);
       tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'power1.out' }, 0)
         .fromTo(el, { y: -110 }, { y: 0, duration: 1.15, ease: 'bounce.out' }, 0)                                   // a queda: acelera e quica
@@ -364,7 +364,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
         .to(el, { scaleY: 1, scaleX: 1, duration: 0.65, ease: 'elastic.out(1, 0.4)' }, 0.47);                         // e volta com mola
     });
   };
-  // no celular (pedido do Theo em 08/12/2026) elas também caem, mas uma vez só: depois ficam no lugar e a rolagem segue lisa
+  // no celular (pedido em 08/12/2026) elas também caem, mas uma vez só: depois ficam no lugar e a rolagem segue lisa
   const io = aoAparecer(faixa, () => { tocarFaixa(); if (leve) io?.disconnect(); }, () => { if (!leve) zerarFaixa(); }, { margem: '0px 0px -12% 0px' });
   // as linhas do gráfico se desenham com o scroll
   if (!leve) gsap.timeline({ scrollTrigger: { trigger: '#inflacao', start: 'top 55%', end: 'center 42%', scrub: 0.7 } })
@@ -651,7 +651,7 @@ ligarBusca(dados, lista, $('busca'), $('sugestoes'));
 lista.aoMudar(desenharCupom);
 const desenharItens = ligarItens(dados, lista, $('cupomItens'), (li, i, k) => {
   const el = li.querySelector('.preco-item'), v = calc?.loja.v[k];
-  // sem preço nesse mercado: só um traço (o Theo não quer o texto "indisponível" na lista); o leitor de tela ouve o motivo
+  // sem preço nesse mercado: só um traço (o autor não quer o texto "indisponível" na lista); o leitor de tela ouve o motivo
   if (v == null) el.innerHTML = '—<span class="so-leitor">sem preço neste mercado</span>'; else el.textContent = reais(v);
   el.classList.toggle('sem', v == null);
 });

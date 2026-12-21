@@ -26,7 +26,7 @@ const nomes = dados.redes.map(r => r.nome.replace(' Atacado', ''));
 const estado = { ponto: 0, distrito: null, cepDado: false, rotasLugar: null };
 const salvo = lugarSalvo(geo);
 if (salvo.ponto >= 0) { estado.ponto = salvo.ponto; estado.distrito = salvo.distrito; estado.cepDado = true; }
-// as rotas saem do distrito da pessoa (assets/rotas-distritos/), não do ponto de coleta (pedido do Theo em 15/12/2026)
+// as rotas saem do distrito da pessoa (assets/rotas-distritos/), não do ponto de coleta (pedido em 15/12/2026)
 if (estado.cepDado) estado.rotasLugar = await rotasDoDistrito(estado.distrito, rotas);
 $('cep').value = guarda.ler('cep', '');
 
@@ -34,7 +34,7 @@ const rotaDe = k => (estado.rotasLugar?.redes ?? rotas.pontos.find(p => p.id ===
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 // ---------- mapa da rota até a loja (aparece quando o cartão entra na tela)
-// O mapa (e a biblioteca MapLibre) só é baixado quando o cartão dele chega perto da tela (pedido do Theo em 08/12/2026:
+// O mapa (e a biblioteca MapLibre) só é baixado quando o cartão dele chega perto da tela (pedido em 08/12/2026:
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
@@ -78,7 +78,7 @@ function desenhar() {
   $('vAtac').innerHTML = atac && atac !== melhor ? `Atacarejo mais barato: <b>${atac.rede.nome}</b>, ${reais(atac.total)}` : '';
   $('vAtac').hidden = !$('vAtac').innerHTML;
   rolar($('vInt'), $('vCent'), melhor.total);
-  // o título de cada quadro diz contra qual mercado é a conta (pedido do Theo)
+  // o título de cada quadro diz contra qual mercado é a conta (pedido)
   const temPior = completas.length > 1 && pior.total > melhor.total;
   $('vEcoRot').innerHTML = `Contra o supermercado mais caro${temPior ? `: <b>${pior.rede.nome}</b>` : ''}`;
   $('vEco').innerHTML = temPior
@@ -173,7 +173,7 @@ ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), async (i, cep, distrito) => {
   estado.ponto = i; estado.distrito = distrito; estado.rotasLugar = rl; estado.cepDado = true; desenhar();
 });
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg') });
-// CEP certo (pedido do Theo em 12/12/2026): no celular o cartão do mais barato fica embaixo do CEP e parecia que nada
+// CEP certo (pedido em 12/12/2026): no celular o cartão do mais barato fica embaixo do CEP e parecia que nada
 // tinha acontecido. Depois da festa das caixinhas (~1,6 s; sem festa, logo), a tela desce até ele, se ele não estiver à vista
 $('cepForm').addEventListener('submit', () => {   // roda depois de ligarCep e das caixinhas
   if ($('cepMsg').classList.contains('erro')) return;
@@ -220,7 +220,7 @@ function desenharTrocas(melhor) {
   $('tLista').hidden = !tem;
   $('tTodas').hidden = trocasAtuais.length < 2;
 }
-// Animação da troca (discreta, escolha do Theo em 27/11/2026): a linha some com um esmaecer rápido e só então a troca acontece;
+// Animação da troca (discreta, escolha do autor em 27/11/2026): a linha some com um esmaecer rápido e só então a troca acontece;
 // na lista, o produto novo entra no lugar do antigo com um leve destaque. O total desce até o valor novo.
 function animarTroca(linhas, aoFim) {
   if (calmo || !linhas.length) { aoFim(); return; }

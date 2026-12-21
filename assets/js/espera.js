@@ -1,4 +1,4 @@
-// Espera: um anel laranja girando em volta da cesta do logo (opção A, escolhida pelo Theo em 27/11/2026).
+// Espera: um anel laranja girando em volta da cesta do logo (opção A, escolhida pelo o autor em 27/11/2026).
 // Só aparece se algo demorar de verdade: quem tem internet boa nunca a vê.
 //  - tela inteira ao abrir uma página: está no HTML de cada página (.espera-tela) e o CSS a mostra depois de 0,8 s;
 //    ela some quando a página fica pronta (classe "pronto" no <html>, ver base.js).

@@ -1,4 +1,4 @@
-/* Página de estatísticas (só do Theo): o mesmo visual do site, mais simples. Ver assets/js/estatisticas.js */
+/* Página de estatísticas (só do autor): o mesmo visual do site, mais simples. Ver assets/js/estatisticas.js */
 .pg-est{background:var(--fundo)}
 .est-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:0 auto;padding:22px 24px}
 .est-topo .marca::before{display:none}

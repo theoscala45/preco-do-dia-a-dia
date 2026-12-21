@@ -135,12 +135,12 @@ export function buscar(produtos, consulta) {
 // ?previa no endereço: a página carrega assets/dados-previa.json (preços reais, ainda fora do site oficial)
 export const PREVIA = new URLSearchParams(location.search).has('previa');
 // Atacarejos (atacado e varejo): vendem em volume, com menos marcas e menos atendimento, e quase sempre saem mais baratos.
-// O site compara cada tipo à parte, para quem prefere supermercado também ter o seu mais barato (decisão do Theo, 09/12/2026).
+// O site compara cada tipo à parte, para quem prefere supermercado também ter o seu mais barato (decisão do autor, 09/12/2026).
 export const ATACAREJOS = ['atacadao', 'tenda'];
 export const tipoDe = rede => (ATACAREJOS.includes(rede.id) ? 'atacarejo' : 'supermercado');
 export const GRUPOS = [['supermercado', 'Supermercados'], ['atacarejo', 'Atacarejos']];
 // Se os arquivos não chegam (sem internet, servidor fora ou mais de 25 s esperando), a tela de espera vira um aviso com um botão
-// para tentar de novo, em vez de sumir e deixar a página vazia (pedido do Theo em 08/12/2026). A página para aí.
+// para tentar de novo, em vez de sumir e deixar a página vazia (pedido em 08/12/2026). A página para aí.
 // Junto com geo.json vem a tabela de CEPs (assets/ceps.json, feita por tools/preparar_ceps.mjs), guardada em geo.ceps.
 const baixarJson = n => fetch(`assets/${n === 'dados' && PREVIA ? 'dados-previa' : n}.json`, { signal: AbortSignal.timeout?.(25000) })
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
@@ -167,7 +167,7 @@ export const guarda = {
   gravar(chave, valor) { try { localStorage.setItem('pdd:' + chave, JSON.stringify(valor)); } catch { /* navegação privada: segue sem guardar */ } },
 };
 
-// ---------- CEP -> distrito (pedido do Theo em 14/12/2026: quem é do Itaim vê Itaim Bibi, não Santo Amaro)
+// ---------- CEP -> distrito (pedido em 14/12/2026: quem é do Itaim vê Itaim Bibi, não Santo Amaro)
 // A tabela liga 7.800 CEPs ao distrito oficial onde eles ficam (OpenStreetMap + contornos do GeoSampa). Um CEP fora da
 // tabela usa o CEP vizinho de número mais perto: CEPs vizinhos ficam na mesma região. Tudo é feito no aparelho da pessoa.
 // Os preços de cada distrito vêm do ponto de coleta mais perto dele (geo.distritos: propriedade "ponto").
@@ -225,7 +225,7 @@ export function nomeDoLugar(geo, ponto, distrito) {
   const outro = !!d && d !== distritoDoPonto(geo, ponto);
   return { nome: outro ? bonito(d) : coleta, coleta, outro };
 }
-// As rotas de carro saindo de um distrito (pedido do Theo em 15/12/2026: o mapa sai do Itaim Bibi, não do ponto de coleta).
+// As rotas de carro saindo de um distrito (pedido em 15/12/2026: o mapa sai do Itaim Bibi, não do ponto de coleta).
 // Um arquivo pequeno por distrito em assets/rotas-distritos/ (tools/buscar_lojas_e_rotas.py distritos), baixado só quando
 // a pessoa é daquele distrito. Devolve { distrito, lat, lon, redes } ou null (sem distrito ou sem arquivo: usa o ponto).
 // rotas: o rotas.json já baixado. Uma rede nova (o Barbosa, 18/12/2026) acrescenta lojas no fim da lista; se o navegador
@@ -493,9 +493,9 @@ export function iniciar(dados) {
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Celular (até 860 px): a rolagem tem de ser lisa (pedido do Theo, 25/11/2026). Lá quase nada entra animado ao rolar: títulos,
+    // Celular (até 860 px): a rolagem tem de ser lisa (pedido, 25/11/2026). Lá quase nada entra animado ao rolar: títulos,
     // blocos, cartões, linhas e números já estão no lugar. Fica a entrada da abertura (título e frase), que toca uma vez no topo,
-    // e as etiquetas de números (pedido do Theo em 08/12/2026), que entram uma vez quando aparecem.
+    // e as etiquetas de números (pedido em 08/12/2026), que entram uma vez quando aparecem.
     const leve = matchMedia('(max-width: 860px)').matches;
     desfocarJunto(gsap, calmo);    // o título da página inicial entra inteiro, com todas as palavras juntas (data-junto)
     document.querySelectorAll('[data-junto] .junto').forEach(el => proximidade(el));   // e muda de peso perto do mouse
@@ -506,12 +506,12 @@ export function iniciar(dados) {
       if (leve && !el.closest('.abre, .pg-topo') || doCard && el.closest('.pg-topo')) return;
       subirTitulo(el, { atraso: el.getBoundingClientRect().top < innerHeight * 0.95 ? 0.3 : 0, duracao: 0.6, passo: 0.05, inicio: 'top 95%' });
     });
-    // o aviso do topo (data-depois) chega logo depois do subtítulo, em vez de aparecer antes de tudo (pedido do Theo, 08/12/2026)
+    // o aviso do topo (data-depois) chega logo depois do subtítulo, em vez de aparecer antes de tudo (pedido, 08/12/2026)
     gsap.utils.toArray('[data-depois]').forEach(el => gsap.fromTo(el, { autoAlpha: 0, y: 12 },
       { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.8, ease: 'power3.out', clearProps: 'transform' }));
     // Revelações ao rolar: o elemento sobe quando aparece na tela e volta a ficar escondido quando sai dela, então toca toda vez.
     // O observador (aparecer.js) também vê o que começa escondido (hidden) e aparece depois, como o resultado da lista.
-    // mais rápidas desde 10/12/2026 (pedido do Theo): blocos 0,9 → 0,55 s, linhas 0,6 → 0,4 s, menos espera entre um e outro
+    // mais rápidas desde 10/12/2026 (pedido): blocos 0,9 → 0,55 s, linhas 0,6 → 0,4 s, menos espera entre um e outro
     const sobe = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.05, overwrite: true });
     const some = lote => gsap.set(lote, { autoAlpha: 0, y: 18, overwrite: true });
     const entraFila = lote => gsap.to(lote, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.03, overwrite: true });
