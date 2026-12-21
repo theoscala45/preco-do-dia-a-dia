@@ -292,3 +292,7 @@ Heinz 397 g e Doritos queijo nacho 75 g. Links em 8 redes, testados com o coleto
 - Oba: a página do H2OH! limão mostra o H2OH! Citrus zero; ficou nao_achado.
 - Pão de Açúcar: a leitura de várias categorias seguidas na mesma aba voltava vazia; abrindo uma aba nova por categoria
   voltou ao normal (não era bloqueio: a página abre e mostra os produtos).
+
+## Nagumo dos blocos 3 a 5 (21/12/2026)
+
+54 produtos procurados na busca do Nagumo, devagar. 49 entraram (achado ou variante). Fora: P194 morango (não apareceu), P188 uva sem semente (a página não abriu), P207 água tônica (só lata de 220 ml). Variantes, comparadas pelo preço do kg: P171 alcatra com maminha, P174 pernil sem osso em cubos, P197 mandioca (a página não diz se é descascada). Falta o Sonda, que volta à coleta em 23/12.
