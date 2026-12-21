@@ -246,7 +246,7 @@ class Sonda:
     Carrefour. O sitemap do site e de 2023 e quase nao tem produtos, entao os links foram achados percorrendo as
     paginas de categoria."""
     rede_id = "sonda"
-    # 21/12/2026: bloqueou depois de ~100 paginas; volta em 23/12 com pausa maior e so a cesta nova (~95 paginas)
+    # 21/12/2026: bloqueou depois de ~100 paginas (de ~190, as duas cestas); volta em 23/12 com pausa maior
     pausa = (6.0, 10.0)
     site = "https://www.sondadelivery.com.br"
     preco_unico = True
@@ -692,7 +692,7 @@ class PaoDeAcucar:
     como no Tenda e no Atacadao. Sem sitemap e com a busca bloqueada pelo robots.txt, os links foram achados
     percorrendo as paginas de categoria."""
     rede_id = "pao-de-acucar"
-    # 21/12/2026: bloqueou depois de ~100 paginas; volta em 23/12 com pausa maior e so a cesta nova (~95 paginas)
+    # 21/12/2026: bloqueou depois de ~100 paginas (de ~190, as duas cestas); volta em 23/12 com pausa maior
     pausa = (6.0, 10.0)
     site = "https://www.paodeacucar.com"
     preco_unico = True
@@ -925,9 +925,7 @@ PAUSADAS = {
     "barbosa": (None, "fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos "
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
 }
-# Cesta lida pela coleta. Desde 21/12/2026 (escolha do Theo) so a cesta nova do Plano 5: com a antiga junto, cada rede
-# lia ~190 paginas por noite e o Pao de Acucar e o Sonda bloquearam perto da pagina 100.
-CESTA = os.path.join(RAIZ, "data", "produtos_plano5.csv")
+
 REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba()]
 
 
@@ -1145,8 +1143,7 @@ def main():
         arq_precos, arq_exec = os.path.join(a.saida, "precos.csv"), os.path.join(a.saida, "execucoes.csv")
     else:
         arq_precos, arq_exec = os.path.join(RAIZ, "data", "precos", f"{hoje[:7]}.csv"), os.path.join(RAIZ, "data", "execucoes.csv")
-    cesta = {p["produto_id"] for p in ler(CESTA)}
-    links = [l for l in ler(os.path.join(RAIZ, "data", "links.csv")) if l["produto_id"] in cesta]
+    links = ler(os.path.join(RAIZ, "data", "links.csv"))
     with sync_playwright() as pw:
         for rede in [r for r in REDES if not a.redes or r.rede_id in a.redes.split(",")]:
             volta, motivo = PAUSADAS.get(rede.rede_id, ("", ""))
