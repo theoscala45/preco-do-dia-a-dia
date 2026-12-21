@@ -3403,7 +3403,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-21,oba,C23,110,110,ok,,
 2026-12-21,oba,C24,110,110,ok,,
 2026-12-21,oba,C25,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
-2026-12-21,pao-de-acucar,,188,114,bloqueado,a rede respondeu 403; P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
+2026-12-21,pao-de-acucar,,188,103,bloqueado,a rede respondeu 403; P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
 2026-12-21,santa-luzia,,108,108,ok,,preco unico do site
 2026-12-21,sonda,,119,100,bloqueado,pagina de bloqueio,preco unico do site
 2026-12-21,st-marche,,183,183,ok,,preco unico do site
