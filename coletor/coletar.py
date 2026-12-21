@@ -765,11 +765,20 @@ def terminou_bem(e):
         return False
 
 
+def bloqueou_hoje(rede_id, hoje, arq_exec):
+    """A rede ja bloqueou hoje (em qualquer CEP): a coleta de reserva nao volta nela no mesmo dia. Em 21/12/2026 a
+    reserva da manha voltou ao Pao de Acucar depois do 403 da noite e levou outro 403."""
+    return any(e["rede_id"] == rede_id and e["data"] == hoje and e["resultado"] == "bloqueado"
+               for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")))
+
+
 def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refazer=False):
     """Redes de preco unico: uma leitura por noite, sem CEP (cep_id vazio), sem navegador."""
     ja = not refazer and any(e["rede_id"] == rede.rede_id and e["data"] == hoje and terminou_bem(e) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")))
     if ja:
         print(f"[{rede.rede_id}] ja lido hoje, pulando", flush=True); return
+    if not refazer and bloqueou_hoje(rede.rede_id, hoje, arq_exec):
+        print(f"[{rede.rede_id}] bloqueou hoje, nao volta antes de amanha", flush=True); return
     rp = robots(rede)
     paginas = [l for l in links if rp.can_fetch("*", l["url"])]
     if limite: paginas = paginas[:limite]
@@ -903,6 +912,14 @@ def marcadores_tenda(links, paginas):
     return [p for p in paginas if p["produto_id"] in [c["produto_id"] for c in candidatos if c["produto_id"] in ids][:MARCADORES_TENDA]]
 
 
+# Redes pausadas: a coleta da noite pula. So entram quando pedidas pelo nome (--redes), para um teste combinado com o
+# Theo. Pela regra do projeto, rede que bloqueia para e o Theo e avisado.
+PAUSADAS = {
+    "pao-de-acucar": "21/12/2026: respondeu 403 depois de ~100 paginas, na noite e de novo na reserva da manha",
+    "sonda": "21/12/2026: mostrou a pagina de bloqueio depois de 100 paginas",
+    "barbosa": "21/12/2026: desde 20/12 a pagina nao abre o produto nos servidores do GitHub (no Brasil abre normal); "
+               "o site passou a usar a verificacao da Cloudflare",
+}
 REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba()]
 
 
@@ -988,6 +1005,8 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
     - Redes em REVEZAR: cada loja e lida a cada N noites; a loja que nao e da vez fica para outra noite."""
     falhas_seguidas = 0
     # so pula o CEP que ja terminou bem hoje (uma coleta interrompida no meio e refeita)
+    if not refazer and bloqueou_hoje(rede.rede_id, hoje, arq_exec):
+        print(f"[{rede.rede_id}] bloqueou hoje, nao volta antes de amanha", flush=True); return
     ja = set() if refazer else {(e["rede_id"], e["cep_id"]) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")) if e["data"] == hoje and terminou_bem(e)}
     try:
         rp = robots(rede)
@@ -1121,6 +1140,8 @@ def main():
     links = ler(os.path.join(RAIZ, "data", "links.csv"))
     with sync_playwright() as pw:
         for rede in [r for r in REDES if not a.redes or r.rede_id in a.redes.split(",")]:
+            if rede.rede_id in PAUSADAS and not a.redes:
+                print(f"[{rede.rede_id}] pausada ({PAUSADAS[rede.rede_id]})", flush=True); continue
             da_rede = [l for l in links if l["rede_id"] == rede.rede_id and l["status"] in LINKS_QUE_ENTRAM and l["url"]]
             print(f"[{rede.rede_id}] {len(da_rede)} paginas de produto, {len(ceps)} CEPs", flush=True)
             if not da_rede: continue   # rede ainda sem links conferidos
