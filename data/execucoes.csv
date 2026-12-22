@@ -3433,3 +3433,68 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-21,tenda,C24,169,169,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
 2026-12-21,tenda,C25,169,169,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
 2026-12-21,tenda,CIDADE ADEMAR,169,169,ok,,
+2026-12-22,carrefour,,175,170,parcial,P008: HTTP Error 404: Not Found; P031: HTTP Error 404: Not Found; P036: HTTP Error 404: Not Found; P078: HTTP Error 404: Not Found; P092: HTTP Error 404: Not Found,preco unico do site
+2026-12-22,mambo,,191,190,parcial,P095: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
+2026-12-22,nagumo,C01,190,190,ok,,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C06,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C07,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C08,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C09,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C10,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C12,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C13,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C15,190,190,ok,mesma loja do C01: precos repetidos,046-OSASCO (Rua Avestruz; 688; Osasco)
+2026-12-22,nagumo,C22,190,164,bloqueado,a rede respondeu 429,057-ANELVIAR (Av Pres Humberto De A. Castelo Bran; 3413; Guarulhos)
+2026-12-22,oba,C01,109,109,ok,,
+2026-12-22,oba,C02,109,109,ok,,
+2026-12-22,oba,C03,109,109,ok,,
+2026-12-22,oba,C04,109,109,ok,,
+2026-12-22,oba,C05,109,109,ok,,
+2026-12-22,oba,C06,109,109,ok,,
+2026-12-22,oba,C07,109,109,ok,,
+2026-12-22,oba,C08,109,109,ok,,
+2026-12-22,oba,C09,109,109,ok,,
+2026-12-22,oba,C10,109,109,ok,,
+2026-12-22,oba,C11,109,109,ok,,
+2026-12-22,oba,C12,109,109,ok,,
+2026-12-22,oba,C13,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-22,oba,C14,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-22,oba,C15,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-22,oba,C16,109,109,ok,,
+2026-12-22,oba,C17,109,109,ok,,
+2026-12-22,oba,C18,109,109,ok,,
+2026-12-22,oba,C19,109,109,ok,,
+2026-12-22,oba,C20,109,109,ok,,
+2026-12-22,oba,C21,109,109,ok,,
+2026-12-22,oba,C22,109,109,ok,,
+2026-12-22,oba,C23,109,109,ok,,
+2026-12-22,oba,C24,109,109,ok,,
+2026-12-22,oba,C25,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-22,santa-luzia,,108,106,parcial,P046: pagina sem dados de produto; P166: pagina sem dados de produto,preco unico do site
+2026-12-22,st-marche,,182,182,ok,,preco unico do site
+2026-12-22,tenda,C01,168,168,ok,,
+2026-12-22,tenda,C02,168,168,ok,,
+2026-12-22,tenda,C03,168,168,ok,precos diferentes de C01: lido inteiro,
+2026-12-22,tenda,C04,0,0,sem_entrega,o site avisa que nenhuma loja entrega neste CEP (so retirada na loja),
+2026-12-22,tenda,C05,168,168,ok,mesma regiao do C03 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C06,168,168,ok,,
+2026-12-22,tenda,C07,168,168,ok,precos diferentes de C02: lido inteiro,
+2026-12-22,tenda,C08,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C09,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C10,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C11,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C12,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C13,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C14,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C15,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C16,168,168,ok,mesma regiao do C03 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C17,168,168,ok,mesma regiao do C03 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C18,168,168,ok,mesma regiao do C03 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C19,168,168,ok,mesma regiao do C03 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C20,168,168,ok,mesma regiao do C03 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C21,168,168,ok,,
+2026-12-22,tenda,C22,168,168,ok,precos diferentes de C21: lido inteiro,
+2026-12-22,tenda,C23,168,168,ok,mesma regiao do C22 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C24,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,C25,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-22,tenda,CIDADE ADEMAR,168,168,ok,,
