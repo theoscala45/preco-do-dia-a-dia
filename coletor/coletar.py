@@ -839,7 +839,7 @@ def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refa
 REDES_DISTRITOS = ("hirota", "nagumo", "tenda")
 # Plano 1 (escolhido pelo Theo em 17/12/2026): o Nagumo e lento (pausa longa para nao ser bloqueado), entao cada loja
 # dele e lida a cada REVEZAR noites. O site usa a leitura mais nova de ate DIAS_ATRAS dias (tools/montar_site.py).
-REVEZAR = {"nagumo": 3}   # 20/12/2026: de 2 para 3 noites, com os produtos novos do Plano 5 (a parte levou 4 h 30 com 2)
+REVEZAR = {"nagumo": 4}   # 20/12/2026: de 2 para 3 noites (a parte levou 4 h 30 com 2); 22/12/2026: de 3 para 4 (429 na 10a loja, com 190 paginas por loja)
 # Tenda: o preco muda por regiao, e cada regiao tem varios pontos. A regiao e lida inteira num ponto; nos outros, o
 # coletor confere estes produtos (os que mais separam as regioes) e, se forem iguais, repete os precos.
 MARCADORES_TENDA = 5
@@ -922,8 +922,8 @@ def marcadores_tenda(links, paginas):
 PAUSADAS = {
     "pao-de-acucar": ("2026-12-23", "21/12/2026: respondeu 403 depois de ~100 paginas, na noite e de novo na reserva da manha"),
     "sonda": ("2026-12-23", "21/12/2026: mostrou a pagina de bloqueio depois de 100 paginas"),
-    "nagumo": (None, "22/12/2026: respondeu 429 (pedidos demais) na 10a loja da noite; com os produtos novos cada loja passou "
-                     "de 140 para 190 paginas. Pausado ate o Theo decidir como voltar"),
+    "nagumo": ("2026-12-24", "22/12/2026: respondeu 429 (pedidos demais) na 10a loja da noite; com os produtos novos cada loja "
+                             "passou de 140 para 190 paginas. Volta lendo cada loja a cada 4 noites (REVEZAR)"),
     "barbosa": (None, "fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos "
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
 }

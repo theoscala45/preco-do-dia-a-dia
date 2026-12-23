@@ -90,7 +90,7 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
         v = preco_comparavel(l, l["produto_id"] in por_kg, tam_cesta.get(l["produto_id"], "")) if modo != "exemplo" else float(l["preco_reais"])
         if v is None: fora += 1; continue
         tab.setdefault(l["data"], {}).setdefault(l["rede_id"], {}).setdefault(l["cep_id"], {})[l["produto_id"]] = v
-    # Revezamento (Plano 1, 17/12/2026): o Nagumo le cada loja a cada 3 noites (desde 20/12/2026), e uma rede pode falhar num ponto numa
+    # Revezamento (Plano 1, 17/12/2026): o Nagumo le cada loja a cada 4 noites (desde 22/12/2026), e uma rede pode falhar num ponto numa
     # noite. Nas redes com preco por ponto, o ponto sem leitura numa data usa a leitura mais nova de ate DIAS_ATRAS dias.
     # So os 25 pontos: as lojas novas dos distritos ("extras") ja guardam a data da propria leitura.
     import datetime
@@ -165,7 +165,7 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     if sem: print(f"fora da cesta por falta de preco em algum ponto: {len(sem)} produtos ({', '.join(sem[:12])}{'...' if len(sem) > 12 else ''})")
     print("variacao 12m por ponto: de", min(p["var"] for p in pontos), "a", max(p["var"] for p in pontos), "| ipca", ipca[-1])
 
-DIAS_ATRAS = 3     # ponto sem leitura numa noite (revezamento do Nagumo, a cada 3 noites, ou falha) usa a leitura de ate 3 dias antes
+DIAS_ATRAS = 3     # ponto sem leitura numa noite (revezamento do Nagumo, a cada 4 noites, ou falha) usa a leitura de ate 3 dias antes
 DIAS_EXTRAS = 14   # leitura de loja nova mais velha que isso fica de fora (o Nagumo reveza: cada loja a cada 3 noites)
 
 def nome_da_loja(rede, loja):
