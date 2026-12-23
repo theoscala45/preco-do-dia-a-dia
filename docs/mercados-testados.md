@@ -29,6 +29,20 @@ teste e falhavam ou bloqueavam no GitHub.
 | Sonda | 23/12 | página de bloqueio depois de 100 páginas, em 21/12 e 23/12, mesmo devagar |
 | Nagumo | 23/12 | pediu calma (429) em 22/12 e 23/12 |
 
+## Testados em 23/12 à tarde, esperando a escolha do Theo
+
+Coleta de teste (`coletor/teste_mercados.py`, só leitura, 4 a 7 s entre páginas) no computador de teste e no GitHub,
+com uma amostra de 29 produtos da cesta (um a cada 7). Resultado em `docs/teste-mercados/`.
+
+| Mercado | Site | Na capital | Teste no GitHub | Observação |
+|---|---|---|---|---|
+| Giga Atacado (Cencosud, atacarejo) | giga.com.vc (VTEX) | entrega em 11 dos 25 pontos, 4 regiões de preço | 29 de 35 páginas com preço, 0 bloqueio | preço muda por região; alguns "Disponível em breve" numa região e à venda em outra |
+| Andorinha Hiper Center | andorinhaonline.com.br (osuper) | 1 loja (Mandaqui), entrega até ~10 km | 26 de 26 com preço, 0 bloqueio | preço único |
+| Semar | semarentrega.com.br (osuper) | loja de São Miguel (entrega), Guaianases (só retirada) | 27 de 27 com preço (6 sem estoque), 0 bloqueio | o site abre na loja de São Miguel |
+
+Nos dois da osuper (Andorinha e Semar), a página com nome e preço chega normal, mas o servidor de arquivos da
+plataforma recusa ao navegador automático os programas e as fotos da página. Por isso não dá para trocar de loja.
+
 ## Testados e descartados
 
 | Mercado | Quando | Por quê |
@@ -50,5 +64,18 @@ teste e falhavam ou bloqueavam no GitHub.
 | Varanda | 23/12 | só 523 produtos gourmet, uns 26 dos 200 da cesta |
 | Covabra | 23/12 | só região de Campinas |
 | Oxxo | 23/12 | só iFood |
+| Fort Atacadista | 23/12 | coleta de teste: o site abre na loja de Balneário Camboriú (SC) e a escolha da loja não funciona no navegador automático (programas da página recusados); só 1 loja na capital (Interlagos); 21 de 29 da amostra no catálogo |
+| Lopes | 23/12 | só iFood |
+| Shopper | 23/12 | catálogo só com login; aplicativo |
+| Daki e 99Compras | 23/12 | só aplicativo |
+| Coop | 23/12 | só no ABC, sem supermercado na capital |
+| Kawakami, Rossi e Precito | 23/12 | 403 |
+| TriMais | 23/12 | loja VipCommerce, 403 |
+| Joanin | 23/12 | 403 (tem lojas na capital: São Mateus, Sacomã, Mooca) |
+| Sakashita | 23/12 | só no interior (Jales, Guararapes) |
+| Alabarce | 23/12 | só em Mogi das Cruzes |
+| Pastorinho | 23/12 | loja de produtos naturais |
+| Akki, Comercial Esperança, Mercadão Atacadista, Bergamini | 23/12 | sem loja na internet |
+| Mercado Livre, Amazon, Americanas | 23/12 | lojas de vários vendedores, fora do que o site compara |
 
 Opção não usada: pedir autorização por e-mail (como a St Marche) ao Davó ou ao Hirota.
