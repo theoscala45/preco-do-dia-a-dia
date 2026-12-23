@@ -5,7 +5,8 @@
 import { gsap, calmo, reais } from './base.js?v=20261218b';
 import { segmentoElastico } from './segmento.js?v=20261205h';
 
-export const CORES = { 'Alimentos básicos': '#F26A0F', 'Laticínios e ovos': '#F5B041', 'Higiene e limpeza': '#2448E0', 'Carnes e hortifruti': '#1E7A46' };
+// Bebidas entrou com os 100 produtos novos (Plano 5, 22/12/2026). Grupo sem cor aqui fica cinza, num bloco próprio.
+export const CORES = { 'Alimentos básicos': '#F26A0F', 'Laticínios e ovos': '#F5B041', 'Bebidas': '#7B3FBF', 'Higiene e limpeza': '#2448E0', 'Carnes e hortifruti': '#1E7A46' };
 
 export function bolinhas(secao, itens, { href, ondeTexto }) {
   const campo = secao.querySelector('.bol-campo'), nota = secao.querySelector('.bol-nota'), dica = secao.querySelector('.bol-dica');
@@ -47,11 +48,12 @@ export function bolinhas(secao, itens, { href, ondeTexto }) {
     });
     return { pos, rot, h: y0 + linhaAlt, D };
   }
-  const porCategoria = (a, b) => Object.keys(CORES).indexOf(itens[a].p.cat) - Object.keys(CORES).indexOf(itens[b].p.cat) || a - b;
+  const ordemCat = c => { const i = Object.keys(CORES).indexOf(c); return i < 0 ? 99 : i; };
+  const porCategoria = (a, b) => ordemCat(itens[a].p.cat) - ordemCat(itens[b].p.cat) || a - b;
   const MODOS = {
     grupo() {
       const m = new Map(Object.keys(CORES).map(c => [c, []]));
-      itens.forEach((it, k) => m.get(it.p.cat)?.push(k));
+      itens.forEach((it, k) => { if (!m.has(it.p.cat)) m.set(it.p.cat, []); m.get(it.p.cat).push(k); });
       return emBlocos([...m.keys()].filter(c => m.get(c).length), m, (a, b) => a - b);
     },
     mercado() {
