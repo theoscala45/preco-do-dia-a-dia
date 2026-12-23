@@ -53,7 +53,8 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
 # em 18/12/2026: o Oba e mais caro que a mediana (+17%) e nao entrega em todos os pontos (5 dos 25 em 12/2026); com ele,
 # a cesta subia uns R$ 5 so nos bairros onde ele entrega, e os outros pareciam mais baratos so por isso. Ele continua nas
 # listas, na comparacao entre mercados e no indice (cada rede contra ela mesma).
-FORA_DA_REFERENCIA = {"oba"}
+# 23/12/2026: o Hortifruti Natural da Terra fica de fora pelo mesmo motivo (nao entrega em 7 dos 25 pontos, centro e zona norte).
+FORA_DA_REFERENCIA = {"oba", "hortifruti"}
 # Redes que sairam da coleta (escolha do Theo): nao entram no site, e as lojas delas somem do mapa (o JSON leva "redes_fora").
 # Atacadao e Hirota pausados em 19/12/2026, Barbosa fora em 21/12/2026; tirados do site em 23/12/2026. Se uma voltar, tirar daqui.
 REDES_FORA = {"atacadao", "barbosa", "hirota"}

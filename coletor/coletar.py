@@ -23,7 +23,7 @@ Regras (ver data/LEIAME.md):
 Saida padrao: data/precos/AAAA-MM.csv (uma linha por produto, CEP e dia) e data/execucoes.csv (uma linha por rede, CEP e dia).
 As linhas de execucao sao gravadas a cada CEP, para nada se perder se o tempo acabar no meio.
 """
-import argparse, csv, datetime, gzip, html, json, os, random, re, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import argparse, base64, csv, datetime, gzip, html, json, os, random, re, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from zoneinfo import ZoneInfo
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -655,6 +655,110 @@ class Oba:
         return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": preco, "unidade": "kg" if kg else "un", "disponivel": True}, cep_dado
 
 
+class Hortifruti:
+    """Hortifruti Natural da Terra: um grupo com dois sites iguais, naturaldaterra.com.br e hortifruti.com.br (mesmas
+    paginas de produto, so muda o endereco). O preco muda conforme a regiao de entrega e o site: em 23/12/2026 o creme
+    de leite Piracanjuba custava R$ 3,99 no Natural da Terra e R$ 5,49 no Hortifruti. Os dados padronizados da pagina
+    (schema.org) trazem sempre o preco padrao, entao o coletor le o preco que a pagina mostra depois do CEP.
+    Para cada CEP, o coletor abre a janela de localizacao do Natural da Terra e digita o CEP, como uma pessoa faria:
+    - o site aceita: o ponto e lido no Natural da Terra (em 23/12/2026: Planalto Paulista, Santo Amaro, Capao Redondo);
+    - o site diz que a regiao e atendida por outra loja do grupo: o coletor abre a mesma pagina no Hortifruti e digita o
+      CEP de novo la (15 pontos);
+    - o site diz que nao atende: o CEP fica "sem_entrega" (centro e zona norte, 7 pontos).
+    O robots.txt dos dois sites libera as paginas de produto e proibe enderecos com "?" e a busca; nenhum dos dois tem
+    termos de uso. Produtos vendidos por peso mostram o preco do quilo ("R$ 69,9/Kg"), e e esse que vale. Os links
+    vieram da lista publica de produtos (sitemap) do Natural da Terra e foram conferidos pelo nome da pagina."""
+    rede_id = "hortifruti"
+    site = "https://www.naturaldaterra.com.br"
+    hosts = ("naturaldaterra.com.br", "hortifruti.com.br", "vtexassets.com", "vtex.com")
+    pausa = (4.0, 7.0)
+    por_loja = True   # varios CEPs caem na mesma regiao do site: cada regiao e lida uma vez por noite
+    loja = ""
+    host = "www.naturaldaterra.com.br"
+    cep_feito = None
+    JS = """() => { const h = document.querySelector('h1'); if (!h) return null;
+      const c = [...document.querySelectorAll('[class*=PdpProductPrice_priceContainer]')].find(x => h.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const p = c && c.querySelector('[class*=PdpProductPrice_price__]');
+      // produto que a loja da regiao nao vende: sem bloco de preco e com o botao de compra desligado ("Not Available")
+      const fora = !c && [...document.querySelectorAll('button[data-testid=addItem]')].some(b => b.disabled && /not available|indispon/i.test(b.innerText));
+      return {nome: h.innerText.trim(), bloco: c ? c.innerText : '', preco: p ? p.innerText : '', indisp: !!(c && c.querySelector('[class*=unavailablePrice]')) || fora}; }"""
+
+    def endereco(self, url, cep_dado):
+        # antes do CEP, sempre o Natural da Terra (e la que o CEP e digitado); depois, o site que atende o CEP
+        if not cep_dado: return url
+        return url.replace("www.naturaldaterra.com.br", self.host, 1)
+
+    def digitar_cep(self, pg, cep):
+        pg.wait_for_timeout(2500)   # a janela de localizacao so responde depois que a pagina termina de montar
+        campo = pg.locator("input[placeholder*='CEP']").first
+        try:
+            campo.wait_for(state="visible", timeout=6000)   # na primeira visita a janela abre sozinha
+        except Exception:
+            # o topo tem dois botoes de localizacao (o do celular fica escondido): vale o que aparece
+            pg.locator("button[class*=RegionButton] >> visible=true").first.click(timeout=20000)
+            campo.wait_for(state="visible", timeout=10000)
+        campo.fill("")
+        campo.type(re.sub(r"\D", "", cep), delay=100)
+        pg.get_by_role("button", name=re.compile("Confirmar", re.I)).first.click()
+        pg.wait_for_timeout(4000)
+        return semacento(pg.locator("body").inner_text())
+
+    def escolher_cep(self, pg, cep, url):
+        self.host, self.loja = "www.naturaldaterra.com.br", ""
+        texto = self.digitar_cep(pg, cep)
+        if "nao atendemos" in texto:
+            raise SemEntrega("o site avisa que nao atende este CEP")
+        if "loja ideal" in texto:
+            # a regiao e do Hortifruti: abre a mesma pagina la (sem o "?cep=" do botao, que o robots.txt nao libera)
+            self.host = "www.hortifruti.com.br"
+            pg.goto(url.replace("www.naturaldaterra.com.br", self.host, 1), wait_until="domcontentloaded", timeout=60000)
+            pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+            texto = self.digitar_cep(pg, cep)
+            if "nao atendemos" in texto:
+                raise SemEntrega("o Hortifruti avisa que nao atende este CEP")
+        # a loja que atende o CEP: o site guarda no navegador a "regiao" escolhida (cookie vtex_segment). CEPs com a
+        # mesma regiao recebem os mesmos precos (23/12/2026: Pinheiros e Cidade Tiradentes, mesma regiao do
+        # Hortifruti), entao cada regiao e lida uma vez por noite e o preco e repetido nos outros pontos dela
+        regiao = ""
+        for c in pg.context.cookies():
+            if c["name"] == "vtex_segment" and self.host.split("www.")[1] in c["domain"]:
+                try:
+                    v = c["value"].split(".")[1] if c["value"].count(".") == 2 else c["value"]
+                    regiao = (json.loads(base64.urlsafe_b64decode(v + "=" * (-len(v) % 4))).get("regionId") or "")[3:9]
+                except Exception: pass
+        self.loja = ("Hortifruti" if "hortifruti" in self.host else "Natural da Terra") + (f" regiao {regiao}" if regiao else "")
+
+    def ler_produto(self, pg, cep, cep_dado):
+        pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        if not cep_dado and self.cep_feito == (cep, id(pg)):
+            cep_dado = True   # o CEP ja foi aceito neste navegador; so a leitura da pagina anterior falhou
+            if self.host not in pg.url:
+                pg.goto(self.endereco(pg.url, True), wait_until="domcontentloaded", timeout=60000)
+                pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        if not cep_dado:
+            url = pg.url
+            self.escolher_cep(pg, cep, url)
+            self.cep_feito, cep_dado = (cep, id(pg)), True
+            pg.goto(url.replace("www.naturaldaterra.com.br", self.host, 1), wait_until="domcontentloaded", timeout=60000)
+            pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        # o preco da regiao chega depois do titulo
+        try:
+            pg.wait_for_function("() => { const v = (" + self.JS + ")(); return v && (/R\\$/.test(v.preco) || v.indisp); }", timeout=25000)
+        except Exception:
+            pass
+        v = pg.evaluate(self.JS)
+        if not v: raise RuntimeError("pagina sem produto (pode nao existir mais)")
+        nome = v["nome"]
+        kg = re.search(r"R\$\s*([\d.]+(?:,\d{1,2})?)\s*/\s*kg", v["bloco"], re.I)
+        m = kg or re.search(r"R\$\s*([\d.]+(?:,\d{1,2})?)", v["preco"])
+        if not m:
+            if v["indisp"]:
+                return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": None, "unidade": "", "disponivel": False}, cep_dado
+            raise RuntimeError("preco nao encontrado na pagina")
+        preco = f"{float(m.group(1).replace('.', '').replace(',', '.')):.2f}"
+        return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": preco, "unidade": "kg" if kg else "un", "disponivel": True}, cep_dado
+
+
 def ler_schema(url, marca_de_produto):
     """Le uma pagina de produto sem navegador e pega nome, preco e estoque nos dados padronizados (schema.org)."""
     req = urllib.request.Request(urllib.parse.quote(url, safe=":/%"), headers={"User-Agent": "Mozilla/5.0 (preco-do-dia-a-dia)"})
@@ -928,7 +1032,7 @@ PAUSADAS = {
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
 }
 
-REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba()]
+REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba(), Hortifruti()]
 
 
 def robots(rede):
@@ -965,7 +1069,9 @@ def ler_paginas(pg, rede, cep, paginas, hoje, diag, cep_dado, parar=None):
     for n, link in enumerate(paginas):
         for tentativa in (1, 2):
             try:
-                resposta = pg.goto(link["url"], wait_until="domcontentloaded", timeout=60000)
+                # Hortifruti: depois do CEP, a pagina e aberta no site do grupo que atende o CEP
+                url = rede.endereco(link["url"], cep_dado) if hasattr(rede, "endereco") else link["url"]
+                resposta = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
                 conferir_bloqueio(resposta, pg)
                 if (resposta is not None and resposta.status == 404) or "nao encontrada" in semacento(pg.title()):
                     raise RuntimeError("pagina nao existe mais (404)")

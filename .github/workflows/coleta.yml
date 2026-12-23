@@ -1,7 +1,7 @@
 name: Coleta noturna de preços
 
 # Uma parte por rede (Plano 1, escolhido pelo Theo em 17/12/2026): cada rede com preço por loja ou por região (Tenda,
-# Nagumo, Atacadão, Hirota e, desde 18/12/2026, Oba) tem a sua parte, com os 25 pontos e as lojas novas do mapa das lojas; as redes de preço único
+# Nagumo, Atacadão, Hirota, desde 18/12/2026 o Oba e desde 23/12/2026 o Hortifruti Natural da Terra) tem a sua parte, com os 25 pontos e as lojas novas do mapa das lojas; as redes de preço único
 # (um preço só para a cidade) ficam juntas na parte "Unico". As partes rodam ao mesmo tempo, mas cada site recebe uma
 # visita por vez (cada parte lê uma rede só, uma página por vez). Dentro da parte, a mesma loja (ou região do Tenda) não
 # é lida duas vezes na noite, e o Nagumo lê cada loja a cada 3 noites (desde 20/12/2026) (ver coletar_rede em coletor/coletar.py).
@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       partes:
-        description: "Partes, separadas por vírgula (Unico,tenda,nagumo,oba; atacadao e hirota pausados). Vazio = todas"
+        description: "Partes, separadas por vírgula (Unico,tenda,nagumo,oba,hortifruti; atacadao e hirota pausados). Vazio = todas"
         default: ""
       zonas:
         description: "Nome antigo de \"partes\" (antes de 18/12/2026 a coleta era por zona). Não usado; fica para disparos antigos não darem erro"
@@ -56,7 +56,7 @@ jobs:
         # Atacadão pausado em 19/12/2026 (escolha do Theo): recusou a coleta 6 noites seguidas ("Não foi possível consultar
         # lojas para este CEP"). Hirota pausado em 19/12/2026 (escolha do Theo): o site passou a recusar o navegador
         # automático (erro 403), de noite e de dia. Para voltar, pôr "atacadao" ou "hirota" de novo nesta lista.
-        parte: [Unico, tenda, nagumo, oba]
+        parte: [Unico, tenda, nagumo, oba, hortifruti]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
