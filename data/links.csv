@@ -206,7 +206,7 @@ P004,carrefour,,nao_achado,Feijão preto Camil não está no sitemap.
 P005,carrefour,https://mercado.carrefour.com.br/oleo-de-soja-soya-900ml-141836/p,achado,Óleo de Soja Soya 900ml.
 P006,carrefour,https://mercado.carrefour.com.br/azeite-portugues-extra-virgem-tradicional-gallo-500ml-309451/p,achado,Azeite Português Extra Virgem Tradicional Gallo 500ml.
 P007,carrefour,https://mercado.carrefour.com.br/acucar-refinado-uniao-1kg-197564/p,achado,Açúcar Refinado União 1kg.
-P008,carrefour,https://mercado.carrefour.com.br/acucar-cristal-uniao-1kg-4429818/p,achado,Açúcar Cristal União 1Kg.
+P008,carrefour,,nao_achado,O Açúcar Cristal União saiu do site em 12/2026 (nem 1kg nem 5kg abrem).
 P009,carrefour,https://mercado.carrefour.com.br/cafe-torrado-e-moido-extraforte-pilao-pacote-500g-9457771/p,achado,Café Torrado e Moído Extraforte Pilão Pacote 500g.
 P010,carrefour,https://mercado.carrefour.com.br/cafe-em-po-tradicional-3-coracoes-500g-1047752/p,achado,Café em Pó Tradicional 3 Corações 500g.
 P011,carrefour,https://mercado.carrefour.com.br/farinha-de-trigo-tradicional-dona-benta-1kg-7868901/p,achado,Farinha de Trigo Tradicional Dona Benta 1kg.
@@ -229,12 +229,12 @@ P027,carrefour,,nao_achado,Sardinha Gomes da Costa em óleo não está no sitema
 P028,carrefour,https://mercado.carrefour.com.br/atum-ralado-em-oleo-gomes-da-costa-170g-325040/p,achado,Atum Ralado em Óleo Gomes da Costa 170g.
 P029,carrefour,,nao_achado,O milho Quero de 170 g não abre no site desde 13/12/2026.
 P030,carrefour,https://mercado.carrefour.com.br/ervilha-quero-lata-170g-5783941/p,achado,Ervilha Quero Lata 170g.
-P031,carrefour,https://mercado.carrefour.com.br/vinagre-de-alcool-castelo-750ml-204986/p,achado,Vinagre de Álcool Castelo 750ml.
+P031,carrefour,,nao_achado,"O Vinagre de Álcool Castelo saiu do site em 12/2026. Só há o aromatizado de alho, que é outro produto."
 P032,carrefour,https://mercado.carrefour.com.br/tempero-pronto-para-frango-com-sal-sazon-60g-204056/p,achado,Tempero Pronto para Frango Sazón 60g.
 P033,carrefour,https://mercado.carrefour.com.br/produto/caldo-knorr-galinha-114g-12-cubos-2584,tamanho_diferente,Caldo Knorr Galinha 12 cubos 114g. A caixa de 57g não abre desde 10/12/2026. Fica fora.
 P034,carrefour,https://mercado.carrefour.com.br/leite-condensado-moca-tradicional-lata-abre-facil-395g-429244/p,achado,Leite Condensado Moça Tradicional Lata Abre Fácil 395g. Lata.
 P035,carrefour,https://mercado.carrefour.com.br/creme-de-leite-nestle-200g-515647/p,achado,Creme de Leite NESTLÉ 200g.
-P036,carrefour,https://mercado.carrefour.com.br/mistura-para-bolo-de-chocolate-dona-benta-450g-8619565/p,variante,"Mistura para Bolo de Chocolate Dona Benta 450g. Sabor chocolate, como no Tenda e no Atacadão."
+P036,carrefour,https://mercado.carrefour.com.br/mistura-para-bolo-baunilha-dona-benta-450g-2667320/p,variante,"Mistura para Bolo Baunilha Dona Benta 450g. O de chocolate saiu do site em 12/2026; baunilha, como no Santa Luzia."
 P037,carrefour,https://mercado.carrefour.com.br/agua-mineral-crystal-sem-gas-15l-8812128/p,achado,"Água Mineral Crystal Sem Gás 1,5L."
 P038,carrefour,https://mercado.carrefour.com.br/refrigerante-cocacola-garrafa-2-l-5761719/p,achado,Refrigerante Coca-Cola Garrafa 2 L.
 P039,carrefour,https://mercado.carrefour.com.br/leite-integral-uht-italac-1-litro-8819505/p,achado,Leite Integral UHT Italac 1 Litro.
@@ -276,7 +276,7 @@ P074,carrefour,https://mercado.carrefour.com.br/saco-de-lixo-dover-roll-super-fo
 P075,carrefour,,nao_achado,Snob não está no sitemap.
 P076,carrefour,https://mercado.carrefour.com.br/sabao-em-barra-ype-neutro-800g-6571026/p,tamanho_diferente,Sabão em Barra Ypê Neutro 800g. Só barra de 800g. Fica fora.
 P077,carrefour,https://mercado.carrefour.com.br/produto/alcool-liquido-46-inpm-cha-branco-coperalcool-bacfree-1l-334580520,variante,Álcool Líquido 46º Coperalcool Bacfree Chá Branco 1L. O comum não abre desde 10/12/2026.
-P078,carrefour,https://mercado.carrefour.com.br/inseticida-multi-insetos-sbp-aerosol-ultra-360ml-5412013/p,achado,Inseticida Multi Insetos SBP Aerosol Ultra 360ml.
+P078,carrefour,https://mercado.carrefour.com.br/sbp-multi-inseticida-aerossol-embalagem-economica-380ml-5137870/p,tamanho_diferente,O de 360ml saiu do site em 12/2026. Só há o SBP Multi Inseticida 380ml. Fica fora.
 P079,carrefour,https://mercado.carrefour.com.br/file-de-frango-peito-congelado-sem-osso-sadia-1kg-7087942/p,variante,"Filé de Frango Peito Congelado sem Osso Sadia 1Kg. Filé de peito congelado Sadia 1kg, como no Tenda e no Atacadão. Comparar por kg."
 P080,carrefour,https://mercado.carrefour.com.br/pedacos-de-sobrecoxa-de-frango-congelado-sadia-1kg-8619808/p,variante,Pedaços de Sobrecoxa de Frango Congelado Sadia 1Kg. Pedaços de sobrecoxa Sadia 1kg. Comparar por kg.
 P081,carrefour,https://mercado.carrefour.com.br/produto/frango-inteiro-swift-aprox-2kg-7315630,variante,"Frango Inteiro Swift, cerca de 2 kg (a cesta pede Sadia; o Carrefour não tem). O Carrefour Classic não abre desde o começo de 12/2026."
