@@ -54,6 +54,7 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
 # a cesta subia uns R$ 5 so nos bairros onde ele entrega, e os outros pareciam mais baratos so por isso. Ele continua nas
 # listas, na comparacao entre mercados e no indice (cada rede contra ela mesma).
 FORA_DA_REFERENCIA = {"oba"}
+REDES_FORA = {"barbosa"}   # sairam da coleta por escolha do Theo (Barbosa em 21/12/2026): nao entram no site
 
 def config():
     """Le data/site.txt (linhas chave=valor; # comeca comentario)."""
@@ -75,7 +76,7 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
         todos = [l for f in arquivos for l in csv.DictReader(open(f, encoding="utf-8"))]
         inicio = inicio if inicio is not None else config().get("inicio", "")
         todos = [l for l in todos if l["data"] >= inicio]
-    precos = [l for l in todos if l["disponivel"] == "sim"]
+    precos = [l for l in todos if l["disponivel"] == "sim" and l["rede_id"] not in REDES_FORA]
     if not precos: sys.exit("Ainda nao ha precos coletados em data/precos/ (a partir do inicio de data/site.txt).")
     datas = sorted({l["data"] for l in precos}); ultima = datas[-1]
     redes = sorted({l["rede_id"] for l in precos})
@@ -93,12 +94,14 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     # Revezamento (Plano 1, 17/12/2026): o Nagumo le cada loja a cada 4 noites (desde 22/12/2026), e uma rede pode falhar num ponto numa
     # noite. Nas redes com preco por ponto, o ponto sem leitura numa data usa a leitura mais nova de ate DIAS_ATRAS dias.
     # So os 25 pontos: as lojas novas dos distritos ("extras") ja guardam a data da propria leitura.
+    # Desde 22/12/2026 vale tambem para as redes de preco unico (cep ""): numa noite sem leitura (o Pao de Acucar e o
+    # Sonda pausados em 22/12) a rede sumia inteira do site; agora usa a leitura de ate DIAS_ATRAS dias, como os pontos.
     import datetime
     dia = lambda d: datetime.date.fromisoformat(d)
     ultima_real = {}
     for d in sorted(tab):
         for r, por_cep in tab[d].items():
-            for c in [c for c in por_cep if c in cid]: ultima_real[r, c] = d
+            for c in [c for c in por_cep if c in cid or c == ""]: ultima_real[r, c] = d
         for (r, c), dr in list(ultima_real.items()):
             if c not in tab[d].get(r, {}) and dr != d and (dia(d) - dia(dr)).days <= DIAS_ATRAS:
                 tab[d].setdefault(r, {})[c] = tab[dr][r][c]
