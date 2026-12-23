@@ -54,7 +54,9 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
 # a cesta subia uns R$ 5 so nos bairros onde ele entrega, e os outros pareciam mais baratos so por isso. Ele continua nas
 # listas, na comparacao entre mercados e no indice (cada rede contra ela mesma).
 # 23/12/2026: o Hortifruti Natural da Terra fica de fora pelo mesmo motivo (nao entrega em 7 dos 25 pontos, centro e zona norte).
-FORA_DA_REFERENCIA = {"oba", "hortifruti"}
+# 24/12/2026: o Giga tambem (nao entrega em 14 dos 25 pontos e cobra menos que a mediana: os bairros com Giga pareceriam
+# mais baratos so por ele). A Andorinha, de preco unico, vale igual para todos os pontos e entra normal.
+FORA_DA_REFERENCIA = {"oba", "hortifruti", "giga"}
 # Redes que sairam da coleta (escolha do Theo): nao entram no site, e as lojas delas somem do mapa (o JSON leva "redes_fora").
 # Atacadao e Hirota pausados em 19/12/2026, Barbosa fora em 21/12/2026; tirados do site em 23/12/2026. Sonda e Nagumo fora em
 # 23/12/2026 (bloquearam duas noites seguidas). Se uma voltar, tirar daqui.

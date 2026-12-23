@@ -6,7 +6,7 @@ Theo pedir, e aí dizer que é um teste repetido e o que mudou desde o último.
 Atenção: o que conta é a coleta no GitHub, não o computador de teste. Atacadão, Barbosa e Sonda abriam no computador de
 teste e falhavam ou bloqueavam no GitHub.
 
-## Na coleta (23/12/2026)
+## Na coleta (24/12/2026)
 
 | Mercado | Desde |
 |---|---|
@@ -18,6 +18,8 @@ teste e falhavam ou bloqueavam no GitHub.
 | Mambo | 10ª rede |
 | Oba | 18/12/2026 |
 | Hortifruti Natural da Terra | 23/12/2026 |
+| Giga Atacado | 24/12/2026 (escolha do Theo depois da coleta de teste de 23/12) |
+| Andorinha Hiper Center | 24/12/2026 (escolha do Theo depois da coleta de teste de 23/12) |
 
 ## Saíram depois de entrar
 
@@ -29,7 +31,7 @@ teste e falhavam ou bloqueavam no GitHub.
 | Sonda | 23/12 | página de bloqueio depois de 100 páginas, em 21/12 e 23/12, mesmo devagar |
 | Nagumo | 23/12 | pediu calma (429) em 22/12 e 23/12 |
 
-## Testados em 23/12 à tarde, esperando a escolha do Theo
+## Coleta de teste de 23/12 (o Theo escolheu Giga e Andorinha)
 
 Coleta de teste (`coletor/teste_mercados.py`, só leitura, 4 a 7 s entre páginas) no computador de teste e no GitHub,
 com uma amostra de 29 produtos da cesta (um a cada 7). Resultado em `docs/teste-mercados/`.
@@ -64,6 +66,7 @@ plataforma recusa ao navegador automático os programas e as fotos da página. P
 | Varanda | 23/12 | só 523 produtos gourmet, uns 26 dos 200 da cesta |
 | Covabra | 23/12 | só região de Campinas |
 | Oxxo | 23/12 | só iFood |
+| Semar | 23/12 | coleta de teste ok (27 de 27 páginas, 6 sem estoque), mas o Theo escolheu Giga e Andorinha. Pode voltar a ser opção: zona leste, loja de São Miguel (o site abre nela e não deixa trocar de loja no navegador automático) |
 | Fort Atacadista | 23/12 | coleta de teste: o site abre na loja de Balneário Camboriú (SC) e a escolha da loja não funciona no navegador automático (programas da página recusados); só 1 loja na capital (Interlagos); 21 de 29 da amostra no catálogo |
 | Lopes | 23/12 | só iFood |
 | Shopper | 23/12 | catálogo só com login; aplicativo |

@@ -2546,3 +2546,403 @@ P226,pao-de-acucar,https://www.paodeacucar.com/produto/1623328/salgadinho-de-mil
 P226,santa-luzia,https://www.santaluzia.com.br/salgadinho-doritos-queijo-nacho-elma-chips--75g-3200175/p,achado,
 P226,st-marche,https://marche.com.br/products/salgadinho-de-milho-queijo-nacho-doritos-pacote-75g,achado,
 P226,tenda,https://www.tendaatacado.com.br/produto/salgadinho-queijo-nacho-doritos-75g,achado,
+P001,giga,https://www.giga.com.vc/arroz-branco-tipo-1-camil-pacote-5kg-140610/p,achado,"Arroz Camil tipo 1, 5 kg."
+P002,giga,https://www.giga.com.vc/arroz-tio-joao-100--graos-nobres-tipo-1-classe-longo-fino-5kg/p,achado,"Arroz Tio João tipo 1 (100% grãos nobres), 5 kg."
+P003,giga,,nao_achado,Só feijão Camil bolinha 500 g e feijão pronto.
+P004,giga,,nao_achado,Não há feijão preto Camil.
+P005,giga,https://www.giga.com.vc/oleo-soja-soya-900ml-144779/p,achado,Óleo de soja Soya 900 ml.
+P006,giga,https://www.giga.com.vc/azeite-portugues-extra-virgem-gallo-vidro-500ml-162187/p,achado,"Azeite extravirgem Gallo, vidro de 500 ml."
+P007,giga,https://www.giga.com.vc/acucar-refinado-uniao-pacote-1kg-141299/p,achado,Açúcar refinado União 1 kg.
+P008,giga,https://www.giga.com.vc/acucar-cristal-uniao-pct-1kg/p,achado,Açúcar cristal União 1 kg.
+P009,giga,https://www.giga.com.vc/cafe-torrado-e-moido-extra-forte-pilao-pacote-500g/p,achado,Café Pilão extraforte 500 g.
+P010,giga,https://www.giga.com.vc/cafe-3-coracoes-tradicional-vacuo-500g-160698/p,achado,Café 3 Corações tradicional a vácuo 500 g.
+P011,giga,https://www.giga.com.vc/farinha-de-trigo-tradicional-dona-benta-1kg-141316/p,achado,Farinha de trigo Dona Benta tradicional 1 kg.
+P012,giga,https://www.giga.com.vc/farinha-de-mandioca-tipo-1-yoki-pacote-500g-141005/p,achado,"Farinha de mandioca Yoki tipo 1, 500 g."
+P013,giga,https://www.giga.com.vc/macarrao-com-ovos-renata-espaguete-n8-pacote-500g-140267/p,achado,"Espaguete com ovos Renata nº 8, 500 g."
+P014,giga,https://www.giga.com.vc/macarrao-com-ovos-parafuso-barilla-pacote-500g-183541/p,variante,"Barilla parafuso com ovos 500 g, como nas outras redes."
+P015,giga,https://www.giga.com.vc/molho-de-tomate-pomarola-sache-300g-tradicional-272290/p,achado,Pomarola tradicional sachê 300 g.
+P016,giga,https://www.giga.com.vc/extrato-de-tomate-elefante-300g-274427/p,achado,Extrato de tomate Elefante 300 g.
+P017,giga,https://www.giga.com.vc/sal-de-cozinha-refinado-cisne-1kg/p,achado,Sal refinado Cisne 1 kg.
+P018,giga,https://www.giga.com.vc/fuba-mimoso-yoki-1kg-141018/p,tamanho_diferente,Fubá mimoso Yoki só de 1 kg. Fica fora.
+P019,giga,https://www.giga.com.vc/aveia-em-flocos-regulares-quaker-caixa-450g-embalagem-economica/p,achado,"Aveia em flocos regulares Quaker 450 g (embalagem econômica), como no Carrefour e no Mambo."
+P020,giga,https://www.giga.com.vc/achoc-po-nescau-lt-350g/p,achado,Nescau lata 350 g.
+P021,giga,https://www.giga.com.vc/biscoito-cream-cracker-vitarella-amanteigado-tradicional-350g/p,achado,Cream cracker Vitarella 350 g.
+P022,giga,https://www.giga.com.vc/biscoito-recheio-chocolate-passatempo-pacote-130g-gratis-10--297925/p,achado,Passatempo chocolate 130 g (pacote com 10% grátis).
+P023,giga,https://www.giga.com.vc/pao-de-forma-pullman-480g-135597/p,achado,Pão de forma Pullman 480 g.
+P024,giga,https://www.giga.com.vc/margarina-cremosa-com-sal-qualy-pote-500g-139247/p,achado,Margarina Qualy com sal 500 g.
+P025,giga,https://www.giga.com.vc/maionese-hellmanns-pote-657g-259712/p,tamanho_diferente,"Hellmann's tradicional só de 657 g, 1 kg e outros tamanhos; o pote de 500 g só aioli e light. Fica fora."
+P026,giga,https://www.giga.com.vc/ketchup-heinz-567-g-161817/p,tamanho_diferente,Heinz tradicional só de 567 g e 260 g; de 397 g só picante e picles. Fica fora.
+P027,giga,https://www.giga.com.vc/sardinha-com-oleo-defumado-gomes-da-costa-lata-125g-279692/p,variante,"Sardinha Gomes da Costa com óleo, sabor defumado, 125 g; a comum de 125 g não apareceu."
+P028,giga,https://www.giga.com.vc/atum-ralado-gomes-da-costa-em-oleo-lata-170g/p,achado,Atum ralado em óleo Gomes da Costa 170 g.
+P029,giga,https://www.giga.com.vc/milho-verde-quero-170g--257944/p,achado,Milho verde Quero 170 g (lata).
+P030,giga,https://www.giga.com.vc/ervilha-quero-lata-170g-257938/p,achado,Ervilha Quero lata 170 g.
+P031,giga,https://www.giga.com.vc/vinagre-alcool-castelo-750ml-141760/p,achado,Vinagre de álcool Castelo 750 ml.
+P032,giga,https://www.giga.com.vc/sazon-de-frango-60g-146241/p,achado,Sazón para frango 60 g.
+P033,giga,https://www.giga.com.vc/preparado-para-caldo-tablete-carne-de-galinha-knorr-mais-sabor-caixa-152g-16-unidades-embalagem-economica/p,tamanho_diferente,Caldo Knorr de galinha só na caixa de 152 g. Fica fora.
+P034,giga,https://www.giga.com.vc/leite-condensado-moca-tradicional-abre-facil-lata-395g-139805/p,achado,Leite condensado Moça lata 395 g.
+P035,giga,https://www.giga.com.vc/creme-de-leite-nestle-200g-139587/p,achado,Creme de leite Nestlé 200 g.
+P036,giga,https://www.giga.com.vc/mistura-para-bolo-dona-benta-chocolate-pacote-450g-141330/p,variante,"Mistura para bolo de chocolate Dona Benta 450 g, como nas outras redes."
+P037,giga,https://www.giga.com.vc/agua-mineral-crystal-s--gas-pet-1-5l/p,achado,"Água Crystal sem gás 1,5 L."
+P038,giga,https://www.giga.com.vc/refrigerante-original-coca-cola-garrafa-pet-2l-135707/p,achado,Coca-Cola original 2 L.
+P039,giga,https://www.giga.com.vc/leite-uht-integral-com-tampa-italac-1l/p,achado,Leite integral Italac 1 L.
+P040,giga,https://www.giga.com.vc/leite-uht-integral-piracanjuba-caixa-com-tampa-1l-185123/p,achado,Leite integral Piracanjuba 1 L.
+P041,giga,https://www.giga.com.vc/leite-desnatado-piracanjuba-1l-185125/p,achado,Leite desnatado Piracanjuba 1 L.
+P042,giga,https://www.giga.com.vc/leite-em-po-integral-instantaneo-ninho-380g-288317/p,achado,Leite em pó Ninho integral 380 g.
+P043,giga,https://www.giga.com.vc/manteiga-com-sal-aviacao-pote-200g-138832/p,achado,"Manteiga Aviação com sal, pote de 200 g."
+P044,giga,,nao_achado,Não há queijo fatiado Tirolez.
+P045,giga,,nao_achado,Não há queijo fatiado Tirolez.
+P046,giga,https://www.giga.com.vc/requeijao-cremoso-tradicional-vigor-copo-200g-138500/p,achado,Requeijão cremoso Vigor 200 g.
+P047,giga,https://www.giga.com.vc/iogurte-nestle-natural-integral-170g-172169/p,achado,Iogurte natural integral Nestlé 170 g.
+P048,giga,https://www.giga.com.vc/iogurte-parcialmente-desnatado-morango-batavo-garrafa-1-15kg-embalagem-economica-261839/p,achado,"Iogurte de morango Batavo 1,15 kg."
+P049,giga,https://www.giga.com.vc/presunto-soltissimo-cozido-fatiado-sadia-200g-193003/p,achado,Presunto cozido fatiado Sadia Soltíssimo 200 g.
+P050,giga,,nao_achado,Só creme de queijo minas frescal Tirolez 150 g.
+P051,giga,https://www.giga.com.vc/ovos-brancos-grandes-bandeja-com-20-unidades-178142/p,achado,"Ovos brancos grandes, 20 unidades."
+P052,giga,https://www.giga.com.vc/ovo-grande-vermelho-happy-eggs-pvc-com-20-unidades-273057/p,achado,"Ovos vermelhos grandes Happy Eggs, 20 unidades, como na St Marche e no Mambo."
+P053,giga,https://www.giga.com.vc/papel-higienico-neve-folha-dupla-toque-de-seda-pacote-leve-12-unidades-pague-11-247880/p,achado,"Neve folha dupla, 12 rolos (leve 12 pague 11)."
+P054,giga,https://www.giga.com.vc/papel-higienico-folha-dupla-neutro-personal-vip-30m-pacote-leve-12-pague-11-unidades-231514/p,variante,"Personal Vip folha dupla 30 m, leve 12 pague 11, como no Pão de Açúcar."
+P055,giga,https://www.giga.com.vc/sabonete-dove-cuida-e-protege-90gr-unid-259976/p,variante,"Dove Cuida e Protege 90 g, unidade; o Original só em pacotes."
+P056,giga,https://www.giga.com.vc/sabonete-barra-lavanda-lux-botanicals-envoltorio-85g-236719/p,variante,Lux Botanicals lavanda 85 g.
+P057,giga,https://www.giga.com.vc/creme-dental-prevencao-ativa-sabor-menta-colgate-total-90g-291762/p,variante,"Colgate Total Prevenção Ativa menta 90 g, como no Tenda e no Carrefour."
+P058,giga,https://www.giga.com.vc/creme-dental-colgate-maxima-protecao-anticaries-embalagem-90g-137841/p,achado,Colgate Máxima Proteção 90 g.
+P059,giga,https://www.giga.com.vc/escova-dental-macia-colgate-classic-clean-cabeca-normal-3-unidades-196799/p,tamanho_diferente,Escova Colgate só em pacotes com 2 a 5. Fica fora.
+P060,giga,https://www.giga.com.vc/shampoo-seda-ceramidas-325-ml/p,variante,"Shampoo Seda Ceramidas 325 ml, como nas outras redes."
+P061,giga,,nao_achado,Condicionador Seda só de 250 e 300 ml.
+P062,giga,https://www.giga.com.vc/antitranspirante-aerossol-96h-rexona-clinical-invisible-150ml-spray-294164/p,variante,"Rexona Clinical Invisible 150 ml, linha Clinical como nas outras redes."
+P063,giga,https://www.giga.com.vc/fio-dental-oral-b-essential-floss-menta-25m-144894/p,tamanho_diferente,Fio dental Oral-B só de 25 m. Fica fora.
+P064,giga,https://www.giga.com.vc/absorvente-always-dia-super-protecao-cobertura-suave-c--abas-c--8-unid/p,achado,"Always Super Proteção suave com abas, 8 unidades."
+P065,giga,,nao_achado,"Huggies M só no pacote com 92 fraldas, bem maior que nas outras redes."
+P066,giga,https://www.giga.com.vc/lava-roupas-sabao-em-po-omo-lavagem-perfeita-caixa-1-6kg-250076/p,achado,"Omo Lavagem Perfeita em pó 1,6 kg."
+P067,giga,https://www.giga.com.vc/lava-roupas-liquido-omo-puro-cuidado-galao-3l-215101/p,variante,"Omo líquido Puro Cuidado 3 L, como no Tenda."
+P068,giga,https://www.giga.com.vc/amaciante-comfort-concentrado-frescor-intenso-500ml/p,variante,"Comfort concentrado Frescor Intenso 500 ml, como nas outras redes."
+P069,giga,https://www.giga.com.vc/lava-loucas-liquido-neutro-ype-squeeze-500ml-145142/p,achado,Detergente Ypê neutro 500 ml.
+P070,giga,https://www.giga.com.vc/agua-sanitaria-super-candida-frasco-2l/p,achado,Água sanitária Super Candida 2 L.
+P071,giga,https://www.giga.com.vc/desinfetante-liquido-original-pinho-sol-500ml-136959/p,achado,Pinho Sol original 500 ml.
+P072,giga,https://www.giga.com.vc/limpador-multiuso-original-veja-gold-squeeze-500ml-137305/p,achado,Veja multiuso original 500 ml.
+P073,giga,https://www.giga.com.vc/esponja-laranja-nao-risca-loucas-delicadas-antibac-scotch-brite-3un-188843/p,variante,"Esponja Scotch-Brite Não Risca louças delicadas, 3 unidades, como no Pão de Açúcar e no Nagumo."
+P074,giga,https://www.giga.com.vc/saco-de-lixo-dover-roll-economia-rolo-30-unidades-50l-10kg-235294/p,tamanho_diferente,"Dover Roll 50 L só no rolo com 30 (nas outras redes, 20). Fica fora."
+P075,giga,https://www.giga.com.vc/papel-toalha-snob-classica-120-folhas-275098/p,achado,"Papel toalha Snob clássica, 120 folhas (2 rolos)."
+P076,giga,https://www.giga.com.vc/sabao-em-barra-neutro-ype-800g-268871/p,achado,Sabão em barra neutro Ypê 800 g (5 unidades).
+P077,giga,https://www.giga.com.vc/alcool-etilico-coperalcool-46-inpm-tradicional-1-litro/p,achado,Álcool Coperalcool 46º tradicional 1 L.
+P078,giga,https://www.giga.com.vc/inseticida-aerossol-acao-magnetica-base-agua-sbp-360ml-275273/p,achado,SBP aerossol ação magnética 360 ml.
+P079,giga,https://www.giga.com.vc/file-de-peito-de-frango-sadia-1kg-151468/p,variante,"Filé de peito de frango Sadia 1 kg, como no Tenda e no Carrefour. Comparar por kg."
+P080,giga,https://www.giga.com.vc/coxa-com-sobrecoxa-de-frango-congelado-135164/p,achado,Coxa com sobrecoxa de frango congelada. Comparar por kg.
+P081,giga,https://www.giga.com.vc/frango-inteiro-congelado-acougue-131748/p,variante,"Frango inteiro congelado sem marca (a cesta pede Sadia), como no Tenda. Comparar por kg."
+P082,giga,https://www.giga.com.vc/carne-moida-de-patinho-swift-1kg-288791/p,achado,Carne moída de patinho Swift 1 kg.
+P083,giga,https://www.giga.com.vc/carne-bovina-acem-cubos-swift-1kg-288857/p,variante,"Acém em cubos Swift 1 kg, como o acém picado do Nagumo. Comparar por kg."
+P084,giga,https://www.giga.com.vc/contra-file-swift-kg-262133/p,achado,"Contrafilé Swift, por kg."
+P085,giga,https://www.giga.com.vc/linguica-toscana-seara-pacote-600g-292921/p,variante,Linguiça toscana Seara 600 g. Comparar por kg.
+P086,giga,https://www.giga.com.vc/salsicha-perdigao-hot-dog-500g-138717/p,achado,Salsicha Perdigão hot dog 500 g.
+P087,giga,https://www.giga.com.vc/file-de-tilapia-congelado-swift-400g-288809/p,variante,Filé de tilápia congelado Swift 400 g. Comparar por kg.
+P088,giga,https://www.giga.com.vc/banana-prata-134516/p,achado,"Banana prata, por kg."
+P089,giga,https://www.giga.com.vc/maca-gala-nacional-224811/p,achado,"Maçã gala nacional, por kg."
+P090,giga,https://www.giga.com.vc/laranja-pera-kg-134532/p,achado,"Laranja pera, por kg."
+P091,giga,https://www.giga.com.vc/limao-tahiti-224604/p,achado,"Limão taiti, por kg."
+P092,giga,https://www.giga.com.vc/tomate-243731/p,achado,"Tomate, por kg."
+P093,giga,https://www.giga.com.vc/cebola-nacional-224590/p,achado,"Cebola nacional, por kg."
+P094,giga,https://www.giga.com.vc/alho-224840/p,achado,"Alho, por kg."
+P095,giga,https://www.giga.com.vc/batata-lavada-134588/p,achado,"Batata lavada, por kg."
+P096,giga,https://www.giga.com.vc/cenoura-275223/p,achado,"Cenoura, por kg."
+P097,giga,https://www.giga.com.vc/alface-crespa-270168/p,achado,"Alface crespa, 1 unidade."
+P098,giga,https://www.giga.com.vc/mamao-formosa-134539/p,achado,"Mamão formosa, por kg."
+P099,giga,https://www.giga.com.vc/abobrinha-italiana-kg-134686/p,achado,"Abobrinha italiana, por kg."
+P100,giga,https://www.giga.com.vc/pimentao-verde-134609/p,achado,"Pimentão verde, por kg."
+P101,giga,https://www.giga.com.vc/torrada-tradicional-bauducco-142g-250163/p,achado,Torrada Bauducco tradicional 142 g.
+P102,giga,https://www.giga.com.vc/bisnaguinha-leite-seven-boys-300g/p,achado,Bisnaguinha Seven Boys 300 g.
+P103,giga,https://www.giga.com.vc/bisc-wafer-bauducco-pct-140g-chocolate/p,achado,Wafer Bauducco chocolate 140 g.
+P104,giga,https://www.giga.com.vc/pao-de-queijo-pre-assado-congelado-forno-de-minas-receita-caseira-pacote-400g-287570/p,variante,"Pão de queijo Forno de Minas receita caseira 400 g, como no Nagumo."
+P106,giga,https://www.giga.com.vc/cereal-kelloggs-sucrilhos-pct700g-original/p,tamanho_diferente,Sucrilhos original só de 700 g e 1 kg. Fica fora.
+P107,giga,https://www.giga.com.vc/biscoito-maizena-piraque-pacote-175g-275401/p,achado,Biscoito maizena Piraquê 175 g.
+P108,giga,https://www.giga.com.vc/biscoito-recheado-oreo-original-flowpack-90g/p,achado,Oreo original 90 g.
+P109,giga,https://www.giga.com.vc/cafe-soluvel-nescafe-tradicao-forte-vidro-100g/p,achado,Nescafé Tradição 100 g.
+P110,giga,https://www.giga.com.vc/cha-matte-leao-caixa-250g/p,achado,Chá mate Leão natural 250 g.
+P111,giga,https://www.giga.com.vc/cafe-torrado-e-moido-tradicional-melitta-pacote-500g-219426/p,achado,Café Melitta tradicional 500 g.
+P112,giga,https://www.giga.com.vc/leite-fermentado-desnatado-yakult-frasco-480g-6-unidades/p,achado,"Yakult desnatado, 6 frascos de 80 g."
+P113,giga,https://www.giga.com.vc/cerveja-pilsen-skol-269ml-162520/p,achado,Skol lata 269 ml.
+P114,giga,https://www.giga.com.vc/cerveja-pilsner-duplo-malte-brahma-lata-350ml-259277/p,achado,Brahma Duplo Malte lata 350 ml.
+P115,giga,https://www.giga.com.vc/cerveja-long-neck-heineken-330ml-216374/p,achado,Heineken long neck 330 ml.
+P117,giga,https://www.giga.com.vc/suco-del-valle-nectar-uva-1l-150566/p,achado,Néctar de uva Del Valle 1 L.
+P118,giga,https://www.giga.com.vc/refresco-em-po-tang-laranja-18g-272361/p,achado,Tang laranja 18 g.
+P119,giga,https://www.giga.com.vc/refrigerante-guarana-antarctica-garrafa-2l-135299/p,achado,Guaraná Antarctica 2 L.
+P120,giga,https://www.giga.com.vc/refrigerante-laranja-fanta-garrafa-retornavel-2l-135257/p,achado,Fanta laranja 2 L.
+P121,giga,https://www.giga.com.vc/agua-mineral-crystal-c--gas-500ml/p,achado,Água Crystal com gás 500 ml.
+P122,giga,https://www.giga.com.vc/chocolate-lacta-ao-leite-80g-273814/p,achado,Lacta ao leite 80 g.
+P123,giga,https://www.giga.com.vc/chocolate-em-barra-classic-ao-leite-80g/p,achado,Nestlé Classic ao leite 80 g.
+P124,giga,,nao_achado,Não há caixa de bombons sortidos Garoto.
+P125,giga,https://www.giga.com.vc/sorvete-kibon-cremosissimo-creme-1-5-litros/p,achado,"Sorvete Kibon Cremosíssimo creme 1,5 L."
+P126,giga,https://www.giga.com.vc/bala-halls-extra-forte-27-5g/p,achado,"Halls extra forte 27,5 g."
+P127,giga,https://www.giga.com.vc/macarrao-instantaneo-lamen-galinha-caipira-picante-nissin-miojo-pacote-85g-295891/p,variante,Miojo galinha caipira picante 85 g; o comum de galinha caipira não apareceu.
+P128,giga,https://www.giga.com.vc/oleo-de-soja-liza-900-ml-144784/p,achado,Óleo de soja Liza 900 ml.
+P129,giga,https://www.giga.com.vc/grao-de-bico-yoki-pacote-400g-275150/p,achado,Grão-de-bico Yoki 400 g.
+P130,giga,https://www.giga.com.vc/milho-para-pipoca-yoki-tipo1-400g-275152/p,achado,Milho para pipoca Yoki 400 g.
+P131,giga,https://www.giga.com.vc/lentilha-yoki-400g-276352/p,achado,Lentilha Yoki 400 g.
+P132,giga,https://www.giga.com.vc/leite-condensado-semidesnatado-piracanjuba-395g-186482/p,achado,Leite condensado Piracanjuba 395 g.
+P133,giga,https://www.giga.com.vc/ketchup-tradicional-hellmanns-380g-191731/p,achado,Ketchup Hellmann's tradicional 380 g.
+P134,giga,https://www.giga.com.vc/sococo-leite-de-coco-200ml-140346/p,achado,Leite de coco Sococo 200 ml.
+P135,giga,https://www.giga.com.vc/fermento-quimico-em-po-royal-100gr-139792/p,achado,Fermento Royal 100 g.
+P136,giga,https://www.giga.com.vc/farinha-de-milho-flocao-yoki-kimilho-pacote-500g-194970/p,achado,Flocão Yoki Kimilho 500 g.
+P137,giga,https://www.giga.com.vc/maionese-heinz-390g-183942/p,achado,Maionese Heinz 390 g.
+P138,giga,https://www.giga.com.vc/achocolatado-em-po-toddy-original-pote-370g/p,achado,Toddy original 370 g.
+P139,giga,https://www.giga.com.vc/queijo-parmesao-ralado-faixa-azul-50g-138636/p,achado,Parmesão ralado Faixa Azul 50 g.
+P140,giga,https://www.giga.com.vc/requeijao-cremoso-tradicional-catupiry-copo-200g-145065/p,achado,Requeijão Catupiry tradicional 200 g.
+P141,giga,https://www.giga.com.vc/margarina-cremosa-com-sal-doriana-500g-191766/p,achado,Doriana com sal 500 g.
+P142,giga,https://www.giga.com.vc/creme-de-leite-uht-leve-homogeneizado-piracanjuba-caixa-200g-183847/p,achado,Creme de leite Piracanjuba 200 g.
+P144,giga,https://www.giga.com.vc/batata-palha-tradicional-yoki-sache-105g-262518/p,achado,Batata palha Yoki tradicional 105 g.
+P145,giga,https://www.giga.com.vc/salame-tipo-italiano-sadia-100g-138512/p,achado,Salame tipo italiano Sadia 100 g.
+P146,giga,https://www.giga.com.vc/bacon-fatias-seara-gourmet-250g-247726/p,achado,Bacon fatiado Seara Gourmet 250 g.
+P147,giga,https://www.giga.com.vc/amido-de-milho-maizena-200g/p,achado,Maizena 200 g.
+P148,giga,https://www.giga.com.vc/linguica-tipo-calabresa-sadia-400g-276622/p,achado,Calabresa Sadia 400 g.
+P149,giga,https://www.giga.com.vc/hamburguer-sadia-cong-672g-churrasco/p,achado,Hambúrguer bovino Sadia 672 g.
+P150,giga,https://www.giga.com.vc/empanado-de-peito-de-frango-original-sadia-nuggets-pacote-300g-139286/p,achado,Nuggets Sadia original 300 g.
+P156,giga,https://www.giga.com.vc/hastes-flexiveis-cotonetes-75-unidades-137764/p,achado,Cotonetes 75 unidades.
+P160,giga,https://www.giga.com.vc/detergente-liquido-neutro-limpol-squeeze-500ml-145350/p,achado,Limpol neutro 500 ml.
+P161,giga,https://www.giga.com.vc/amaciante-downy-concentrado-brisa-de-verao-500ml/p,achado,Downy Brisa de Verão 500 ml.
+P163,giga,https://www.giga.com.vc/saponaceo-cremoso-multiuso-original-cif-squeeze-450ml-182463/p,achado,Cif cremoso original 450 ml.
+P164,giga,https://www.giga.com.vc/lustra-moveis-poliflor-aroma-de-lavanda-200ml-137332/p,achado,Poliflor lavanda 200 ml.
+P165,giga,https://www.giga.com.vc/la-de-aco-assolan-maximo-brilho-minimo-esforco-45g-c--8-unid-271488/p,achado,Assolan 8 unidades.
+P166,giga,https://www.giga.com.vc/agua-sanitaria-ype-2l-178478/p,achado,Água sanitária Ypê 2 L.
+P167,giga,https://www.giga.com.vc/azeite-de-oliva-extra-virgem-andorinha-vidro-500ml/p,achado,Azeite Andorinha extravirgem 500 ml.
+P171,giga,https://www.giga.com.vc/alcatra-swift-kg/p,variante,"Alcatra Swift, por kg. Comparar pelo preço do kg."
+P173,giga,https://www.giga.com.vc/carne-bovina-coxao-mole-em-bifes-swift-embalagem-1kg-288859/p,variante,Coxão mole em bifes Swift 1 kg. Comparar pelo preço do kg.
+P174,giga,https://www.giga.com.vc/pernil-suino-sem-osso-congelado-aurora-131797/p,variante,Pernil suíno sem osso congelado Aurora. Comparar pelo preço do kg.
+P175,giga,https://www.giga.com.vc/bisteca-suina-swift-288797/p,achado,Bisteca suína Swift. Comparar pelo preço do kg.
+P176,giga,https://www.giga.com.vc/musculo-dianteiro-swift-mais-kg-273879/p,variante,"Músculo dianteiro Swift, por kg."
+P178,giga,https://www.giga.com.vc/lagarto-swift-262244/p,achado,"Lagarto Swift, por kg."
+P179,giga,https://www.giga.com.vc/picanha-bovina-resfriada-264048/p,achado,"Picanha bovina resfriada, por kg."
+P180,giga,https://www.giga.com.vc/file-mignon-bife-swift-1kg-286838/p,variante,Filé-mignon em bifes Swift 1 kg. Comparar pelo preço do kg.
+P181,giga,https://www.giga.com.vc/bife-figado-swift-262077/p,variante,Bife de fígado Swift. Comparar pelo preço do kg.
+P182,giga,https://www.giga.com.vc/cupim-swift-ouro-kg-288878/p,achado,"Cupim Swift, por kg."
+P184,giga,https://www.giga.com.vc/file-de-salmao-premium-congelado-swift-900g-262317/p,variante,Filé de salmão congelado Swift 900 g. Comparar pelo preço do kg.
+P186,giga,https://www.giga.com.vc/banana-nanica-134515/p,achado,"Banana nanica, por kg."
+P188,giga,https://www.giga.com.vc/uva-vitoria-500g-203035/p,achado,"Uva Vitória sem semente 500 g, como no Tenda e no Carrefour."
+P189,giga,https://www.giga.com.vc/manga-palmer-134544/p,achado,"Manga palmer, por kg."
+P191,giga,https://www.giga.com.vc/melao-amarelo-134549/p,achado,"Melão amarelo, por kg."
+P193,giga,https://www.giga.com.vc/abacaxi-perola-167706/p,achado,"Abacaxi pérola, 1 unidade."
+P194,giga,https://www.giga.com.vc/morango-nacional-uai-250g-243020/p,achado,Morango 250 g.
+P195,giga,https://www.giga.com.vc/maracuja-azedo-134547/p,achado,"Maracujá azedo, por kg."
+P196,giga,https://www.giga.com.vc/batata-doce-rosada-134586/p,achado,"Batata-doce rosada, por kg."
+P197,giga,https://www.giga.com.vc/mandioca-134541/p,variante,"Mandioca, por kg; a página não diz se é descascada, como no Nagumo."
+P198,giga,https://www.giga.com.vc/broclolis-ninja-bandeja-242806/p,achado,"Brócolis ninja, bandeja."
+P199,giga,https://www.giga.com.vc/cheiro-verde-maco/p,achado,"Cheiro-verde, maço."
+P200,giga,https://www.giga.com.vc/couve-manteiga-maco-270194/p,achado,"Couve manteiga, maço."
+P201,giga,https://www.giga.com.vc/repolho-branco-270170/p,achado,"Repolho verde (branco), por kg."
+P202,giga,https://www.giga.com.vc/bebida-lactea-uht-chocolate-levinho-toddynho-200ml-250296/p,variante,Toddynho Levinho 200 ml; o comum não apareceu.
+P203,giga,https://www.giga.com.vc/refrigerante-limao-sprite-garrafa-2l-135275/p,achado,Sprite 2 L.
+P204,giga,https://www.giga.com.vc/oleo-de-girassol-liza-900-ml-140844/p,achado,Óleo de girassol Liza 900 ml.
+P205,giga,https://www.giga.com.vc/cerveja-budweiser-american-lager-long-neck-330ml-244341/p,achado,Budweiser long neck 330 ml.
+P206,giga,https://www.giga.com.vc/energetico-tradicional-red-bull-lata-250ml-136011/p,achado,Red Bull tradicional 250 ml.
+P207,giga,https://www.giga.com.vc/agua-tonica-schweppes-lata-350ml/p,achado,Água tônica Schweppes lata 350 ml.
+P210,giga,https://www.giga.com.vc/limpa-vidros-spray-veja-vidrex-cristal-refil-500ml-137274/p,achado,Veja Vidrex cristal 500 ml.
+P212,giga,https://www.giga.com.vc/pipoca-para-micro-ondas-manteiga-yoki-pacote-100g-141030/p,achado,Pipoca de micro-ondas Yoki manteiga 100 g.
+P213,giga,https://www.giga.com.vc/creme-de-avela-nutella-pote-350g-140141/p,achado,Nutella 350 g.
+P215,giga,https://www.giga.com.vc/gelatina-em-po-sabor-morango-royal-25g-201263/p,achado,Gelatina Royal morango 25 g.
+P216,giga,https://www.giga.com.vc/farofa-de-mandioca-tradicional-yoki-pacote-400g-273658/p,achado,Farofa Yoki tradicional 400 g.
+P217,giga,https://www.giga.com.vc/suco-del-valle-nectar-laranja-1l-150557/p,achado,Néctar de laranja Del Valle 1 L.
+P218,giga,https://www.giga.com.vc/refrigerante-coca-cola-sem-acucar-pet-2-litros/p,achado,Coca-Cola sem açúcar 2 L.
+P219,giga,https://www.giga.com.vc/biscoito-salgado-club-social-original-multipack-144g/p,achado,Club Social original 144 g.
+P220,giga,https://www.giga.com.vc/amendoim-japones-elma-chips-145g-255564/p,achado,Amendoim japonês Elma Chips 145 g.
+P221,giga,https://www.giga.com.vc/adocante-liquido-zero-cal-sucralose-100ml-195201/p,achado,Zero-Cal sucralose 100 ml.
+P222,giga,https://www.giga.com.vc/enxaguante-bucal-listerine-cool-mint-leve-500ml-pague-350ml/p,achado,Listerine Cool Mint 500 ml (leve 500 pague 350).
+P223,giga,https://www.giga.com.vc/refrigerante-limoneto-h2oh-500ml-189487/p,achado,H2OH! limoneto 500 ml.
+P224,giga,,nao_achado,Cereal Nescau de 210 g só em kit com outro cereal.
+P225,giga,https://www.giga.com.vc/molho-barbecue-heinz-397g-251233/p,achado,Barbecue Heinz 397 g.
+P226,giga,https://www.giga.com.vc/salgadinho-de-queijo-nacho-doritos-pacote-75g-276599/p,achado,Doritos queijo nacho 75 g.
+P001,andorinha,https://andorinhaonline.com.br/produtos/6137368/arroz-tipo-1-camil-pacote-5kg,achado,"Arroz Camil tipo 1, 5 kg."
+P002,andorinha,https://andorinhaonline.com.br/produtos/6134971/arroz-branco-tio-joao-t1-5kg,achado,"Arroz Tio João tipo 1, 5 kg."
+P003,andorinha,https://andorinhaonline.com.br/produtos/6137385/feijao-carioca-tipo-1-camil-pacote-1kg,achado,Feijão carioca Camil 1 kg.
+P004,andorinha,https://andorinhaonline.com.br/produtos/6137393/feijao-preto-tipo-1-camil-pacote-1kg,achado,Feijão preto Camil 1 kg.
+P005,andorinha,https://andorinhaonline.com.br/produtos/6129516/oleo-de-soja-soya-900ml,achado,Óleo de soja Soya 900 ml.
+P006,andorinha,https://andorinhaonline.com.br/produtos/6122619/azeite-extra-virgem-gallo-vd-500ml,achado,"Azeite extravirgem Gallo, vidro de 500 ml."
+P007,andorinha,https://andorinhaonline.com.br/produtos/6133503/acucar-refinado-uniao-1kg,achado,Açúcar refinado União 1 kg.
+P008,andorinha,https://andorinhaonline.com.br/produtos/6133541/acucar-cristal-uniao-cristalcucar-pacote-1kg,achado,Açúcar cristal União 1 kg.
+P009,andorinha,https://andorinhaonline.com.br/produtos/6144237/cafe-pilao-extra-forte-vacuo-500g,achado,Café Pilão extraforte a vácuo 500 g.
+P010,andorinha,https://andorinhaonline.com.br/produtos/6151417/cafe-3-coracoes-vacuo-500g,achado,Café 3 Corações tradicional a vácuo 500 g.
+P011,andorinha,https://andorinhaonline.com.br/produtos/6137071/farinha-de-trigo-dona-benta-sem-fermento-1kg,achado,Farinha de trigo Dona Benta tradicional (sem fermento) 1 kg.
+P012,andorinha,https://andorinhaonline.com.br/produtos/6129119/farinha-de-mandioca-crua-yoki-500g,achado,Farinha de mandioca Yoki crua (fina) 500 g.
+P013,andorinha,https://andorinhaonline.com.br/produtos/6138411/macarrao-com-ovos-renata-espaguete-n8-pacote-500g,achado,"Espaguete com ovos Renata nº 8, 500 g."
+P014,andorinha,https://andorinhaonline.com.br/produtos/6159279/macarrao-com-ovos-barilla-parafuso-500g,variante,"Barilla parafuso com ovos 500 g, como nas outras redes."
+P015,andorinha,https://andorinhaonline.com.br/produtos/6139484/molho-tomate-pomarola-tradicional-sc-300g,achado,Pomarola tradicional sachê 300 g.
+P016,andorinha,https://andorinhaonline.com.br/produtos/6139397/extrato-tomate-elefante-pt-300g,achado,Extrato de tomate Elefante 300 g.
+P017,andorinha,https://andorinhaonline.com.br/produtos/6139356/sal-refinado-cisne-pacote-1kg,achado,Sal refinado Cisne 1 kg.
+P018,andorinha,https://andorinhaonline.com.br/produtos/6129113/fuba-de-milho-mimoso-yoki-500g,achado,Fubá mimoso Yoki 500 g.
+P019,andorinha,https://andorinhaonline.com.br/produtos/6134433/aveia-em-flocos-quaker-450g,achado,Aveia em flocos Quaker 450 g.
+P020,andorinha,https://andorinhaonline.com.br/produtos/6226872/achocolatado-po-nescau-fator-crescer-lt-350g,variante,"Nescau Fator Crescer lata 350 g, como na St Marche."
+P021,andorinha,https://andorinhaonline.com.br/produtos/6154473/biscoito-cream-cracker-amanteigado-tradicional-vitarella-pacote-350g,achado,Cream cracker Vitarella 350 g.
+P022,andorinha,https://andorinhaonline.com.br/produtos/6125475/biscoito-recheado-passatempo-chocolate-130g,achado,Passatempo chocolate 130 g.
+P023,andorinha,https://andorinhaonline.com.br/produtos/6136811/pao-de-forma-tradicional-pullman-500g,tamanho_diferente,Pullman tradicional só de 500 g. Fica fora.
+P024,andorinha,https://andorinhaonline.com.br/produtos/6134739/margarina-qualy-com-sal-500g,achado,Margarina Qualy com sal 500 g.
+P025,andorinha,https://andorinhaonline.com.br/produtos/6135111/maionese-hellmanns-500g,achado,Maionese Hellmann's 500 g.
+P026,andorinha,https://andorinhaonline.com.br/produtos/6146405/ketchup-heinz-397g,achado,Ketchup Heinz 397 g.
+P027,andorinha,https://andorinhaonline.com.br/produtos/6131846/sardinha-gomes-da-costa-oleo-125g,achado,Sardinha Gomes da Costa em óleo 125 g.
+P028,andorinha,https://andorinhaonline.com.br/produtos/6131828/atum-ralado-gomes-da-costa-oleo-170g,achado,Atum ralado em óleo Gomes da Costa 170 g.
+P029,andorinha,https://andorinhaonline.com.br/produtos/6151997/milho-verde-quero-280g,tamanho_diferente,Milho verde Quero só de 280 g. Fica fora.
+P030,andorinha,https://andorinhaonline.com.br/produtos/6151057/ervilha-quero-lata-170g,achado,Ervilha Quero lata 170 g.
+P031,andorinha,https://andorinhaonline.com.br/produtos/6153882/vinagre-castelo-alcool-750ml,achado,Vinagre de álcool Castelo 750 ml.
+P032,andorinha,https://andorinhaonline.com.br/produtos/6129974/tempero-sazon-frango-60g,achado,Sazón para frango 60 g.
+P033,andorinha,https://andorinhaonline.com.br/produtos/6135086/caldo-knorr-cubo-galinha-57g,achado,Caldo Knorr galinha 57 g.
+P034,andorinha,https://andorinhaonline.com.br/produtos/6125338/leite-condensado-integral-moca-lt-395g,achado,Leite condensado Moça lata 395 g.
+P035,andorinha,https://andorinhaonline.com.br/produtos/6125453/creme-de-leite-nestle-cx-200g,achado,Creme de leite Nestlé 200 g.
+P036,andorinha,https://andorinhaonline.com.br/produtos/6137114/mistura-para-bolo-dona-benta-chocolate-pacote-450g,variante,"Mistura para bolo de chocolate Dona Benta 450 g, como nas outras redes."
+P037,andorinha,https://andorinhaonline.com.br/produtos/6135864/agua-mineral-sgas-crystal-15l,achado,"Água Crystal sem gás 1,5 L."
+P038,andorinha,,nao_achado,Coca-Cola 2 L só no pacote com 2 garrafas.
+P039,andorinha,https://andorinhaonline.com.br/produtos/6149421/leite-longa-vida-italac-integral-cx-1l,achado,Leite integral Italac 1 L.
+P040,andorinha,https://andorinhaonline.com.br/produtos/6145917/leite-longa-vida-piracanjuba-integral-cx-1l,achado,Leite integral Piracanjuba 1 L.
+P041,andorinha,https://andorinhaonline.com.br/produtos/6156420/leite-longa-vida-piracanjuba-desnatado-cx-1l,achado,Leite desnatado Piracanjuba 1 L.
+P042,andorinha,https://andorinhaonline.com.br/produtos/6125885/leite-po-ninho-integral-lt-380g,achado,Leite em pó Ninho integral lata 380 g.
+P043,andorinha,https://andorinhaonline.com.br/produtos/6153678/manteiga-aviacao-com-sal-pote-200g,achado,"Manteiga Aviação com sal, pote de 200 g."
+P044,andorinha,,nao_achado,"Só muçarela Tirolez fatiada sem lactose, vendida por peso."
+P045,andorinha,,nao_achado,"Só queijo prato Tirolez light sem lactose, vendido por peso."
+P046,andorinha,https://andorinhaonline.com.br/produtos/6134268/requeijao-cremoso-vigor-tradicional-200g,achado,Requeijão cremoso Vigor 200 g.
+P047,andorinha,https://andorinhaonline.com.br/produtos/6125216/iogurte-natural-integral-nestle-170g,achado,Iogurte natural integral Nestlé 170 g.
+P048,andorinha,https://andorinhaonline.com.br/produtos/6686733/iogurte-liquido-batavo-probio2-morango-1150g,variante,"Iogurte de morango Batavo Probio2 1,15 kg."
+P049,andorinha,https://andorinhaonline.com.br/produtos/6132984/presunto-cozido-fatiado-sadia-200g,achado,Presunto cozido fatiado Sadia 200 g.
+P050,andorinha,,nao_achado,Só creme de queijo minas frescal Tirolez 150 g.
+P051,andorinha,https://andorinhaonline.com.br/produtos/7613887/ovos-branco-grande-shinoda-c20,achado,"Ovos brancos grandes Shinoda, 20 unidades."
+P052,andorinha,,nao_achado,"Só ovos vermelhos caipiras Korin, com 10."
+P053,andorinha,https://andorinhaonline.com.br/produtos/6131873/papel-higienico-neve-folha-dupla-oferta-16un,tamanho_diferente,"Neve folha dupla só em pacotes com 4, 16 e 24 rolos. Fica fora."
+P054,andorinha,https://andorinhaonline.com.br/produtos/6154502/papel-higienico-personal-vip-compacto-neutro-folha-dupla---leve-16-pague-15-30m,tamanho_diferente,Personal Vip folha dupla só em pacotes com 16 e 24 rolos. Fica fora.
+P055,andorinha,https://andorinhaonline.com.br/produtos/6154706/sabonete-barra-dove-original-90g,achado,Sabonete Dove original 90 g.
+P056,andorinha,https://andorinhaonline.com.br/produtos/6131499/sabonete-barra-lux-gardenia-e-oleos-de-amandoas-85g,variante,"Lux gardênia 85 g, unidade."
+P057,andorinha,https://andorinhaonline.com.br/produtos/7087547/creme-dental-colgate-total-original-mint-90g,variante,Colgate Total Original Mint 90 g.
+P058,andorinha,https://andorinhaonline.com.br/produtos/6123621/creme-dental-colgate-maxima-protecao-anticaries-120g,tamanho_diferente,Colgate Máxima Proteção só de 120 g. Fica fora.
+P059,andorinha,https://andorinhaonline.com.br/produtos/6127194/escova-dental-colgate-classic-clean-1un,variante,"Escova Colgate Classic Clean, 1 unidade, como no Pão de Açúcar e no Nagumo."
+P060,andorinha,https://andorinhaonline.com.br/produtos/6130527/shampoo-seda-sos-ceramidas-325ml,variante,"Shampoo Seda Ceramidas 325 ml, como nas outras redes."
+P061,andorinha,https://andorinhaonline.com.br/produtos/6130522/condicionador-seda-sos-ceramidas-325ml,variante,Condicionador Seda Ceramidas 325 ml.
+P062,andorinha,https://andorinhaonline.com.br/produtos/7454165/desodorante-aerosol-rexona-clinical-fem-invisible-150ml,variante,"Rexona Clinical Invisible 150 ml, linha Clinical como nas outras redes."
+P063,andorinha,https://andorinhaonline.com.br/produtos/6124553/fio-dental-oral-b-essential-floss-encerado-50m,achado,Fio dental Oral-B Essential Floss 50 m.
+P064,andorinha,https://andorinhaonline.com.br/produtos/6122981/absorvente-always-super-protecao-suave-com-abasidades-8un,achado,"Always Super Proteção suave com abas, 8 unidades."
+P065,andorinha,,nao_achado,Não há fralda Huggies M (só a de piscina).
+P066,andorinha,https://andorinhaonline.com.br/produtos/6130830/lava-roupas-em-po-omo-lavagem-perfeita-cx-800g,tamanho_diferente,"Omo Lavagem Perfeita em pó só de 800 g e 2,2 kg. Fica fora."
+P067,andorinha,https://andorinhaonline.com.br/produtos/6130412/sabao-liquido-omo-lavagem-perfeita-3lt,achado,Omo líquido Lavagem Perfeita 3 L.
+P068,andorinha,https://andorinhaonline.com.br/produtos/6130319/amaciante-concentrado-comfort-frecor-intenso-500ml,variante,"Comfort concentrado Frescor Intenso 500 ml, como nas outras redes."
+P069,andorinha,https://andorinhaonline.com.br/produtos/6153568/detergente-ype-neutro-500ml-oferta-6un,tamanho_diferente,Detergente Ypê neutro de 500 ml só no pacote com 6. Fica fora.
+P070,andorinha,https://andorinhaonline.com.br/produtos/6155150/agua-sanitaria-super-candida-2lt,achado,Água sanitária Super Candida 2 L.
+P071,andorinha,https://andorinhaonline.com.br/produtos/6127198/desinfetante-pinho-sol-original-500ml,achado,Pinho Sol original 500 ml.
+P072,andorinha,https://andorinhaonline.com.br/produtos/6128035/limpador-multiuso-veja-original-750ml,tamanho_diferente,Veja multiuso original só de 750 ml. Fica fora.
+P073,andorinha,,nao_achado,"Esponja Scotch-Brite louças delicadas (3 unidades) custava 62% acima da mediana das outras redes em 23/12/2026; fica fora, como manda a regra das variantes."
+P074,andorinha,https://andorinhaonline.com.br/produtos/6153780/saco-de-lixo-dover-roll-resistente-preto-50-litros-embalagem-20-unidade,achado,"Saco de lixo Dover Roll 50 L, 20 unidades."
+P075,andorinha,https://andorinhaonline.com.br/produtos/6147258/papel-toalha-snob-classica-c2-120fls,achado,"Papel toalha Snob clássica, 2 rolos."
+P076,andorinha,https://andorinhaonline.com.br/produtos/6155445/sabao-barra-ype-neutro-800g-c5-und,achado,Sabão em barra neutro Ypê 800 g (5 unidades).
+P077,andorinha,https://andorinhaonline.com.br/produtos/6120782/alcool-coperalcool-tradicionaitro-1lt,achado,Álcool Coperalcool tradicional 1 L.
+P078,andorinha,https://andorinhaonline.com.br/produtos/6127934/inseticida-aero-sbp-base-agua-acao-magnetica-360ml,achado,SBP aerossol ação magnética 360 ml.
+P079,andorinha,https://andorinhaonline.com.br/produtos/6134745/file-de-peito-frango-sadia-1kg,variante,"Filé de peito de frango Sadia 1 kg, como no Tenda e no Carrefour. Comparar por kg."
+P080,andorinha,https://andorinhaonline.com.br/produtos/6136044/coxa-e-sobrecoxa-de-frango-sosso-cong-seara-bdj-1kg,achado,"Coxa e sobrecoxa de frango sem osso Seara, 1 kg. Comparar por kg."
+P081,andorinha,https://andorinhaonline.com.br/produtos/6152286/frango-inteiro-resfriado-flamboia-kg,variante,"Frango inteiro resfriado Flamboiã, por kg (a cesta pede Sadia)."
+P082,andorinha,https://andorinhaonline.com.br/produtos/6145053/carne-moida-patinho-ouro-kg,achado,"Carne moída de patinho, por kg."
+P083,andorinha,https://andorinhaonline.com.br/produtos/6142497/acem-prata-pedaco-kg,achado,"Acém em pedaço, por kg."
+P084,andorinha,https://andorinhaonline.com.br/produtos/6141887/contra-file-prata-pedaco-kg,achado,"Contrafilé em pedaço, por kg."
+P085,andorinha,https://andorinhaonline.com.br/produtos/7665324/linguica-toscana-seara-600g,variante,Linguiça toscana Seara 600 g. Comparar por kg.
+P086,andorinha,https://andorinhaonline.com.br/produtos/6133239/salsicha-perdigao-hot-dog-pacote-500g,achado,Salsicha Perdigão hot dog 500 g.
+P087,andorinha,https://andorinhaonline.com.br/produtos/6131786/file-de-tilapia-aurora-congelado-embalagem-400g,variante,Filé de tilápia congelado Aurora 400 g. Comparar por kg.
+P088,andorinha,https://andorinhaonline.com.br/produtos/6148645/banana-prata-kg,achado,"Banana prata, por kg."
+P089,andorinha,https://andorinhaonline.com.br/produtos/6142430/maca-gala-kg,achado,"Maçã gala, por kg."
+P090,andorinha,https://andorinhaonline.com.br/produtos/6152678/laranja-pera-rio-kg,achado,"Laranja pera, por kg."
+P091,andorinha,https://andorinhaonline.com.br/produtos/6156877/limao-tahiti-de-marchi-pct-1kg,variante,"Limão taiti, pacote de 1 kg."
+P092,andorinha,https://andorinhaonline.com.br/produtos/6149965/tomate-kg,achado,"Tomate, por kg."
+P093,andorinha,https://andorinhaonline.com.br/produtos/6158214/cebola-nacional-de-marchi-saco-1kg,achado,"Cebola nacional, saco de 1 kg."
+P094,andorinha,https://andorinhaonline.com.br/produtos/6153362/alho-granel-kg,achado,"Alho a granel, por kg."
+P095,andorinha,https://andorinhaonline.com.br/produtos/6143153/batata-extra-de-marchi-saco-1kg,achado,"Batata, saco de 1 kg."
+P096,andorinha,https://andorinhaonline.com.br/produtos/6157062/cenoura-kg,achado,"Cenoura, por kg."
+P097,andorinha,https://andorinhaonline.com.br/produtos/6152040/alface-crespa-und,achado,"Alface crespa, 1 unidade."
+P098,andorinha,https://andorinhaonline.com.br/produtos/6141112/mamao-formosa-kg,achado,"Mamão formosa, por kg."
+P099,andorinha,https://andorinhaonline.com.br/produtos/6149533/abobrinha-italiana-kg,achado,"Abobrinha italiana, por kg."
+P100,andorinha,https://andorinhaonline.com.br/produtos/6155797/pimentao-verde-kg,achado,"Pimentão verde, por kg."
+P101,andorinha,https://andorinhaonline.com.br/produtos/6133649/torrada-bauducco-tradicional-142g,achado,Torrada Bauducco tradicional 142 g.
+P102,andorinha,https://andorinhaonline.com.br/produtos/6132129/bisnaguinha-seven-boys-tradicional-pacote-300g,achado,Bisnaguinha Seven Boys 300 g.
+P103,andorinha,https://andorinhaonline.com.br/produtos/6133608/biscoito-wafer-chocolate-bauducco-140g,achado,Wafer Bauducco chocolate 140 g.
+P104,andorinha,https://andorinhaonline.com.br/produtos/6144222/pao-de-queijo-forno-de-minas-tradicional-400g,achado,Pão de queijo Forno de Minas tradicional 400 g.
+P106,andorinha,https://andorinhaonline.com.br/produtos/6137006/cereal-matinal-sucrilhos-kelloggs-690g,achado,Sucrilhos original 690 g.
+P107,andorinha,https://andorinhaonline.com.br/produtos/6138675/biscoito-maizena-piraque-175g,achado,Biscoito maizena Piraquê 175 g.
+P108,andorinha,https://andorinhaonline.com.br/produtos/6124086/biscoito-oreo-original-pacote-90g,achado,Oreo original 90 g.
+P109,andorinha,,nao_achado,"Não há Nescafé Tradição; só Matinal, Original e refis."
+P110,andorinha,https://andorinhaonline.com.br/produtos/6129362/cha-matte-leao-original-granel-250g,variante,Chá mate Leão original 250 g.
+P111,andorinha,https://andorinhaonline.com.br/produtos/6126699/cafe-melitta-tradicional-sache-500g,variante,Café Melitta tradicional 500 g.
+P112,andorinha,https://andorinhaonline.com.br/produtos/6131679/leite-fermentado-yakult-40-embalagem-6-un-x-80g,variante,"Yakult 40, 6 frascos de 80 g."
+P113,andorinha,https://andorinhaonline.com.br/produtos/6130258/cerveja-skol-pilsen-lata-269ml,achado,Skol lata 269 ml.
+P114,andorinha,https://andorinhaonline.com.br/produtos/6134082/cerveja-brahma-duplo-malte-lata-350ml,achado,Brahma Duplo Malte lata 350 ml.
+P115,andorinha,https://andorinhaonline.com.br/produtos/6121468/cerveja-heineken-long-neck-330ml,achado,Heineken long neck 330 ml.
+P117,andorinha,https://andorinhaonline.com.br/produtos/6156311/nectar-del-valle-uva-sem-adicao-acucar-1lt,variante,Néctar de uva Del Valle sem adição de açúcar 1 L.
+P118,andorinha,https://andorinhaonline.com.br/produtos/6123816/refresco-em-po-tang-laranja-18g,achado,Tang laranja 18 g.
+P119,andorinha,https://andorinhaonline.com.br/produtos/6133973/refrigerante-guarana-antarctica-2l,achado,Guaraná Antarctica 2 L.
+P120,andorinha,https://andorinhaonline.com.br/produtos/6135676/refrigerante-fanta-laranja-2l,achado,Fanta laranja 2 L.
+P121,andorinha,https://andorinhaonline.com.br/produtos/6135874/agua-mineral-cgas-crystal-500ml,achado,Água Crystal com gás 500 ml.
+P122,andorinha,https://andorinhaonline.com.br/produtos/6123871/chocolate-barra-lacta-leite-80g,achado,Lacta ao leite 80 g.
+P123,andorinha,https://andorinhaonline.com.br/produtos/6126086/chocolate-barra-nestle-classic-ao-leite-80g,achado,Nestlé Classic ao leite 80 g.
+P124,andorinha,https://andorinhaonline.com.br/produtos/7911161/bombom-garoto-sortido-cx-220g,achado,Bombons sortidos Garoto 220 g.
+P125,andorinha,https://andorinhaonline.com.br/produtos/6130626/sorvete-kibon-cremosissimo-creme-1-5lt,achado,"Sorvete Kibon Cremosíssimo creme 1,5 L."
+P126,andorinha,https://andorinhaonline.com.br/produtos/6121476/bala-halls-lyptus-extra-forte-embalagem-28g,variante,Halls extra forte 28 g.
+P127,andorinha,https://andorinhaonline.com.br/produtos/6128718/macarrao-instantaneo-nissin-lamen-galinha-caipira-85g,achado,Miojo galinha caipira 85 g.
+P128,andorinha,https://andorinhaonline.com.br/produtos/6139403/oleo-soja-liza-embalagem-900ml,achado,Óleo de soja Liza 900 ml.
+P129,andorinha,,nao_achado,Não há grão-de-bico Yoki.
+P130,andorinha,https://andorinhaonline.com.br/produtos/6129183/milho-pipoca-yoki-tipo-1-400g,achado,Milho para pipoca Yoki 400 g.
+P131,andorinha,,nao_achado,Não há lentilha Yoki.
+P132,andorinha,https://andorinhaonline.com.br/produtos/6141928/leite-condensado-semi-desnatado-piracanjuba-cx-395g,achado,Leite condensado semidesnatado Piracanjuba 395 g.
+P133,andorinha,https://andorinhaonline.com.br/produtos/6130475/ketchup-hellmanns-sqz-380g,achado,Ketchup Hellmann's 380 g.
+P134,andorinha,https://andorinhaonline.com.br/produtos/6137044/leite-de-coco-sococo-natural-200ml,achado,Leite de coco Sococo 200 ml.
+P135,andorinha,https://andorinhaonline.com.br/produtos/6123949/fermento-em-po-royal-100g,achado,Fermento Royal 100 g.
+P136,andorinha,https://andorinhaonline.com.br/produtos/6128910/farinha-de-milho-flocada-yoki-kimilho-flocao-500g,achado,Flocão Yoki Kimilho 500 g.
+P137,andorinha,https://andorinhaonline.com.br/produtos/6140869/maionese-heinz-sqz-390g,achado,Maionese Heinz 390 g.
+P138,andorinha,https://andorinhaonline.com.br/produtos/6134554/achocolatado-po-toddy-370g,achado,Toddy original 370 g.
+P139,andorinha,https://andorinhaonline.com.br/produtos/6134290/queijo-parmesao-faixa-azul-ralado-50g,achado,Parmesão ralado Faixa Azul 50 g.
+P140,andorinha,https://andorinhaonline.com.br/produtos/6142550/requeijao-catupiry-cremoso-tradicional-pote-200g,achado,Requeijão Catupiry tradicional 200 g.
+P141,andorinha,https://andorinhaonline.com.br/produtos/6136145/margarina-doriana-com-sal-500g,achado,Doriana com sal 500 g.
+P142,andorinha,,nao_achado,Não há creme de leite Piracanjuba.
+P144,andorinha,https://andorinhaonline.com.br/produtos/6129055/batata-palha-yoki-105g,achado,Batata palha Yoki 105 g.
+P145,andorinha,https://andorinhaonline.com.br/produtos/6134733/salame-italiano-fatiado-sadia-resfriado-100g,achado,Salame italiano fatiado Sadia 100 g.
+P146,andorinha,https://andorinhaonline.com.br/produtos/6136014/bacon-seara-gourmet-em-fatias-250g,achado,Bacon fatiado Seara Gourmet 250 g.
+P147,andorinha,https://andorinhaonline.com.br/produtos/6135091/amido-de-milho-maizena-200g,achado,Maizena 200 g.
+P148,andorinha,https://andorinhaonline.com.br/produtos/6133230/linguica-calabresa-sadia-defumada-400g,achado,Calabresa Sadia 400 g.
+P149,andorinha,https://andorinhaonline.com.br/produtos/6134746/hamburguer-bovino-sadia-churrasco-672g,achado,Hambúrguer bovino Sadia 672 g.
+P150,andorinha,https://andorinhaonline.com.br/produtos/6134779/empanado-sadia-nuggets-frango-tradicional-300g,achado,Nuggets Sadia tradicional 300 g.
+P156,andorinha,https://andorinhaonline.com.br/produtos/6126580/hastes-flexiveis-cotonetes-cx-c75,achado,Cotonetes 75 unidades.
+P160,andorinha,https://andorinhaonline.com.br/produtos/6126751/detergente-liquido-limpol-neutro-500ml,achado,Limpol neutro 500 ml.
+P161,andorinha,https://andorinhaonline.com.br/produtos/6123317/amaciante-concentrado-downy-brisa-de-verao-500ml,achado,Downy Brisa de Verão 500 ml.
+P163,andorinha,https://andorinhaonline.com.br/produtos/6130426/limpador-cremoso-cif-original-450ml,achado,Cif cremoso original 450 ml.
+P164,andorinha,https://andorinhaonline.com.br/produtos/6128081/lustra-moveis-poliflor-lavanda-200ml,achado,Poliflor lavanda 200 ml.
+P165,andorinha,https://andorinhaonline.com.br/produtos/6154527/la-aco-assolan-com-pacote-45g-8un,achado,Assolan 8 unidades.
+P166,andorinha,https://andorinhaonline.com.br/produtos/6140460/agua-sanitaria-ype-2l,achado,Água sanitária Ypê 2 L.
+P167,andorinha,https://andorinhaonline.com.br/produtos/6122585/azeite-extra-virgem-andorinha-vd-500ml,achado,Azeite Andorinha extravirgem 500 ml.
+P171,andorinha,https://andorinhaonline.com.br/produtos/6152769/alcatra-ouro-pedaco-kg,variante,"Alcatra em pedaço, por kg."
+P173,andorinha,https://andorinhaonline.com.br/produtos/6158970/coxao-mole-prata-pedaco-kg,achado,"Coxão mole em pedaço, por kg."
+P174,andorinha,https://andorinhaonline.com.br/produtos/6154587/pernil-aurora-cosso-stempero-spele-kg,variante,"Pernil suíno Aurora com osso, sem pele, por kg (a cesta pede sem osso). Comparar pelo preço do kg."
+P175,andorinha,https://andorinhaonline.com.br/produtos/6151187/bisteca-lombo-suina-resfriada-kg,achado,"Bisteca suína resfriada, por kg."
+P176,andorinha,https://andorinhaonline.com.br/produtos/6150991/musculo-prata-pedaco-kg,achado,"Músculo em pedaço, por kg."
+P178,andorinha,https://andorinhaonline.com.br/produtos/6151032/lagarto-pratao-pedaco-kg,achado,"Lagarto em pedaço, por kg."
+P179,andorinha,https://andorinhaonline.com.br/produtos/6150032/picanha-ouro-pedaco-kg,achado,"Picanha em pedaço, por kg."
+P180,andorinha,https://andorinhaonline.com.br/produtos/6148705/file-mignon-prata-fatiado-kg,achado,"Filé-mignon, por kg."
+P181,andorinha,https://andorinhaonline.com.br/produtos/6147602/figado-bovino-bife-kg,achado,"Fígado bovino em bife, por kg."
+P182,andorinha,https://andorinhaonline.com.br/produtos/6157850/cupim-prata-pedaco-kg,achado,"Cupim em pedaço, por kg."
+P184,andorinha,https://andorinhaonline.com.br/produtos/6146111/salmao-file-premium-kg,achado,"Filé de salmão, por kg."
+P186,andorinha,https://andorinhaonline.com.br/produtos/6150406/banana-nanica-kg,achado,"Banana nanica, por kg."
+P188,andorinha,https://andorinhaonline.com.br/produtos/6121566/uva-vitoria-500g,achado,"Uva Vitória sem semente 500 g, como no Tenda e no Carrefour."
+P189,andorinha,https://andorinhaonline.com.br/produtos/6149490/manga-palmer-kg,achado,"Manga palmer, por kg."
+P191,andorinha,https://andorinhaonline.com.br/produtos/6152010/melao-amarelo-und,variante,"Melão amarelo, por unidade."
+P193,andorinha,https://andorinhaonline.com.br/produtos/6151460/abacaxi-perola-unid,achado,"Abacaxi pérola, 1 unidade."
+P194,andorinha,https://andorinhaonline.com.br/produtos/7943752/morango-ale-250g,achado,Morango 250 g.
+P195,andorinha,https://andorinhaonline.com.br/produtos/6141252/maracuja-azedo-kg,achado,"Maracujá azedo, por kg."
+P196,andorinha,,nao_achado,Só batata-doce branca e roxa.
+P197,andorinha,https://andorinhaonline.com.br/produtos/6141818/mandioca-kg,variante,"Mandioca, por kg; a página não diz se é descascada, como no Nagumo."
+P198,andorinha,https://andorinhaonline.com.br/produtos/6155494/brocolis-ninja-un,achado,"Brócolis ninja, 1 unidade."
+P199,andorinha,https://andorinhaonline.com.br/produtos/6152620/cheiro-verde-maco,achado,"Cheiro-verde, maço."
+P200,andorinha,https://andorinhaonline.com.br/produtos/6157478/couve-manteiga-maco,achado,"Couve manteiga, maço."
+P201,andorinha,https://andorinhaonline.com.br/produtos/6143538/repolho-liso-kg,achado,"Repolho verde liso, por kg."
+P202,andorinha,https://andorinhaonline.com.br/produtos/6135167/bebida-lactea-toddynho-200ml,achado,Toddynho 200 ml.
+P203,andorinha,https://andorinhaonline.com.br/produtos/6135923/refrigerante-sprite-original-2l,achado,Sprite 2 L.
+P204,andorinha,https://andorinhaonline.com.br/produtos/6139405/oleo-de-girassol-liza-pet-900ml,achado,Óleo de girassol Liza 900 ml.
+P205,andorinha,https://andorinhaonline.com.br/produtos/6134044/cerveja-budweiser-long-neck-330ml,achado,Budweiser long neck 330 ml.
+P206,andorinha,https://andorinhaonline.com.br/produtos/6121837/energetico-red-bull-tradicional-lt-250ml,achado,Red Bull tradicional 250 ml.
+P207,andorinha,https://andorinhaonline.com.br/produtos/6135809/agua-tonica-schweppes-350ml,achado,Água tônica Schweppes 350 ml.
+P210,andorinha,https://andorinhaonline.com.br/produtos/6128170/limpa-vidros-veja-vidrex-cristal-ap-500ml-30-desc,achado,Veja Vidrex cristal 500 ml com pulverizador.
+P212,andorinha,https://andorinhaonline.com.br/produtos/6129079/pipoca-de-microondas-yoki-popcorn-manteiga-100g,achado,Pipoca de micro-ondas Yoki manteiga 100 g.
+P213,andorinha,https://andorinhaonline.com.br/produtos/6152411/creme-de-avela-nutella-350g,achado,Nutella 350 g.
+P215,andorinha,https://andorinhaonline.com.br/produtos/6124093/gelatina-royal-morango-sache-25g,achado,Gelatina Royal morango 25 g.
+P216,andorinha,https://andorinhaonline.com.br/produtos/6129187/farofa-de-mandioca-yoki-400g,achado,Farofa Yoki tradicional 400 g.
+P217,andorinha,,nao_achado,Néctar de laranja Del Valle só de 200 ml; de 1 L só suco 100% e Del Valle Mais.
+P218,andorinha,https://andorinhaonline.com.br/produtos/6135941/refrigerante-coca-cola-zero-2l,achado,Coca-Cola sem açúcar (zero) 2 L.
+P219,andorinha,https://andorinhaonline.com.br/produtos/6124124/biscoito-salgado-club-social-original-pacote-144g,achado,Club Social original 144 g.
+P220,andorinha,https://andorinhaonline.com.br/produtos/6134424/amendoim-elma-chips-japones-145g,achado,Amendoim japonês Elma Chips 145 g.
+P221,andorinha,https://andorinhaonline.com.br/produtos/6149220/adocante-zero-cal-sucralose-100ml,achado,Zero-Cal sucralose 100 ml.
+P222,andorinha,https://andorinhaonline.com.br/produtos/6132698/enxaguante-bucal-listerine-cool-mint-500ml-lp,achado,Listerine Cool Mint 500 ml.
+P223,andorinha,https://andorinhaonline.com.br/produtos/6134380/refrigerante-h2oh-limao-500ml,achado,H2OH! limão 500 ml.
+P224,andorinha,https://andorinhaonline.com.br/produtos/6125380/cereal-matinal-nescau-210g,achado,Cereal Nescau 210 g.
+P225,andorinha,https://andorinhaonline.com.br/produtos/6139863/molho-barbecue-heinz-260g,tamanho_diferente,Barbecue Heinz só de 260 g. Fica fora.
+P226,andorinha,https://andorinhaonline.com.br/produtos/6134591/salgadinhos-doritos-elma-chips-nachoqueijo-75g,achado,Doritos queijo nacho 75 g.

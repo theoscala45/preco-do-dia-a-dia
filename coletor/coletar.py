@@ -759,6 +759,142 @@ class Hortifruti:
         return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": preco, "unidade": "kg" if kg else "un", "disponivel": True}, cep_dado
 
 
+class Giga:
+    """Giga Atacado (giga.com.vc), atacarejo do grupo Cencosud. O preco muda conforme a regiao de entrega: em
+    23/12/2026 a manteiga Aviacao 200 g custava R$ 13,90 em Jacana e R$ 14,79 em Raposo Tavares. Para cada CEP, o
+    coletor abre a janela "Como deseja receber suas compras?" da pagina, escolhe "Entrega em casa", digita o CEP e
+    clica em "Verificar", como uma pessoa faria. "Ainda nao estamos atendendo sua regiao" = sem entrega (em 23/12/2026,
+    14 dos 25 pontos). O site guarda a regiao escolhida no navegador (cookie vtex_segment): CEPs com a mesma regiao
+    recebem o mesmo preco, entao cada regiao e lida uma vez por noite (4 regioes em 23/12/2026). O robots.txt libera as
+    paginas de produto e proibe a busca; as paginas de termos do site estao vazias. Vale o preco de uma unidade (o
+    preco "a partir da 2a un." fica de fora); nos produtos vendidos por peso, o preco do quilo ("R$ 9,98/kg").
+    "Disponivel em breve" = indisponivel na regiao. Os links vieram do sitemap do site, conferidos pelo nome."""
+    rede_id = "giga"
+    site = "https://www.giga.com.vc"
+    hosts = ("giga.com.vc", "vtexassets.com", "io.vtex.com.br")
+    pausa = (4.0, 7.0)
+    por_loja = True   # varios CEPs caem na mesma regiao do site: cada regiao e lida uma vez por noite
+    loja = ""
+    cep_feito = None
+    FORA = r"n[aã]o est[aá] dispon[ií]vel|Dispon[ií]vel em breve"
+    # o bloco do produto principal: o primeiro ancestral do titulo que tem o preco ou o aviso de indisponivel
+    # (as vitrines de "compre tambem", mais abaixo, tem os seus proprios precos)
+    JS = """() => { const h = document.querySelector('h1'); if (!h) return null;
+      const fora = /n[aã]o est[aá] dispon[ií]vel|Dispon[ií]vel em breve/i;
+      let e = h, b = null;
+      for (let i = 0; i < 10 && e.parentElement; i++) { e = e.parentElement;
+        if (e.querySelector('[class*=priceContainer]') || fora.test(e.innerText)) { b = e; break; } }
+      const c = b && b.querySelector('[class*=priceContainer]');
+      const v = c && c.querySelector('[class*=sellingPrice]');
+      return {nome: h.innerText.trim(), bloco: c ? c.innerText : '', venda: v ? v.innerText : '', indisp: !!b && !c && fora.test(b.innerText)}; }"""
+
+    def regiao(self, pg):
+        for c in pg.context.cookies():
+            if c["name"] == "vtex_segment" and "giga" in c["domain"]:
+                try:
+                    v = c["value"]
+                    r = json.loads(base64.urlsafe_b64decode(v + "=" * (-len(v) % 4))).get("regionId") or ""
+                    return base64.b64decode(r + "=" * (-len(r) % 4)).decode().split("#")[-1]   # "SW#gigavc901" -> gigavc901
+                except Exception:
+                    return ""
+        return ""
+
+    def escolher_cep(self, pg, cep):
+        pg.get_by_text("Como deseja receber").first.click(timeout=20000)
+        pg.get_by_text("Entrega em casa").first.click(timeout=10000)
+        campo = pg.locator("input[placeholder='Digite seu CEP']")
+        campo.wait_for(state="visible", timeout=10000)
+        campo.fill("")
+        campo.type(re.sub(r"\D", "", cep), delay=80)
+        pg.get_by_role("button", name="Verificar").click()
+        pg.wait_for_timeout(5000)
+        if re.search(r"ainda nao estamos\s+atendendo", semacento(pg.locator("body").inner_text())):
+            raise SemEntrega("o site avisa que ainda nao atende esta regiao")
+        r = self.regiao(pg)
+        if not r:
+            raise RuntimeError("o site nao aceitou o CEP (regiao nao escolhida)")
+        self.loja = f"Giga regiao {r}"
+
+    def ler_produto(self, pg, cep, cep_dado):
+        pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        if not cep_dado and self.cep_feito == (cep, id(pg)):
+            cep_dado = True   # o CEP ja foi aceito neste navegador; so a leitura da pagina anterior falhou
+        if not cep_dado:
+            url = pg.url
+            pg.wait_for_timeout(2000)   # a janela de entrega so responde depois que a pagina termina de montar
+            self.escolher_cep(pg, cep)
+            self.cep_feito, cep_dado = (cep, id(pg)), True
+            pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+            pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        try:   # o preco da regiao chega depois do titulo
+            pg.wait_for_function("() => { const v = (" + self.JS + ")(); return v && (/R\\$/.test(v.bloco) || v.indisp); }", timeout=25000)
+        except Exception:
+            pass
+        v = pg.evaluate(self.JS)
+        if not v: raise RuntimeError("pagina sem produto (pode nao existir mais)")
+        nome = v["nome"]
+        kg = re.search(r"R\$\s*([\d.]+,\d{2})\s*/\s*kg", v["bloco"], re.I)
+        m = kg or re.search(r"R\$\s*([\d.]+,\d{2})", v["venda"] or v["bloco"])
+        if not m:
+            if v["indisp"]:
+                return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": None, "unidade": "", "disponivel": False}, cep_dado
+            raise RuntimeError("preco nao encontrado na pagina")
+        preco = f"{float(m.group(1).replace('.', '').replace(',', '.')):.2f}"
+        return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": preco, "unidade": "kg" if kg else "un", "disponivel": True}, cep_dado
+
+
+class Andorinha:
+    """Andorinha Hiper Center (andorinhaonline.com.br), hipermercado com uma loja so, no Mandaqui (zona norte), que
+    entrega ate uns 10 km. Como a loja e uma so, o preco e unico. A loja da internet e da plataforma osuper: a pagina
+    de produto ja chega com o nome e o preco. O servidor de arquivos da plataforma (fotos e programas da pagina) recusa
+    o navegador automatico; o coletor nao pede nada a ele (so a propria pagina) e nao contorna essa recusa.
+    O robots.txt libera as paginas de produto e proibe a busca, as lojas e enderecos com "?"; os termos de uso nao
+    tratam de programas automaticos. Numa promocao vale o preco atual (o primeiro), nao o antigo riscado; preco so
+    para quem tem o cartao da loja fica de fora; nos produtos vendidos por peso, o preco do quilo ("R$ 16,99 kg").
+    "Sem estoque" = indisponivel. Os links vieram do sitemap do site, conferidos pelo nome."""
+    rede_id = "andorinha"
+    site = "https://andorinhaonline.com.br"
+    preco_unico = True
+    navegador = True
+    hosts = ("andorinhaonline.com.br",)
+    pausa = (4.0, 7.0)
+    loja = "loja do Mandaqui (preco unico do site)"
+    pg = None
+    # o bloco do produto: o primeiro ancestral do titulo que tem um preco ou o aviso de sem estoque
+    JS = """() => { const h = document.querySelector('h1'); if (!h) return null;
+      let e = h, b = null;
+      for (let i = 0; i < 8 && e.parentElement; i++) { e = e.parentElement;
+        if (/R\\$|sem estoque|indispon/i.test(e.innerText)) { b = e; break; } }
+      return {nome: h.innerText.trim(), bloco: b ? b.innerText.replace(/\\s+/g, ' ') : ''}; }"""
+
+    def ler_pagina(self, url):
+        pg = self.pg
+        resposta = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+        conferir_bloqueio(resposta, pg)
+        if resposta is not None and resposta.status == 404:
+            raise RuntimeError("pagina nao existe mais (404)")
+        try:
+            pg.locator("h1").first.wait_for(state="visible", timeout=30000)
+        except Exception:
+            if re.search(r"nao encontramos", semacento(pg.locator("body").inner_text())):
+                raise RuntimeError("pagina nao existe mais (o site diz que nao encontrou)")
+            raise
+        v = pg.evaluate(self.JS)
+        if not v or not v["nome"]: raise RuntimeError("pagina sem produto")
+        nome, bloco = v["nome"], v["bloco"]
+        if re.search(r"sem estoque|indispon[ií]vel|avise-me", bloco, re.I):
+            return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": None, "unidade": "", "disponivel": False}
+        valor = None
+        for m in re.finditer(r"(De\s*)?R\$\s*([\d.]+,\d{2})", bloco):
+            perto = bloco[max(0, m.start() - 25):m.end() + 30]
+            # preco so para quem tem o cartao ou e do clube da loja (cuidado: "Descartaveis!" tambem tem "cart")
+            if m.group(1) or re.search(r"\bcart[aã]o\b|\bclube\b", perto, re.I): continue
+            valor = m.group(2); break
+        if not valor: raise RuntimeError("preco nao encontrado na pagina")
+        kg = re.search(r"R\$\s*[\d.]+,\d{2}\s*/?\s*kg\b", bloco, re.I)
+        return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": f"{float(valor.replace('.', '').replace(',', '.')):.2f}", "unidade": "kg" if kg else "un", "disponivel": True}
+
+
 def ler_schema(url, marca_de_produto):
     """Le uma pagina de produto sem navegador e pega nome, preco e estoque nos dados padronizados (schema.org)."""
     req = urllib.request.Request(urllib.parse.quote(url, safe=":/%"), headers={"User-Agent": "Mozilla/5.0 (preco-do-dia-a-dia)"})
@@ -1034,7 +1170,7 @@ PAUSADAS = {
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
 }
 
-REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba(), Hortifruti()]
+REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba(), Hortifruti(), Giga(), Andorinha()]
 
 
 def robots(rede):

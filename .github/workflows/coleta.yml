@@ -1,7 +1,7 @@
 name: Coleta noturna de preços
 
 # Uma parte por rede (Plano 1, escolhido pelo Theo em 17/12/2026): cada rede com preço por loja ou por região (Tenda,
-# Nagumo, Atacadão, Hirota, desde 18/12/2026 o Oba e desde 23/12/2026 o Hortifruti Natural da Terra) tem a sua parte, com os 25 pontos e as lojas novas do mapa das lojas; as redes de preço único
+# Nagumo, Atacadão, Hirota, desde 18/12/2026 o Oba, desde 23/12/2026 o Hortifruti Natural da Terra e desde 24/12/2026 o Giga) tem a sua parte, com os 25 pontos e as lojas novas do mapa das lojas; as redes de preço único
 # (um preço só para a cidade) ficam juntas na parte "Unico". As partes rodam ao mesmo tempo, mas cada site recebe uma
 # visita por vez (cada parte lê uma rede só, uma página por vez). Dentro da parte, a mesma loja (ou região do Tenda) não
 # é lida duas vezes na noite, e o Nagumo lê cada loja a cada 3 noites (desde 20/12/2026) (ver coletar_rede em coletor/coletar.py).
@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       partes:
-        description: "Partes, separadas por vírgula (Unico,tenda,oba,hortifruti; atacadao e hirota pausados; nagumo fora desde 23/12/2026). Vazio = todas"
+        description: "Partes, separadas por vírgula (Unico,tenda,oba,hortifruti,giga; atacadao e hirota pausados; nagumo fora desde 23/12/2026). Vazio = todas"
         default: ""
       zonas:
         description: "Nome antigo de \"partes\" (antes de 18/12/2026 a coleta era por zona). Não usado; fica para disparos antigos não darem erro"
@@ -57,7 +57,9 @@ jobs:
         # lojas para este CEP"). Hirota pausado em 19/12/2026 (escolha do Theo): o site passou a recusar o navegador
         # automático (erro 403), de noite e de dia. Nagumo fora em 23/12/2026 (escolha do Theo): pediu calma (429) duas noites
         # seguidas. Para voltar, pôr "atacadao", "hirota" ou "nagumo" de novo nesta lista.
-        parte: [Unico, tenda, oba, hortifruti]
+        # Giga entrou em 24/12/2026 (escolha do Theo, depois da coleta de teste de 23/12); a Andorinha, de preço único,
+        # é lida na parte "Unico".
+        parte: [Unico, tenda, oba, hortifruti, giga]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
