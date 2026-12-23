@@ -1020,14 +1020,17 @@ def marcadores_tenda(links, paginas):
     return [p for p in paginas if p["produto_id"] in [c["produto_id"] for c in candidatos if c["produto_id"] in ids][:MARCADORES_TENDA]]
 
 
-# Redes pausadas: a coleta da noite pula. So entram quando pedidas pelo nome (--redes), para um teste combinado com o
-# Theo. Pela regra do projeto, rede que bloqueia para e o Theo e avisado.
+# Redes pausadas: a coleta da noite pula. So entram com --mesmo-pausada, para um teste combinado com o Theo. Ate
+# 23/12/2026 bastava pedir a rede pelo nome (--redes), mas as partes da coleta (tenda, nagumo, oba, hortifruti) sempre
+# passam --redes, e por isso a pausa do Nagumo nao valeu na noite de 23/12. Pela regra do projeto, rede que bloqueia para e o Theo e avisado.
 # Valor: (data em que volta, ou None para ficar fora; motivo).
 PAUSADAS = {
     "pao-de-acucar": ("2026-12-23", "21/12/2026: respondeu 403 depois de ~100 paginas, na noite e de novo na reserva da manha"),
-    "sonda": ("2026-12-23", "21/12/2026: mostrou a pagina de bloqueio depois de 100 paginas"),
-    "nagumo": ("2026-12-24", "22/12/2026: respondeu 429 (pedidos demais) na 10a loja da noite; com os produtos novos cada loja "
-                             "passou de 140 para 190 paginas. Volta lendo cada loja a cada 4 noites (REVEZAR)"),
+    "sonda": (None, "21/12/2026: mostrou a pagina de bloqueio depois de 100 paginas; 23/12/2026: de novo, na "
+                    "pagina 100, mesmo com 6 a 10 s entre paginas. Fora ate o Theo decidir"),
+    "nagumo": (None, "22/12/2026: respondeu 429 (pedidos demais) na 10a loja da noite; com os produtos novos cada loja "
+                     "passou de 140 para 190 paginas. 23/12/2026: rodou por engano (a pausa nao valia nas partes) e "
+                     "respondeu 429 de novo, ja na 2a loja (C22, pagina 137). Fora ate o Theo decidir"),
     "barbosa": (None, "fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos "
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
 }
@@ -1233,6 +1236,7 @@ def main():
     ap.add_argument("--zona", default="", help="so os pontos desta zona (Centro, Oeste, Sul, Leste, Norte), Unico para so as redes de preco unico ou Distritos para so as lojas novas do mapa das lojas")
     ap.add_argument("--limite", type=int, default=0, help="le so os N primeiros produtos")
     ap.add_argument("--saida", default="", help="pasta para precos.csv e execucoes.csv (padrao: data/)")
+    ap.add_argument("--mesmo-pausada", action="store_true", help="le tambem as redes em PAUSADAS (so para teste combinado)")
     ap.add_argument("--redes", default="", help="so estas redes (padrao: todas as prontas)")
     ap.add_argument("--diagnostico", default="", help="pasta para guardar foto e texto das paginas que falharem")
     ap.add_argument("--refazer", action="store_true", help="le de novo mesmo o que ja terminou bem hoje (a leitura nova substitui a antiga)")
@@ -1255,7 +1259,7 @@ def main():
     with sync_playwright() as pw:
         for rede in [r for r in REDES if not a.redes or r.rede_id in a.redes.split(",")]:
             volta, motivo = PAUSADAS.get(rede.rede_id, ("", ""))
-            if motivo and not a.redes and (volta is None or hoje < volta):
+            if motivo and not a.mesmo_pausada and (volta is None or hoje < volta):
                 print(f"[{rede.rede_id}] pausada ({motivo})" + (f"; volta em {volta}" if volta else ""), flush=True); continue
             da_rede = [l for l in links if l["rede_id"] == rede.rede_id and l["status"] in LINKS_QUE_ENTRAM and l["url"]]
             print(f"[{rede.rede_id}] {len(da_rede)} paginas de produto, {len(ceps)} CEPs", flush=True)
