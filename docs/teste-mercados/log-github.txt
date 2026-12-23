@@ -1,0 +1,93 @@
+giga C22 P001 200 24.29 sim  | Arroz Branco Tipo 1 Camil Pacote 5kg
+giga C22 P008 200 3.99 sim  | Açúcar Cristalçúcar União 1Kg
+giga C22 P015 200 3.29 sim  | Molho De Tomate Pomarola Sache 300g Tradicional
+giga C22 P022 200  nao  | Biscoito Recheio Chocolate Passatempo Pacote 130g 
+giga C22 P029 200 3.95 sim  | Milho Verde Quero 170g.
+giga C22 P036 200  nao  | Mistura Para Bolo Dona Benta Chocolate Pacote 450g
+giga C22 P043 200 13.9 sim  | Manteiga Com Sal Aviação Pote 200G
+giga C22 P057 200 37.85 sim  | Creme Dental Colgate Total Original Mint, Prevençã
+giga C22 P064 200 4.99 sim  | Absorvente Always Super Proteção Suave Com Abas 8 
+giga C22 P071 200 10.05 sim  | Desinfetante Líquido Original Pinho Sol 500Ml
+giga C22 P078 200  nao  | Inseticida Aerossol Ação Magnética Base Água Sbp 3
+giga C22 P085 200  nao  | Linguiça Toscana Seara Pacote 600g
+giga C22 P092 200  nao  | Tomate Italiano
+giga C22 P099 200 2.63 sim  | Abóbrinha Italiana Kg
+giga C22 P107 200  nao  | Biscoito Maizena Piraquê Pacote 175G
+giga C22 P114 200 4.59 sim  | Cerveja Pilsner Duplo Malte Brahma Lata 350Ml
+giga C22 P122 200 9.15 sim  | Chocolate Lacta Ao Leite 80G
+giga C22 P129 200 13.9 sim  | Grão-De-Bico Yoki Pacote 400G
+giga C22 P136 200 5.39 sim  | Farinha de Milho Flocão Yoki Kimilho Pacote 500g
+giga C22 P144 200 8.89 sim  | Batata Palha Tradicional Yoki Sachê 105g
+giga C22 P156 200 7.19 sim  | Hastes Flexíveis Cotonetes 75 Unidades
+giga C22 P167 200 29.9 sim  | Azeite de Oliva Extra Virgem Português Andorinha C
+giga C22 P179 200 142.19 sim  | Picanha Bovina Resfriada
+giga C22 P189 200 4.35 sim  | Manga Palmer
+giga C22 P205 200 6.39 sim  | Cerveja Budweiser American Lager Long Neck 330Ml
+giga C22 P216 200 7.99 sim  | Farofa de Mandioca Tradicional Yoki Pacote 400g
+giga C22 P223 200 4.89 sim  | Refrigerante Limoneto H2Oh 500Ml
+giga C08 P001 200 24.29 sim  | Arroz Branco Tipo 1 Camil Pacote 5kg
+giga C08 P008 200 3.99 sim  | Açúcar Cristalçúcar União 1Kg
+giga C08 P015 200 3.29 sim  | Molho De Tomate Pomarola Sache 300g Tradicional
+giga C08 P022 200 2.49 sim  | Biscoito Recheio Chocolate Passatempo Pacote 130g 
+giga C08 P029 200 3.95 sim  | Milho Verde Quero 170g.
+giga C08 P036 200 7.85 sim  | Mistura Para Bolo Dona Benta Chocolate Pacote 450g
+giga C08 P043 200 14.79 sim  | Manteiga Com Sal Aviação Pote 200G
+giga C08 P057 200 39.39 sim  | Creme Dental Colgate Total Original Mint, Prevençã
+semar  P001 200 23.99 sim  | arroz branco tipo 1 camil 5 kg
+semar  P008 200 4.99 sim  | açúcar cristalçúcar união 1 kg
+semar  P022 200 2.99 sim  | biscoito recheado chocolate passatempo 130g
+semar  P029 200 2.99 sim  | milho verde quero lata 170g
+semar  P036 200 9.99 sim  | mistura para bolo dona benta chocolate 450g
+semar  P043 200 13.99 sim  | manteiga com sal aviação pote 200g
+semar  P057 200 12.99 sim  | creme dental colgate total original mint 90g
+semar  P064 200 5.79 nao  | absorvente always super proteção suave com abas 8 
+semar  P071 200 8.99 nao  | desinfetante pinho sol original frasco 500ml grati
+semar  P078 200 23.99 sim  | inseticida sbp acao magnetica 360ml
+semar  P085 200 21.99 nao  | linguiça toscana seara 700g
+semar  P092 200 19.98 sim  | tomate italiano 300g (aproximadamente 2 unidades)
+semar  P099 200 3.99 nao  | abobrinha italiana benverde bdj 600g
+semar  P107 200 4.19 sim  | biscoito maizena piraque 175g
+semar  P114 200 4.49 sim  | cerveja brahma duplo malte 350ml
+semar  P122 200 7.99 sim  | chocolate lacta ao leite 80g
+semar  P129 200 15.99 sim  | grão de bico yoki 400g
+semar  P136 200 5.99 sim  | farinha de milho kimilho flocão yoki 500g
+semar  P144 200 9.99 sim  | batata palha tradicional yoki sachê 105g
+semar  P156 200 8.99 sim  | hastes flexíveis cotonetes 75 unidades
+semar  P167 200 24.98 sim  | azeite de oliva extra virgem português andorinha c
+semar  P179 200 119.73 sim  | picanha friboi maturada 1 kg fat (cód: 2490)
+semar  P189 200 4.98 sim  | manga palmer 800g (aproximadamente 2 unidades)
+semar  P198 200 5.99 nao  | brócolis ninja 1 unidade
+semar  P205 200 5.89 sim  | cerveja budweiser american lager long neck 330ml
+semar  P216 200 5.98 nao  | farofa yoki tradicional temperada 400g
+semar  P223 200 4.79 sim  | refrigerante h2oh limão garrafa 500ml
+andorinha  P001 200 23.85 sim  | arroz tipo 1 camil pacote 5kg
+andorinha  P008 200 5.29 sim  | açúcar cristal união cristalçúcar pacote 1kg
+andorinha  P015 200 3.69 sim  | molho tomate pomarola tradicional sc 300g
+andorinha  P022 200 2.19 sim  | biscoito recheado passatempo chocolate 130g
+andorinha  P036 200 9.98 sim  | mistura para bolo dona benta chocolate pacote 450g
+andorinha  P043 200 14.39 sim  | manteiga aviação com sal pote 200g
+andorinha  P057 200 12.99 sim  | creme dental colgate total original mint 90g
+andorinha  P064 200 9.48 sim  | absorvente always super proteção suave com abasida
+andorinha  P071 200 11.99 sim  | desinfetante pinho sol original 500ml
+andorinha  P078 200 27.99 sim  | inseticida aero sbp base água ação magnética 360ml
+andorinha  P085 200 19.99 sim  | linguiça toscana seara 600g
+andorinha  P092 200 16.99 sim  | tomate carmem kg
+andorinha  P099 200 7.99 sim  | abobrinha italiana kg
+andorinha  P107 200 4.99 sim  | biscoito maizena piraquê 175g
+andorinha  P114 200 3.99 sim  | cerveja brahma duplo malte lata 350ml
+andorinha  P122 200 9.85 sim  | chocolate barra lacta leite 80g
+andorinha  P136 200 3.99 sim  | farinha de milho flocada yoki kimilho flocão 500g
+andorinha  P144 200 7.99 sim  | batata palha yoki 105g
+andorinha  P156 200 12.99 sim  | hastes flexíveis cotonetes cx c/75
+andorinha  P167 200 26.99 sim  | azeite extra virgem andorinha vd 500ml
+andorinha  P179 200 149.9 sim  | carne ouro picanha sadia vácuo bassi kg
+andorinha  P189 200 3.99 sim  | manga palmer kg
+andorinha  P198 200 10.99 sim  | brócolis ninja un
+andorinha  P205 200 6.29 sim  | cerveja budweiser long neck 330ml
+andorinha  P216 200 5.99 sim  | farofa de mandioca yoki 400g
+andorinha  P223 200 4.99 sim  | refrigerante h2oh limão 500ml
+[fort] nao deu para escolher a loja; parando
+RESUMO giga: 35 paginas, 29 com preco, 6 indisponiveis, 0 bloqueios
+RESUMO semar: 27 paginas, 27 com preco, 6 indisponiveis, 0 bloqueios
+RESUMO andorinha: 26 paginas, 26 com preco, 0 indisponiveis, 0 bloqueios
+RESUMO fort: 1 paginas, 0 com preco, 0 indisponiveis, 0 bloqueios
