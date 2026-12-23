@@ -37,6 +37,7 @@ site:
 - "Mesmo produto" = mesma marca; o tamanho pode mudar. Quando o tamanho é diferente, a comparação é pelo preço
   por kg, litro ou unidade, e o site deixa explícito o tamanho de cada mercado (produto maior custa mais).
 - Produto que não dá para achar em 8 mercados: trocar por outro parecido que todos vendem (a cesta continua com 100).
+- 23/12/2026: decisão do Theo: a cesta de 200 fica como está. Os 47 produtos que estavam em menos de 8 dos 10 mercados não são trocados. Não propor trocas por causa da meta sem o Theo pedir.
 - Faltas que são decisão do mercado contam como exceção, e o site avisa "este mercado não vende isso pela internet":
   o Santa Luzia não vende carnes, frutas, verduras e refrigerados online; o Hirota não vende higiene online.
 
