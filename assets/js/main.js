@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261218b';
-import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261218b';
-import { pulo } from './cards.js?v=20261218b';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261218b';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261223a';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261223a';
+import { pulo } from './cards.js?v=20261223a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261223a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261218b';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261218b';
+import { aoAparecer } from './aparecer.js?v=20261223a';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261223a';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -27,7 +27,7 @@ const n = dados.itens_na_cesta;
 
 $('mediaRotulo').textContent = `Cesta de ${n} itens, média da cidade`;
 const iMin = cestas.indexOf(Math.min(...cestas)), iMax = cestas.indexOf(Math.max(...cestas));
-$('numLojas').dataset.conta = rotas.lojas.length;
+$('numLojas').dataset.conta = lojasNoMapa(rotas, dados).length;
 $('minNome').textContent = curto(geo.pontos[iMin].bairro); $('minVal').textContent = reais(cestas[iMin]);
 $('maxNome').textContent = curto(geo.pontos[iMax].bairro); $('maxVal').textContent = reais(cestas[iMax]);
 // A etiqueta da cesta média: cai pendurada pelo furo, passa só um pouco do ponto, dá um balanço curto, o furo estoura,
@@ -167,9 +167,9 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261218b').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261223a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
-      redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })),
+      redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })), lojas: lojasNoMapa(rotas, dados),
       var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
       tipo: k => tipoDe(dados.redes[k]),
       vencedoras: i => GRUPOS.map(([tipo]) => redesDe(i).melhorPor[tipo]).filter(k => k != null),   // a mais barata de cada grupo; a primeira é a dos supermercados
@@ -214,7 +214,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261218b');
+  l('modulepreload', 'assets/js/mapa.js?v=20261223a');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }

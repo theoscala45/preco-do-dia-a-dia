@@ -1,6 +1,6 @@
 // Página "Método e fontes": as tabelas vêm dos mesmos arquivos que o resto do site usa.
-import { aoAparecer } from './aparecer.js?v=20261218b';
-import { $, gsap, ScrollTrigger, calmo, carregar, iniciar, PREVIA } from './base.js?v=20261218b';
+import { aoAparecer } from './aparecer.js?v=20261223a';
+import { $, gsap, ScrollTrigger, calmo, carregar, iniciar, PREVIA, lojasNoMapa } from './base.js?v=20261223a';
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
 // tabela CSV simples (sem vírgula dentro dos campos) -> lista de objetos
@@ -26,7 +26,7 @@ $('tabProdutos').innerHTML = `<thead><tr><th scope="col">Produto</th><th scope="
 $('tabPontos').innerHTML = `<thead><tr><th scope="col">Bairro</th><th scope="col">Zona</th><th scope="col">CEP</th><th scope="col">Rua</th><th scope="col">Renda do distrito</th></tr></thead><tbody>${
   geo.pontos.map(p => `<tr><th scope="row">${p.bairro}</th><td>${p.zona}</td><td>${p.cep}</td><td>${p.rua}</td><td>${p.perfil} <small>(R$ ${p.renda.toLocaleString('pt-BR')})</small></td></tr>`).join('')}</tbody>`;
 $('nCesta').textContent = dados.itens_na_cesta;
-$('nLojas').textContent = rotas.lojas.length;
+$('nLojas').textContent = lojasNoMapa(rotas, dados).length;
 
 // estado da coleta, dito como está
 const dias = new Set(execucoes.map(e => e.data)).size;
@@ -37,15 +37,17 @@ $('estadoColeta').textContent = dados.exemplo
   : `Os preços do site vêm da coleta. A última data lida é ${new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR')}.`;
 if (links.length) {
   const nomes = { tenda: 'Tenda', atacadao: 'Atacadão', carrefour: 'Carrefour', 'pao-de-acucar': 'Pão de Açúcar', sonda: 'Sonda', 'santa-luzia': 'Santa Luzia', hirota: 'Hirota', 'st-marche': 'St Marche', nagumo: 'Nagumo', mambo: 'Mambo', barbosa: 'Barbosa', oba: 'Oba' };
-  const frases = Object.keys(nomes).filter(r => links.some(l => l.rede_id === r)).map(r => {
-    const n = st => links.filter(l => l.rede_id === r && l.status === st).length;
+  // só os produtos da cesta do site e só as redes que o site lê (as que saíram da coleta ficam de fora, 23/12/2026)
+  const daCesta = new Set(dados.produtos.map(p => p.id)), fora = dados.redes_fora || [];
+  const frases = Object.keys(nomes).filter(r => !fora.includes(r) && links.some(l => l.rede_id === r)).map(r => {
+    const n = st => links.filter(l => l.rede_id === r && l.status === st && daCesta.has(l.produto_id)).length;
     const lidos = n('achado') + n('variante');
     const partes = [`${n('achado')} com o produto exato`];
     if (n('variante')) partes.push(`${n('variante')} com uma variação da mesma marca e do mesmo tamanho (outra fragrância, sabor ou linha)`);
     if (n('tamanho_diferente')) partes.push(`${n('tamanho_diferente')} só em outro tamanho, que fica de fora`);
     if (n('nao_achado')) partes.push(`${n('nao_achado')} não ${n('nao_achado') === 1 ? 'achado' : 'achados'}`);
     if (n('bloqueado_robots')) partes.push(`${n('bloqueado_robots')} bloqueado pelo robots.txt`);
-    return `${nomes[r]}: ${lidos} produtos coletados. Dos 100, ${partes.slice(0, -1).join(', ')} e ${partes.at(-1)}.`;
+    return `${nomes[r]}: ${lidos} produtos coletados. Dos ${daCesta.size}, ${partes.slice(0, -1).join(', ')} e ${partes.at(-1)}.`;
   });
   $('estadoLinks').textContent = `Para cada rede, cada produto da cesta foi ligado à página certa no site, conferindo o título da página. ${frases.join(' ')}`;
 }

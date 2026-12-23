@@ -2,7 +2,7 @@
 // grupo dele. Três jeitos de juntar: por grupo, pelo mercado que cobra menos e pela diferença entre o mais caro e o mais
 // barato. Ao trocar, as bolinhas voam para os grupos novos. Tocar numa bolinha abre o produto.
 // itens: [{ p, barato: {v, nome} | null, caro: {v, nome} | null }] na ordem de dados.produtos.
-import { gsap, calmo, reais } from './base.js?v=20261218b';
+import { gsap, calmo, reais } from './base.js?v=20261223a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
 
 // Bebidas entrou com os 100 produtos novos (Plano 5, 22/12/2026). Grupo sem cor aqui fica cinza, num bloco próprio.

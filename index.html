@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
 <title>Preço Aberto: quanto custa a mesma compra em cada bairro de São Paulo</title>
-<meta name="description" content="A mesma lista de 100 produtos em 10 supermercados e 25 bairros de São Paulo. Veja onde a sua compra sai mais barata.">
+<meta name="description" content="A mesma lista de 100 produtos em 9 supermercados e 25 bairros de São Paulo. Veja onde a sua compra sai mais barata.">
 <link rel="canonical" href="https://theoscala45.github.io/preco-do-dia-a-dia/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Preço Aberto">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Preço Aberto: quanto custa a mesma compra em cada bairro de São Paulo">
-<meta property="og:description" content="A mesma lista de 100 produtos em 10 supermercados e 25 bairros de São Paulo. Veja onde a sua compra sai mais barata.">
+<meta property="og:description" content="A mesma lista de 100 produtos em 9 supermercados e 25 bairros de São Paulo. Veja onde a sua compra sai mais barata.">
 <meta property="og:url" content="https://theoscala45.github.io/preco-do-dia-a-dia/">
 <meta property="og:image" content="https://theoscala45.github.io/preco-do-dia-a-dia/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,10 +24,10 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <!-- mapa do início (só no computador ou com "reduzir movimento"; no celular a cidade é uma foto): começa a baixar a biblioteca
      do mapa, o estilo e a conexão com os mapas junto com o resto da página, em vez de esperar os dados chegarem -->
-<script>(function(){if(innerWidth<860&&!matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.head;function l(r,u,a,c){var e=document.createElement('link');e.rel=r;e.href=u;if(a)e.as=a;if(c)e.crossOrigin='anonymous';h.appendChild(e)}l('preconnect','https://tiles.openfreemap.org','',1);l('preload','assets/vendor/maplibre-gl.js','script');l('modulepreload','assets/js/mapa.js?v=20261218b');l('preload','assets/mapa-estilo.json','fetch',1)})()</script>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261218b">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261218b">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261218b" media="(max-width:860px)">
+<script>(function(){if(innerWidth<860&&!matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.head;function l(r,u,a,c){var e=document.createElement('link');e.rel=r;e.href=u;if(a)e.as=a;if(c)e.crossOrigin='anonymous';h.appendChild(e)}l('preconnect','https://tiles.openfreemap.org','',1);l('preload','assets/vendor/maplibre-gl.js','script');l('modulepreload','assets/js/mapa.js?v=20261223a');l('preload','assets/mapa-estilo.json','fetch',1)})()</script>
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261223a">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261223a">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261223a" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inicio">
@@ -60,7 +60,7 @@
 
     <div class="trilho">
       <section class="abre">
-        <p class="sobre" data-surge>São Paulo <i></i> 25 bairros <i></i> 10 supermercados</p>
+        <p class="sobre" data-surge>São Paulo <i></i> 25 bairros <i></i> 9 supermercados</p>
         <h1 class="titulo" data-titulo data-junto>Quanto custa a mesma compra em cada bairro de São Paulo?</h1>
         <p class="lide" id="lide" data-subtitulo>Digite seu CEP e veja onde a sua lista de compras sai mais barata, perto de você.</p>
 
@@ -100,7 +100,7 @@
         <div class="cap-caixa">
           <p class="passo">01</p>
           <h2>25 bairros, a mesma lista</h2>
-          <p><span class="so-largo">Cada ponto laranja é um bairro. <span class="so-mouse">Passe o mouse para ver os mais baratos; clique para ver os 10.</span><span class="so-toque">Digite seu CEP no início da página para ver os 10 supermercados do seu bairro.</span></span><span class="so-estreito">A mesma cesta, somada em cada um dos 25 bairros. Digite seu CEP no início da página para ver os 10 supermercados do seu bairro.</span></p>
+          <p><span class="so-largo">Cada ponto laranja é um bairro. <span class="so-mouse">Passe o mouse para ver os mais baratos; clique para ver os 10.</span><span class="so-toque">Digite seu CEP no início da página para ver os 9 supermercados do seu bairro.</span></span><span class="so-estreito">A mesma cesta, somada em cada um dos 25 bairros. Digite seu CEP no início da página para ver os 9 supermercados do seu bairro.</span></p>
           <dl class="extremos">
             <div><dt>Cesta mais barata</dt><dd><span id="minNome"></span> <b id="minVal"></b></dd></div>
             <div><dt>Cesta mais cara</dt><dd><span id="maxNome"></span> <b id="maxVal"></b></dd></div>
@@ -111,7 +111,7 @@
       <section class="cap" data-cap="2">
         <div class="cap-caixa">
           <p class="passo">02</p>
-          <h2>10 supermercados por bairro</h2>
+          <h2>9 supermercados por bairro</h2>
           <p><span class="so-largo">O mapa traça o caminho até a loja mais perto de cada rede. O laranja leva à mais barata.</span><span class="so-estreito">Com o seu CEP, o mapa traça o caminho até a loja mais perto de cada rede. O laranja leva à mais barata.</span></p>
         </div>
       </section>
@@ -241,6 +241,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/main.js?v=20261218b"></script>
+<script type="module" src="assets/js/main.js?v=20261223a"></script>
 </body>
 </html>

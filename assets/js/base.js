@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261218b';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261218b';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261223a';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261223a';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,10 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261218b';
-import { registrar } from './contagem.js?v=20261218b';
-import './teclado.js?v=20261218b';
-import './abrir.js?v=20261218b';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261223a';
+import { registrar } from './contagem.js?v=20261223a';
+import './teclado.js?v=20261223a';
+import './abrir.js?v=20261223a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -139,6 +139,9 @@ export const PREVIA = new URLSearchParams(location.search).has('previa');
 export const ATACAREJOS = ['atacadao', 'tenda'];
 export const tipoDe = rede => (ATACAREJOS.includes(rede.id) ? 'atacarejo' : 'supermercado');
 export const GRUPOS = [['supermercado', 'Supermercados'], ['atacarejo', 'Atacarejos']];
+// Lojas que aparecem no mapa: as das redes que o site lê. As que saíram da coleta (dados.redes_fora, 23/12/2026: Atacadão,
+// Barbosa e Hirota) ficam de fora. rotas.lojas não muda de ordem, porque as rotas apontam para a posição de cada loja.
+export const lojasNoMapa = (rotas, dados) => rotas.lojas.filter(l => !(dados.redes_fora || []).includes(l.rede));
 // Se os arquivos não chegam (sem internet, servidor fora ou mais de 25 s esperando), a tela de espera vira um aviso com um botão
 // para tentar de novo, em vez de sumir e deixar a página vazia (pedido em 08/12/2026). A página para aí.
 // Junto com geo.json vem a tabela de CEPs (assets/ceps.json, feita por tools/preparar_ceps.mjs), guardada em geo.ceps.

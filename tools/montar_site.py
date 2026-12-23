@@ -54,7 +54,9 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
 # a cesta subia uns R$ 5 so nos bairros onde ele entrega, e os outros pareciam mais baratos so por isso. Ele continua nas
 # listas, na comparacao entre mercados e no indice (cada rede contra ela mesma).
 FORA_DA_REFERENCIA = {"oba"}
-REDES_FORA = {"barbosa"}   # sairam da coleta por escolha do Theo (Barbosa em 21/12/2026): nao entram no site
+# Redes que sairam da coleta (escolha do Theo): nao entram no site, e as lojas delas somem do mapa (o JSON leva "redes_fora").
+# Atacadao e Hirota pausados em 19/12/2026, Barbosa fora em 21/12/2026; tirados do site em 23/12/2026. Se uma voltar, tirar daqui.
+REDES_FORA = {"atacadao", "barbosa", "hirota"}
 
 def config():
     """Le data/site.txt (linhas chave=valor; # comeca comentario)."""
@@ -159,7 +161,7 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
                            "cat": p["categoria"], "indice": p["entra_no_indice"] == "sim",
                            "peso": round(pesos.get(p["produto_id"], medio), 4)} for p in produtos],
              "redes": [{"id": r, "nome": nomes.get(r, r), "por_cep": isinstance(ult[r][0], list)} for r in redes],
-             "precos": ult, "distritos": distritos, "extras": extras}
+             "precos": ult, "distritos": distritos, "extras": extras, "redes_fora": sorted(REDES_FORA)}
     json.dump(saida, open(os.path.join(RAIZ, arquivo_saida), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     if fora: print(f"aviso: {fora} precos por kg ficaram de fora (sem peso no nome da pagina)")
     c = [p["cesta"] for p in pontos]
