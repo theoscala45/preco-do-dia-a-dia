@@ -2,7 +2,7 @@
 
 Quanto custa a mesma compra em cada bairro de São Paulo, e quanto ela subiu contra o IPCA.
 
-Projeto em construção. **Os preços que o site mostra hoje são de exemplo (inventados).** O coletor de preços reais roda toda noite pelo GitHub Actions (02h17, com reserva às 05h17) e grava em `data/precos/`. Ele lê nove redes: Tenda, Carrefour, Pão de Açúcar, Sonda, Santa Luzia, St Marche, Nagumo, Mambo e Oba (Atacadão e Hirota pausados; Barbosa fora desde 21/12/2026). O site passa para os preços reais quando `data/site.txt` disser `dados=real`; até lá, a prévia com os preços reais fica no endereço com `?previa`.
+Projeto em construção. **Os preços que o site mostra hoje são de exemplo (inventados).** O coletor de preços reais roda toda noite pelo GitHub Actions (02h17, com reserva às 05h17) e grava em `data/precos/`. Ele lê oito redes: Tenda, Carrefour, Pão de Açúcar, Santa Luzia, St Marche, Mambo, Oba e Hortifruti Natural da Terra (Atacadão e Hirota pausados; Barbosa fora desde 21/12/2026; Sonda e Nagumo fora desde 23/12/2026). O site passa para os preços reais quando `data/site.txt` disser `dados=real`; até lá, a prévia com os preços reais fica no endereço com `?previa`.
 
 ## O que tem aqui
 

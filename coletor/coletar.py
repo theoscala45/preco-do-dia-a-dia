@@ -1026,11 +1026,10 @@ def marcadores_tenda(links, paginas):
 # Valor: (data em que volta, ou None para ficar fora; motivo).
 PAUSADAS = {
     "pao-de-acucar": ("2026-12-23", "21/12/2026: respondeu 403 depois de ~100 paginas, na noite e de novo na reserva da manha"),
-    "sonda": (None, "21/12/2026: mostrou a pagina de bloqueio depois de 100 paginas; 23/12/2026: de novo, na "
-                    "pagina 100, mesmo com 6 a 10 s entre paginas. Fora ate o Theo decidir"),
-    "nagumo": (None, "22/12/2026: respondeu 429 (pedidos demais) na 10a loja da noite; com os produtos novos cada loja "
-                     "passou de 140 para 190 paginas. 23/12/2026: rodou por engano (a pausa nao valia nas partes) e "
-                     "respondeu 429 de novo, ja na 2a loja (C22, pagina 137). Fora ate o Theo decidir"),
+    "sonda": (None, "fora da coleta desde 23/12/2026 (escolha do Theo): mostrou a pagina de bloqueio depois de 100 "
+                    "paginas em 21/12 e de novo em 23/12, mesmo com 6 a 10 s entre paginas"),
+    "nagumo": (None, "fora da coleta desde 23/12/2026 (escolha do Theo): respondeu 429 (pedidos demais) em 22/12, na 10a "
+                     "loja da noite, e de novo em 23/12, ja na 2a loja (C22, pagina 137)"),
     "barbosa": (None, "fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos "
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
 }

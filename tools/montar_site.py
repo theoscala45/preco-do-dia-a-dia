@@ -56,8 +56,9 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
 # 23/12/2026: o Hortifruti Natural da Terra fica de fora pelo mesmo motivo (nao entrega em 7 dos 25 pontos, centro e zona norte).
 FORA_DA_REFERENCIA = {"oba", "hortifruti"}
 # Redes que sairam da coleta (escolha do Theo): nao entram no site, e as lojas delas somem do mapa (o JSON leva "redes_fora").
-# Atacadao e Hirota pausados em 19/12/2026, Barbosa fora em 21/12/2026; tirados do site em 23/12/2026. Se uma voltar, tirar daqui.
-REDES_FORA = {"atacadao", "barbosa", "hirota"}
+# Atacadao e Hirota pausados em 19/12/2026, Barbosa fora em 21/12/2026; tirados do site em 23/12/2026. Sonda e Nagumo fora em
+# 23/12/2026 (bloquearam duas noites seguidas). Se uma voltar, tirar daqui.
+REDES_FORA = {"atacadao", "barbosa", "hirota", "nagumo", "sonda"}
 
 def config():
     """Le data/site.txt (linhas chave=valor; # comeca comentario)."""
