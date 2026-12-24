@@ -1,0 +1,3 @@
+[semar] 193 paginas de produto, teste no github
+[semar] ok: 193/193 lidos, 32 sem estoque, 1195 s
+[semar] fim em 1196 s

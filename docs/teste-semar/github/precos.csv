@@ -1,0 +1,194 @@
+data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_pagina,tamanho_na_pagina,lido_em
+2026-12-24,semar,P001,,23.99,un,sim,arroz branco tipo 1 camil 5 kg,5 kg,2026-12-24T16:47:58-0300
+2026-12-24,semar,P002,,32.99,un,sim,arroz branco tipo 1 tio joão 5 kg,5 kg,2026-12-24T16:48:04-0300
+2026-12-24,semar,P003,,8.99,un,sim,feijão carioca tipo 1 camil 1 kg,1 kg,2026-12-24T16:48:09-0300
+2026-12-24,semar,P004,,7.99,un,sim,feijão preto tipo 1 camil 1 kg,1 kg,2026-12-24T16:48:14-0300
+2026-12-24,semar,P005,,7.69,un,sim,óleo de soja soya garrafa 900ml,900ml,2026-12-24T16:48:20-0300
+2026-12-24,semar,P006,,30.90,un,sim,azeite de oliva extra virgem clássico português gallo vidro 500ml,500ml,2026-12-24T16:48:27-0300
+2026-12-24,semar,P007,,4.19,un,sim,açúcar refinado união 1 kg,1 kg,2026-12-24T16:48:32-0300
+2026-12-24,semar,P008,,4.99,un,sim,açúcar cristalçúcar união 1 kg,1 kg,2026-12-24T16:48:39-0300
+2026-12-24,semar,P009,,24.49,un,sim,café torrado e moído a vácuo extraforte pilão pacote 500g,500g,2026-12-24T16:48:44-0300
+2026-12-24,semar,P010,,24.49,un,sim,café 3 corações torrado e moído a vácuo tradicional pacote 500g,500g,2026-12-24T16:48:50-0300
+2026-12-24,semar,P011,,5.99,un,sim,farinha de trigo tradicional dona benta 1 kilo,,2026-12-24T16:48:56-0300
+2026-12-24,semar,P012,,8.99,un,sim,farinha de mandioca yoki 500g,500g,2026-12-24T16:49:03-0300
+2026-12-24,semar,P013,,4.49,un,sim,macarrão espaguete n°8 renata com ovos 500g,500g,2026-12-24T16:49:10-0300
+2026-12-24,semar,P014,,,,nao,macarrão parafuso barilla sêmola com ovos 500g,500g,2026-12-24T16:49:17-0300
+2026-12-24,semar,P015,,,,nao,molho de tomate pomarola tradicional sachet 300g,300g,2026-12-24T16:49:24-0300
+2026-12-24,semar,P016,,8.99,un,sim,extrato tomate elefante pote 300g,300g,2026-12-24T16:49:30-0300
+2026-12-24,semar,P017,,3.99,un,sim,sal refinado cisne 1 kg,1 kg,2026-12-24T16:49:35-0300
+2026-12-24,semar,P018,,5.49,un,sim,fubá mimoso yoki 500g,500g,2026-12-24T16:49:43-0300
+2026-12-24,semar,P019,,18.99,un,sim,aveia quaker em flocos caixa 450g,450g,2026-12-24T16:49:49-0300
+2026-12-24,semar,P020,,10.49,un,sim,achocolatado em po nescau lata 350g,350g,2026-12-24T16:49:54-0300
+2026-12-24,semar,P021,,6.79,un,sim,biscoito vitarella cream cracker tradicional 350g,350g,2026-12-24T16:50:01-0300
+2026-12-24,semar,P022,,2.99,un,sim,biscoito recheado chocolate passatempo 130g,130g,2026-12-24T16:50:06-0300
+2026-12-24,semar,P023,,10.69,un,sim,pão de forma pullman tradicional 480g,480g,2026-12-24T16:50:12-0300
+2026-12-24,semar,P024,,9.49,un,sim,margarina com sal qualy cremosa 500g,500g,2026-12-24T16:50:19-0300
+2026-12-24,semar,P025,,8.98,un,sim,maionese tradicional hellmanns 500g,500g,2026-12-24T16:50:26-0300
+2026-12-24,semar,P026,,16.29,un,sim,ketchup tradicional heinz 397g,397g,2026-12-24T16:50:31-0300
+2026-12-24,semar,P027,,7.39,un,sim,sardinha em óleo gomes da costa lt 125g,125g,2026-12-24T16:50:37-0300
+2026-12-24,semar,P028,,,,nao,atum ralado em óleo gomes da costas lt 170g,170g,2026-12-24T16:50:43-0300
+2026-12-24,semar,P029,,2.99,un,sim,milho verde quero lata 170g,170g,2026-12-24T16:50:49-0300
+2026-12-24,semar,P030,,4.99,un,sim,ervilha quero lata 170g,170g,2026-12-24T16:50:56-0300
+2026-12-24,semar,P031,,3.79,un,sim,vinagre de álcool castelo 750ml,750ml,2026-12-24T16:51:02-0300
+2026-12-24,semar,P032,,6.49,un,sim,tempero para frango em pó sazón 60g,60g,2026-12-24T16:51:09-0300
+2026-12-24,semar,P033,,,,nao,tempero caldo knorr galinha 57g,57g,2026-12-24T16:51:16-0300
+2026-12-24,semar,P034,,9.90,un,sim,leite condensado integral moça lata 395g,395g,2026-12-24T16:51:23-0300
+2026-12-24,semar,P035,,5.39,un,sim,creme de leite original nestle uht caixa 200g leve homogeneizado original nestlé,200g,2026-12-24T16:51:28-0300
+2026-12-24,semar,P036,,9.99,un,sim,mistura para bolo dona benta chocolate 450g,450g,2026-12-24T16:51:36-0300
+2026-12-24,semar,P037,,3.59,un,sim,"água mineral sem gás crystal 1,5 litro",,2026-12-24T16:51:41-0300
+2026-12-24,semar,P038,,,,nao,refrigerante coca cola 2l + coca cola 2l,2l,2026-12-24T16:51:47-0300
+2026-12-24,semar,P039,,5.39,un,sim,leite integral italac uht 1l,1l,2026-12-24T16:51:52-0300
+2026-12-24,semar,P040,,,,nao,leite uht integral piracanjuba caixa 1l,1l,2026-12-24T16:51:59-0300
+2026-12-24,semar,P042,,22.98,un,sim,leite em pó integral instantaneo ninho lata 380g,380g,2026-12-24T16:52:04-0300
+2026-12-24,semar,P043,,13.99,un,sim,manteiga com sal aviação pote 200g,200g,2026-12-24T16:52:11-0300
+2026-12-24,semar,P044,,10.99,un,sim,queijo mussarela fatiado tirolez 150g,150g,2026-12-24T16:52:16-0300
+2026-12-24,semar,P045,,,,nao,queijo prato fatiado lanche tirolez 150g,150g,2026-12-24T16:52:23-0300
+2026-12-24,semar,P046,,,,nao,requeijão cremoso vigor tradicional 200g,200g,2026-12-24T16:52:28-0300
+2026-12-24,semar,P047,,,,nao,iogurte natural nestlé tradicional 170g,170g,2026-12-24T16:52:35-0300
+2026-12-24,semar,P048,,16.99,un,sim,"iogurte líquido batavo cereais 1,150g","1,150g",2026-12-24T16:52:39-0300
+2026-12-24,semar,P049,,17.98,un,sim,presunto sadia cozido fatiado soltíssimo 200g,200g,2026-12-24T16:52:47-0300
+2026-12-24,semar,P051,,,,nao,ovo branco asa grande c/20un,20un,2026-12-24T16:52:53-0300
+2026-12-24,semar,P052,,19.98,un,sim,ovo vermelho grande santa marta omega c/20,,2026-12-24T16:52:58-0300
+2026-12-24,semar,P053,,28.99,un,sim,papel higiênico neve toque de seda folha dupla compacto 30m leve 12 pague 11 rolos,11 rolos,2026-12-24T16:53:05-0300
+2026-12-24,semar,P054,,28.99,un,sim,papel higiênico personal vip folha dupla 30m leve 12 e pague 11,30m,2026-12-24T16:53:10-0300
+2026-12-24,semar,P055,,5.59,un,sim,sabonete em barra dove original 90g,90g,2026-12-24T16:53:16-0300
+2026-12-24,semar,P056,,2.79,un,sim,sabonete em barra lux botanicals gardenia e oleo de amendoas 85g,85g,2026-12-24T16:53:23-0300
+2026-12-24,semar,P057,,,,nao,creme dental colgate total 12 clean mint 90g,90g,2026-12-24T16:53:30-0300
+2026-12-24,semar,P058,,5.99,un,sim,creme dental colgate máxima proteção anticáries 90g,90g,2026-12-24T16:53:35-0300
+2026-12-24,semar,P059,,6.99,un,sim,escova dental colgate classic média,,2026-12-24T16:53:41-0300
+2026-12-24,semar,P060,,13.99,un,sim,shampoo seda ceramidas 325ml,325ml,2026-12-24T16:53:46-0300
+2026-12-24,semar,P061,,15.99,un,sim,condicionador seda ceramidas 325ml,325ml,2026-12-24T16:53:51-0300
+2026-12-24,semar,P062,,20.99,un,sim,desodorante rexona clinical invisible aerossol 150ml,150ml,2026-12-24T16:53:57-0300
+2026-12-24,semar,P063,,,,nao,fio dental oral-b essencial floss 50m,50m,2026-12-24T16:54:04-0300
+2026-12-24,semar,P064,,,,nao,absorvente always super proteção suave com abas 8 unidades,8 unidades,2026-12-24T16:54:09-0300
+2026-12-24,semar,P065,,42.99,un,sim,"fralda descartavel huggies tripla protecao m 5,5 a 9,5kg c/36 gts 2","9,5kg",2026-12-24T16:54:17-0300
+2026-12-24,semar,P066,,,,nao,"sabão em pó omo lavagem perfeita 1,6 kg","1,6 kg",2026-12-24T16:54:24-0300
+2026-12-24,semar,P067,,45.98,un,sim,sabão líquido omo puro cuidado 3 litros,,2026-12-24T16:54:31-0300
+2026-12-24,semar,P068,,15.49,un,sim,amaciante concentrado comfort intense cuidado essencial 500ml,500ml,2026-12-24T16:54:37-0300
+2026-12-24,semar,P069,,2.69,un,sim,detergente líquido neutro ypê 500ml,500ml,2026-12-24T16:54:43-0300
+2026-12-24,semar,P070,,7.99,un,sim,agua sanit. s.candida 2lt fco,2lt,2026-12-24T16:54:48-0300
+2026-12-24,semar,P071,,9.99,un,sim,desinfetante pinho sol original frasco 500ml,500ml,2026-12-24T16:54:53-0300
+2026-12-24,semar,P072,,,,nao,limpador veja multiuso original 500ml,500ml,2026-12-24T16:55:00-0300
+2026-12-24,semar,P073,,11.99,un,sim,esponja scotch lv3 pg2 nao risca,,2026-12-24T16:55:05-0300
+2026-12-24,semar,P075,,8.39,un,sim,toalha papel snob classica folha dupla 60 folhas cada c/2,,2026-12-24T16:55:10-0300
+2026-12-24,semar,P076,,16.98,un,sim,sabão barra glicerinado neutro original ypê pacote 900g 5 unidades 180g cada,180g,2026-12-24T16:55:17-0300
+2026-12-24,semar,P077,,14.99,un,sim,álcool 46º coperalcool tradicional 1 litro,,2026-12-24T16:55:22-0300
+2026-12-24,semar,P078,,23.99,un,sim,inseticida sbp acao magnetica 360ml,360ml,2026-12-24T16:55:29-0300
+2026-12-24,semar,P079,,26.90,un,sim,filé de peito de frango sadia 1kg,1kg,2026-12-24T16:55:36-0300
+2026-12-24,semar,P080,,,,nao,coxa sobrecoxa c/dorso kg(peso aproximado 500g),500g,2026-12-24T16:55:43-0300
+2026-12-24,semar,P081,,,,nao,frango inteiro swift do campo kg,,2026-12-24T16:55:49-0300
+2026-12-24,semar,P082,,,,nao,carne moida de patinho swift 1kg,1kg,2026-12-24T16:55:54-0300
+2026-12-24,semar,P083,,,,nao,cubos de acem swift 1kg,1kg,2026-12-24T16:56:01-0300
+2026-12-24,semar,P084,,,,nao,bife de contra file swift 1kg,1kg,2026-12-24T16:56:06-0300
+2026-12-24,semar,P085,,,,nao,linguiça toscana seara 700g,700g,2026-12-24T16:56:11-0300
+2026-12-24,semar,P086,,14.89,un,sim,salsicha hot-dog perdigão 500g,500g,2026-12-24T16:56:16-0300
+2026-12-24,semar,P087,,27.99,un,sim,file aurora tilapia congelado 400g,400g,2026-12-24T16:56:21-0300
+2026-12-24,semar,P088,,10.51,kg,sim,banana prata solta bandeja kg ( peso aproximado 500g),500g,2026-12-24T16:56:27-0300
+2026-12-24,semar,P089,,9.98,kg,sim,maçã gala nacional 500g (aproximadamente 3 unidades),3 unidades,2026-12-24T16:56:33-0300
+2026-12-24,semar,P090,,4.66,kg,sim,laranja pera bandeja kg (peso aproximado 500g),500g,2026-12-24T16:56:41-0300
+2026-12-24,semar,P091,,,,nao,limao tahiti tetzner 3kg,3kg,2026-12-24T16:56:46-0300
+2026-12-24,semar,P092,,19.98,kg,sim,tomate italiano 300g (aproximadamente 2 unidades),2 unidades,2026-12-24T16:56:52-0300
+2026-12-24,semar,P093,,,,nao,cebola nacional dois cunhados pct 1kg,1kg,2026-12-24T16:56:57-0300
+2026-12-24,semar,P094,,28.90,kg,sim,alho granel 200g (aproximadamente 3 unidades),3 unidades,2026-12-24T16:57:02-0300
+2026-12-24,semar,P095,,9.90,kg,sim,batata lavada 500g (aproximadamente 2 unidades),2 unidades,2026-12-24T16:57:08-0300
+2026-12-24,semar,P096,,6.99,kg,sim,cenoura 500g (aproximadamente 3 unidades),3 unidades,2026-12-24T16:57:15-0300
+2026-12-24,semar,P097,,4.39,un,sim,alface crespa benverde 1 unidade,,2026-12-24T16:57:22-0300
+2026-12-24,semar,P098,,10.99,kg,sim,mamão formosa 1.4kg,1.4kg,2026-12-24T16:57:30-0300
+2026-12-24,semar,P099,,,,nao,abobrinha italiana benverde bdj 600g,600g,2026-12-24T16:57:35-0300
+2026-12-24,semar,P101,,4.69,un,sim,torrada tradicional bauducco 142g,142g,2026-12-24T16:57:41-0300
+2026-12-24,semar,P102,,7.58,un,sim,bisnaguinha tradicional seven boys 300g,300g,2026-12-24T16:57:48-0300
+2026-12-24,semar,P103,,3.89,un,sim,biscoito wafer chocolate bauducco 140g,140g,2026-12-24T16:57:54-0300
+2026-12-24,semar,P104,,,,nao,pão de queijo edição especial 30 anos forno de minas 400g,400g,2026-12-24T16:58:00-0300
+2026-12-24,semar,P106,,,,nao,cereal sucrilhos kelloggs 690g original,690g,2026-12-24T16:58:08-0300
+2026-12-24,semar,P107,,4.19,un,sim,biscoito maizena piraque 175g,175g,2026-12-24T16:58:15-0300
+2026-12-24,semar,P108,,3.99,un,sim,biscoito recheado chocolate e baunilha oreo 90g,90g,2026-12-24T16:58:20-0300
+2026-12-24,semar,P109,,27.98,un,sim,café solúvel nescafé tradição vidro 100g,100g,2026-12-24T16:58:28-0300
+2026-12-24,semar,P110,,8.49,un,sim,cha matte leao 250g natura teste,250g,2026-12-24T16:58:34-0300
+2026-12-24,semar,P111,,,,nao,café torrado e moído tradicional melitta pacote 500g,500g,2026-12-24T16:58:41-0300
+2026-12-24,semar,P112,,11.98,un,sim,leite fermentado yakult 80g 6 unidades,6 unidades,2026-12-24T16:58:48-0300
+2026-12-24,semar,P113,,3.09,un,sim,cerveja skol pilsen lata 269ml,269ml,2026-12-24T16:58:55-0300
+2026-12-24,semar,P114,,4.49,un,sim,cerveja brahma duplo malte 350ml,350ml,2026-12-24T16:59:01-0300
+2026-12-24,semar,P115,,5.99,un,sim,cerveja heineken puro malte lager long neck 330ml,330ml,2026-12-24T16:59:07-0300
+2026-12-24,semar,P117,,9.89,un,sim,suco néctar de uva del valle mais 1 litro,,2026-12-24T16:59:14-0300
+2026-12-24,semar,P118,,1.79,un,sim,refresco pó tang laranja 18g,18g,2026-12-24T16:59:19-0300
+2026-12-24,semar,P120,,9.89,un,sim,refrigerante fanta laranja 2 litros,,2026-12-24T16:59:24-0300
+2026-12-24,semar,P121,,2.79,un,sim,água mineral com gás crystal 500ml,500ml,2026-12-24T16:59:30-0300
+2026-12-24,semar,P122,,7.99,un,sim,chocolate lacta ao leite 80g,80g,2026-12-24T16:59:37-0300
+2026-12-24,semar,P123,,11.39,un,sim,chocolate nestle classic ao leite 80g,80g,2026-12-24T16:59:43-0300
+2026-12-24,semar,P124,,14.45,un,sim,bombom garoto sortidos 220g,220g,2026-12-24T16:59:49-0300
+2026-12-24,semar,P125,,24.90,un,sim,"sorvete kibon cremosíssimo creme 1,5 litro",,2026-12-24T16:59:56-0300
+2026-12-24,semar,P126,,2.29,un,sim,"bala mentol extra forte halls pacote 27,5g","27,5g",2026-12-24T17:00:03-0300
+2026-12-24,semar,P127,,3.49,un,sim,macarrao instan. nissin lamen galinha caipira 85g,85g,2026-12-24T17:00:09-0300
+2026-12-24,semar,P128,,7.69,un,sim,óleo de soja tipo 1 liza garrafa 900ml,900ml,2026-12-24T17:00:15-0300
+2026-12-24,semar,P129,,15.99,un,sim,grão de bico yoki 400g,400g,2026-12-24T17:00:22-0300
+2026-12-24,semar,P130,,6.99,un,sim,milho para pipoca yoki 400g,400g,2026-12-24T17:00:29-0300
+2026-12-24,semar,P131,,13.99,un,sim,lentilha yoki 400g,400g,2026-12-24T17:00:34-0300
+2026-12-24,semar,P132,,6.59,un,sim,leite condensado piracanjuba 395g semidesnatado,395g,2026-12-24T17:00:39-0300
+2026-12-24,semar,P133,,14.99,un,sim,ketchup tradicional hellmann's 380g,380g,2026-12-24T17:00:44-0300
+2026-12-24,semar,P134,,7.49,un,sim,leite de coco tradicional sococo 200ml,200ml,2026-12-24T17:00:49-0300
+2026-12-24,semar,P135,,4.59,un,sim,fermento químico em pó royal 100g,100g,2026-12-24T17:00:56-0300
+2026-12-24,semar,P136,,5.99,un,sim,farinha de milho kimilho flocão yoki 500g,500g,2026-12-24T17:01:02-0300
+2026-12-24,semar,P137,,14.59,un,sim,maionese tradicional heinz 390g,390g,2026-12-24T17:01:08-0300
+2026-12-24,semar,P138,,10.99,un,sim,achocolatado em pó toddy original 370g,370g,2026-12-24T17:01:14-0300
+2026-12-24,semar,P139,,9.90,un,sim,queijo ralado faixa azul parmesão 50g,50g,2026-12-24T17:01:21-0300
+2026-12-24,semar,P140,,10.99,un,sim,requeijão cremoso tradicional catupiry 200g,200g,2026-12-24T17:01:28-0300
+2026-12-24,semar,P141,,7.99,un,sim,margarina com sal doriana cremosa 500g,500g,2026-12-24T17:01:35-0300
+2026-12-24,semar,P142,,4.29,un,sim,creme de leite uht leve homogeneizado piracanjuba caixa 200g,200g,2026-12-24T17:01:41-0300
+2026-12-24,semar,P144,,9.99,un,sim,batata palha tradicional yoki sachê 105g,105g,2026-12-24T17:01:47-0300
+2026-12-24,semar,P145,,19.98,un,sim,salame italiano fatiado sadia 100g,100g,2026-12-24T17:01:53-0300
+2026-12-24,semar,P146,,21.90,un,sim,bacon seara gourmet fatiado 250g,250g,2026-12-24T17:02:00-0300
+2026-12-24,semar,P147,,8.49,un,sim,amido de milho maizena 200g,200g,2026-12-24T17:02:06-0300
+2026-12-24,semar,P148,,16.98,un,sim,linguiça calabresa sadia 400g,400g,2026-12-24T17:02:11-0300
+2026-12-24,semar,P149,,23.90,un,sim,hambúrguer bovino tradicional sadia 672g,672g,2026-12-24T17:02:17-0300
+2026-12-24,semar,P150,,10.99,un,sim,empanado de frango nuggets tradicional sadia 300g,300g,2026-12-24T17:02:24-0300
+2026-12-24,semar,P156,,8.99,un,sim,hastes flexíveis cotonetes 75 unidades,75 unidades,2026-12-24T17:02:31-0300
+2026-12-24,semar,P160,,2.59,un,sim,detergente líquido limpol neutro 500ml,500ml,2026-12-24T17:02:36-0300
+2026-12-24,semar,P161,,13.99,un,sim,amaciante concentrado downy brisa de verão 500ml,500ml,2026-12-24T17:02:43-0300
+2026-12-24,semar,P163,,23.73,un,sim,limpador multiuso cif cremoso original 450ml,450ml,2026-12-24T17:02:50-0300
+2026-12-24,semar,P164,,15.49,un,sim,lustra moveis poliflor lavanda 200ml,200ml,2026-12-24T17:02:56-0300
+2026-12-24,semar,P165,,2.49,un,sim,esponja aço assolan c/8 45g,45g,2026-12-24T17:03:02-0300
+2026-12-24,semar,P166,,8.99,un,sim,água sanitária ypê 2 litros,,2026-12-24T17:03:09-0300
+2026-12-24,semar,P167,,24.98,un,sim,azeite de oliva extra virgem português andorinha clássicos vidro 500ml,500ml,2026-12-24T17:03:15-0300
+2026-12-24,semar,P171,,,,nao,bife de alcatra swift 1kg,1kg,2026-12-24T17:03:22-0300
+2026-12-24,semar,P173,,63.49,kg,sim,coxao mole bov 1953 pedaco kg,,2026-12-24T17:03:27-0300
+2026-12-24,semar,P174,,,,nao,pernil aurora s/ osso temperado suíno peça 3kg,3kg,2026-12-24T17:03:33-0300
+2026-12-24,semar,P175,,21.99,kg,sim,bisteca suína bandeja kg (peso aproximado 500g),500g,2026-12-24T17:03:41-0300
+2026-12-24,semar,P176,,44.90,un,sim,carne bovina musculo friboi kg peca,,2026-12-24T17:03:48-0300
+2026-12-24,semar,P178,,,,nao,lagarto bovino bandeja kg (peso aproximado 500g),500g,2026-12-24T17:03:53-0300
+2026-12-24,semar,P179,,95.59,un,sim,picanha bov bife bj kg,,2026-12-24T17:04:00-0300
+2026-12-24,semar,P180,,145.50,un,sim,file mignon bov reserva friboi bife kg,,2026-12-24T17:04:07-0300
+2026-12-24,semar,P181,,20.90,kg,sim,fígado bovino bife 500g,500g,2026-12-24T17:04:13-0300
+2026-12-24,semar,P182,,47.99,kg,sim,cupim bov peca kg,,2026-12-24T17:04:18-0300
+2026-12-24,semar,P184,,,,nao,file de salmao premium swift 900g,900g,2026-12-24T17:04:24-0300
+2026-12-24,semar,P186,,8.17,kg,sim,banana nanica solta bandeja kg (peso aproximado 500g),500g,2026-12-24T17:04:30-0300
+2026-12-24,semar,P188,,8.99,un,sim,uva vitoria benzinho 500g,500g,2026-12-24T17:04:37-0300
+2026-12-24,semar,P189,,4.98,kg,sim,manga palmer 800g (aproximadamente 2 unidades),2 unidades,2026-12-24T17:04:41-0300
+2026-12-24,semar,P191,,5.98,kg,sim,melão amarelo 2.5kg,2.5kg,2026-12-24T17:04:48-0300
+2026-12-24,semar,P193,,8.99,un,sim,abacaxi pérola 1 unidade,,2026-12-24T17:04:55-0300
+2026-12-24,semar,P194,,14.90,un,sim,morango nacional bandeja com 250g,250g,2026-12-24T17:05:01-0300
+2026-12-24,semar,P195,,29.90,kg,sim,maracujá azedo 600g (aproximadamente 2 unidades),2 unidades,2026-12-24T17:05:07-0300
+2026-12-24,semar,P196,,5.98,kg,sim,batata doce rosada 800g (aproximadamente 2 unidades),2 unidades,2026-12-24T17:05:15-0300
+2026-12-24,semar,P197,,6.99,un,sim,mandioca benverde descascadas vacuo 500g,500g,2026-12-24T17:05:21-0300
+2026-12-24,semar,P198,,,,nao,brócolis ninja 1 unidade,,2026-12-24T17:05:28-0300
+2026-12-24,semar,P200,,3.99,un,sim,couve manteiga benverde 1 unidade,,2026-12-24T17:05:34-0300
+2026-12-24,semar,P201,,5.90,kg,sim,repolho verde 1.3kg,1.3kg,2026-12-24T17:05:40-0300
+2026-12-24,semar,P202,,3.19,un,sim,bebida láctea toddynho original 200ml,200ml,2026-12-24T17:05:47-0300
+2026-12-24,semar,P203,,9.99,un,sim,refrigerante sprite limão 2 litros,,2026-12-24T17:05:53-0300
+2026-12-24,semar,P204,,18.99,un,sim,óleo de girassol tipo 1 liza especiais garrafa 900ml,900ml,2026-12-24T17:05:59-0300
+2026-12-24,semar,P205,,5.89,un,sim,cerveja budweiser american lager long neck 330ml,330ml,2026-12-24T17:06:06-0300
+2026-12-24,semar,P206,,10.99,un,sim,energético red bull energy drink lata 250ml,250ml,2026-12-24T17:06:10-0300
+2026-12-24,semar,P207,,3.49,un,sim,água tônica schweppes lata 350ml,350ml,2026-12-24T17:06:16-0300
+2026-12-24,semar,P210,,29.98,un,sim,limpa vidro veja vidrex cristal pulver. 30% desc 500ml,500ml,2026-12-24T17:06:22-0300
+2026-12-24,semar,P212,,4.99,un,sim,pipoca para microondas yoki popcorn manteiga 100g,100g,2026-12-24T17:06:29-0300
+2026-12-24,semar,P213,,35.90,un,sim,creme de avelã nutella 350g,350g,2026-12-24T17:06:36-0300
+2026-12-24,semar,P215,,2.49,un,sim,gelatina em pó royal morango 25g,25g,2026-12-24T17:06:42-0300
+2026-12-24,semar,P216,,5.98,un,sim,farofa yoki tradicional temperada 400g,400g,2026-12-24T17:06:48-0300
+2026-12-24,semar,P217,,9.89,un,sim,suco néctar del valle sabor laranja 1 litro,,2026-12-24T17:06:56-0300
+2026-12-24,semar,P218,,11.99,un,sim,refrigerante coca cola zero açúcar 2 litros,,2026-12-24T17:07:01-0300
+2026-12-24,semar,P219,,5.99,un,sim,pack biscoito salgado original club social pacote 144g 6 unidades de 24g cada,24g,2026-12-24T17:07:07-0300
+2026-12-24,semar,P220,,6.99,un,sim,amendoim japonês elma chips pacote 145g,145g,2026-12-24T17:07:12-0300
+2026-12-24,semar,P221,,14.99,un,sim,adoçante líquido zero cal caixa 100ml,100ml,2026-12-24T17:07:19-0300
+2026-12-24,semar,P222,,23.99,un,sim,enxaguante bucal listerine leve 500ml pague 350ml cool mint com álcool,500ml pague 350ml,2026-12-24T17:07:27-0300
+2026-12-24,semar,P223,,4.79,un,sim,refrigerante h2oh limão garrafa 500ml,500ml,2026-12-24T17:07:33-0300
+2026-12-24,semar,P224,,11.99,un,sim,cereal matinal nescau tradicional 210g,210g,2026-12-24T17:07:39-0300
+2026-12-24,semar,P226,,9.99,un,sim,salgadinho doritos queijo nacho 75g,75g,2026-12-24T17:07:47-0300
