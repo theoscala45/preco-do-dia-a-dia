@@ -1,0 +1,31 @@
+data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_pagina,tamanho_na_pagina,lido_em
+2026-12-24,pao-de-acucar,P001,,32.99,un,sim,Arroz Agulhinha Tipo 1 CAMIL Pacote 5kg,5kg,2026-12-24T19:26:00-0300
+2026-12-24,pao-de-acucar,P002,,38.99,un,sim,Arroz Agulhinha Tipo 1 TIO JOÃO Pacote 5kg,5kg,2026-12-24T19:26:10-0300
+2026-12-24,pao-de-acucar,P003,,10.49,un,sim,Feijão Carioca Tipo 1 CAMIL Pacote 1kg,1kg,2026-12-24T19:26:22-0300
+2026-12-24,pao-de-acucar,P004,,8.79,un,sim,Feijão Preto Tipo 1 Camil Pacote 1kg,1kg,2026-12-24T19:26:32-0300
+2026-12-24,pao-de-acucar,P005,,9.29,un,sim,Óleo De Soja SOYA Garrafa 900ml,900ml,2026-12-24T19:26:45-0300
+2026-12-24,santa-luzia,P001,,31.50,un,sim,Arroz Camil Tipo 1 5kg,5kg,2026-12-24T19:26:54-0300
+2026-12-24,santa-luzia,P002,,38.90,un,sim,Arroz Tipo 1 Tio João 5Kg,5Kg,2026-12-24T19:26:59-0300
+2026-12-24,santa-luzia,P003,,11.50,un,sim,Feijão Carioca Camil 1Kg,1Kg,2026-12-24T19:27:03-0300
+2026-12-24,santa-luzia,P006,,43.00,un,sim,Azeite de Oliva Extravirgem Gallo 500ml,500ml,2026-12-24T19:27:07-0300
+2026-12-24,santa-luzia,P007,,5.90,un,sim,Açúcar Refinado União 1kg,1kg,2026-12-24T19:27:11-0300
+2026-12-24,st-marche,P001,,32.19,un,sim,Arroz Longo Fino Camil Tipo 1 5Kg,5Kg,2026-12-24T19:27:14-0300
+2026-12-24,st-marche,P002,,35.99,un,sim,Arroz Tio João 100% Grãos Nobres 5Kg,5Kg,2026-12-24T19:27:17-0300
+2026-12-24,st-marche,P003,,10.49,un,sim,Feijão Carioca Camil 1Kg,1Kg,2026-12-24T19:27:21-0300
+2026-12-24,st-marche,P004,,8.79,un,sim,Feijão Preto Camil 1Kg,1Kg,2026-12-24T19:27:24-0300
+2026-12-24,st-marche,P005,,8.79,un,sim,Óleo De Soja Soya 900ml,900ml,2026-12-24T19:27:27-0300
+2026-12-24,mambo,P001,,31.49,un,sim,Arroz Polido Longo Fino Tipo 1 Camil 5kg,5kg,2026-12-24T19:27:36-0300
+2026-12-24,mambo,P003,,10.49,un,sim,Feijão Carioca Tipo 1 Camil 1kg,1kg,2026-12-24T19:27:43-0300
+2026-12-24,mambo,P004,,,,nao,Feijão Preto Tipo 1 Camil 1kg,1kg,2026-12-24T19:28:07-0300
+2026-12-24,mambo,P005,,9.89,un,sim,Óleo de Soja Soya 900ml,900ml,2026-12-24T19:28:14-0300
+2026-12-24,mambo,P006,,31.99,un,sim,Azeite Português Extra Virgem Clássico Gallo 500ml,500ml,2026-12-24T19:28:20-0300
+2026-12-24,andorinha,P001,,23.85,un,sim,arroz tipo 1 camil pacote 5kg,5kg,2026-12-24T19:28:25-0300
+2026-12-24,andorinha,P002,,34.99,un,sim,arroz branco tio joão t1 5kg,5kg,2026-12-24T19:28:32-0300
+2026-12-24,andorinha,P003,,8.75,un,sim,feijão carioca tipo 1 camil pacote 1kg,1kg,2026-12-24T19:28:39-0300
+2026-12-24,andorinha,P004,,9.98,un,sim,feijão preto tipo 1 camil pacote 1kg,1kg,2026-12-24T19:28:47-0300
+2026-12-24,andorinha,P005,,7.49,un,sim,óleo de soja soya 900ml,900ml,2026-12-24T19:28:53-0300
+2026-12-24,semar,P001,,23.99,un,sim,arroz branco tipo 1 camil 5 kg,5 kg,2026-12-24T19:28:59-0300
+2026-12-24,semar,P002,,32.99,un,sim,arroz branco tipo 1 tio joão 5 kg,5 kg,2026-12-24T19:29:04-0300
+2026-12-24,semar,P003,,8.99,un,sim,feijão carioca tipo 1 camil 1 kg,1 kg,2026-12-24T19:29:11-0300
+2026-12-24,semar,P004,,8.39,un,sim,feijão preto tipo 1 camil 1 kg,1 kg,2026-12-24T19:29:18-0300
+2026-12-24,semar,P005,,7.69,un,sim,óleo de soja soya garrafa 900ml,900ml,2026-12-24T19:29:25-0300

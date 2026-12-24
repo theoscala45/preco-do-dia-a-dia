@@ -1,0 +1,3 @@
+[giga] 183 paginas de produto, 1 CEPs
+[giga C06] ja lido hoje, pulando
+fim

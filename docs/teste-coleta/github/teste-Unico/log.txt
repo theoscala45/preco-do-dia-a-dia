@@ -1,0 +1,23 @@
+[tenda] 168 paginas de produto, 0 CEPs
+[atacadao] 81 paginas de produto, 0 CEPs
+[carrefour] pausada (fora da coleta desde 24/12/2026 (escolha do Theo): desde a noite de 23/12 o site responde com captcha (403) ao computador de teste e ao GitHub (teste de 24/12, 15h56: o robots.txt ja volta como a pagina 'Captcha'))
+[pao-de-acucar] 187 paginas de produto, 0 CEPs
+[pao-de-acucar] ok: 5/5 lidos, 0 sem estoque, 57 s
+[sonda] pausada (fora da coleta desde 23/12/2026 (escolha do Theo): mostrou a pagina de bloqueio depois de 100 paginas em 21/12 e de novo em 23/12, mesmo com 6 a 10 s entre paginas)
+[santa-luzia] 108 paginas de produto, 0 CEPs
+[santa-luzia] ok: 5/5 lidos, 0 sem estoque, 21 s
+[st-marche] 182 paginas de produto, 0 CEPs
+[st-marche] ok: 5/5 lidos, 0 sem estoque, 15 s
+[hirota] 70 paginas de produto, 0 CEPs
+[nagumo] pausada (fora da coleta desde 23/12/2026 (escolha do Theo): respondeu 429 (pedidos demais) em 22/12, na 10a loja da noite, e de novo em 23/12, ja na 2a loja (C22, pagina 137))
+[mambo] 191 paginas de produto, 0 CEPs
+[mambo] ok: 5/5 lidos, 1 sem estoque, 53 s
+[barbosa] pausada (fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare)
+[oba] 106 paginas de produto, 0 CEPs
+[hortifruti] 141 paginas de produto, 0 CEPs
+[giga] 183 paginas de produto, 0 CEPs
+[andorinha] 178 paginas de produto, 0 CEPs
+[andorinha] ok: 5/5 lidos, 0 sem estoque, 34 s
+[semar] 193 paginas de produto, 0 CEPs
+[semar] ok: 5/5 lidos, 0 sem estoque, 33 s
+fim

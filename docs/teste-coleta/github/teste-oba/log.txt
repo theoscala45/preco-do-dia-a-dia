@@ -1,0 +1,3 @@
+[oba] 106 paginas de produto, 1 CEPs
+[oba C06] ja lido hoje, pulando
+fim

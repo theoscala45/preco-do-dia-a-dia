@@ -1,0 +1,7 @@
+data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
+2026-12-24,pao-de-acucar,,5,5,ok,,preco unico do site
+2026-12-24,santa-luzia,,5,5,ok,,preco unico do site
+2026-12-24,st-marche,,5,5,ok,,preco unico do site
+2026-12-24,mambo,,5,5,ok,,preco unico do site
+2026-12-24,andorinha,,5,5,ok,,loja do Mandaqui (preco unico do site)
+2026-12-24,semar,,5,5,ok,,loja de Sao Miguel (preco unico do site)
