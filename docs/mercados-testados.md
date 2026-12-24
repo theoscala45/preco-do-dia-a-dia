@@ -66,7 +66,7 @@ plataforma recusa ao navegador automático os programas e as fotos da página. P
 | Varanda | 23/12 | só 523 produtos gourmet, uns 26 dos 200 da cesta |
 | Covabra | 23/12 | só região de Campinas |
 | Oxxo | 23/12 | só iFood |
-| Semar | 23/12 | coleta de teste ok (27 de 27 páginas, 6 sem estoque), mas o Theo escolheu Giga e Andorinha. Pode voltar a ser opção: zona leste, loja de São Miguel (o site abre nela e não deixa trocar de loja no navegador automático) |
+| Semar | 23/12 e 24/12 | 23/12: coleta de teste ok (27 de 27 páginas, 6 sem estoque), mas o Theo escolheu Giga e Andorinha. 24/12 (teste repetido, pedido do Theo, com a cesta inteira pelo coletor): 193 de 200 produtos no catálogo; no GitHub 193 de 193 páginas lidas em 20 min, 0 bloqueio, 161 com preço e 32 sem estoque; preços uns 6% abaixo da mediana das outras redes. Loja de São Miguel (zona leste); o site abre nela e não deixa trocar de loja no navegador automático. Resultado em `docs/teste-semar/`. Esperando a decisão do Theo |
 | Fort Atacadista | 23/12 | coleta de teste: o site abre na loja de Balneário Camboriú (SC) e a escolha da loja não funciona no navegador automático (programas da página recusados); só 1 loja na capital (Interlagos); 21 de 29 da amostra no catálogo |
 | Lopes | 23/12 | só iFood |
 | Shopper | 23/12 | catálogo só com login; aplicativo |
