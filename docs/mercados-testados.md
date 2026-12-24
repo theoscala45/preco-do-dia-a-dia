@@ -11,7 +11,7 @@ teste e falhavam ou bloqueavam no GitHub.
 | Mercado | Desde |
 |---|---|
 | Tenda | início |
-| Carrefour | início |
+| Carrefour | início (pausado em 24/12/2026: captcha, erro 403, no computador de teste e no GitHub, até o robots.txt; o Theo decide) |
 | Pão de Açúcar | início (bloqueou em 21/12; voltou em 23/12, mais devagar) |
 | Santa Luzia | início |
 | St Marche | início (autorizou por e-mail) |

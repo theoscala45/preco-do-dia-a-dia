@@ -1170,8 +1170,8 @@ PAUSADAS = {
     "barbosa": (None, "fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos "
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
     "carrefour": (None, "pausado em 24/12/2026 ate o Theo decidir: desde a noite de 23/12 o site responde com captcha "
-                        "(403) ao computador de teste, e em 24/12 o robots.txt nao abriu no GitHub (a parte Unico parou "
-                        "nele nas 4 coletas do dia)"),
+                        "(403) ao computador de teste e ao GitHub (teste de 24/12, 15h56: o robots.txt ja volta como a "
+                        "pagina 'Captcha')"),
 }
 
 REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba(), Hortifruti(), Giga(), Andorinha()]
