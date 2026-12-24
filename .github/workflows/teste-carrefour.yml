@@ -1,0 +1,72 @@
+name: Teste do Carrefour
+
+# Teste pedido pelo Theo em 24/12/2026: o Carrefour esta pausado desde 24/12 (o robots.txt nao abriu no GitHub e o
+# site mostra captcha ao computador de teste). Faz 4 pedidos, devagar: o robots.txt, uma pagina que funcionava em
+# 23/12 (arroz Camil, P001) e as 2 paginas novas (P176 musculo, P198 brocolis ninja). Se o site recusar, para ali.
+# Grava o que viu em docs/teste-carrefour/. Nao mexe nos precos do site. Depois do teste, este arquivo sai.
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/teste-carrefour/pedido.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teste-carrefour
+  cancel-in-progress: false
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testar o Carrefour
+        run: |
+          python - <<'EOF' 2>&1 | tee docs/teste-carrefour/resultado-github.txt
+          import re, sys, time, urllib.request, urllib.error
+          sys.path.insert(0, "coletor")
+          import coletar
+          print("teste do Carrefour no GitHub em", coletar.agora().strftime("%d/%m/%Y %H:%M"))
+          def pedir(url, ua):
+              req = urllib.request.Request(urllib.parse.quote(url, safe=":/%"), headers={"User-Agent": ua})
+              try:
+                  with urllib.request.urlopen(req, timeout=40) as r:
+                      return r.status, r.read().decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode("utf-8", "replace")
+          site = "https://mercado.carrefour.com.br"
+          codigo, h = pedir(site + "/robots.txt", "coletor-de-precos")
+          titulo = re.search(r"<title>\s*([^<]*)", h)
+          print(f"robots.txt: {codigo}" + (f" | titulo da pagina: {titulo.group(1).strip()}" if titulo else f" | {h.strip().splitlines()[0][:80] if h.strip() else 'vazio'}"))
+          if codigo in (403, 429) or titulo:
+              print("o site recusou: o teste para aqui"); sys.exit(0)
+          paginas = [("P001", site + "/arroz-branco-camil-tipo-1-5kg-115789/p"),
+                     ("P176", site + "/produto/musculo-bovino-carrefour-aproximadamente-kg-4733311"),
+                     ("P198", site + "/produto/brocolis-ninja-buque-carrefour-unidade-11443")]
+          for pid, url in paginas:
+              time.sleep(5)
+              try:
+                  p = coletar.Carrefour().ler_pagina(url)
+                  print(f"{pid}: ok | {p['nome']} | preco {p['preco'] or 'indisponivel'}")
+              except coletar.Bloqueio as e:
+                  print(f"{pid}: recusou ({e}): o teste para aqui"); break
+              except Exception as e:
+                  print(f"{pid}: erro: {str(e).splitlines()[0][:150]}")
+                  if getattr(e, "code", None) in (403, 429): print("o site recusou: o teste para aqui"); break
+          EOF
+      - name: Guardar o resultado
+        if: always()
+        run: |
+          git config user.name "coletor"
+          git config user.email "coletor@users.noreply.github.com"
+          git add docs/teste-carrefour/resultado-github.txt || true
+          if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
+          git commit -m "Teste do Carrefour (GitHub)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break || sleep 15; done
