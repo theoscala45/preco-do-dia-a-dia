@@ -1,0 +1,20 @@
+Teste das 10 redes no GitHub, 24/12/2026 (pedido do Theo antes da coleta da noite)
+Coletor de verdade (coletor/coletar.py), 5 produtos por rede, gravando so em docs/teste-coleta/github/.
+
+1a rodada (19h25, parte Unico, preco unico):
+  Pao de Acucar   5/5 ok, 57 s
+  Santa Luzia     5/5 ok, 21 s
+  St Marche       5/5 ok, 15 s
+  Mambo           5/5 ok (1 sem estoque), 53 s
+  Andorinha       5/5 ok, 34 s
+  Semar           5/5 ok, 33 s
+  (Tenda, Oba, Hortifruti e Giga pularam o C06: ja tinha sido lido na coleta de hoje)
+
+2a rodada (19h31, preco por regiao, ponto C06 Pinheiros, lendo de novo):
+  Tenda           5/5 ok, 41 s
+  Oba             5/5 ok (1 sem preco na regiao), 49 s
+  Hortifruti      5/5 ok (1 sem preco na regiao), 51 s, regiao Hortifruti 859EBC
+  Giga            5/5 ok (2 sem preco na regiao), 42 s, regiao gigavc901
+
+Resultado: as 10 redes abriram e leram as paginas, sem nenhum bloqueio (403, 429 ou captcha).
+O workflow teste-10-redes.yml foi apagado depois do teste.
