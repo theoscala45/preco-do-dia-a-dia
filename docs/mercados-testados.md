@@ -80,5 +80,11 @@ plataforma recusa ao navegador automático os programas e as fotos da página. P
 | Pastorinho | 23/12 | loja de produtos naturais |
 | Akki, Comercial Esperança, Mercadão Atacadista, Bergamini | 23/12 | sem loja na internet |
 | Mercado Livre, Amazon, Americanas | 23/12 | lojas de vários vendedores, fora do que o site compara |
+| Peg Pese | 24/12 | 6 lojas na capital (Pinheiros, Butantã, Morumbi, Jaguaré, Interlagos), mas a loja da internet recusa com 403 até o navegador automático (mesma plataforma do Davó e do TriMais) |
+| Negreiros | 24/12 | loja da internet da mesma plataforma, 403 |
+| Lourencini | 24/12 | site sem loja na internet (só ofertas e WhatsApp) |
+| Futurama e Sacolão São Jorge | 24/12 | lojas na capital, mas sem loja na internet achada |
+| Emporium São Paulo | 24/12 | entrega só pelo Rappi |
+| Iquegami, Ikeda, Galassi e Sempre Vale | 24/12 | só no interior (Bebedouro, Dracena, região de Campinas, região de Piracicaba) |
 
 Opção não usada: pedir autorização por e-mail (como a St Marche) ao Davó ou ao Hirota.
