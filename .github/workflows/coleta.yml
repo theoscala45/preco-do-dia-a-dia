@@ -58,7 +58,8 @@ jobs:
         # automático (erro 403), de noite e de dia. Nagumo fora em 23/12/2026 (escolha do Theo): pediu calma (429) duas noites
         # seguidas. Para voltar, pôr "atacadao", "hirota" ou "nagumo" de novo nesta lista.
         # Giga entrou em 24/12/2026 (escolha do Theo, depois da coleta de teste de 23/12); a Andorinha, de preço único,
-        # é lida na parte "Unico".
+        # é lida na parte "Unico". Carrefour fora em 24/12/2026 (escolha do Theo): mostra captcha (403) até no robots.txt;
+        # ele era da parte "Unico" e fica fora pela lista PAUSADAS em coletor/coletar.py.
         parte: [Unico, tenda, oba, hortifruti, giga]
     steps:
       - uses: actions/checkout@v4

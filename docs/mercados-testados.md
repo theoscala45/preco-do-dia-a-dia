@@ -6,12 +6,11 @@ Theo pedir, e aí dizer que é um teste repetido e o que mudou desde o último.
 Atenção: o que conta é a coleta no GitHub, não o computador de teste. Atacadão, Barbosa e Sonda abriam no computador de
 teste e falhavam ou bloqueavam no GitHub.
 
-## Na coleta (24/12/2026)
+## Na coleta (24/12/2026, tarde)
 
 | Mercado | Desde |
 |---|---|
 | Tenda | início |
-| Carrefour | início (pausado em 24/12/2026: captcha, erro 403, no computador de teste e no GitHub, até o robots.txt; o Theo decide) |
 | Pão de Açúcar | início (bloqueou em 21/12; voltou em 23/12, mais devagar) |
 | Santa Luzia | início |
 | St Marche | início (autorizou por e-mail) |
@@ -30,6 +29,7 @@ teste e falhavam ou bloqueavam no GitHub.
 | Barbosa | 21/12 | desde 20/12 a página não mostra o produto na coleta do GitHub |
 | Sonda | 23/12 | página de bloqueio depois de 100 páginas, em 21/12 e 23/12, mesmo devagar |
 | Nagumo | 23/12 | pediu calma (429) em 22/12 e 23/12 |
+| Carrefour | 24/12 (fora do site, escolha do Theo) | desde a noite de 23/12 mostra captcha (403) até no robots.txt, no computador de teste e no GitHub (teste de 24/12) |
 
 ## Coleta de teste de 23/12 (o Theo escolheu Giga e Andorinha)
 

@@ -59,8 +59,9 @@ def preco_comparavel(l, por_kg, tamanho_da_cesta=""):
 FORA_DA_REFERENCIA = {"oba", "hortifruti", "giga"}
 # Redes que sairam da coleta (escolha do Theo): nao entram no site, e as lojas delas somem do mapa (o JSON leva "redes_fora").
 # Atacadao e Hirota pausados em 19/12/2026, Barbosa fora em 21/12/2026; tirados do site em 23/12/2026. Sonda e Nagumo fora em
-# 23/12/2026 (bloquearam duas noites seguidas). Se uma voltar, tirar daqui.
-REDES_FORA = {"atacadao", "barbosa", "hirota", "nagumo", "sonda"}
+# 23/12/2026 (bloquearam duas noites seguidas). Carrefour fora em 24/12/2026 (captcha, erro 403, ate no robots.txt).
+# Se uma voltar, tirar daqui.
+REDES_FORA = {"atacadao", "barbosa", "carrefour", "hirota", "nagumo", "sonda"}
 
 def config():
     """Le data/site.txt (linhas chave=valor; # comeca comentario)."""
