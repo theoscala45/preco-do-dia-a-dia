@@ -179,7 +179,7 @@ def rotas():
 # pede ao OSRM um caminho que passa por um ponto ao lado do trecho repetido (sem meia-volta no ponto), mudando o caminho do
 # supermercado ou o do atacarejo. Fica o que mais separa os dois, se nao for muito mais longo e nao fizer voltas. Fica em
 # redes[rede que muda]["desvios"][a outra rede]. O site usa esse caminho so quando as duas sao as mais baratas.
-ATACAREJOS = ["atacadao", "tenda"]
+ATACAREJOS = ["atacadao", "giga", "tenda"]   # Giga desde 24/12/2026
 KX, KY = 102000, 111000   # metros por grau, aproximado para Sao Paulo
 
 

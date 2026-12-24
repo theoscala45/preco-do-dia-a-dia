@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261223b';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261223b';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261224b';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261224b';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,10 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261223b';
-import { registrar } from './contagem.js?v=20261223b';
-import './teclado.js?v=20261223b';
-import './abrir.js?v=20261223b';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261224b';
+import { registrar } from './contagem.js?v=20261224b';
+import './teclado.js?v=20261224b';
+import './abrir.js?v=20261224b';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -136,7 +136,7 @@ export function buscar(produtos, consulta) {
 export const PREVIA = new URLSearchParams(location.search).has('previa');
 // Atacarejos (atacado e varejo): vendem em volume, com menos marcas e menos atendimento, e quase sempre saem mais baratos.
 // O site compara cada tipo à parte, para quem prefere supermercado também ter o seu mais barato (decisão do autor, 09/12/2026).
-export const ATACAREJOS = ['atacadao', 'tenda'];
+export const ATACAREJOS = ['atacadao', 'giga', 'tenda'];   // Giga Atacado desde 24/12/2026 (escolha do Theo)
 export const tipoDe = rede => (ATACAREJOS.includes(rede.id) ? 'atacarejo' : 'supermercado');
 export const GRUPOS = [['supermercado', 'Supermercados'], ['atacarejo', 'Atacarejos']];
 // Lojas que aparecem no mapa: as das redes que o site lê. As que saíram da coleta (dados.redes_fora, 23/12/2026: Atacadão,
