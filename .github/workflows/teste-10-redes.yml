@@ -25,7 +25,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [Unico, tenda, oba, hortifruti, giga]
+        # 1a rodada (19h25): Unico ok; as quatro de regiao pularam o C06 ("ja lido hoje"). 2a rodada so com elas, com --refazer
+        parte: [tenda, oba, hortifruti, giga]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +41,7 @@ jobs:
           mkdir -p saida/${{ matrix.parte }}
           if [ "${{ matrix.parte }}" = "Unico" ]; then qual=(--zona Unico)
           else qual=(--redes "${{ matrix.parte }}" --ceps C06); fi
-          python coletor/coletar.py "${qual[@]}" --limite 5 --saida "saida/${{ matrix.parte }}" --diagnostico "saida/${{ matrix.parte }}/diagnostico" 2>&1 | tee "saida/${{ matrix.parte }}/log.txt"
+          python coletor/coletar.py "${qual[@]}" --limite 5 --refazer --saida "saida/${{ matrix.parte }}" --diagnostico "saida/${{ matrix.parte }}/diagnostico" 2>&1 | tee "saida/${{ matrix.parte }}/log.txt"
       - name: Entregar o resultado
         if: always()
         uses: actions/upload-artifact@v4

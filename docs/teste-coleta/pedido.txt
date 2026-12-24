@@ -1,1 +1,2 @@
 Teste pedido pelo Theo em 24/12/2026, 19h: coleta simples das 10 redes antes da coleta da noite (5 produtos por rede; Tenda, Oba, Hortifruti e Giga no ponto C06).
+2a rodada (19h35): Tenda, Oba, Hortifruti e Giga de novo no C06, lendo mesmo o que ja foi lido hoje (--refazer).
