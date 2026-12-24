@@ -1,0 +1,3 @@
+teste do Carrefour no GitHub em 24/12/2026 15:56
+robots.txt: 403 | titulo da pagina: Captcha
+o site recusou: o teste para aqui
