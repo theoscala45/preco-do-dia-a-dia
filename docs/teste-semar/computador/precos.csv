@@ -1,0 +1,26 @@
+data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_pagina,tamanho_na_pagina,lido_em
+2026-12-24,semar,P001,,23.99,un,sim,arroz branco tipo 1 camil 5 kg,5 kg,2026-12-24T16:43:05-0300
+2026-12-24,semar,P002,,32.99,un,sim,arroz branco tipo 1 tio joão 5 kg,5 kg,2026-12-24T16:43:12-0300
+2026-12-24,semar,P003,,8.99,un,sim,feijão carioca tipo 1 camil 1 kg,1 kg,2026-12-24T16:43:17-0300
+2026-12-24,semar,P004,,7.99,un,sim,feijão preto tipo 1 camil 1 kg,1 kg,2026-12-24T16:43:23-0300
+2026-12-24,semar,P005,,7.69,un,sim,óleo de soja soya garrafa 900ml,900ml,2026-12-24T16:43:27-0300
+2026-12-24,semar,P006,,30.90,un,sim,azeite de oliva extra virgem clássico português gallo vidro 500ml,500ml,2026-12-24T16:43:33-0300
+2026-12-24,semar,P007,,4.19,un,sim,açúcar refinado união 1 kg,1 kg,2026-12-24T16:43:39-0300
+2026-12-24,semar,P008,,4.99,un,sim,açúcar cristalçúcar união 1 kg,1 kg,2026-12-24T16:43:46-0300
+2026-12-24,semar,P009,,24.49,un,sim,café torrado e moído a vácuo extraforte pilão pacote 500g,500g,2026-12-24T16:43:52-0300
+2026-12-24,semar,P010,,24.49,un,sim,café 3 corações torrado e moído a vácuo tradicional pacote 500g,500g,2026-12-24T16:43:57-0300
+2026-12-24,semar,P011,,5.99,un,sim,farinha de trigo tradicional dona benta 1 kilo,,2026-12-24T16:44:03-0300
+2026-12-24,semar,P012,,8.99,un,sim,farinha de mandioca yoki 500g,500g,2026-12-24T16:44:09-0300
+2026-12-24,semar,P013,,4.49,un,sim,macarrão espaguete n°8 renata com ovos 500g,500g,2026-12-24T16:44:16-0300
+2026-12-24,semar,P014,,,,nao,macarrão parafuso barilla sêmola com ovos 500g,500g,2026-12-24T16:44:23-0300
+2026-12-24,semar,P015,,,,nao,molho de tomate pomarola tradicional sachet 300g,300g,2026-12-24T16:44:28-0300
+2026-12-24,semar,P016,,8.99,un,sim,extrato tomate elefante pote 300g,300g,2026-12-24T16:44:33-0300
+2026-12-24,semar,P017,,3.99,un,sim,sal refinado cisne 1 kg,1 kg,2026-12-24T16:44:39-0300
+2026-12-24,semar,P018,,5.49,un,sim,fubá mimoso yoki 500g,500g,2026-12-24T16:44:44-0300
+2026-12-24,semar,P019,,18.99,un,sim,aveia quaker em flocos caixa 450g,450g,2026-12-24T16:44:50-0300
+2026-12-24,semar,P020,,10.49,un,sim,achocolatado em po nescau lata 350g,350g,2026-12-24T16:44:55-0300
+2026-12-24,semar,P021,,6.79,un,sim,biscoito vitarella cream cracker tradicional 350g,350g,2026-12-24T16:45:01-0300
+2026-12-24,semar,P022,,2.99,un,sim,biscoito recheado chocolate passatempo 130g,130g,2026-12-24T16:45:05-0300
+2026-12-24,semar,P023,,10.69,un,sim,pão de forma pullman tradicional 480g,480g,2026-12-24T16:45:11-0300
+2026-12-24,semar,P024,,9.49,un,sim,margarina com sal qualy cremosa 500g,500g,2026-12-24T16:45:16-0300
+2026-12-24,semar,P025,,8.98,un,sim,maionese tradicional hellmanns 500g,500g,2026-12-24T16:45:21-0300
