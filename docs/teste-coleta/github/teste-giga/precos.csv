@@ -1,0 +1,6 @@
+data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_pagina,tamanho_na_pagina,lido_em
+2026-12-24,giga,P001,C06,24.29,un,sim,Arroz Branco Tipo 1 Camil Pacote 5kg,5kg,2026-12-24T19:31:28-0300
+2026-12-24,giga,P002,C06,,,nao,Arroz Tipo 1 Tio João Pacote 5Kg,5Kg,2026-12-24T19:31:34-0300
+2026-12-24,giga,P005,C06,,,nao,Óleo Soja Soya 900Ml,900Ml,2026-12-24T19:31:42-0300
+2026-12-24,giga,P006,C06,45.05,un,sim,Azeite Português Extra Virgem Gallo Vidro 500ml,500ml,2026-12-24T19:31:48-0300
+2026-12-24,giga,P007,C06,3.99,un,sim,Açúcar Refinado União Pacote 1kg,1kg,2026-12-24T19:31:55-0300

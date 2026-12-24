@@ -1,0 +1,6 @@
+data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_pagina,tamanho_na_pagina,lido_em
+2026-12-24,tenda,P001,C06,26.79,un,sim,Arroz Branco T1 Camil Seleções 5kg,5kg,2026-12-24T19:31:18-0300
+2026-12-24,tenda,P003,C06,8.49,un,sim,Feijão Carioca Tipo 1 Camil 1kg,1kg,2026-12-24T19:31:25-0300
+2026-12-24,tenda,P004,C06,7.89,un,sim,Feijão Preto Camil 1kg,1kg,2026-12-24T19:31:33-0300
+2026-12-24,tenda,P005,C06,8.19,un,sim,Óleo de Soja Soya Pet 900ml,900ml,2026-12-24T19:31:39-0300
+2026-12-24,tenda,P006,C06,31.90,un,sim,Azeite de Oliva Extra Virgem Gallo Vidro 500ml,500ml,2026-12-24T19:31:47-0300

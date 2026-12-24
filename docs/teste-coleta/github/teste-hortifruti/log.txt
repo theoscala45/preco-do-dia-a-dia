@@ -1,3 +1,3 @@
 [hortifruti] 141 paginas de produto, 1 CEPs
-[hortifruti C06] ja lido hoje, pulando
+[hortifruti C06] ok: 5/5 lidos, 1 sem preco na regiao, 51 s | loja Hortifruti regiao 859EBC
 fim

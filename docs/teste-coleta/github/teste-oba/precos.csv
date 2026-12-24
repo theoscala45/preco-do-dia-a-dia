@@ -1,0 +1,6 @@
+data,rede_id,produto_id,cep_id,preco_reais,unidade_de_venda,disponivel,nome_na_pagina,tamanho_na_pagina,lido_em
+2026-12-24,oba,P005,C06,,,nao,Óleo de Soja Soya 900ml,900ml,2026-12-24T19:31:38-0300
+2026-12-24,oba,P007,C06,5.99,un,sim,Açúcar Refinado Especial União 1kg,1kg,2026-12-24T19:31:44-0300
+2026-12-24,oba,P010,C06,29.99,un,sim,Café Tradicional 3 Corações 500g,500g,2026-12-24T19:31:51-0300
+2026-12-24,oba,P011,C06,11.99,un,sim,Farinha de Trigo Tradicional Tipo 1 Dona Benta 1kg,1kg,2026-12-24T19:31:57-0300
+2026-12-24,oba,P017,C06,5.29,un,sim,Sal Refinado Extra Iodado Cisne 1kg,1kg,2026-12-24T19:32:04-0300
