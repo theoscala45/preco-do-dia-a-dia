@@ -1114,7 +1114,7 @@ P012,oba,,nao_achado,O site não tem farinha de mandioca Yoki.
 P013,oba,,nao_achado,O site não tem macarrão Renata.
 P014,oba,,nao_achado,O site não tem macarrão Barilla.
 P015,oba,,nao_achado,O site não tem molho Pomarola.
-P016,oba,https://www.obahortifruti.com.br/extrato-de-tomate-elefante-300-g-100006966/p,achado,Extrato de Tomate Elefante 300g.
+P016,oba,,nao_achado,Em 23/12/2026 a página antiga dá 404 e a busca do site não acha mais nenhum produto Elefante: o Oba deixou de vender pela internet. Antes: Extrato de Tomate Elefante 300g.
 P017,oba,https://www.obahortifruti.com.br/sal-cisne-refinado-1-kg-5463/p,achado,Sal Refinado Extra Iodado Cisne 1kg.
 P018,oba,,nao_achado,O site não tem fubá Yoki.
 P019,oba,,nao_achado,O site não tem aveia Quaker.
@@ -1156,7 +1156,7 @@ P054,oba,,nao_achado,O site não tem papel Personal.
 P055,oba,https://www.obahortifruti.com.br/sabonete-cremoso-branco-dove-90-g-1586/p,achado,Sabonete em Barra Cremoso Dove Original 90g.
 P056,oba,,nao_achado,O site não tem sabonete Lux.
 P057,oba,,nao_achado,Da Colgate só o Máxima Proteção.
-P058,oba,https://www.obahortifruti.com.br/creme-dental-com-fluor-maxima-protecao-anticaries-colgate-90-g-3419/p,achado,Creme Dental Colgate Máxima Proteção Anticáries 90g.
+P058,oba,,nao_achado,Em 23/12/2026 a página antiga dá 404 e a busca do site não acha mais nenhum produto Colgate: o Oba deixou de vender pela internet. Antes: Creme Dental Colgate Máxima Proteção Anticáries 90g.
 P059,oba,,nao_achado,O site não tem escova Colgate.
 P060,oba,,nao_achado,O site não tem shampoo Seda.
 P061,oba,,nao_achado,O site não tem condicionador Seda.
@@ -1849,7 +1849,7 @@ P146,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada de
 P146,barbosa,https://www.barbosasupermercados.com.br/?produto=Bacon_Fatias_SearaGourmet250g,achado,
 P146,carrefour,,nao_achado,Não apareceu no mapa do site nem na busca.
 P146,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
-P146,hortifruti,https://www.naturaldaterra.com.br/bacon-fatias-seara-gourmet-250g/p,achado,
+P146,hortifruti,https://www.naturaldaterra.com.br/bacon-fatias-seara-gourmet-250g/p,achado,"Em 23/12/2026 saiu do Natural da Terra (404 nas regiões dele, C11 a C13); no Hortifruti a página abre e o produto estava indisponível em todos os pontos. O link fica para o Hortifruti."
 P146,mambo,https://www.mambo.com.br/bacon-em-fatias-seara-250g/p,achado,
 P146,nagumo,https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/refrigerados/embutidos-e-defumados/bacon-fatiado-seara-gourmet-250g-137898.html,achado,
 P146,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
@@ -2056,7 +2056,7 @@ P175,st-marche,,nao_achado,"Só há a bisteca congelada Seara, mais que o dobro 
 P175,tenda,https://www.tendaatacado.com.br/produto/bisteca-suina-resfriado-500g,achado,
 P176,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
 P176,barbosa,,nao_achado,Não apareceu no mapa do site nem na busca.
-P176,carrefour,https://mercado.carrefour.com.br/musculo-pedaco-aprox--400g-53678/p,achado,
+P176,carrefour,https://mercado.carrefour.com.br/produto/musculo-bovino-carrefour-aproximadamente-kg-4733311,achado,"Músculo Bovino Carrefour, cerca de 1 kg. O Músculo Pedaço de 400 g dá 404 desde 23/12/2026; a página nova foi achada pela busca do Google (o site do Carrefour mostra captcha a este computador). Conferir o nome na coleta de 24/12."
 P176,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
 P176,hortifruti,https://www.naturaldaterra.com.br/musculo-de-primeira-bovino/p,achado,
 P176,mambo,https://www.mambo.com.br/musculo-bovino-resfriado-tradicional-em-pedacos/p,achado,
@@ -2248,7 +2248,7 @@ P197,st-marche,https://marche.com.br/products/mandioca-descascada-stm-kg,achado,
 P197,tenda,https://www.tendaatacado.com.br/produto/mandioca-descascada-1kg,achado,
 P198,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada desde 19/12/2026.
 P198,barbosa,https://www.barbosasupermercados.com.br/?produto=BrOcolis_Ninja_MaCo,achado,
-P198,carrefour,https://mercado.carrefour.com.br/brocolis-ninja-carrefour-unidade-2911914/p,achado,
+P198,carrefour,https://mercado.carrefour.com.br/produto/brocolis-ninja-buque-carrefour-unidade-11443,achado,"Brócolis Ninja Buquê Carrefour, 1 unidade. O Brócolis Ninja Carrefour Unidade dá 404 desde 23/12/2026; a página nova foi achada pela busca do Google (o site do Carrefour mostra captcha a este computador). Conferir o nome na coleta de 24/12."
 P198,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
 P198,hortifruti,https://www.naturaldaterra.com.br/brocolis-ninja-unidade/p,achado,
 P198,mambo,https://www.mambo.com.br/brocolis-ninja-bandeja-300g/p,variante,Embalagem diferente; comparar por unidade.
@@ -2325,7 +2325,7 @@ P204,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 
 P204,hortifruti,https://www.naturaldaterra.com.br/oleo-de-girassol-liza-900ml/p,achado,
 P204,mambo,https://www.mambo.com.br/oleo-de-girassol-liza-especiais-900ml/p,achado,
 P204,nagumo,https://www.nagumo.com.br/%C3%B3leo-de-girassol-liza-900-ml-140119.html,achado,
-P204,oba,https://www.obahortifruti.com.br/oleio-de-girassol-liza-900-ml/p,achado,
+P204,oba,,nao_achado,Em 23/12/2026 a página antiga dá 404 e a busca do site não acha mais o óleo de girassol Liza: o Oba deixou de vender pela internet. Antes: Óleo de Girassol Liza 900ml.
 P204,pao-de-acucar,https://www.paodeacucar.com/produto/7614/oleo-de-girassol-tipo-1-liza-especiais-garrafa-900ml,achado,
 P204,santa-luzia,https://www.santaluzia.com.br/oleo-de-girassol-liza-especiais-900ml--678104/p,achado,
 P204,st-marche,https://marche.com.br/products/oleo-de-girassol-liza-pet-900ml,achado,
