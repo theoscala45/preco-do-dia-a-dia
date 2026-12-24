@@ -23,7 +23,7 @@ Regras (ver data/LEIAME.md):
 Saida padrao: data/precos/AAAA-MM.csv (uma linha por produto, CEP e dia) e data/execucoes.csv (uma linha por rede, CEP e dia).
 As linhas de execucao sao gravadas a cada CEP, para nada se perder se o tempo acabar no meio.
 """
-import argparse, base64, csv, datetime, gzip, html, json, os, random, re, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import argparse, base64, csv, datetime, gzip, html, json, os, random, re, sys, time, traceback, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from zoneinfo import ZoneInfo
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1023,7 +1023,8 @@ def coletar_unico(rede, links, hoje, limite, arq_precos, arq_exec, pw=None, refa
         print(f"[{rede.rede_id}] ja lido hoje, pulando", flush=True); return
     if not refazer and bloqueou_hoje(rede.rede_id, hoje, arq_exec):
         print(f"[{rede.rede_id}] bloqueou hoje, nao volta antes de amanha", flush=True); return
-    rp = robots(rede)
+    rp = ler_robots(rede, hoje, arq_exec)
+    if rp is None: return
     paginas = [l for l in links if rp.can_fetch("*", l["url"])]
     if limite: paginas = paginas[:limite]
     linhas, erros, sem_preco, inicio, resultado = [], [], 0, time.time(), ""
@@ -1168,6 +1169,9 @@ PAUSADAS = {
                      "loja da noite, e de novo em 23/12, ja na 2a loja (C22, pagina 137)"),
     "barbosa": (None, "fora da coleta desde 21/12/2026 (escolha do Theo): desde 20/12 a pagina nao abre o produto nos "
                       "servidores do GitHub (no Brasil abre normal); o site passou a usar a verificacao da Cloudflare"),
+    "carrefour": (None, "pausado em 24/12/2026 ate o Theo decidir: desde a noite de 23/12 o site responde com captcha "
+                        "(403) ao computador de teste, e em 24/12 o robots.txt nao abriu no GitHub (a parte Unico parou "
+                        "nele nas 4 coletas do dia)"),
 }
 
 REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba(), Hortifruti(), Giga(), Andorinha()]
@@ -1183,6 +1187,21 @@ def robots(rede):
         if e.code != 404: raise
         rp.parse([])   # o site nao tem robots.txt (o Nagumo, por exemplo): pela regra do arquivo, nada e proibido
     return rp
+
+
+def ler_robots(rede, hoje, arq_exec):
+    """O robots.txt da rede, ou None quando ele nao abre: a linha do dia fica registrada e a rede para ali, sem ler
+    nenhuma pagina. 403 ou 429 = a rede recusou o coletor ("bloqueado": a reserva nao volta nela no mesmo dia, e o
+    aviso da manha manda e-mail). Antes de 24/12/2026, na parte Unico, esse erro derrubava a parte inteira: o
+    robots.txt do Carrefour nao abriu no GitHub e o Pao de Acucar, o Santa Luzia, a St Marche, o Mambo e a Andorinha
+    nem comecaram, nas 4 coletas do dia."""
+    try:
+        return robots(rede)
+    except Exception as e:
+        resultado = "bloqueado" if getattr(e, "code", None) in (403, 429) else "falha"
+        acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": "", "produtos_tentados": 0, "produtos_lidos": 0, "resultado": resultado, "erro": limpar(f"robots.txt inacessivel: {e}")}])
+        print(f"[{rede.rede_id}] {resultado}: o robots.txt nao abriu ({e}); a rede para aqui", flush=True)
+        return None
 
 
 def conferir_bloqueio(resposta, pg):
@@ -1260,11 +1279,8 @@ def coletar_rede(pw, rede, links, ceps, hoje, limite, diag, arq_precos, arq_exec
     if not refazer and bloqueou_hoje(rede.rede_id, hoje, arq_exec):
         print(f"[{rede.rede_id}] bloqueou hoje, nao volta antes de amanha", flush=True); return
     ja = set() if refazer else {(e["rede_id"], e["cep_id"]) for e in ler(arq_exec) + ler(os.path.join(RAIZ, "data", "execucoes.csv")) if e["data"] == hoje and terminou_bem(e)}
-    try:
-        rp = robots(rede)
-    except Exception as e:
-        acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": "", "produtos_tentados": 0, "produtos_lidos": 0, "resultado": "falha", "erro": limpar(f"robots.txt inacessivel: {e}")}])
-        return
+    rp = ler_robots(rede, hoje, arq_exec)
+    if rp is None: return
     paginas = [l for l in links if rp.can_fetch("*", l["url"])]
     if limite: paginas = paginas[:limite]
     por_loja = getattr(rede, "por_loja", False)
@@ -1391,6 +1407,7 @@ def main():
     else:
         arq_precos, arq_exec = os.path.join(RAIZ, "data", "precos", f"{hoje[:7]}.csv"), os.path.join(RAIZ, "data", "execucoes.csv")
     links = ler(os.path.join(RAIZ, "data", "links.csv"))
+    erro_inesperado = False
     with sync_playwright() as pw:
         for rede in [r for r in REDES if not a.redes or r.rede_id in a.redes.split(",")]:
             volta, motivo = PAUSADAS.get(rede.rede_id, ("", ""))
@@ -1399,19 +1416,27 @@ def main():
             da_rede = [l for l in links if l["rede_id"] == rede.rede_id and l["status"] in LINKS_QUE_ENTRAM and l["url"]]
             print(f"[{rede.rede_id}] {len(da_rede)} paginas de produto, {len(ceps)} CEPs", flush=True)
             if not da_rede: continue   # rede ainda sem links conferidos
-            if distritos is not None:
-                if distritos.get(rede.rede_id):
-                    coletar_rede(pw, rede, da_rede, distritos[rede.rede_id], hoje, a.limite, a.diagnostico, arq_precos, arq_exec, a.refazer)
-                continue
-            so_unico = a.zona.lower() == "unico"
-            if getattr(rede, "preco_unico", False):
-                # preco unico: uma vez por noite. Na coleta por zona, estas redes ficam numa parte so delas ("Unico")
-                if not a.zona or so_unico:
-                    coletar_unico(rede, da_rede, hoje, a.limite, arq_precos, arq_exec, pw, a.refazer)
-                continue
-            if so_unico: continue
-            coletar_rede(pw, rede, da_rede, ceps + (extras.get(rede.rede_id, []) if a.com_distritos else []), hoje, a.limite, a.diagnostico, arq_precos, arq_exec, a.refazer)
+            # um erro inesperado numa rede fica registrado e a coleta segue para a proxima (na parte Unico as redes
+            # rodam uma depois da outra; em 24/12/2026 o erro do Carrefour parou as outras 5)
+            try:
+                if distritos is not None:
+                    if distritos.get(rede.rede_id):
+                        coletar_rede(pw, rede, da_rede, distritos[rede.rede_id], hoje, a.limite, a.diagnostico, arq_precos, arq_exec, a.refazer)
+                    continue
+                so_unico = a.zona.lower() == "unico"
+                if getattr(rede, "preco_unico", False):
+                    # preco unico: uma vez por noite. Na coleta por zona, estas redes ficam numa parte so delas ("Unico")
+                    if not a.zona or so_unico:
+                        coletar_unico(rede, da_rede, hoje, a.limite, arq_precos, arq_exec, pw, a.refazer)
+                    continue
+                if so_unico: continue
+                coletar_rede(pw, rede, da_rede, ceps + (extras.get(rede.rede_id, []) if a.com_distritos else []), hoje, a.limite, a.diagnostico, arq_precos, arq_exec, a.refazer)
+            except Exception as e:
+                traceback.print_exc()
+                erro_inesperado = True
+                acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": "", "produtos_tentados": 0, "produtos_lidos": 0, "resultado": "falha", "erro": limpar(f"erro do coletor: {type(e).__name__}: {e}")}])
     print("fim", flush=True)
+    if erro_inesperado: sys.exit(1)   # o passo fica vermelho no GitHub, mas o que foi lido e entregue e juntado
 
 
 if __name__ == "__main__":
