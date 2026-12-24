@@ -3582,6 +3582,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-23,tenda,C24,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
 2026-12-23,tenda,C25,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
 2026-12-23,tenda,CIDADE ADEMAR,168,168,ok,,
+2026-12-24,andorinha,,178,178,ok,,loja do Mandaqui (preco unico do site)
 2026-12-24,giga,C01,183,183,ok,,Giga regiao gigavc901
 2026-12-24,giga,C02,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
 2026-12-24,giga,C03,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
@@ -3632,6 +3633,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-24,hortifruti,C23,0,0,sem_entrega,o site avisa que nao atende este CEP,
 2026-12-24,hortifruti,C24,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
 2026-12-24,hortifruti,C25,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-24,mambo,,191,190,parcial,P199: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
 2026-12-24,oba,C01,106,106,ok,,
 2026-12-24,oba,C02,106,106,ok,,
 2026-12-24,oba,C03,106,106,ok,,
@@ -3657,6 +3659,9 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-24,oba,C23,106,106,ok,,
 2026-12-24,oba,C24,106,106,ok,,
 2026-12-24,oba,C25,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-24,pao-de-acucar,,187,185,parcial,P051: Locator.wait_for: Timeout 25000ms exceeded.; P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
+2026-12-24,santa-luzia,,108,107,parcial,P142: pagina sem dados de produto,preco unico do site
+2026-12-24,st-marche,,182,182,ok,,preco unico do site
 2026-12-24,tenda,C01,168,168,ok,,
 2026-12-24,tenda,C02,168,168,ok,,
 2026-12-24,tenda,C03,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
