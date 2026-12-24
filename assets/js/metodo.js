@@ -36,7 +36,7 @@ $('estadoColeta').textContent = dados.exemplo
     : 'A coleta ainda não está rodando. Por isso os preços que o site mostra hoje são inventados, e a faixa no topo avisa. Ela some sozinha quando o site passar a usar os preços reais.')
   : `Os preços do site vêm da coleta. A última data lida é ${new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR')}.`;
 if (links.length) {
-  const nomes = { tenda: 'Tenda', atacadao: 'Atacadão', carrefour: 'Carrefour', 'pao-de-acucar': 'Pão de Açúcar', sonda: 'Sonda', 'santa-luzia': 'Santa Luzia', hirota: 'Hirota', 'st-marche': 'St Marche', nagumo: 'Nagumo', mambo: 'Mambo', barbosa: 'Barbosa', oba: 'Oba', hortifruti: 'Hortifruti Natural da Terra', giga: 'Giga Atacado', andorinha: 'Andorinha Hiper Center' };
+  const nomes = { tenda: 'Tenda', atacadao: 'Atacadão', carrefour: 'Carrefour', 'pao-de-acucar': 'Pão de Açúcar', sonda: 'Sonda', 'santa-luzia': 'Santa Luzia', hirota: 'Hirota', 'st-marche': 'St Marche', nagumo: 'Nagumo', mambo: 'Mambo', barbosa: 'Barbosa', oba: 'Oba', hortifruti: 'Hortifruti Natural da Terra', giga: 'Giga Atacado', andorinha: 'Andorinha Hiper Center', semar: 'Semar' };
   // só os produtos da cesta do site e só as redes que o site lê (as que saíram da coleta ficam de fora, 23/12/2026)
   const daCesta = new Set(dados.produtos.map(p => p.id)), fora = dados.redes_fora || [];
   const frases = Object.keys(nomes).filter(r => !fora.includes(r) && links.some(l => l.rede_id === r)).map(r => {

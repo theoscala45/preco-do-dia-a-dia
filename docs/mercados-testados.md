@@ -6,7 +6,7 @@ Theo pedir, e aí dizer que é um teste repetido e o que mudou desde o último.
 Atenção: o que conta é a coleta no GitHub, não o computador de teste. Atacadão, Barbosa e Sonda abriam no computador de
 teste e falhavam ou bloqueavam no GitHub.
 
-## Na coleta (24/12/2026, tarde)
+## Na coleta (24/12/2026, noite)
 
 | Mercado | Desde |
 |---|---|
@@ -19,6 +19,7 @@ teste e falhavam ou bloqueavam no GitHub.
 | Hortifruti Natural da Terra | 23/12/2026 |
 | Giga Atacado | 24/12/2026 (escolha do Theo depois da coleta de teste de 23/12) |
 | Andorinha Hiper Center | 24/12/2026 (escolha do Theo depois da coleta de teste de 23/12) |
+| Semar | 25/12/2026 (escolha do Theo depois do teste com a cesta inteira no GitHub em 24/12) |
 
 ## Saíram depois de entrar
 
@@ -66,7 +67,7 @@ plataforma recusa ao navegador automático os programas e as fotos da página. P
 | Varanda | 23/12 | só 523 produtos gourmet, uns 26 dos 200 da cesta |
 | Covabra | 23/12 | só região de Campinas |
 | Oxxo | 23/12 | só iFood |
-| Semar | 23/12 e 24/12 | 23/12: coleta de teste ok (27 de 27 páginas, 6 sem estoque), mas o Theo escolheu Giga e Andorinha. 24/12 (teste repetido, pedido do Theo, com a cesta inteira pelo coletor): 193 de 200 produtos no catálogo; no GitHub 193 de 193 páginas lidas em 20 min, 0 bloqueio, 161 com preço e 32 sem estoque; preços uns 6% abaixo da mediana das outras redes. Loja de São Miguel (zona leste); o site abre nela e não deixa trocar de loja no navegador automático. Resultado em `docs/teste-semar/`. Esperando a decisão do Theo |
+| Semar | 23/12 e 24/12 | 23/12: coleta de teste ok (27 de 27 páginas, 6 sem estoque), mas o Theo escolheu Giga e Andorinha. 24/12 (teste repetido, pedido do Theo, com a cesta inteira pelo coletor): 193 de 200 produtos no catálogo; no GitHub 193 de 193 páginas lidas em 20 min, 0 bloqueio, 161 com preço e 32 sem estoque; preços uns 6% abaixo da mediana das outras redes. Loja de São Miguel (zona leste); o site abre nela e não deixa trocar de loja no navegador automático. Resultado em `docs/teste-semar/`. **Entrou na coleta em 25/12/2026 (escolha do Theo: "Sim, pôr na coleta")** |
 | Fort Atacadista | 23/12 | coleta de teste: o site abre na loja de Balneário Camboriú (SC) e a escolha da loja não funciona no navegador automático (programas da página recusados); só 1 loja na capital (Interlagos); 21 de 29 da amostra no catálogo |
 | Lopes | 23/12 | só iFood |
 | Shopper | 23/12 | catálogo só com login; aplicativo |

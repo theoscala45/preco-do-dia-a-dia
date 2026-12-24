@@ -860,12 +860,18 @@ class Andorinha:
     pausa = (4.0, 7.0)
     loja = "loja do Mandaqui (preco unico do site)"
     pg = None
+    # Semar (24/12/2026): as etiquetas antes do titulo ("Clube", "Oferta")
+    preco_cheio_no_clube = False   # com a etiqueta "Clube" o preco do bloco e so para quem e do clube (ver preco_sem_clube)
+    kg_pelo_estoque = False        # "400,35 kg em estoque" = vendido por quilo, mesmo sem "kg" ao lado do preco
     # o bloco do produto: o primeiro ancestral do titulo que tem um preco ou o aviso de sem estoque
     JS = """() => { const h = document.querySelector('h1'); if (!h) return null;
       let e = h, b = null;
       for (let i = 0; i < 8 && e.parentElement; i++) { e = e.parentElement;
         if (/R\\$|sem estoque|indispon/i.test(e.innerText)) { b = e; break; } }
-      return {nome: h.innerText.trim(), bloco: b ? b.innerText.replace(/\\s+/g, ' ') : ''}; }"""
+      const filhos = b ? [...b.querySelectorAll('*')] : [];
+      const etiquetas = filhos.filter(x => !x.children.length && (x.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING))
+        .map(x => (x.textContent || '').trim()).filter(t => t && t.length < 25);
+      return {nome: h.innerText.trim(), bloco: b ? b.innerText.replace(/\\s+/g, ' ') : '', etiquetas}; }"""
 
     def ler_pagina(self, url):
         pg = self.pg
@@ -891,9 +897,42 @@ class Andorinha:
             if m.group(1) or re.search(r"\bcart[aã]o\b|\bclube\b", perto, re.I): continue
             valor = m.group(2); break
         if not valor: raise RuntimeError("preco nao encontrado na pagina")
-        kg = re.search(r"R\$\s*[\d.]+,\d{2}\s*/?\s*kg\b", bloco, re.I)
+        if self.preco_cheio_no_clube and "Clube" in v.get("etiquetas", []):
+            valor = self.preco_sem_clube(url, pg.content())
+        kg = re.search(r"R\$\s*[\d.]+,\d{2}\s*/?\s*kg\b", bloco, re.I) or (self.kg_pelo_estoque and re.search(r"\d\s*kg em estoque", bloco, re.I))
         return {"nome": nome, "tamanho": tamanho_do_nome(nome), "preco": f"{float(valor.replace('.', '').replace(',', '.')):.2f}", "unidade": "kg" if kg else "un", "disponivel": True}
 
+    @staticmethod
+    def preco_sem_clube(url, pagina):
+        """Preco para quem nao e do clube, nos dados que a propria pagina do produto traz (o bloco "pricing" da loja):
+        o preco promocional quando ha promocao para todos, senao o preco normal. O preco do clube fica num bloco a parte
+        ("productPromotion", ligado a promocao do clube). Ex. (24/12/2026): leite Hercules, R$ 4,79 no clube e R$ 5,19
+        para os outros; Ancho Friboi, R$ 53,90 no clube e R$ 59,90 (promocao para todos, antes R$ 62,99)."""
+        pid = re.search(r"/produtos/(\d+)", url).group(1)
+        achados = sorted(re.findall(r'"StorefrontProductPricing:(%s\d+)":(\{[^{}]*\})' % pid, pagina), key=lambda a: len(a[0]))
+        if not achados: raise RuntimeError("produto do clube sem o preco para quem nao e do clube")
+        d = json.loads(achados[0][1])
+        preco = d.get("promotionalPrice") if d.get("promotion") and d.get("promotionalPrice") else d.get("price")
+        if not preco: raise RuntimeError("produto do clube sem o preco para quem nao e do clube")
+        return f"{float(preco):.2f}".replace(".", ",")
+
+
+class Semar(Andorinha):
+    """Semar (semarentrega.com.br), rede da zona leste e do interior. A loja da internet e da mesma plataforma da
+    Andorinha (osuper) e usa o mesmo leitor. O site abre na loja 04, Sao Miguel Paulista (zona leste), e mostra o preco
+    dela; a troca de loja depende de programas que o servidor de arquivos da plataforma recusa ao navegador automatico
+    (o coletor nao contorna), entao o preco e o da loja de Sao Miguel, um so para a cidade. O robots.txt (feito pela
+    Cloudflare) libera /produtos/. Diferencas da Andorinha: produto com a etiqueta "Clube" tem desconto so para quem e
+    do Clube Semar ("descontos exclusivos", diz a pagina de duvidas), e nele entra o preco para quem nao e do clube
+    (preco_sem_clube; no navegador automatico a pagina nao mostra o preco riscado); alguns produtos por peso mostram o
+    preco sem "kg" ao lado, mas o estoque em kg ("400,35 kg em estoque"), e nesses vale o preco do quilo. Teste no GitHub em 24/12/2026: 193 de 193 paginas,
+    sem bloqueio, 20 min. Na coleta desde 25/12/2026 (escolha do Theo)."""
+    rede_id = "semar"
+    site = "https://www.semarentrega.com.br"
+    hosts = ("semarentrega.com.br",)
+    loja = "loja de Sao Miguel (preco unico do site)"
+    preco_cheio_no_clube = True
+    kg_pelo_estoque = True
 
 def ler_schema(url, marca_de_produto):
     """Le uma pagina de produto sem navegador e pega nome, preco e estoque nos dados padronizados (schema.org)."""
@@ -1174,7 +1213,7 @@ PAUSADAS = {
                         "como a pagina 'Captcha')"),
 }
 
-REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba(), Hortifruti(), Giga(), Andorinha()]
+REDES = [Tenda(), Atacadao(), Carrefour(), PaoDeAcucar(), Sonda(), SantaLuzia(), StMarche(), Hirota(), Nagumo(), Mambo(), Barbosa(), Oba(), Hortifruti(), Giga(), Andorinha(), Semar()]
 
 
 def robots(rede):
