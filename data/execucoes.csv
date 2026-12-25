@@ -3696,7 +3696,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-25,giga,C05,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
 2026-12-25,giga,C06,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
 2026-12-25,giga,C07,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
-2026-12-25,giga,C08,183,0,falha,as 3 primeiras paginas falharam: P005: Locator.click: Timeout 20000ms exceeded.,
+2026-12-25,giga,C08,183,183,ok,,Giga regiao gigavc905
 2026-12-25,giga,C09,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
 2026-12-25,giga,C10,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
 2026-12-25,giga,C11,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
@@ -3724,7 +3724,7 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-25,hortifruti,C08,141,138,parcial,mesma loja do C05: precos repetidos; P102: pagina nao existe mais (404); P210: pagina nao existe mais (404); P215: pagina nao existe mais (404),Hortifruti regiao 859EBC
 2026-12-25,hortifruti,C09,141,138,parcial,mesma loja do C05: precos repetidos; P102: pagina nao existe mais (404); P210: pagina nao existe mais (404); P215: pagina nao existe mais (404),Hortifruti regiao 859EBC
 2026-12-25,hortifruti,C10,141,138,parcial,mesma loja do C05: precos repetidos; P102: pagina nao existe mais (404); P210: pagina nao existe mais (404); P215: pagina nao existe mais (404),Hortifruti regiao 859EBC
-2026-12-25,hortifruti,C11,141,131,parcial,P029: preco nao encontrado na pagina; P089: pagina nao existe mais (404); P102: pagina nao existe mais (404); P146: pagina nao existe mais (404); P193: pagina nao existe mais (404); P194: pagina nao existe mais (404); e mais 4,Natural da Terra regiao 90EF23
+2026-12-25,hortifruti,C11,141,138,parcial,P102: pagina nao existe mais (404); P137: pagina nao existe mais (404); P146: pagina nao existe mais (404),Natural da Terra regiao 90EF23
 2026-12-25,hortifruti,C12,141,136,parcial,P102: pagina nao existe mais (404); P146: pagina nao existe mais (404); P193: pagina nao existe mais (404); P194: pagina nao existe mais (404); P197: pagina nao existe mais (404),Natural da Terra regiao F7C800
 2026-12-25,hortifruti,C13,141,136,parcial,mesma loja do C12: precos repetidos; P102: pagina nao existe mais (404); P146: pagina nao existe mais (404); P193: pagina nao existe mais (404); P194: pagina nao existe mais (404); P197: pagina nao existe mais (404),Natural da Terra regiao F7C800
 2026-12-25,hortifruti,C14,141,138,parcial,mesma loja do C05: precos repetidos; P102: pagina nao existe mais (404); P210: pagina nao existe mais (404); P215: pagina nao existe mais (404),Hortifruti regiao 859EBC
