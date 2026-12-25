@@ -1316,7 +1316,7 @@ P102,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada de
 P102,barbosa,https://www.barbosasupermercados.com.br/?produto=Bisnaguinha_Seven_BoysOriginal300g,achado,
 P102,carrefour,https://mercado.carrefour.com.br/bisnaguinha-seven-boys-300g-1006355/p,achado,
 P102,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
-P102,hortifruti,https://www.naturaldaterra.com.br/bisnaga-tradicional-seven-boys-300g/p,achado,
+P102,hortifruti,https://www.naturaldaterra.com.br/bisnaguinha-tradicional-seven-boys-300g/p,achado,Em 25/12/2026 a página antiga deu 404; a nova (mesmo produto) veio da lista de produtos do site (sitemap).
 P102,mambo,https://www.mambo.com.br/bisnaguinha-original-seven-boys-300g/p,achado,
 P102,nagumo,https://www.nagumo.com.br/categoria/departamentos/padaria/industrializada/paes-industrializados/bisnaguinha-seven-boys-300g-387422.html,achado,
 P102,oba,,nao_achado,Não apareceu no mapa do site nem na busca.
@@ -1813,7 +1813,7 @@ P142,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 
 P142,hortifruti,https://www.naturaldaterra.com.br/creme-de-leite-piracanjuba-200g/p,achado,
 P142,mambo,https://www.mambo.com.br/creme-de-leite-piracanjuba-200g/p,achado,
 P142,nagumo,https://www.nagumo.com.br/categoria/mercearia-salgada/confeitaria-e-preparo/creme-leite/creme-de-leite-piracanjuba-200g-428484.html,achado,
-P142,oba,https://www.obahortifruti.com.br/creme-de-leite-piracanjuba-200g/p,achado,
+P142,oba,,nao_achado,"Em 25/12/2026 a página antiga dá 404. A busca do site ainda mostra ""Creme de Leite Leve Piracanjuba 200g"", mas a página dele (creme-de-leite-piracanjuba-200g-1915) também dá 404, até no navegador comum. Ver de novo mais tarde."
 P142,pao-de-acucar,https://www.paodeacucar.com/produto/143696/creme-de-leite-piracanjuba-200g,achado,
 P142,santa-luzia,https://www.santaluzia.com.br/creme-de-leite-zero-lactose-piracanjuba-200g-1090631/p,variante,
 P142,sonda,https://www.sondadelivery.com.br/delivery/produto/creme-de-leite-piracanjuba-200g/1000024157,achado,
@@ -1865,7 +1865,7 @@ P147,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 
 P147,hortifruti,https://www.naturaldaterra.com.br/amido-de-milho-maizena-200g-1/p,achado,
 P147,mambo,https://www.mambo.com.br/amido-de-milho-tradicional-maizena-200g/p,achado,
 P147,nagumo,https://www.nagumo.com.br/categoria/departamentos/basicos-e-matinais/matinais/alimento-infantil/amido-de-milho-maizena-200g-101783.html,achado,
-P147,oba,https://www.obahortifruti.com.br/amido-de-milho-maizena-200g/p,achado,
+P147,oba,,nao_achado,"Em 25/12/2026 a página antiga dá 404, e nem o mapa do site (sitemap) nem a busca acham amido de milho."
 P147,pao-de-acucar,https://www.paodeacucar.com/produto/100181/amido-de-milho-maizena-tradicional-200g,achado,
 P147,santa-luzia,https://www.santaluzia.com.br/amido-de-milho-maizena-200g-701505/p,achado,
 P147,sonda,https://www.sondadelivery.com.br/delivery/produto/amido-de-milho-maizena-200g/1000025885,achado,
