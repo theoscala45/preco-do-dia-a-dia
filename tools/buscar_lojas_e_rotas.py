@@ -34,8 +34,18 @@ REDES = {
     "mambo": (["Mambo", "Supermercado Mambo", "Mambo Supermercados"], ["mambo"]),
     "barbosa": (["Barbosa Supermercados", "Supermercado Barbosa", "Barbosa"], ["barbosa"]),
     "oba": (["Oba Hortifruti", "Oba"], ["oba hortifruti", "oba "]),
+    # 25/12/2026: as quatro redes que entraram em dezembro. No Hortifruti, so o nome "Natural da Terra": as lojas do grupo
+    # em Sao Paulo levam esse nome, e "hortifruti" sozinho e o nome comum de qualquer quitanda (o mapa pegava outras lojas).
+    "giga": (["Giga Atacado"], ["giga atacad"]),
+    "andorinha": (["Andorinha Hiper Center"], ["andorinha hiper"]),
+    "hortifruti": (["Natural da Terra", "Hortifruti"], ["natural da terra"]),
+    "semar": ([], []),   # lojas do site do Semar (ver DO_SITE)
 }
-TIPOS = {"supermarket", "wholesale", "department_store", "mall", "greengrocer", "deli"}
+# Redes cujas lojas vem da lista do proprio site da rede, porque o OpenStreetMap nao tem as lojas da cidade: "lojas" nao
+# busca de novo e mantem as linhas de data/lojas.csv. Semar (25/12/2026): faltavam Sao Miguel Paulista (a loja dos precos)
+# e Guaianases; os enderecos vieram de semarentrega.com.br/3001/nossas-lojas e as coordenadas, do Nominatim.
+DO_SITE = {"semar"}
+TIPOS = {"supermarket", "wholesale", "department_store", "mall", "greengrocer", "deli", "health_food"}
 FORA = ["tenda dos", "tenda 1", "tenda 2", "tenda da", "tenda do ", "express", "minuto", "posto", "drogaria", "farmácia", "farmacia", "estacionamento", "banco", "sorvete", "eletro", "atacadão dos", "atacadao dos", "atacadão de", "atacadao de", "atacadão da", "atacadão do"]
 
 
@@ -82,10 +92,10 @@ def endereco(a):
 def lojas(so=None):
     """so: lista de redes para buscar de novo. As outras redes ficam como estao em data/lojas.csv."""
     linhas = []
-    if so:
-        linhas = [{**l, "lat": float(l["lat"]), "lon": float(l["lon"])} for l in csv.DictReader(open(os.path.join(RAIZ, "data", "lojas.csv"), encoding="utf-8")) if l["rede_id"] not in so]
+    antigas = [{**l, "lat": float(l["lat"]), "lon": float(l["lon"])} for l in csv.DictReader(open(os.path.join(RAIZ, "data", "lojas.csv"), encoding="utf-8"))]
+    linhas = [l for l in antigas if (so and l["rede_id"] not in so) or l["rede_id"] in DO_SITE]
     for rede, (buscas, nomes) in REDES.items():
-        if so and rede not in so: continue
+        if (so and rede not in so) or rede in DO_SITE: continue
         achadas, vistos = [], set()
         for q in buscas:
             fora = []
