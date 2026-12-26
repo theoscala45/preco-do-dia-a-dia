@@ -1,2 +1,2 @@
-Mapa das lojas, 2026-12-17 19:55 (push)
+Mapa das lojas, 2026-12-26 15:50 (push)
 data/distritos_lojas.csv: 384 linhas, 0 conferidas agora, 101 com erro ou sem loja
