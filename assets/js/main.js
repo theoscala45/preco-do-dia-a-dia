@@ -1,18 +1,20 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261225a';
-import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261225a';
-import { pulo } from './cards.js?v=20261225a';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261225a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261226b';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261226b';
+import { pulo } from './cards.js?v=20261226b';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261226b';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261225a';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261225a';
+import { aoAparecer } from './aparecer.js?v=20261226b';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261226b';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
 // remedir no meio da rolagem faz o iPhone perder o embalo e a página parar (era o que acontecia logo depois do CEP).
 const remedir = () => { if (!celularLeve || scrollY < 2) ScrollTrigger.refresh(); };
 
-const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas');
+// rotas-lojas: só a lista das lojas (~45 KB); os caminhos de carro vêm do arquivo do distrito, quando a pessoa escolhe um
+// bairro (pedido em 26/12/2026: antes a página esperava o rotas.json inteiro, ~830 KB, para aparecer)
+const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas-lojas');
 iniciar(dados);
 // aviso curto: de quando são os preços
 const diaLido = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
@@ -145,12 +147,14 @@ const redesDe = i => (estado.cepDado && i === estado.ponto ? redesNoLugar(i, est
   } else gsap.set(barrasHoje, { scaleX: alvoBarra });
 }
 // rota e loja mais próxima de cada rede, por ponto (OpenStreetMap)
-// a rota até a loja: saindo do distrito da pessoa quando ela tem um (estado.rotasLugar), senão do ponto de coleta
-const rotaDe = (i, k) => (estado.rotasLugar && i === estado.ponto ? estado.rotasLugar.redes : rotas.pontos.find(p => p.id === geo.pontos[i].id)?.redes)?.[dados.redes[k].id];
+// a rota até a loja: saindo do distrito da pessoa (estado.rotasLugar). Se o arquivo do distrito não chegou, não há rota
+// ("Sem loja no mapa"): os caminhos dos pontos de coleta ficam só no rotas.json, que a página não baixa mais
+const rotaDe = (i, k) => (estado.rotasLugar && i === estado.ponto ? estado.rotasLugar.redes : rotas.pontos?.find(p => p.id === geo.pontos[i].id)?.redes)?.[dados.redes[k].id];
 
 // ---------- mapa
 // O mapa ao vivo (a biblioteca MapLibre, as ruas e as rotas) é a parte mais pesada da página. Ele não segura mais o resto
-// (pedido em 08/12/2026: site mais leve e rápido). No computador ele começa a baixar logo, em paralelo com o resto.
+// (pedido em 08/12/2026: site mais leve e rápido). No computador ele começa a baixar quando os dados chegam (antes de 26/12/2026
+// ele baixava junto com tudo e atrasava as animações e os dados).
 // No celular a abertura é uma foto da cidade, então o mapa ao vivo só é baixado quando a pessoa toca no campo do CEP
 // (para já estar pronto quando o CEP for aceito) ou quando um bairro é escolhido.
 // "mapa" guarda o que foi pedido antes de o mapa chegar (cena, CEP escolhido, gestos) e repassa quando ele chega.
@@ -167,7 +171,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261225a').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261226b').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })), lojas: lojasNoMapa(rotas, dados),
       var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
@@ -214,7 +218,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261225a');
+  l('modulepreload', 'assets/js/mapa.js?v=20261226b');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }

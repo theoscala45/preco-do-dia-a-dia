@@ -1,8 +1,8 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261225a';
+import { aoAparecer } from './aparecer.js?v=20261226b';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo, periodoDaSerie, ipcaDoPeriodo } from './base.js?v=20261225a';
-import { caixasDoCep } from './cep-caixas.js?v=20261225a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo, periodoDaSerie, ipcaDoPeriodo } from './base.js?v=20261226b';
+import { caixasDoCep } from './cep-caixas.js?v=20261226b';
 
 const [dados, geo] = await carregar('dados', 'geo');
 iniciar(dados);
@@ -175,7 +175,7 @@ $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) +
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261225a');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261226b');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido em 08/12/2026).

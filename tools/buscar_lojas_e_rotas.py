@@ -9,6 +9,11 @@ Passos (rodar nesta ordem, um por vez):
   python3 tools/buscar_lojas_e_rotas.py distritos -> assets/rotas-distritos/ (as mesmas rotas e desvios saindo de cada um dos 96 distritos)
   python3 tools/buscar_lojas_e_rotas.py rede barbosa -> rede nova: acrescenta so as lojas, rotas e desvios dela em
                                                       assets/rotas.json e assets/rotas-distritos/ (as outras redes ficam como estao)
+  python3 tools/buscar_lojas_e_rotas.py site     -> assets/rotas-lojas.json (refaz a lista de lojas que o site baixa, a partir do rotas.json)
+
+O site nao baixa o rotas.json inteiro (~830 KB, com os caminhos dos 25 pontos): abre com assets/rotas-lojas.json (so as lojas,
+~45 KB) e pega os caminhos nos arquivos de cada distrito (pedido do Theo em 26/12/2026: site mais leve). Todo passo que grava o
+rotas.json grava tambem o rotas-lojas.json (gravar_rotas).
 
 Fontes: Nominatim (busca do OpenStreetMap) para lojas e enderecos, OSRM (servidor de demonstracao) para as rotas.
 Dados (c) colaboradores do OpenStreetMap, licenca ODbL.
@@ -180,7 +185,14 @@ def rotas():
         por_rede = rotas_de(P, todas)
         saida["pontos"].append({"id": cep_id, "lat": P[0], "lon": P[1], "redes": por_rede})
         print(cep_id, {k: v["km"] for k, v in por_rede.items()}, flush=True)
-    json.dump(saida, open(os.path.join(RAIZ, "assets", "rotas.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    gravar_rotas(saida)
+
+
+def gravar_rotas(saida, arq=None):
+    """grava o rotas.json e, ao lado, o rotas-lojas.json (o mesmo sem os caminhos dos pontos), que e o que o site baixa"""
+    json.dump(saida, open(arq or os.path.join(RAIZ, "assets", "rotas.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({k: v for k, v in saida.items() if k != "pontos"}, open(os.path.join(RAIZ, "assets", "rotas-lojas.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, separators=(",", ":"))
 
 
 # ---- desvios (pedido do Theo em 11/12/2026) ----
@@ -279,7 +291,7 @@ def desvios(so=None):
     for P in saida["pontos"]:
         if so and P["id"] not in so: continue
         desvios_de(P, saida)
-        json.dump(saida, open(arq, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))   # grava a cada ponto
+        gravar_rotas(saida, arq)   # grava a cada ponto
 
 
 def desvios_de(P, saida, rapido=False, so_rede=None):
@@ -363,7 +375,7 @@ def rede_nova(rede):
         P["redes"].update(rotas_de((P["lat"], P["lon"]), todas, [rede]))
         if rede not in ATACAREJOS: desvios_de(P, saida, so_rede=rede)
         print(P["id"], rede, P["redes"].get(rede, {}).get("km"), flush=True)
-    json.dump(saida, open(arq, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    gravar_rotas(saida, arq)
     pasta = os.path.join(RAIZ, "assets", "rotas-distritos")
     for d in csv.DictReader(open(os.path.join(RAIZ, "data", "distritos_ceps.csv"), encoding="utf-8")):
         f = os.path.join(pasta, nome_de_arquivo(d["distrito"]) + ".json")
@@ -379,6 +391,7 @@ def rede_nova(rede):
 
 if __name__ == "__main__":
     if sys.argv[1] == "rede": rede_nova(sys.argv[2]); sys.exit()
+    if sys.argv[1] == "site": gravar_rotas(json.load(open(os.path.join(RAIZ, "assets", "rotas.json"), encoding="utf-8"))); sys.exit()
     if sys.argv[1] == "lojas": lojas(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
     elif sys.argv[1] == "desvios": desvios(sys.argv[2].split(",") if len(sys.argv) > 2 else None)
     elif sys.argv[1] == "distritos": distritos(sys.argv[2].split(",") if len(sys.argv) > 2 else None)

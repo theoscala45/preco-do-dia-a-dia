@@ -212,7 +212,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
       km: redes.map(rd => r.redes[rd.id]?.km ?? Infinity),
     };
   };
-  const porPonto = geo.pontos.map(p => montarD(rotas.pontos.find(q => q.id === p.id) || { redes: {} }, p));
+  const porPonto = geo.pontos.map(p => montarD((rotas.pontos || []).find(q => q.id === p.id) || { redes: {} }, p));
   // O lugar da pessoa (pedido em 15/12/2026: quem é do Itaim Bibi vê o Itaim Bibi, não o Planalto Paulista): o
   // distrito dela, com as rotas saindo dele (assets/rotas-distritos/, de tools/buscar_lojas_e_rotas.py distritos). Os preços
   // continuam os do ponto de coleta (lugar.ponto). Sem lugar, tudo sai do ponto de coleta, como antes.

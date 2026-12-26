@@ -1,8 +1,8 @@
 // Página "Produtos": os 200 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, lugarSalvo, nomeDoLugar } from './base.js?v=20261225a';
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, lugarSalvo, nomeDoLugar } from './base.js?v=20261226b';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js?v=20261225a';
-import { bolinhas } from './bolinhas.js?v=20261225a';
+import { precosDoProduto } from './cesta.js?v=20261226b';
+import { bolinhas } from './bolinhas.js?v=20261226b';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';

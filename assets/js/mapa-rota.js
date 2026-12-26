@@ -1,6 +1,6 @@
 // Mapa pequeno da página da lista: o caminho de carro do distrito da pessoa (ou do ponto de coleta) até a loja mais próxima de uma ou duas redes.
 // A primeira rede da lista é o destaque (laranja). A rota se desenha quando o mapa entra na tela.
-import { novoMapa, camadasDeRota, tracar, degrade, acender, apagar, correrLuz, abrir, caixaDe, marcar, CLARO } from './mapa.js?v=20261225a';
+import { novoMapa, camadasDeRota, tracar, degrade, acender, apagar, correrLuz, abrir, caixaDe, marcar, CLARO } from './mapa.js?v=20261226b';
 const { gsap, ScrollTrigger } = window;
 
 export function criarMapaDeRota(el, geo, rotas, { calmo = false } = {}) {
@@ -50,7 +50,7 @@ export function criarMapaDeRota(el, geo, rotas, { calmo = false } = {}) {
     // redes: [{ id, nome }], a primeira é o destaque. Devolve false se não houver rota para o destaque.
     // lugar (opcional): { nome, lat, lon, redes }, o distrito da pessoa com as rotas saindo dele (pedido em 15/12/2026)
     mostrar(ponto, redes, lugar = null) {
-      const r = lugar || rotas.pontos.find(q => q.id === geo.pontos[ponto].id) || { redes: {} };
+      const r = lugar || rotas.pontos?.find(q => q.id === geo.pontos[ponto].id) || { redes: {} };
       const achadas = redes.slice(0, ids.length).map(rd => r.redes[rd.id] || null);
       const chave = ponto + ':' + (lugar?.nome ?? '') + ':' + redes.map(rd => rd.id).join(',');
       if (pedido?.chave === chave) return !!achadas[0];
