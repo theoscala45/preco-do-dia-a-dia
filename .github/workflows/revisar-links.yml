@@ -2,7 +2,8 @@ name: Revisão semanal dos links
 
 # Toda segunda de manhã, lê o que a coleta gravou na última semana (sem abrir nenhum site) e abre a issue
 # "Links para revisar" quando uma página falha vários dias, mostra outro produto, fica sem estoque a semana
-# toda ou nunca é lida. Quando não sobra nada para revisar, a issue é fechada.
+# toda ou nunca é lida. Quando não sobra nada para revisar, a issue é fechada. Desde 26/12/2026 só manda e-mail com link
+# novo (a lista da semana fica no texto da issue).
 
 on:
   schedule:
@@ -26,13 +27,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
-          python coletor/revisar_links.py; achou=$?
-          cat coletor/revisar.md >> "$GITHUB_STEP_SUMMARY"
+          # e-mail só com link novo (pedido do Theo em 26/12/2026): a lista da semana atualiza o texto da issue (sem
+          # e-mail) e só os links que não estavam na semana anterior viram comentário (e-mail)
           aberta=$(gh issue list --state open --search "Links para revisar in:title" --json number --jq '.[0].number')
+          if [ -n "$aberta" ]; then
+            gh issue view "$aberta" --json body --jq .body > coletor/revisar-avisado.md
+            python coletor/revisar_links.py --ja-avisado coletor/revisar-avisado.md; achou=$?
+          else
+            python coletor/revisar_links.py; achou=$?
+          fi
+          cat coletor/revisar.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$achou" != "0" ]; then
-            if [ -n "$aberta" ]; then gh issue comment "$aberta" --body-file coletor/revisar.md
-            else gh issue create --title "Links para revisar" --body-file coletor/revisar.md; fi
+            if [ -z "$aberta" ]; then gh issue create --title "Links para revisar" --body-file coletor/revisar.md
+            else
+              gh issue edit "$aberta" --body-file coletor/revisar.md
+              if [ -s coletor/revisar-novos.md ]; then gh issue comment "$aberta" --body-file coletor/revisar-novos.md; fi
+            fi
           elif [ -n "$aberta" ]; then
-            gh issue close "$aberta" --comment "Nenhum link precisa de revisão nesta semana. Fechando."
+            gh issue edit "$aberta" --body-file coletor/revisar.md
+            gh issue close "$aberta"
           fi
           exit 0
