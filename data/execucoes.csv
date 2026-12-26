@@ -3795,3 +3795,110 @@ data,rede_id,cep_id,produtos_tentados,produtos_lidos,resultado,erro,loja
 2026-12-25,tenda,C24,168,168,ok,mesma regiao do C02 (5 produtos conferidos): precos repetidos,
 2026-12-25,tenda,C25,168,168,ok,mesma regiao do C02 (5 produtos conferidos): precos repetidos,
 2026-12-25,tenda,CIDADE ADEMAR,168,168,ok,,
+2026-12-26,andorinha,,178,178,ok,,loja do Mandaqui (preco unico do site)
+2026-12-26,giga,C01,183,183,ok,,Giga regiao gigavc901
+2026-12-26,giga,C02,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
+2026-12-26,giga,C03,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
+2026-12-26,giga,C04,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
+2026-12-26,giga,C05,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C06,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
+2026-12-26,giga,C07,183,183,ok,mesma loja do C01: precos repetidos,Giga regiao gigavc901
+2026-12-26,giga,C08,183,183,ok,,Giga regiao gigavc905
+2026-12-26,giga,C09,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C10,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C11,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C12,183,183,ok,,Giga regiao gigavc913
+2026-12-26,giga,C13,183,183,ok,mesma loja do C12: precos repetidos,Giga regiao gigavc913
+2026-12-26,giga,C14,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C15,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C16,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C17,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C18,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C19,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C20,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C21,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C22,183,183,ok,,Giga regiao gigavc903
+2026-12-26,giga,C23,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,giga,C24,183,183,ok,mesma loja do C22: precos repetidos,Giga regiao gigavc903
+2026-12-26,giga,C25,0,0,sem_entrega,o site avisa que ainda nao atende esta regiao,
+2026-12-26,hortifruti,C01,0,0,sem_entrega,o site avisa que nao atende este CEP,
+2026-12-26,hortifruti,C02,0,0,sem_entrega,o site avisa que nao atende este CEP,
+2026-12-26,hortifruti,C03,0,0,sem_entrega,o site avisa que nao atende este CEP,
+2026-12-26,hortifruti,C04,0,0,sem_entrega,o site avisa que nao atende este CEP,
+2026-12-26,hortifruti,C05,141,141,ok,,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C06,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C07,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C08,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C09,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C10,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C11,141,139,parcial,P137: pagina nao existe mais (404); P146: pagina nao existe mais (404),Natural da Terra regiao 90EF23
+2026-12-26,hortifruti,C12,141,139,parcial,P137: pagina nao existe mais (404); P146: pagina nao existe mais (404),Natural da Terra regiao F7C800
+2026-12-26,hortifruti,C13,141,139,parcial,mesma loja do C12: precos repetidos; P137: pagina nao existe mais (404); P146: pagina nao existe mais (404),Natural da Terra regiao F7C800
+2026-12-26,hortifruti,C14,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C15,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C16,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C17,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C18,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C19,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C20,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C21,0,0,sem_entrega,o site avisa que nao atende este CEP,
+2026-12-26,hortifruti,C22,0,0,sem_entrega,o site avisa que nao atende este CEP,
+2026-12-26,hortifruti,C23,0,0,sem_entrega,o site avisa que nao atende este CEP,
+2026-12-26,hortifruti,C24,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,hortifruti,C25,141,141,ok,mesma loja do C05: precos repetidos,Hortifruti regiao 859EBC
+2026-12-26,mambo,,191,190,parcial,P199: Locator.wait_for: Timeout 30000ms exceeded.,preco unico do site
+2026-12-26,oba,C01,104,104,ok,,
+2026-12-26,oba,C02,104,104,ok,,
+2026-12-26,oba,C03,104,104,ok,,
+2026-12-26,oba,C04,104,104,ok,,
+2026-12-26,oba,C05,104,104,ok,,
+2026-12-26,oba,C06,104,104,ok,,
+2026-12-26,oba,C07,104,104,ok,,
+2026-12-26,oba,C08,104,104,ok,,
+2026-12-26,oba,C09,104,104,ok,,
+2026-12-26,oba,C10,104,104,ok,,
+2026-12-26,oba,C11,104,104,ok,,
+2026-12-26,oba,C12,104,104,ok,,
+2026-12-26,oba,C13,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-26,oba,C14,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-26,oba,C15,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-26,oba,C16,104,104,ok,,
+2026-12-26,oba,C17,104,104,ok,,
+2026-12-26,oba,C18,104,104,ok,,
+2026-12-26,oba,C19,104,104,ok,,
+2026-12-26,oba,C20,104,104,ok,,
+2026-12-26,oba,C21,104,104,ok,,
+2026-12-26,oba,C22,104,104,ok,,
+2026-12-26,oba,C23,104,104,ok,,
+2026-12-26,oba,C24,104,104,ok,,
+2026-12-26,oba,C25,0,0,sem_entrega,o site avisa que ainda nao entrega neste CEP,
+2026-12-26,pao-de-acucar,,187,185,parcial,P051: Locator.wait_for: Timeout 25000ms exceeded.; P066: Locator.wait_for: Timeout 25000ms exceeded.,preco unico do site
+2026-12-26,santa-luzia,,108,107,parcial,P142: pagina sem dados de produto,preco unico do site
+2026-12-26,semar,,193,193,ok,,loja de Sao Miguel (preco unico do site)
+2026-12-26,st-marche,,182,182,ok,,preco unico do site
+2026-12-26,tenda,C01,168,168,ok,,
+2026-12-26,tenda,C02,168,168,ok,,
+2026-12-26,tenda,C03,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C04,0,0,sem_entrega,o site avisa que nenhuma loja entrega neste CEP (so retirada na loja),
+2026-12-26,tenda,C05,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C06,168,168,ok,,
+2026-12-26,tenda,C07,168,168,ok,precos diferentes de C02: lido inteiro,
+2026-12-26,tenda,C08,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C09,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C10,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C11,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C12,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C13,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C14,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C15,168,168,ok,mesma regiao do C06 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C16,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C17,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C18,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C19,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C20,168,168,ok,mesma regiao do C01 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C21,168,168,ok,,
+2026-12-26,tenda,C22,168,168,ok,precos diferentes de C21: lido inteiro,
+2026-12-26,tenda,C23,168,168,ok,mesma regiao do C22 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C24,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,C25,168,168,ok,mesma regiao do C07 (5 produtos conferidos): precos repetidos,
+2026-12-26,tenda,CIDADE ADEMAR,168,168,ok,,
