@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261224b" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261225a" media="(max-width:860px)">
 <link rel="expect" href="#prodSub" blocking="render">
 <script>/* veio de um card (assets/js/abrir.js): o nome tocado vira o título */addEventListener('pagereveal',function(e){var d=null;try{d=JSON.parse(sessionStorage.getItem('doCard'));sessionStorage.removeItem('doCard')}catch(x){}if(!e.viewTransition)return;if(!d||d.url!==location.href){e.viewTransition.skipTransition();return}document.documentElement.classList.add('do-card');var n=document.getElementById('prodNome'),s=document.getElementById('prodSub');n.textContent=d.nome;if(d.sub)s.textContent=d.sub;n.style.viewTransitionName='produto-nome';e.viewTransition.finished.finally(function(){n.style.viewTransitionName=''})})</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
@@ -79,16 +79,16 @@
 
     <section class="bloco" data-surge>
       <h2>Outro produto</h2>
-      <label for="prodBusca">Buscar entre os 100 produtos</label>
+      <label for="prodBusca">Buscar entre os 200 produtos</label>
       <input id="prodBusca" type="search" placeholder="arroz, leite, sabão em pó" autocomplete="off" aria-controls="prodSug">
       <ul class="sugestoes" id="prodSug"></ul>
-      <p class="prod-todos"><a class="seta" id="prodTodos" href="produtos.html">Ver todos os 100 produtos</a></p>
+      <p class="prod-todos"><a class="seta" id="prodTodos" href="produtos.html">Ver todos os 200 produtos</a></p>
     </section>
   </div>
   <div class="texto" id="prodVazio" hidden>
     <section class="bloco">
       <h2>Produto não encontrado</h2>
-      <div class="prosa"><p>Esse endereço não leva a nenhum dos 100 produtos da cesta. Busque pelo nome em <a href="lista.html">Sua lista</a> ou na tabela de <a href="metodo.html">Método e fontes</a>.</p></div>
+      <div class="prosa"><p>Esse endereço não leva a nenhum dos 200 produtos da cesta. Busque pelo nome em <a href="lista.html">Sua lista</a> ou na tabela de <a href="metodo.html">Método e fontes</a>.</p></div>
     </section>
   </div>
 </main>
@@ -112,6 +112,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/produto.js?v=20261224b"></script>
+<script type="module" src="assets/js/produto.js?v=20261225a"></script>
 </body>
 </html>

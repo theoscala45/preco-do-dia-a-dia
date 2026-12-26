@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261224b" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261225a">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261225a" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inflacao">
@@ -47,7 +47,7 @@
 
 <main class="pagina">
   <header class="pg-topo">
-    <p class="sobre" data-surge>Índice local <i></i> <span id="periodo">12 meses</span></p>
+    <p class="sobre" data-surge>Índice local <i></i> <span id="periodo"></span></p>
     <h1 class="titulo" data-titulo>A inflação por bairro</h1>
     <p class="lide" data-subtitulo>A mesma cesta, mês a mês, em 25 bairros, contra o IPCA, a inflação oficial do país.</p>
     <p class="aviso-preco" data-depois>Conta do Preço Aberto, não é o índice oficial.</p>
@@ -67,8 +67,8 @@
       </form>
     </div>
     <dl class="numeros" aria-live="polite">
-      <div class="cartao numero destaque" data-surge><dt id="nRotulo">Cesta em 12 meses</dt><dd><b id="nLocal">0</b><i>%</i></dd><dd class="nota" id="nCesta"></dd></div>
-      <div class="cartao numero" data-surge><dt>IPCA no mesmo período</dt><dd><b id="nIpca">0</b><i>%</i></dd><dd class="nota">Inflação oficial do país.</dd></div>
+      <div class="cartao numero destaque" data-surge><dt id="nRotulo">Cesta</dt><dd><b id="nLocal">0</b><i>%</i></dd><dd class="nota" id="nCesta"></dd></div>
+      <div class="cartao numero" data-surge><dt>IPCA no mesmo período</dt><dd><b id="nIpca">0</b><i>%</i></dd><dd class="nota" id="nIpcaNota">Inflação oficial do país.</dd></div>
       <div class="cartao numero" data-surge><dt>Diferença</dt><dd><b id="nDif">0</b><i>p.p.</i></dd><dd class="nota" id="nDifNota"></dd></div>
     </dl>
   </section>
@@ -102,7 +102,7 @@
       <details class="abre-lista">
         <summary>Ver os 25 bairros em lista</summary>
         <div class="dentro">
-          <p class="nota">Alta da cesta em 12 meses. A linha marca o IPCA.</p>
+          <p class="nota" id="rankNota">Alta da cesta em 12 meses. A linha marca o IPCA.</p>
           <ol class="rank-infl" id="rankInfl"></ol>
         </div>
       </details>
@@ -142,6 +142,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script type="module" src="assets/js/inflacao.js?v=20261224b"></script>
+<script type="module" src="assets/js/inflacao.js?v=20261225a"></script>
 </body>
 </html>

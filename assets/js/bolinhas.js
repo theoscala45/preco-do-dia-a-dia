@@ -1,8 +1,8 @@
-// As 100 bolinhas (pedido em 12/12/2026): na página Produtos, cada produto da cesta vira uma bolinha com a cor do
+// As bolinhas (uma por produto da cesta) (pedido em 12/12/2026): na página Produtos, cada produto da cesta vira uma bolinha com a cor do
 // grupo dele. Três jeitos de juntar: por grupo, pelo mercado que cobra menos e pela diferença entre o mais caro e o mais
 // barato. Ao trocar, as bolinhas voam para os grupos novos. Tocar numa bolinha abre o produto.
 // itens: [{ p, barato: {v, nome} | null, caro: {v, nome} | null }] na ordem de dados.produtos.
-import { gsap, calmo, reais } from './base.js?v=20261224b';
+import { gsap, calmo, reais } from './base.js?v=20261225a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
 
 // Bebidas entrou com os 100 produtos novos (Plano 5, 22/12/2026). Grupo sem cor aqui fica cinza, num bloco próprio.
@@ -88,7 +88,7 @@ export function bolinhas(secao, itens, { href, ondeTexto }) {
     },
   };
   const NOTAS = {
-    grupo: 'Cada bolinha é um dos 100 produtos da cesta, na cor do grupo dele. Toque numa bolinha para ver o preço em cada mercado.',
+    grupo: 'Cada bolinha é um dos 200 produtos da cesta, na cor do grupo dele. Toque numa bolinha para ver o preço em cada mercado.',
     mercado: `Cada produto vai para o mercado que cobra menos por ele ${ondeTexto}. Quem junta mais bolinhas é o mais barato em mais produtos.`,
     diferenca: `Para cada produto, quanto o mercado mais caro cobra a mais que o mais barato (${ondeTexto}). Quanto mais à direita, mais vale a pena comparar antes de comprar.`,
   };

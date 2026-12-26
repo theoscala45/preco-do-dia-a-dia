@@ -1,13 +1,14 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261224b';
+import { aoAparecer } from './aparecer.js?v=20261225a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo } from './base.js?v=20261224b';
-import { caixasDoCep } from './cep-caixas.js?v=20261224b';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo, periodoDaSerie, ipcaDoPeriodo } from './base.js?v=20261225a';
+import { caixasDoCep } from './cep-caixas.js?v=20261225a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 iniciar(dados);
 
 const N = dados.datas.length, ipca = dados.ipca, ipcaVar = ipca.at(-1) - 100;
+const PERIODO = periodoDaSerie(dados).texto, IPCA = ipcaDoPeriodo(dados);   // "desde 19/11" ou "12 meses"; o IPCA já saiu?
 const series = dados.pontos.map(p => p.serie), vars = dados.pontos.map(p => p.var);
 const estado = { ponto: 0, vista: 'ponto', distrito: null };   // distrito: o distrito do mapa escolhido (nome em maiúsculas, como no geo)
 const salvo = lugarSalvo(geo);
@@ -17,6 +18,10 @@ $('cep').value = guarda.ler('cep', '');
 const sinal = (v, casas = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + pct(Math.abs(v), casas);
 const mesCurto = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
 const mesLongo = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+// preços reais (25/12/2026): um ponto por dia de coleta, não por mês. Aí o eixo mostra cada mês uma vez, no primeiro
+// dia dele, e a linha-guia mostra o dia ("19 de novembro de 2026"). Com um ponto por mês fica como antes.
+const DIARIO = new Set(dados.datas.map(d => d.slice(0, 7))).size < dados.datas.length;
+const quando = d => (DIARIO ? new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : mesLongo(d));
 const media = idx => Array.from({ length: N }, (_, t) => idx.reduce((s, i) => s + series[i][t], 0) / idx.length);
 const grupos = campo => [...new Set(geo.pontos.map(p => p[campo]))].map(nome => ({ nome, serie: media(geo.pontos.map((p, i) => (p[campo] === nome ? i : -1)).filter(i => i >= 0)) }));
 const ZONAS = grupos('zona'), PERFIS = grupos('perfil');
@@ -46,7 +51,7 @@ function linhasDaVista() {
 function desenharGrafico(animar = true) {
   const W = caixa.clientWidth, largo = W >= 720, H = Math.round(Math.min(500, Math.max(300, W * 0.48)));
   const L = 40, R = largo ? 150 : 14, T = 16, B = 38;
-  linhas = [...linhasDaVista(), { nome: 'IPCA', serie: ipca, cor: COR_IPCA, larg: 2.4, traco: '2 7' }];
+  linhas = [...linhasDaVista(), ...(IPCA.saiu ? [{ nome: 'IPCA', serie: ipca, cor: COR_IPCA, larg: 2.4, traco: '2 7' }] : [])];
   const tudo = linhas.flatMap(l => l.serie);
   const y0 = Math.floor(Math.min(...tudo) - 0.2), y1 = Math.ceil(Math.max(...tudo) + 0.2);
   const X = t => L + (W - L - R) * t / Math.max(1, N - 1), Y = v => H - B - (H - B - T) * (v - y0) / (y1 - y0);
@@ -58,7 +63,9 @@ function desenharGrafico(animar = true) {
   const passo = y1 - y0 > 8 ? 2 : 1;
   for (let v = y0; v <= y1; v += passo) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="${v === 100 ? 'base' : 'grade'}"/><text x="${L - 10}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
   const cada = W < 560 ? 3 : W < 900 ? 2 : 1;
-  dados.datas.forEach((d, t) => { if (t % cada === 0 || t === N - 1) g += `<text x="${X(t)}" y="${H - B + 22}" text-anchor="${t === 0 ? 'start' : t === N - 1 ? 'end' : 'middle'}">${mesCurto(d)}${t === 0 || d.slice(5, 7) === '01' ? ' ' + d.slice(2, 4) : ''}</text>`; });
+  const rotulo = (d, t, ancora) => `<text x="${X(t)}" y="${H - B + 22}" text-anchor="${ancora}">${mesCurto(d)}${t === 0 || d.slice(5, 7) === '01' ? ' ' + d.slice(2, 4) : ''}</text>`;
+  if (DIARIO) dados.datas.forEach((d, t) => { if (t === 0 || d.slice(0, 7) !== dados.datas[t - 1].slice(0, 7)) g += rotulo(d, t, t === 0 ? 'start' : 'middle'); });
+  else dados.datas.forEach((d, t) => { if (t % cada === 0 || t === N - 1) g += rotulo(d, t, t === 0 ? 'start' : t === N - 1 ? 'end' : 'middle'); });
   g += `<g clip-path="url(#corte)">`;
   g += linhas.map(l => `<path d="${caminho(l.serie)}" fill="none" stroke="${l.cor}" stroke-width="${l.larg}" stroke-linecap="round" stroke-linejoin="round"${l.traco ? ` stroke-dasharray="${l.traco}"` : ''}/>`).join('');
   g += `</g><g class="pontas">`;
@@ -76,7 +83,8 @@ function desenharGrafico(animar = true) {
   $('legenda').classList.remove('no-mes');
   $('legenda').innerHTML = linhas.map(l => `<li><i style="background:${l.cor}"></i>${l.nome}<b>${sinal(l.serie.at(-1) - 100)}%</b></li>`).join('');
   $('grafNota').textContent = `Começa em 100 em ${mesLongo(dados.datas[0])}.`
-    + (estado.vista === 'zona' ? ' Cada zona é a média dos seus 5 bairros.' : estado.vista === 'perfil' ? ' Renda do distrito pelo Censo 2022 (IBGE).' : '');
+    + (estado.vista === 'zona' ? ' Cada zona é a média dos seus 5 bairros.' : estado.vista === 'perfil' ? ' Renda do distrito pelo Censo 2022 (IBGE).' : '')
+    + (IPCA.saiu ? (IPCA.ate ? ` O IPCA vai até ${IPCA.ate}.` : '') : ` O IPCA de ${IPCA.falta} ainda não saiu; a linha dele aparece quando o IBGE publicar.`);
 
   if (animar && !calmo && visto) {
     const r = matchMedia('(max-width: 860px)').matches ? 0.65 : 1;   // no celular o desenho é mais curto (pedido em 08/12/2026)
@@ -106,14 +114,14 @@ function mostrarMes(e) {
   const mes = guia.querySelector('.guia-mes');
   if (largo) {
     mes.textContent = '';
-    dica.innerHTML = `<b>${mesLongo(dados.datas[t])}</b>` + [...linhas].sort((a, b) => b.serie[t] - a.serie[t]).map(l => `<span><i style="background:${l.cor}"></i>${l.nome}<em>${pct(l.serie[t], 2)}</em></span>`).join('');
+    dica.innerHTML = `<b>${quando(dados.datas[t])}</b>` + [...linhas].sort((a, b) => b.serie[t] - a.serie[t]).map(l => `<span><i style="background:${l.cor}"></i>${l.nome}<em>${pct(l.serie[t], 2)}</em></span>`).join('');
     dica.classList.add('on');
     const dx = X(t) > W * 0.6 ? -dica.offsetWidth - 16 : 16;
     dica.style.transform = `translate(${X(t) + dx}px,${Math.max(8, Math.min(geom.H - dica.offsetHeight - 40, e.clientY - r.top - 30))}px)`;
     return;
   }
   dica.classList.remove('on');
-  mes.textContent = mesLongo(dados.datas[t]);
+  mes.textContent = quando(dados.datas[t]);
   mes.setAttribute('x', X(t));
   mes.setAttribute('text-anchor', X(t) < L + 70 ? 'start' : X(t) > W - R - 70 ? 'end' : 'middle');
   const bs = $('legenda').querySelectorAll('b');
@@ -142,11 +150,12 @@ let espera = 0, larguraAntes = caixa.clientWidth;
 addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { if (caixa.clientWidth !== larguraAntes) { larguraAntes = caixa.clientWidth; desenharGrafico(false); } }, 150); });
 
 // ---------- os 25 pontos em ordem
-const maior = Math.max(...vars, ipcaVar) * 1.04;
+const maior = Math.max(...vars, IPCA.saiu ? ipcaVar : 0) * 1.04;
+$('rankNota').textContent = `Alta da cesta ${PERIODO}.` + (IPCA.saiu ? ' A linha marca o IPCA.' : '');
 const ordem = vars.map((_, i) => i).sort((a, b) => vars[b] - vars[a]);
 $('rankInfl').innerHTML = ordem.map((i, pos) => {
   const p = geo.pontos[i];
-  return `<li><button type="button" data-i="${i}"><span class="pos">${String(pos + 1).padStart(2, '0')}</span><span class="quem">${curto(p.bairro)}<small>${p.zona} · ${p.perfil}</small></span><span class="trilho-barra"><i style="--v:${(vars[i] / maior).toFixed(3)}"></i><u style="left:${(ipcaVar / maior * 100).toFixed(1)}%"></u></span><span class="val">${sinal(vars[i])}%</span></button></li>`;
+  return `<li><button type="button" data-i="${i}"><span class="pos">${String(pos + 1).padStart(2, '0')}</span><span class="quem">${curto(p.bairro)}<small>${p.zona} · ${p.perfil}</small></span><span class="trilho-barra"><i style="--v:${(vars[i] / maior).toFixed(3)}"></i>${IPCA.saiu ? `<u style="left:${(ipcaVar / maior * 100).toFixed(1)}%"></u>` : ''}</span><span class="val">${sinal(vars[i])}%</span></button></li>`;
 }).join('');
 $('rankInfl').addEventListener('click', e => { const b = e.target.closest('button'); if (b) escolher(+b.dataset.i); });
 if (calmo) gsap.set('#rankInfl i', { scaleX: (k, el) => +el.style.getPropertyValue('--v') });
@@ -158,7 +167,7 @@ else {
   aoAparecer($('rankInfl'), cresce, zera, { margem: '0px 0px -15% 0px' });
 }
 
-// ---------- mapa: distritos coloridos pela alta em 12 meses
+// ---------- mapa: distritos coloridos pela alta no período (12 meses, ou desde o primeiro dia)
 const mn = Math.min(...vars), mx = Math.max(...vars);
 $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) + '%';
 // O mapa (e a biblioteca MapLibre) só é baixado quando a pessoa chega perto dele, uma tela antes de ele aparecer
@@ -166,7 +175,7 @@ $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) +
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261224b');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261225a');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido em 08/12/2026).
@@ -204,7 +213,7 @@ try {
     const nomeDica = $('mapaDica');
     const mostrarDica = e => {
       const f = e.features[0].properties, pt = geo.pontos[f.ponto], w = mapa.getContainer().clientWidth;
-      nomeDica.innerHTML = `<b>${bonito(f.nome)}</b>${sinal(vars[f.ponto])}% em 12 meses<small>Preços de ${curto(pt.bairro)}</small>`;
+      nomeDica.innerHTML = `<b>${bonito(f.nome)}</b>${sinal(vars[f.ponto])}% ${PERIODO}<small>Preços de ${curto(pt.bairro)}</small>`;
       nomeDica.classList.add('on');
       const dx = e.point.x + 14 + nomeDica.offsetWidth > w - 8 ? -nomeDica.offsetWidth - 14 : 14;   // perto da borda direita, a dica vai para a esquerda
       nomeDica.style.transform = `translate(${Math.max(8, e.point.x + dx)}px,calc(${Math.max(nomeDica.offsetHeight + 8, e.point.y - 12)}px - 100%))`;
@@ -263,18 +272,25 @@ function escolher(i, guardar = true, distrito = null) {
   if (guardar) { guarda.gravar('ponto', i); guarda.gravar('distrito', estado.distrito); }
   const p = geo.pontos[i], dif = vars[i] - ipcaVar, outro = estado.distrito && estado.distrito !== distritoDe(i);
   $('ponto').value = i;
-  $('nRotulo').textContent = `Cesta em ${nomeAqui()}, 12 meses`;
+  $('nRotulo').textContent = `Cesta em ${nomeAqui()}, ${PERIODO}`;
   contar($('nLocal'), vars[i], v => sinal(v));
-  contar($('nIpca'), ipcaVar, v => sinal(v));
-  contar($('nDif'), dif, v => sinal(v));
+  if (IPCA.saiu) {
+    contar($('nIpca'), ipcaVar, v => sinal(v));
+    contar($('nDif'), dif, v => sinal(v));
+  }
   $('nCesta').textContent = `Hoje a cesta custa ${reais(dados.pontos[i].cesta)} aqui.` + (outro ? ` Preços de ${curto(p.bairro)}.` : '');
-  $('nDifNota').textContent = Math.abs(dif) < 0.05 ? 'A cesta acompanhou o índice oficial.' : dif > 0 ? 'A cesta subiu mais que o índice oficial.' : 'A cesta subiu menos que o índice oficial.';
+  if (IPCA.saiu) $('nDifNota').textContent = (Math.abs(dif) < 0.05 ? 'A cesta acompanhou o índice oficial.' : dif > 0 ? 'A cesta subiu mais que o índice oficial.' : 'A cesta subiu menos que o índice oficial.') + (IPCA.ate ? ` IPCA até ${IPCA.ate}.` : '');
   document.querySelectorAll('#rankInfl button').forEach(b => b.classList.toggle('ativo', +b.dataset.i === i));
   const toque = $('mapaToque');
-  toque.innerHTML = `<b>${nomeAqui()}</b>${sinal(vars[i])}% em 12 meses<small>Preços de ${curto(p.bairro)}</small>`;
+  toque.innerHTML = `<b>${nomeAqui()}</b>${sinal(vars[i])}% ${PERIODO}<small>Preços de ${curto(p.bairro)}</small>`;
   toque.classList.remove('novo'); void toque.offsetWidth; toque.classList.add('novo');
   if (mapaPronto) mapa.setFilter('escolhido', filtroEscolhido());
   else mapa?.once('load', () => mapa.setFilter('escolhido', filtroEscolhido()));
   desenharGrafico();
 }
+if (!IPCA.saiu) {
+  for (const id of ['nIpca', 'nDif']) { $(id).textContent = '—'; $(id).nextElementSibling.hidden = true; }
+  $('nIpcaNota').textContent = `O IPCA de ${IPCA.falta} ainda não saiu. O IBGE publica cada mês no começo do mês seguinte.`;
+  $('nDifNota').textContent = 'Aparece quando o IPCA do período sair.';
+} else if (IPCA.ate) $('nIpcaNota').textContent = `Inflação oficial do país, até ${IPCA.ate}.`;
 escolher(estado.ponto, false, salvo.ponto >= 0 ? salvo.distrito : null);

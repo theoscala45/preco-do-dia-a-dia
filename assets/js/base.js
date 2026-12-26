@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261224b';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261224b';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261225a';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261225a';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,10 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261224b';
-import { registrar } from './contagem.js?v=20261224b';
-import './teclado.js?v=20261224b';
-import './abrir.js?v=20261224b';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261225a';
+import { registrar } from './contagem.js?v=20261225a';
+import './teclado.js?v=20261225a';
+import './abrir.js?v=20261225a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -132,6 +132,23 @@ export function buscar(produtos, consulta) {
   return r;
 }
 
+// Período e IPCA com os preços reais (25/12/2026, escolha do Theo: "mostrar o período real"). Com menos de um ano de
+// coleta, a alta é "desde 19/11" (o primeiro dia da série), não "12 meses". O IPCA do período soma os meses depois do mês
+// do primeiro dia; o IBGE publica cada mês no começo do mês seguinte. Enquanto nenhum desses meses saiu, o site não
+// desenha a linha do IPCA nem compara a cesta com ele.
+export function periodoDaSerie(dados) {
+  const d0 = new Date(dados.datas[0] + 'T12:00'), d1 = new Date(dados.datas.at(-1) + 'T12:00');
+  const umAno = (d1 - d0) / 864e5 >= 360;
+  return { umAno, texto: umAno ? '12 meses' : 'desde ' + d0.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) };
+}
+export function ipcaDoPeriodo(dados) {
+  const ini = dados.datas[0].slice(0, 7), fim = dados.datas.at(-1).slice(0, 7), ate = dados.ipca_ate || '';
+  const [a, m] = ini.split('-').map(Number);
+  const primeiro = m === 12 ? `${a + 1}-01` : `${a}-${String(m + 1).padStart(2, '0')}`;   // o primeiro mês que conta
+  const nome = mes => new Date(mes + '-15T12:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+  const saiu = primeiro <= fim && ate >= primeiro;
+  return { saiu, falta: nome(primeiro), ate: saiu && ate < fim ? nome(ate) : '' };
+}
 // ?previa no endereço: a página carrega assets/dados-previa.json (preços reais, ainda fora do site oficial)
 export const PREVIA = new URLSearchParams(location.search).has('previa');
 // Atacarejos (atacado e varejo): vendem em volume, com menos marcas e menos atendimento, e quase sempre saem mais baratos.

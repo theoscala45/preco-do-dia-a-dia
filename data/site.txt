@@ -4,7 +4,7 @@
 # dados=exemplo  -> o site mostra os preços de exemplo (inventados), com a faixa de aviso.
 # dados=real     -> o site mostra os preços coletados.
 # A prévia com os preços reais (endereço com ?previa) é montada sempre, depois de cada coleta.
-dados=exemplo
+dados=real
 
 # Primeiro dia da série de preços (as coletas antes dele ficam fora das contas). 19/11/2026 é o primeiro dia
 # com as nove redes.

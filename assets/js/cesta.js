@@ -1,6 +1,6 @@
 // Lista de compras e as contas do comparador. A lista fica guardada no navegador e vale para todas as páginas.
 // Regras: a lista inteira no mercado mais barato do bairro (uma loja só).
-import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais, registrar } from './base.js?v=20261224b';
+import { guarda, buscar, PREVIA, tipoDe, GRUPOS, reais, registrar } from './base.js?v=20261225a';
 
 export const BASICA = ['P001', 'P003', 'P005', 'P007', 'P009', 'P011', 'P013', 'P017', 'P040', 'P024', 'P051', 'P023'];
 // Produtos da cesta que fazem o mesmo papel (o mesmo item de outra marca, ou a variação comum dele). Usados pelas
@@ -103,7 +103,7 @@ export function calcular(dados, itens, ponto, distrito = null) {
 }
 
 
-// campo de busca com sugestões dos 100 produtos
+// campo de busca com sugestões dos produtos da cesta
 // "Seu mercado": a rede que a pessoa marca com a estrela nos rankings. Fica guardada só no navegador (pdd:meu).
 export const meuMercado = () => guarda.ler('meu', null);
 const ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.55 5.3 5.8.75-4.25 4.05 1.07 5.75L12 16.55 6.83 19.35l1.07-5.75L3.65 9.55l5.8-.75z"/></svg>';

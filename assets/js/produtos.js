@@ -1,8 +1,8 @@
-// Página "Produtos": os 100 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
-import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, lugarSalvo, nomeDoLugar } from './base.js?v=20261224b';
+// Página "Produtos": os 200 da cesta, com busca e filtro por grupo. Cada linha leva à página do produto.
+import { $, gsap, calmo, carregar, iniciar, reais, guarda, buscar, PREVIA, lugarSalvo, nomeDoLugar } from './base.js?v=20261225a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { precosDoProduto } from './cesta.js?v=20261224b';
-import { bolinhas } from './bolinhas.js?v=20261224b';
+import { precosDoProduto } from './cesta.js?v=20261225a';
+import { bolinhas } from './bolinhas.js?v=20261225a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 const q = PREVIA ? '&previa' : '';
@@ -14,7 +14,7 @@ const itens = dados.produtos.map((p, k) => {
   const tem = precosDoProduto(dados, k, pontoValido, lugarGuardado.distrito).filter(l => l.v != null).sort((a, b) => a.v - b.v);
   return { p, barato: tem[0] || null, caro: tem.at(-1) || null, redes: tem.length };
 });
-// as 100 bolinhas no alto da página (bolinhas.js). Só no computador (pedido em 12/12/2026): no celular a seção
+// as bolinhas no alto da página (bolinhas.js). Só no computador (pedido em 12/12/2026): no celular a seção
 // fica escondida pelo CSS e só é montada se a tela ficar larga
 const telaLarga = matchMedia('(min-width: 861px)');
 const montarBolinhas = () => {
@@ -39,7 +39,7 @@ function desenhar() {
     <span class="p-nome">${p.nome}<small>${p.marca}, ${p.tam}</small></span>
     <span class="p-preco">${barato ? `<b>${reais(barato.v)}</b><small>mais barato no ${barato.nome}</small>` : '<small>sem preço lido</small>'}</span>
     <span class="p-seta" aria-hidden="true">→</span></a></li>`;
-  // Lei de Miller: sem filtro nem busca, aparecem só os primeiros de cada um dos 4 grupos (a lista de 100 ficava gigante);
+  // Lei de Miller: sem filtro nem busca, aparecem só os primeiros de cada um dos 4 grupos (a lista inteira ficava gigante);
   // o botão do fim do grupo abre o grupo inteiro
   let mostrados = ver.length;
   if (grupo === 'Todos' && !t) {

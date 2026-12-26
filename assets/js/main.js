@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito } from './base.js?v=20261224b';
-import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261224b';
-import { pulo } from './cards.js?v=20261224b';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261224b';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261225a';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261225a';
+import { pulo } from './cards.js?v=20261225a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261225a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261224b';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261224b';
+import { aoAparecer } from './aparecer.js?v=20261225a';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261225a';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -167,7 +167,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261224b').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261225a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })), lojas: lojasNoMapa(rotas, dados),
       var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
@@ -214,7 +214,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261224b');
+  l('modulepreload', 'assets/js/mapa.js?v=20261225a');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
@@ -297,20 +297,22 @@ ScrollTrigger.create({ trigger: '.cena', start: 'top bottom', end: 'bottom top',
 // ---------- gráfico: índice local contra o IPCA
 const svg = $('grafico'), L = 6, R = 432, T = 16, B = 262;
 const series = dados.pontos.map(p => p.serie);
-const tudo = [...series.flat(), ...dados.ipca], y0 = Math.floor(Math.min(...tudo)) - 0.5, y1 = Math.ceil(Math.max(...tudo)) + 0.5;
+const ipcaSaiu = ipcaDoPeriodo(dados).saiu;
+if (!ipcaSaiu && $('ipcaFalta')) $('ipcaFalta').textContent = ` O IPCA de ${ipcaDoPeriodo(dados).falta} ainda não saiu.`;   // sem nenhum mês do IPCA publicado no período, a linha dele não aparece (25/12/2026)
+const tudo = [...series.flat(), ...(ipcaSaiu ? dados.ipca : [])], y0 = Math.floor(Math.min(...tudo)) - 0.5, y1 = Math.ceil(Math.max(...tudo)) + 0.5;
 const X = i => L + (R - L) * i / Math.max(1, dados.datas.length - 1), Y = v => B - (B - T) * (v - y0) / (y1 - y0);
 const caminho = s => s.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
 const mes = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('. de ', ' ').replace('.', '');
 let g = '';
 for (let v = Math.ceil(y0); v <= y1; v += 2) g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(22,22,26,.08)" stroke-width="1"/><text x="${R + 86}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
 g += `<text x="${L}" y="${B + 24}">${mes(dados.datas[0])}</text><text x="${R}" y="${B + 24}" text-anchor="end">${mes(dados.datas.at(-1))}</text>`;
-g += `<path class="tr" d="${caminho(dados.ipca)}" fill="none" stroke="#7C818B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
+if (ipcaSaiu) g += `<path class="tr" d="${caminho(dados.ipca)}" fill="none" stroke="#7C818B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
 g += `<path class="tr" id="trSel" d="${caminho(series[0])}" fill="none" stroke="#F26A0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>`;
-g += `<g class="fim"><circle cx="${R}" cy="${Y(dados.ipca.at(-1))}" r="5" fill="#7C818B" stroke="#FFFFFF" stroke-width="2.5"/><circle id="bolaSel" cx="${R}" r="5" fill="#F26A0F" stroke="#FFFFFF" stroke-width="2.5"/><text class="rot" id="rotSel" x="${R + 12}" style="fill:#F26A0F"></text><text class="rot" x="${R + 12}" y="${Y(dados.ipca.at(-1)) + 5}" style="fill:#7C818B">IPCA</text></g>`;
+g += `<g class="fim">${ipcaSaiu ? `<circle cx="${R}" cy="${Y(dados.ipca.at(-1))}" r="5" fill="#7C818B" stroke="#FFFFFF" stroke-width="2.5"/>` : ''}<circle id="bolaSel" cx="${R}" r="5" fill="#F26A0F" stroke="#FFFFFF" stroke-width="2.5"/><text class="rot" id="rotSel" x="${R + 12}" style="fill:#F26A0F"></text>${ipcaSaiu ? `<text class="rot" x="${R + 12}" y="${Y(dados.ipca.at(-1)) + 5}" style="fill:#7C818B">IPCA</text>` : ''}</g>`;
 svg.innerHTML += g;
 function destacar(i) {
   $('trSel').setAttribute('d', caminho(series[i]));
-  const rot = $('rotSel'), yv = Y(series[i].at(-1)), yi = Y(dados.ipca.at(-1));
+  const rot = $('rotSel'), yv = Y(series[i].at(-1)), yi = ipcaSaiu ? Y(dados.ipca.at(-1)) : -999;
   rot.textContent = estado.cepDado && i === estado.ponto ? nomeDoLugar(geo, i, estado.distrito).nome : curto(geo.pontos[i].bairro);
   rot.setAttribute('y', Math.abs(yv - yi) < 16 ? yi + (yv <= yi ? -13 : 23) : yv + 5);
   $('bolaSel').setAttribute('cy', yv);
