@@ -633,7 +633,7 @@ function desenharCupom() {
   $('rankRedes').hidden = !tem;
   // sem CEP o resultado é um exemplo: diz de que bairro são os preços e leva ao CEP do topo
   $('cupomSemCep').hidden = !tem || estado.cepDado;
-  $('cupomSemCepTexto').innerHTML = `Exemplo com os preços da <b>${curto(pt.bairro)}</b>. Para ver os do seu bairro, digite seu CEP.`;
+  $('cupomSemCepTexto').innerHTML = `Bairro de exemplo: <b>${curto(pt.bairro)}</b>. Para ver os preços do seu bairro, digite seu CEP.`;
   if (!tem) { calc = null; return; }
   calc = calcular(dados, lista.itens, estado.ponto, estado.cepDado ? estado.distrito : null);
   // o total grande é o do supermercado mais barato; o atacarejo mais barato vem numa linha embaixo

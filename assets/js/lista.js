@@ -60,7 +60,7 @@ function desenhar() {
   $('cheio').hidden = !tem;
   // sem CEP o resultado é um exemplo: diz de que bairro são os preços e leva ao campo do CEP
   $('vSemCep').hidden = estado.cepDado;
-  $('vSemCepTexto').innerHTML = `Exemplo com os preços da <b>${curto(pt.bairro)}</b>. Para ver os do seu bairro, digite seu CEP.`;
+  $('vSemCepTexto').innerHTML = `Bairro de exemplo: <b>${curto(pt.bairro)}</b>. Para ver os preços do seu bairro, digite seu CEP.`;
   $('limpar').hidden = !tem;
   if (!tem) return;
 
