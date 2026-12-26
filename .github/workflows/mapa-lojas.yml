@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       redes:
-        description: "Redes, separadas por vírgula (atacadao,nagumo,tenda,hirota). Vazio = todas"
+        description: "Redes, separadas por vírgula (só tenda desde 26/12/2026). Vazio = todas"
         default: ""
       distritos:
         description: "Só estes distritos, separados por vírgula, como em data/distritos_ceps.csv. Vazio = os 96"
@@ -43,7 +43,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rede: [hirota, atacadao, nagumo, tenda]
+        # Só o Tenda desde 26/12/2026: Atacadão e Hirota estão pausados e o Nagumo saiu (pediu calma, 429); o mapa não
+        # visita rede fora da coleta, e uma recusa deixava o fluxo vermelho e mandava e-mail. Para voltar uma rede,
+        # pôr de novo aqui (hirota, atacadao, nagumo).
+        rede: [tenda]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

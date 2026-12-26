@@ -1475,7 +1475,10 @@ def main():
                 erro_inesperado = True
                 acrescentar(arq_exec, COLUNAS_EXEC, [{"data": hoje, "rede_id": rede.rede_id, "cep_id": "", "produtos_tentados": 0, "produtos_lidos": 0, "resultado": "falha", "erro": limpar(f"erro do coletor: {type(e).__name__}: {e}")}])
     print("fim", flush=True)
-    if erro_inesperado: sys.exit(1)   # o passo fica vermelho no GitHub, mas o que foi lido e entregue e juntado
+    # o erro fica em execucoes.csv como "falha" e o aviso da manha (coletor/alerta.py) decide se vale e-mail. O passo
+    # nao sai com erro: antes de 26/12/2026 cada erro de uma rede deixava a coleta vermelha e o GitHub mandava um e-mail
+    # "Run failed" ao Theo, alem do aviso
+    if erro_inesperado: print("::warning::erro do coletor em alguma rede; ver execucoes.csv e o aviso da manha", flush=True)
 
 
 if __name__ == "__main__":

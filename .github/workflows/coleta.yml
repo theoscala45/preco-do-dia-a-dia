@@ -7,7 +7,8 @@ name: Coleta noturna de preços
 # é lida duas vezes na noite, e o Nagumo lê cada loja a cada 3 noites (desde 20/12/2026) (ver coletar_rede em coletor/coletar.py).
 # No fim, uma última parte junta tudo,
 # grava no repositório, monta o site de novo (tools/atualizar_site.py, conforme data/site.txt), pede ao GitHub
-# Pages para publicar e abre a issue "Falha na coleta" se algo deu errado.
+# Pages para publicar e abre a issue "Falha na coleta" se algo deu errado (um e-mail por problema novo). Uma rede que
+# falha não deixa a coleta vermelha: o erro fica em execucoes.csv e vai para o aviso.
 
 on:
   schedule:
@@ -117,19 +118,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "::warning::o GitHub Pages não aceitou o pedido de publicação"
       - name: Avisar se algo falhou
+        # Um e-mail por problema (pedido do Theo em 26/12/2026; antes cada coleta do dia comentava a issue de novo):
+        # problema novo abre a issue ou comenta nela (e-mail); o mesmo problema nas coletas seguintes só atualiza o texto
+        # da issue (sem e-mail); quando tudo volta ao normal, a issue é fechada (um e-mail). Ver coletor/alerta.py.
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
-          python coletor/alerta.py; falhou=$?
-          cat coletor/resumo.md >> "$GITHUB_STEP_SUMMARY"
           aberta=$(gh issue list --state open --search "Falha na coleta in:title" --json number --jq '.[0].number')
+          if [ -n "$aberta" ]; then
+            gh issue view "$aberta" --json body --jq .body > coletor/avisado.md
+            python coletor/alerta.py --ja-avisado coletor/avisado.md; falhou=$?
+          else
+            python coletor/alerta.py; falhou=$?
+          fi
+          cat coletor/resumo.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$falhou" != "0" ]; then
-            if [ -n "$aberta" ]; then gh issue comment "$aberta" --body-file coletor/resumo.md
-            else gh issue create --title "Falha na coleta" --body-file coletor/resumo.md; fi
+            if [ -z "$aberta" ]; then gh issue create --title "Falha na coleta" --body-file coletor/resumo.md
+            else
+              gh issue edit "$aberta" --body-file coletor/resumo.md
+              if [ -s coletor/novos.md ]; then gh issue comment "$aberta" --body-file coletor/novos.md; fi
+            fi
           elif [ -n "$aberta" ]; then
-            gh issue comment "$aberta" --body-file coletor/resumo.md
-            gh issue close "$aberta" --comment "A coleta de hoje deu certo. Fechando."
+            gh issue edit "$aberta" --body-file coletor/resumo.md
+            gh issue close "$aberta"
           fi
           exit 0
