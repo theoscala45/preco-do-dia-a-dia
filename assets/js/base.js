@@ -1,7 +1,7 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261226b';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261226b';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261226c';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261226c';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,10 +12,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261226b';
-import { registrar } from './contagem.js?v=20261226b';
-import './teclado.js?v=20261226b';
-import './abrir.js?v=20261226b';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261226c';
+import { registrar } from './contagem.js?v=20261226c';
+import './teclado.js?v=20261226c';
+import './abrir.js?v=20261226c';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -25,6 +25,12 @@ export { gsap, ScrollTrigger };
 
 export const $ = id => document.getElementById(id);
 export const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Versão leve, para o Theo comparar antes de virar a padrão (pedido em 26/12/2026: "o site ainda está travado e lento"): o
+// endereço com ?leve liga (vale para as outras páginas na mesma aba) e ?leve=0 desliga. Sem a rolagem suave do computador
+// (Lenis: a página seguia a roda do mouse com atraso), sem o vidro desfocado (topo e caixas), sem títulos saindo do desfoque e
+// com a luz da rota no mapa passando duas vezes, em vez de sem parar (ela redesenhava o mapa a cada quadro).
+export const LEVE = (() => { try { const q = new URLSearchParams(location.search); if (q.has('leve')) sessionStorage.setItem('leve', q.get('leve') === '0' ? '0' : '1'); return sessionStorage.getItem('leve') === '1'; } catch { return false; } })();
+document.documentElement.classList.toggle('leve', LEVE);
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const partes = v => { const [i, c] = v.toFixed(2).split('.'); return [Number(i).toLocaleString('pt-BR'), ',' + c]; };
@@ -505,7 +511,7 @@ export function iniciar(dados) {
     // rolagem suave só com mouse; no celular a rolagem é a nativa (mais leve, e é o que a pessoa espera no toque)
     const toque = matchMedia('(pointer: coarse)').matches;
     let bate = null;
-    if (!toque) {
+    if (!toque && !LEVE) {
       lenis = new Lenis({ anchors: true, autoRaf: false, lerp: 0.11 });
       lenis.on('scroll', ScrollTrigger.update);
       bate = t => lenis.raf(t * 1000);

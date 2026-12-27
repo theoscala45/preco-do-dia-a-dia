@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito, distritoDoPonto } from './base.js?v=20261226b';
-import { caixasDoCep, espera } from './cep-caixas.js?v=20261226b';
-import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261226b';
-import { aoAparecer } from './aparecer.js?v=20261226b';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261226b';
+import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito, distritoDoPonto } from './base.js?v=20261226c';
+import { caixasDoCep, espera } from './cep-caixas.js?v=20261226c';
+import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261226c';
+import { aoAparecer } from './aparecer.js?v=20261226c';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261226c';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 // rotas-lojas: só a lista das lojas; os caminhos vêm do arquivo do distrito (pedido em 26/12/2026: site mais leve)
@@ -27,9 +27,15 @@ const nomes = dados.redes.map(r => r.nome.replace(' Atacado', ''));
 const estado = { ponto: 0, distrito: null, cepDado: false, rotasLugar: null };
 const salvo = lugarSalvo(geo);
 if (salvo.ponto >= 0) { estado.ponto = salvo.ponto; estado.distrito = salvo.distrito; estado.cepDado = true; }
-// as rotas saem do distrito da pessoa (assets/rotas-distritos/), não do ponto de coleta (pedido em 15/12/2026)
-// sem CEP, o exemplo usa o distrito do ponto de coleta (como no mapa do início)
-estado.rotasLugar = await rotasDoDistrito(estado.cepDado ? estado.distrito : distritoDoPonto(geo, estado.ponto), rotas);
+// as rotas saem do distrito da pessoa (assets/rotas-distritos/), não do ponto de coleta (pedido em 15/12/2026); sem CEP, o
+// exemplo usa o distrito do ponto de coleta (como no mapa do início). A página não espera esse arquivo (pedido em 26/12/2026:
+// site mais leve): a distância e o mapa da rota entram quando ele chega, um instante depois.
+let rotasChegando = true, pronta = false;
+rotasDoDistrito(estado.cepDado ? estado.distrito : distritoDoPonto(geo, estado.ponto), rotas).then(rl => {
+  rotasChegando = false;
+  if (!estado.rotasLugar) estado.rotasLugar = rl;   // um CEP novo pode ter chegado antes
+  if (pronta) desenhar();
+});
 $('cep').value = guarda.ler('cep', '');
 
 const rotaDe = k => (estado.rotasLugar?.redes ?? rotas.pontos?.find(p => p.id === geo.pontos[estado.ponto].id)?.redes)?.[dados.redes[k].id];
@@ -40,7 +46,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261226b').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261226c').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -88,7 +94,7 @@ function desenhar() {
     : '<span>Nenhuma outra rede tem os mesmos itens para comparar</span>';
   const rota = rotaDe(melhor.k), loja = rota && rotas.lojas[rota.loja];
   // quando o distrito da pessoa não tem ponto de coleta, os preços e a loja são os do ponto mais perto, e o cartão diz qual
-  $('vLoja').innerHTML = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km de carro</b><span>${loja.end || loja.nome}</span>${lugar.outro && !estado.rotasLugar ? `<span>a partir de ${lugar.coleta}</span>` : ''}` : '<span>Sem loja no mapa</span>';
+  $('vLoja').innerHTML = rota ? `<b>${rota.km.toLocaleString('pt-BR')} km de carro</b><span>${loja.end || loja.nome}</span>${lugar.outro && !estado.rotasLugar ? `<span>a partir de ${lugar.coleta}</span>` : ''}` : rotasChegando ? '<span>&nbsp;</span>' : '<span>Sem loja no mapa</span>';
   // as redes com preço por loja usam a loja que atende o distrito (mapa das lojas); o cartão diz quais
   const lojas = estado.cepDado ? lojasDoLugar(dados, estado.distrito) : { redes: [], texto: '' };
   const deLojas = lojas.redes.length ? `<span class="lojas-distrito">${lojas.texto}</span>` : '';
@@ -190,6 +196,7 @@ function mostrarVencedor() {
   if (caixa.top >= menu && caixa.top + 220 <= innerHeight) return;   // o nome do mercado e o preço já estão à vista (no computador ficam ao lado)
   irPara(Math.max(0, caixa.top + scrollY - menu - 16), { immediate: calmo, duration: 1 });
 }
+pronta = true;
 desenhar();
 
 // ---------- trocas que baixam a conta: um produto parecido da cesta, mais barato na mesma loja
