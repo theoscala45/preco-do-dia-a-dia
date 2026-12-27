@@ -29,10 +29,6 @@ button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
 ::selection{background:var(--laranja);color:var(--sobre-laranja)}
 
-/* scroll suave (Lenis) */
-html.lenis,html.lenis body{height:auto}
-.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
-.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 
 /* o que o GSAP faz surgir fica escondido até ele assumir. Se o script falhar, tudo aparece depois de 5 s. */
 .anima [data-surge],.anima [data-titulo],.anima [data-subtitulo],.anima [data-depois]{visibility:hidden}
@@ -62,8 +58,8 @@ html.lenis,html.lenis body{height:auto}
 .aviso b{color:var(--laranja);font-weight:700}
 
 /* topo: fixo, some ao descer e volta ao subir */
-.topo{position:fixed;z-index:30;left:0;right:0;top:var(--aviso-h);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--margem);font:500 15px/1 var(--corpo);transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-.topo.rolou{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--linha)}
+.topo{position:fixed;z-index:30;left:0;right:0;top:var(--aviso-h);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px var(--margem);font:500 15px/1 var(--corpo);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topo.rolou{background:rgba(255,255,255,.97);border-bottom-color:var(--linha)}
 .marca{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 var(--titulo);letter-spacing:-.01em;color:var(--texto);text-decoration:none}
 .marca::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 4px var(--laranja-fundo)}
 .marca:hover{color:var(--texto)}
@@ -138,7 +134,7 @@ h3{font:700 19px/1.25 var(--titulo);letter-spacing:-.01em}
 .media > span:first-child{font:500 12.5px/1.3 var(--mono);color:var(--texto-2)}
 
 /* resultado do CEP: as redes, da mais barata à mais cara */
-.resultado{width:min(100%,520px);margin-top:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--linha);border-radius:22px;padding:20px 20px 16px}
+.resultado{width:min(100%,520px);margin-top:18px;background:rgba(255,255,255,.97);border:1px solid var(--linha);border-radius:22px;padding:20px 20px 16px}
 .resultado header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
 .resultado h2{font-size:24px;line-height:1.1;letter-spacing:-.02em}
 .resultado header p{font:400 13.5px/1.4 var(--corpo);color:var(--texto-2);margin-top:5px}
@@ -355,7 +351,7 @@ button.ajuda:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
   body{font-size:16px}
   .topo{padding:12px var(--margem)}
   .marca{font-size:16px;white-space:nowrap}
-  .menu-botao{display:inline-flex;align-items:center;position:relative;z-index:2;height:40px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.5);backdrop-filter:blur(8px);color:var(--texto);border:1px solid var(--linha-2);font:500 14px/1 var(--corpo)}
+  .menu-botao{display:inline-flex;align-items:center;position:relative;z-index:2;height:40px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.97);color:var(--texto);border:1px solid var(--linha-2);font:500 14px/1 var(--corpo)}
   .menu-botao:hover{background:var(--laranja-fundo);border-color:var(--laranja);color:var(--texto)}
   .topo .marca{position:relative;z-index:2}
   .topo nav{position:absolute;left:0;top:calc(var(--aviso-h)*-1);width:100%;height:100vh;height:100dvh;z-index:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:0 var(--margem);background:var(--fundo);visibility:hidden;opacity:0}
@@ -683,7 +679,7 @@ details.abre-lista + details.abre-lista,.pagina .cartao + details.abre-lista,.pa
 
 /* ---------- início: capítulos, faixa de números e portas ---------- */
 .cap{min-height:118vh;display:flex;align-items:center;padding:0 var(--margem);width:min(100%,620px)}
-.cap-caixa{max-width:28em;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--linha);border-radius:24px;padding:28px 28px 30px}
+.cap-caixa{max-width:28em;background:rgba(255,255,255,.97);border:1px solid var(--linha);border-radius:24px;padding:28px 28px 30px}
 .cap h2{margin-bottom:14px}
 .cap p + p{margin-top:12px}
 .cap-caixa > p:not(.passo):not(.nota){color:var(--texto-1)}

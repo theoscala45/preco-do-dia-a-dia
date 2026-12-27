@@ -3,7 +3,7 @@
    - o cabeçalho é uma barra branca comum, no fluxo da página, que gruda no topo (nada de camada fixa com desfoque por cima do conteúdo);
    - o aviso de prévia é curto e rola junto com a página;
    - sem desfoque (backdrop-filter) nos cartões sobre o mapa: ele pesa e, no iPhone, borra o que não devia;
-   - a rolagem é a nativa do celular (o Lenis fica desligado em telas de toque, ver base.js). */
+   - a rolagem é a nativa (em todo o site desde 26/12/2026). */
 :root{--aviso-h:0px!important}
 
 .aviso{position:static;font-size:12.5px;line-height:1.3;padding:7px var(--margem)}

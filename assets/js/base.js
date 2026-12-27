@@ -1,7 +1,8 @@
-// O que todas as páginas usam: dados, CEP e lista guardados no navegador, scroll suave (Lenis)
+// O que todas as páginas usam: dados, CEP e lista guardados no navegador e as animações. A rolagem é a do navegador (a
+// rolagem suave do computador, Lenis, saiu em 26/12/2026: a página seguia a roda do mouse com atraso; escolha do Theo)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261226c';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261226c';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261226d';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261226d';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -12,25 +13,19 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261226c';
-import { registrar } from './contagem.js?v=20261226c';
-import './teclado.js?v=20261226c';
-import './abrir.js?v=20261226c';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261226d';
+import { registrar } from './contagem.js?v=20261226d';
+import './teclado.js?v=20261226d';
+import './abrir.js?v=20261226d';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
 addEventListener('click', e => { const b = e.target.closest('[data-evento]'); if (b) registrar(b.dataset.evento); }, true);
-const { gsap, ScrollTrigger, SplitText, Lenis } = window;
+const { gsap, ScrollTrigger, SplitText } = window;
 export { gsap, ScrollTrigger };
 
 export const $ = id => document.getElementById(id);
 export const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Versão leve, para o Theo comparar antes de virar a padrão (pedido em 26/12/2026: "o site ainda está travado e lento"): o
-// endereço com ?leve liga (vale para as outras páginas na mesma aba) e ?leve=0 desliga. Sem a rolagem suave do computador
-// (Lenis: a página seguia a roda do mouse com atraso), sem o vidro desfocado (topo e caixas), sem títulos saindo do desfoque e
-// com a luz da rota no mapa passando duas vezes, em vez de sem parar (ela redesenhava o mapa a cada quadro).
-export const LEVE = (() => { try { const q = new URLSearchParams(location.search); if (q.has('leve')) sessionStorage.setItem('leve', q.get('leve') === '0' ? '0' : '1'); return sessionStorage.getItem('leve') === '1'; } catch { return false; } })();
-document.documentElement.classList.toggle('leve', LEVE);
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 export const partes = v => { const [i, c] = v.toFixed(2).split('.'); return [Number(i).toLocaleString('pt-BR'), ',' + c]; };
@@ -331,12 +326,9 @@ export function zerarContagem(el) {
   el.textContent = '0';
 }
 
-let lenis = null;
 // rola a página até um ponto (número de pixels ou seletor)
 export function irPara(alvo, opcoes) {
-  // resize: se algo acabou de abrir (um details), o Lenis precisa saber que a página cresceu antes de rolar
-  if (lenis) { lenis.resize(); lenis.scrollTo(alvo, opcoes); }
-  else if (typeof alvo === 'number') scrollTo({ top: alvo, behavior: opcoes?.immediate ? 'instant' : 'smooth' });   // sem Lenis (toque): rolagem suave do navegador
+  if (typeof alvo === 'number') scrollTo({ top: alvo, behavior: opcoes?.immediate ? 'instant' : 'smooth' });   // rolagem suave do próprio navegador
   else document.querySelector(alvo)?.scrollIntoView();
 }
 
@@ -487,11 +479,11 @@ export function iniciar(dados) {
       setTimeout(() => { location.href = a.href; }, 280);
     }, true);
     addEventListener('pageshow', e => { if (e.persisted && botao.getAttribute('aria-expanded') === 'true') fechar(); });
-    const fechar = () => { botao.setAttribute('aria-expanded', 'false'); rotulo('Menu'); document.documentElement.classList.remove('menu-aberto'); lenis?.start(); abre?.timeScale(1.7).reverse(); };
+    const fechar = () => { botao.setAttribute('aria-expanded', 'false'); rotulo('Menu'); document.documentElement.classList.remove('menu-aberto'); abre?.timeScale(1.7).reverse(); };
     botao.addEventListener('click', () => {
       if (botao.getAttribute('aria-expanded') === 'true') return fechar();
       botao.setAttribute('aria-expanded', 'true'); rotulo('Fechar');
-      document.documentElement.classList.add('menu-aberto'); lenis?.stop();
+      document.documentElement.classList.add('menu-aberto');
       mostrarMarca();
       // quando a entrada termina, o estilo de movimento sai dos links: assim o efeito de toque e de hover (CSS) pode mexer neles
       abre = abre || gsap.timeline({ paused: true, onComplete: () => { gsap.set(links, { clearProps: 'transform,translate,rotate,scale' }); gsap.set(menu, { clearProps: 'clipPath' }); } })
@@ -508,17 +500,7 @@ export function iniciar(dados) {
   // tudo que é movimento só existe para quem não pediu "reduzir movimento"
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    // rolagem suave só com mouse; no celular a rolagem é a nativa (mais leve, e é o que a pessoa espera no toque)
     const toque = matchMedia('(pointer: coarse)').matches;
-    let bate = null;
-    if (!toque && !LEVE) {
-      lenis = new Lenis({ anchors: true, autoRaf: false, lerp: 0.11 });
-      lenis.on('scroll', ScrollTrigger.update);
-      bate = t => lenis.raf(t * 1000);
-      gsap.ticker.add(bate);
-      gsap.ticker.lagSmoothing(0);
-    }
-
     // Celular (até 860 px): a rolagem tem de ser lisa (pedido, 25/11/2026). Lá quase nada entra animado ao rolar: títulos,
     // blocos, cartões, linhas e números já estão no lugar. Fica a entrada da abertura (título e frase), que toca uma vez no topo,
     // e as etiquetas de números (pedido em 08/12/2026), que entram uma vez quando aparecem.
@@ -577,12 +559,12 @@ export function iniciar(dados) {
       gsap.fromTo(el, { '--risco': 0 }, { '--risco': 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 55%', scrub: 0.5 } });
     });
 
-    return () => { if (bate) gsap.ticker.remove(bate); lenis?.destroy(); lenis = null; barra.remove(); };
+    return () => { barra.remove(); };
   });
 
   document.documentElement.classList.add('pronto');
   document.fonts.ready.then(() => { if (!celular || scrollY < 2) ScrollTrigger.refresh(); });   // no celular, só se a pessoa ainda não rolou
   // partes que abrem e fecham mudam a altura da página
   // a caixa abre deslizando (0,28 s): as posições da página são medidas de novo quando ela termina de abrir
-  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { ScrollTrigger.refresh(); setTimeout(() => { lenis?.resize(); ScrollTrigger.refresh(); }, 320); }));
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { ScrollTrigger.refresh(); setTimeout(() => ScrollTrigger.refresh(), 320); }));
 }

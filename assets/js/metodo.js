@@ -1,6 +1,6 @@
 // Página "Método e fontes": as tabelas vêm dos mesmos arquivos que o resto do site usa.
-import { aoAparecer } from './aparecer.js?v=20261226c';
-import { $, gsap, ScrollTrigger, calmo, carregar, iniciar, PREVIA, lojasNoMapa } from './base.js?v=20261226c';
+import { aoAparecer } from './aparecer.js?v=20261226d';
+import { $, gsap, ScrollTrigger, calmo, carregar, iniciar, PREVIA, lojasNoMapa } from './base.js?v=20261226d';
 
 const [dados, geo, rotas] = await carregar('dados', 'geo', 'rotas-lojas');
 // tabela CSV simples (sem vírgula dentro dos campos) -> lista de objetos

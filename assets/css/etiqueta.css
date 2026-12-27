@@ -355,7 +355,7 @@ a.seta.volta:hover::before{transform:translateX(-5px)}
 @media (max-width:860px){.nav-linha{display:none}}
 
 /* ---------- cabeçalho: fundo de vidro, pouco translúcido (o autor pediu mais opaco em 05/12/2026: era .38, depois .66) ---------- */
-.topo.rolou{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
+.topo.rolou{background:rgba(255,255,255,.97)}   /* sem vidro desfocado desde 26/12/2026: ele era redesenhado a cada passo da rolagem */
 
 /* ---------- as etiquetas de números pousam: furo que estoura e brilho que cruza ---------- */
 .faixa-numeros > div{overflow:hidden}
@@ -1149,7 +1149,3 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .bol-dica b{display:block;font-weight:700}
 .bol-dica span{display:block;color:#C9C9CF;font-size:12.5px}
 .bolinhas .bol-nota{margin-top:14px}
-
-/* Versão leve (endereço com ?leve, 26/12/2026; ver base.js): sem vidro desfocado. O topo fixo com desfoque é redesenhado a cada
-   passo da rolagem; um branco quase sólido fica quase igual e pesa bem menos. */
-html.leve .topo.rolou,html.leve .menu-botao,html.leve .resultado,html.leve .cap-caixa{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.97)}

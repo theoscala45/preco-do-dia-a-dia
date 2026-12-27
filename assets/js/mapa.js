@@ -158,9 +158,9 @@ export function apagar(mapa, id) {
   mapa.setPaintProperty(id + '-brilho', 'line-opacity', 0); mapa.setPaintProperty(id + '-brilho', 'line-gradient', NADA);
   mapa.setPaintProperty(id + '-pulso', 'line-gradient', NADA);
 }
-// ponto de luz que corre pela rota, sem parar (na versão leve, ?leve, passa duas vezes e para: a cada quadro o mapa inteiro é
-// desenhado de novo)
-export function correrLuz(mapa, id, vezes = -1) {
+// ponto de luz que corre pela rota: passa duas vezes e para (desde 26/12/2026; antes corria sem parar, e a cada quadro o mapa
+// inteiro era desenhado de novo)
+export function correrLuz(mapa, id, vezes = 1) {
   const h = { v: -0.1 };
   return gsap.to(h, { v: 1.15, duration: 2.8, ease: 'none', repeat: vezes, repeatDelay: 0.35, onUpdate() {
     mapa.setPaintProperty(id + '-pulso', 'line-gradient', h.v < 0.1 || h.v > 0.985 ? NADA
@@ -634,7 +634,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     venc.forEach(k => acender(mapa, 'rota' + k, corDe(k)));
     const enquadrar = dur => linha && (celular() ? enquadrarCelular(linhas.concat([[[origemDe(i).lon, origemDe(i).lat]]]), { girar: true, dur, etiquetas: venc })
       : mapa.fitBounds(caixaDe(linhas), { padding: margem(), pitch: 50, bearing: 10, maxZoom: 15.2, duration: dur, essential: true }));
-    const luzSempre = () => { if (!calmo && !celular()) { luz = correrLuz(mapa, id, document.documentElement.classList.contains('leve') ? 1 : -1); luz.paused(!est.ativo); } };
+    const luzSempre = () => { if (!calmo && !celular()) { luz = correrLuz(mapa, id); luz.paused(!est.ativo); } };
     if (calmo || !linha) {
       mapa.once('moveend', () => setTimeout(ajustarVencedora, 350));   // a etiqueta laranja cresce
       enquadrar(calmo ? 0 : celular() ? 900 : 2600);

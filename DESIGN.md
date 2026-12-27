@@ -55,9 +55,9 @@ Algarismos tabulares nos preços. Caixa normal, sem rótulos em maiúsculas.
 
 ## Movimento
 
-Feito com GSAP (linhas do tempo, ScrollTrigger, SplitText) e Lenis (scroll suave). Sem mola e sem pulo. Curvas `power3.out` para entradas e `power2.inOut` para o que se desenha.
+Feito com GSAP (linhas do tempo, ScrollTrigger, SplitText). A rolagem é a do próprio navegador (o Lenis, de scroll suave, saiu em 26/12/2026: a página seguia a roda do mouse com atraso). Sem mola e sem pulo. Curvas `power3.out` para entradas e `power2.inOut` para o que se desenha.
 
-1. **Scroll suave.** O Lenis suaviza a rolagem e alimenta o ScrollTrigger. O mapa não aproxima com a rolagem, para não prender a página.
+1. **Rolagem.** A do navegador, sem suavizar (desde 26/12/2026). O mapa não aproxima com a rolagem, para não prender a página.
 2. **Entradas.** Os títulos sobem linha por linha, de trás de uma máscara (SplitText). Blocos marcados com `data-surge` sobem e aparecem em lote quando entram na tela. Listas com `data-fila` entram linha por linha. Números com `data-conta` contam do zero.
 3. **Ligado ao scroll.** Uma barra laranja no topo mostra quanto da página foi lida. O cabeçalho some ao descer e volta ao subir. Riscos divisórios (`data-risco`) se desenham. Na página inicial, o texto da abertura sobe e apaga, uma trilha lateral marca o capítulo e as linhas do gráfico se desenham conforme a rolagem.
 4. **O mergulho.** Com um CEP (ou um clique num distrito), a câmera voa da cidade inteira até o bairro. Uma linha do tempo desenha as rotas uma por vez, da rede mais cara à mais barata, e a etiqueta de cada loja aparece quando a rota chega. No fim, a rota da mais barata fica laranja, as outras apagam, a câmera se aproxima dela e um ponto de luz passa a correr pela rota.
