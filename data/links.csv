@@ -349,7 +349,7 @@ P047,pao-de-acucar,,nao_achado,Não há iogurte natural Nestlé; só Batavo e Vi
 P048,pao-de-acucar,https://www.paodeacucar.com/produto/478011/iogurte-parcialmente-desnatado-morango-batavo-garrafa-1-15kg-embalagem-economica,achado,"Iogurte Parcialmente Desnatado Morango Batavo Garrafa 1,15kg."
 P049,pao-de-acucar,https://www.paodeacucar.com/produto/304858/presunto-cozido-fatiado-sadia-soltissimo-200g,achado,Presunto Cozido Fatiado Sadia Soltíssimo 200g.
 P050,pao-de-acucar,https://www.paodeacucar.com/produto/60145/queijo-minas-frescal-tirolez-500g,achado,"Queijo Minas Frescal Tirolez 500g. Peso variável: a página dá o preço do kg, e o coletor guarda esse."
-P051,pao-de-acucar,https://www.paodeacucar.com/produto/459562/ovos-brancos-grandes-bandeja-com-20-unidades,achado,Ovos Brancos Grandes Bandeja 20 unidades.
+P051,pao-de-acucar,,nao_achado,"Em 28/12/2026 a página antiga (produto/459562) diz que foi removida; já vinha sem estoque. Página nova não encontrada: o site não tem mapa de produtos, a busca é proibida pelo robots.txt e as categorias não foram percorridas inteiras."
 P052,pao-de-acucar,,nao_achado,Não há ovos vermelhos comuns; só orgânicos e caipiras com 10 unidades.
 P053,pao-de-acucar,https://www.paodeacucar.com/produto/568597/papel-higienico-folha-dupla-neutro-neve-toque-da-seda-30m-pacote-leve-12-pague-11-unidades,variante,"Papel Higiênico Folha Dupla Neve Toque da Seda 30m Leve 12 Pague 11. Leve 12 pague 11, como no Tenda."
 P054,pao-de-acucar,https://www.paodeacucar.com/produto/284478/papel-higienico-folha-dupla-neutro-personal-vip-30m-pacote-leve-12-pague-11-unidades,variante,Papel Higiênico Folha Dupla Personal Vip 30m Leve 12 Pague 11. Leve 12 pague 11.
@@ -364,7 +364,7 @@ P062,pao-de-acucar,https://www.paodeacucar.com/produto/1640686/desodorante-aeros
 P063,pao-de-acucar,https://www.paodeacucar.com/produto/108942/fio-dental-encerado-oral-b-50m,achado,Fio Dental Encerado Oral-B 50m.
 P064,pao-de-acucar,,nao_achado,Absorvente Always não aparece nas categorias do site.
 P065,pao-de-acucar,https://www.paodeacucar.com/produto/365812/fralda-huggies-supreme-care-m-40-fraldas,variante,Fralda Huggies Supreme Care M 40 unidades. Não há a Máxima Proteção M.
-P066,pao-de-acucar,https://www.paodeacucar.com/produto/440145/sabao-em-po-omo-lavagem-perfeita-1-6kg,achado,"Sabão em Pó Omo Lavagem Perfeita 1,6kg."
+P066,pao-de-acucar,,nao_achado,"Em 28/12/2026 a página antiga (produto/440145) diz que foi removida. Página nova não encontrada: o site não tem mapa de produtos, a busca é proibida pelo robots.txt e as categorias não foram percorridas inteiras."
 P067,pao-de-acucar,https://www.paodeacucar.com/produto/1645109/lava-roupas-liquido-lavagem-perfeita-omo-3l,variante,"Lava-Roupas Líquido Omo Lavagem Perfeita 3L. Lavagem Perfeita, como no Carrefour."
 P068,pao-de-acucar,https://www.paodeacucar.com/produto/5361/amaciante-de-roupa-concentrado-frescor-intenso-comfort-frasco-500ml,variante,Amaciante Concentrado Comfort Frescor Intenso 500ml.
 P069,pao-de-acucar,https://www.paodeacucar.com/produto/51538/lava-loucas-liquido-clear-ype-squeeze-500ml,variante,Lava-Louças Ypê Clear 500ml. O neutro só em pacote com 6.
@@ -1566,7 +1566,7 @@ P123,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o
 P123,hortifruti,,nao_achado,Não há chocolate Nestlé Classic.
 P123,mambo,https://www.mambo.com.br/chocolate-ao-leite-classic-nestle-80g/p,achado,
 P123,nagumo,https://www.nagumo.com.br/categoria/mercearia-doce/bomboniere/chocolate/chocolate-ao-leite-nestle-classic-80g-250722.html,achado,
-P123,oba,https://www.obahortifruti.com.br/chocolate-classic-ao-leite-nestle-80-g/p,achado,
+P123,oba,,nao_achado,"Em 28/12/2026 a página antiga (chocolate-classic-ao-leite-nestle-80-g) dá 404, também de dia, e o mapa do site (sitemap) não tem outro Nestlé Classic ao leite."
 P123,pao-de-acucar,https://www.paodeacucar.com/produto/1462253/chocolate-ao-leite-classic-pacote-80g,achado,
 P123,santa-luzia,https://www.santaluzia.com.br/chocolate-classic-ao-leite-nestle--80g-1298020/p,achado,
 P123,sonda,https://www.sondadelivery.com.br/delivery/produto/chocolate-ao-leite-nestle-classic-tablete-80g/1000043197,achado,
@@ -1815,7 +1815,7 @@ P142,mambo,https://www.mambo.com.br/creme-de-leite-piracanjuba-200g/p,achado,
 P142,nagumo,https://www.nagumo.com.br/categoria/mercearia-salgada/confeitaria-e-preparo/creme-leite/creme-de-leite-piracanjuba-200g-428484.html,achado,
 P142,oba,,nao_achado,"Em 25/12/2026 a página antiga dá 404. A busca do site ainda mostra ""Creme de Leite Leve Piracanjuba 200g"", mas a página dele (creme-de-leite-piracanjuba-200g-1915) também dá 404, até no navegador comum. Ver de novo mais tarde."
 P142,pao-de-acucar,https://www.paodeacucar.com/produto/143696/creme-de-leite-piracanjuba-200g,achado,
-P142,santa-luzia,https://www.santaluzia.com.br/creme-de-leite-zero-lactose-piracanjuba-200g-1090631/p,variante,
+P142,santa-luzia,,nao_achado,"Desde 24/12/2026 a página antiga (creme de leite zero lactose Piracanjuba 200 g) abre sem produto; no mapa do site (sitemap) não há outro creme de leite Piracanjuba. Conferido em 28/12/2026."
 P142,sonda,https://www.sondadelivery.com.br/delivery/produto/creme-de-leite-piracanjuba-200g/1000024157,achado,
 P142,st-marche,https://marche.com.br/products/creme-de-leite-piracanjuba-leve-homogeneizado-200g,achado,
 P142,tenda,https://www.tendaatacado.com.br/produto/creme-de-leite-piracanjuba-200g-21208,achado,
@@ -2263,7 +2263,7 @@ P199,barbosa,,nao_achado,Não apareceu no mapa do site nem na busca.
 P199,carrefour,https://mercado.carrefour.com.br/cheiro-verde-maco-carrefour-7748663/p,achado,
 P199,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
 P199,hortifruti,https://www.naturaldaterra.com.br/cheiro-verde-unidade/p,achado,
-P199,mambo,https://www.mambo.com.br/cheiro-verde-hasegawa/p,achado,
+P199,mambo,,nao_achado,"Desde 24/12/2026 a página antiga (cheiro-verde-hasegawa) não existe mais; no mapa do site (sitemap) só há cheiro-verde seco (Terra Rica 15 g), não o maço. Conferido em 28/12/2026."
 P199,nagumo,https://www.nagumo.com.br/categoria/departamentos/hortifruti/verduras/erva-e-condimento/cheiro-verde-ma%C3%A7o-suguimoto-510653.html,achado,
 P199,oba,https://www.obahortifruti.com.br/cheiro-verde-hidroponico-unidade/p,achado,
 P199,pao-de-acucar,https://www.paodeacucar.com/produto/1644195/cheiro-verde-embalado-unidade,achado,

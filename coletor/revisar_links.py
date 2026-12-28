@@ -73,7 +73,9 @@ for lk in links:
         if lk["rede_id"] in redes_que_rodaram and not erros:
             achados.append((*chave, "nunca lido", "a rede rodou, mas este produto não aparece em nenhum dia"))
         continue
-    primeiro, ultimo = linhas[0]["nome_na_pagina"], linhas[-1]["nome_na_pagina"]
+    # o Tenda, onde nao vende o produto, mostra a pagina de busca ("161 resultados para ..."): isso nao e nome de produto
+    nomes = [x["nome_na_pagina"] for x in linhas if not re.match(r"\d+ resultados? para ", x["nome_na_pagina"] or "")]
+    primeiro, ultimo = (nomes[0], nomes[-1]) if nomes else ("", "")
     if not parecido(primeiro, ultimo):
         achados.append((*chave, "outro produto", f'era "{primeiro}", agora "{ultimo}"'))
     elif len({x["data"] for x in linhas}) >= 3 and all(x["disponivel"] == "nao" for x in linhas):
