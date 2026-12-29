@@ -1,8 +1,8 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador e as animações. A rolagem é a do navegador (a
 // rolagem suave do computador, Lenis, saiu em 26/12/2026: a página seguia a roda do mouse com atraso; escolha do Theo)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261226d';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261226d';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261228a';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261228a';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -13,10 +13,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261226d';
-import { registrar } from './contagem.js?v=20261226d';
-import './teclado.js?v=20261226d';
-import './abrir.js?v=20261226d';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261228a';
+import { registrar } from './contagem.js?v=20261228a';
+import './teclado.js?v=20261228a';
+import './abrir.js?v=20261228a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -25,6 +25,24 @@ const { gsap, ScrollTrigger, SplitText } = window;
 export { gsap, ScrollTrigger };
 
 export const $ = id => document.getElementById(id);
+
+// Página seguinte já baixada (28/12/2026, pedido do Theo: site que parece mais rápido): quando o mouse para em cima de um link
+// para outra página do site (ou o dedo encosta nele), o navegador já baixa essa página; ao clicar, ela abre na hora. Os
+// programas e os dados já vieram com a página atual. Cada página é baixada uma vez só.
+{
+  const baixadas = new Set();
+  const preBaixar = a => {
+    if (!a || a.target || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+    if (!/(\.html|\/)$/.test(u.pathname) || baixadas.has(u.pathname + u.search)) return;
+    baixadas.add(u.pathname + u.search);
+    fetch(u.pathname + u.search, { priority: 'low' }).catch(() => {});
+  };
+  let pairando = 0;
+  addEventListener('pointerover', e => { clearTimeout(pairando); const a = e.target.closest?.('a[href]'); if (a) pairando = setTimeout(() => preBaixar(a), 80); }, { passive: true });
+  addEventListener('touchstart', e => preBaixar(e.target.closest?.('a[href]')), { passive: true });
+}
 export const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -264,6 +282,26 @@ export function rotasDoDistrito(distrito, rotas) {
   });
 }
 // campo de CEP: máscara e validação. aoEscolher(ponto, cep, distrito) só é chamado com CEP válido da capital
+// Resposta na hora (28/12/2026, pedido do Theo): um botão cuja ação demora mostra, assim que é apertado, uma rodinha e o que
+// está fazendo ("Buscando", "Preparando"). Quando a ação termina, volta ao texto de antes, ou mostra "✓ feito" por um instante.
+// Fica pelo menos 0,35 s (menos que isso pisca) e a largura do botão não muda. Devolve a função que encerra.
+export function ocupado(botao, texto) {
+  if (!botao || botao.dataset.ocupado) return () => {};
+  const antes = botao.innerHTML, t0 = performance.now();
+  botao.dataset.ocupado = '1';
+  botao.style.minWidth = botao.offsetWidth + 'px';
+  botao.setAttribute('aria-busy', 'true');
+  botao.classList.add('ocupado');
+  botao.innerHTML = `<span class="bt-ocupado" aria-hidden="true"></span>${texto}`;
+  return (feito = '') => setTimeout(() => {
+    const volta = () => { botao.innerHTML = antes; botao.classList.remove('ocupado', 'feito'); botao.removeAttribute('aria-busy'); botao.style.minWidth = ''; delete botao.dataset.ocupado; };
+    if (!feito) return volta();
+    botao.classList.replace('ocupado', 'feito');
+    botao.innerHTML = `<span class="bt-feito" aria-hidden="true">✓</span>${feito}`;
+    setTimeout(volta, 1500);
+  }, Math.max(0, 350 - (performance.now() - t0)));
+}
+
 export function ligarCep(geo, form, campo, msg, aoEscolher) {
   campo.addEventListener('input', () => {
     const d = campo.value.replace(/\D/g, '').slice(0, 8);
@@ -288,7 +326,9 @@ export function ligarCep(geo, form, campo, msg, aoEscolher) {
     msg.className = 'cep-msg'; msg.textContent = '';
     if (comZero) campo.value = cep8.slice(0, 5) + '-' + cep8.slice(5);
     guarda.gravar('cep', campo.value); guarda.gravar('ponto', i); guarda.gravar('distrito', lugar.distrito);
-    aoEscolher(i, campo.value, lugar.distrito);
+    // o botão diz "Buscando" na hora; volta quando o bairro aparece (aoEscolher pode devolver uma promessa)
+    const solta = ocupado(form.querySelector('button[type="submit"]'), 'Buscando');
+    Promise.resolve(aoEscolher(i, campo.value, lugar.distrito)).finally(() => solta());
   });
 }
 

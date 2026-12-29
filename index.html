@@ -26,14 +26,14 @@
      servidor dos mapas. A biblioteca do mapa (1 MB) começa a baixar quando os dados chegam (main.js, abrirMapa): baixada junto
      com o resto, ela disputava a internet com as animações e os dados e atrasava a página em mais de 1 s (medido em 26/12/2026) -->
 <script>(function(){if(innerWidth<860&&!matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.head;function l(r,u,a,c){var e=document.createElement('link');e.rel=r;e.href=u;if(a)e.as=a;if(c)e.crossOrigin='anonymous';h.appendChild(e)}l('preconnect','https://tiles.openfreemap.org','',1)})()</script>
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261226d">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261226d">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261226d" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261228a">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261228a">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261228a" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inicio">
-<!-- espera: anel girando em volta da cesta; só aparece se a página demorar mais de 0,8 s para ficar pronta (ver assets/js/espera.js) -->
-<div class="espera-tela" aria-hidden="true"><span class="espera-anel"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M20 26V18a12 12 0 0 1 24 0v8" stroke="#16161A" stroke-width="5" stroke-linecap="round"/><path d="M4 26H60L52 58H12Z" fill="#F26A0F" stroke="#F26A0F" stroke-width="3" stroke-linejoin="round"/><path d="M21 33V51M32 33V51M43 33V51" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></span><p class="espera-texto">Carregando os preços</p></div>
+<!-- espera: a página em esqueleto enquanto os preços chegam; se eles não chegarem, vira um aviso com o botão de tentar de novo (ver etiqueta.css e base.js) -->
+<div class="espera-tela" aria-hidden="true"><!-- esqueleto da página enquanto os preços chegam (28/12/2026; ver etiqueta.css, "espera") --><div class="esq-pagina esq-inicio"><div class="e-abre"><i class="e-sobre" style="--w:260px"></i><i class="e-tit" style="--w:92%"></i><i class="e-tit" style="--w:84%"></i><i class="e-tit" style="--w:58%"></i><i class="e-tit e-so-cel" style="--w:40%"></i><i class="e-txt" style="--w:80%"></i><i class="e-txt" style="--w:52%"></i><div class="e-linha" style="margin-top:34px"><i class="e-cep"></i><i class="e-cep"></i><i class="e-cep"></i><i class="e-cep"></i><i class="e-cep"></i><span class="e-traco"></span><i class="e-cep"></i><i class="e-cep"></i><i class="e-cep"></i><i class="e-botao" style="--w:150px"></i></div><i class="e-caixa" style="--w:300px;--h:112px"></i></div><i class="e-mapa"></i></div><span class="espera-anel"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M20 26V18a12 12 0 0 1 24 0v8" stroke="#16161A" stroke-width="5" stroke-linecap="round"/><path d="M4 26H60L52 58H12Z" fill="#F26A0F" stroke="#F26A0F" stroke-width="3" stroke-linejoin="round"/><path d="M21 33V51M32 33V51M43 33V51" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></span><p class="espera-texto">Carregando os preços</p></div>
 
 <p class="aviso" id="aviso" role="note" hidden><b>Dados de exemplo.</b> Os preços reais começam quando o coletor estiver rodando.</p>
 
@@ -241,6 +241,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="assets/js/main.js?v=20261226d"></script>
+<script type="module" src="assets/js/main.js?v=20261228a"></script>
 </body>
 </html>

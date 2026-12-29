@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261226d';
-import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261226d';
-import { pulo } from './cards.js?v=20261226d';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261226d';
+import { $, gsap, ScrollTrigger, calmo, ocupado, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261228a';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261228a';
+import { pulo } from './cards.js?v=20261228a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261228a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261226d';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261226d';
+import { aoAparecer } from './aparecer.js?v=20261228a';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261228a';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -171,7 +171,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261226d').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261228a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })), lojas: lojasNoMapa(rotas, dados),
       var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
@@ -218,7 +218,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261226d');
+  l('modulepreload', 'assets/js/mapa.js?v=20261228a');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
@@ -565,7 +565,7 @@ $('redesLista').addEventListener('click', e => {
 });
 $('redesLista').addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li) mapa?.destacar(+li.dataset.k); });
 $('redesLista').addEventListener('pointerleave', () => mapa?.destacar(-1));
-ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), (i, cep, distrito) => { registrar('cep', { ponto: geo.pontos[i].id }); escolher(i, true, distrito); });
+ligarCep(geo, $('cepForm'), $('cep'), $('cepMsg'), (i, cep, distrito) => { registrar('cep', { ponto: geo.pontos[i].id }); return escolher(i, true, distrito); });
 
 // o campo de CEP vira 8 caixinhas (cep-caixas.js); o #cep de verdade continua por baixo
 const cepCodigo = caixasDoCep({ form: $('cepForm'), campo: $('cep'), msg: $('cepMsg'), aoAcertar: () => efeitoBotao.ok(), aoErrar: () => efeitoBotao.erro() });
@@ -586,6 +586,7 @@ $('mapa').addEventListener('ponto', e => escolher(e.detail.ponto ?? e.detail, fa
     compartilhar({ titulo: `Onde é mais barato em ${bairro}`, texto: `Em ${bairro}, a mesma cesta de ${n} itens ${onde}. Veja o seu bairro:` });
   });
   $('resFoto')?.addEventListener('click', () => {
+    const solta = ocupado($('resFoto'), 'Preparando');   // na hora do toque (a imagem leva um instante para ficar pronta)
     const { r, bairro, k, maior, dia } = resumo();
     // igual à tela: supermercados e atacarejos em dois grupos, cada um com o seu mais barato; o destaque é o dos supermercados
     const grupos = GRUPOS.map(([tipo, titulo]) => [titulo, r.ordem.filter(j => tipoDe(dados.redes[j]) === tipo), tipo]).filter(([, js]) => js.length);
@@ -595,7 +596,7 @@ $('mapa').addEventListener('ponto', e => escolher(e.detail.ponto ?? e.detail, fa
       destaque: { rotulo: r.melhorPor.supermercado != null ? 'Supermercado mais barato' : 'Mais barato', nome: nomes[s], valor: reais(r.totais[s]) },
       linhas: grupos.flatMap(([titulo, js, tipo]) => [{ grupo: titulo }, ...js.map((j, pos) => ({ nome: nomes[j], valor: reais(r.totais[j]), v: r.totais[j] / maior, melhor: pos === 0, azul: tipo === 'atacarejo' }))]),   // o atacarejo mais barato em azul, como no mapa
       rodape: `A mesma cesta em ${conta('supermercado', 'supermercado', 'supermercados')} e ${conta('atacarejo', 'atacarejo', 'atacarejos')}`,
-    }, `preco-do-dia-a-dia-${semAcento(bairro).replace(/[^a-z0-9]+/g, '-')}.png`);
+    }, `preco-do-dia-a-dia-${semAcento(bairro).replace(/[^a-z0-9]+/g, '-')}.png`).then(r => solta(r === 'salva' ? 'Salva' : ''), () => solta());
   });
 }
 

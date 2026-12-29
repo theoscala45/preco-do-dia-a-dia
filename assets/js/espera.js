@@ -1,21 +1,18 @@
-// Espera: um anel laranja girando em volta da cesta do logo (opção A, escolhida pelo o autor em 27/11/2026).
-// Só aparece se algo demorar de verdade: quem tem internet boa nunca a vê.
-//  - tela inteira ao abrir uma página: está no HTML de cada página (.espera-tela) e o CSS a mostra depois de 0,8 s;
-//    ela some quando a página fica pronta (classe "pronto" no <html>, ver base.js).
-//  - símbolo pequeno em cima de um mapa que ainda carrega: aguardar() abaixo.
+// Espera (28/12/2026, pedido do Theo: esqueleto no lugar do anel girando).
+//  - tela inteira ao abrir uma página: o esqueleto da página está no HTML de cada uma (.espera-tela, ver etiqueta.css) e some
+//    quando a página fica pronta (classe "pronto" no <html>, ver base.js). Se os preços não chegam, ela vira um aviso.
+//  - um mapa que ainda carrega: aguardar() abaixo. Mapa que ainda não apareceu: a área dele vira esqueleto (cinza com um
+//    brilho passando). Mapa já na tela que busca as ruas de um bairro: uma barra fina laranja correndo no alto dele.
 
-// Símbolo pequeno com um texto, dentro de "alvo". Espera "atraso" ms antes de aparecer; a função devolvida o tira
-// (se for chamada antes do atraso, ele nem chega a aparecer).
-const CESTA = '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M20 26V18a12 12 0 0 1 24 0v8" stroke="#16161A" stroke-width="5" stroke-linecap="round"/><path d="M4 26H60L52 58H12Z" fill="#F26A0F" stroke="#F26A0F" stroke-width="3" stroke-linejoin="round"/><path d="M21 33V51M32 33V51M43 33V51" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg>';
-
-export function aguardar(alvo, { texto = 'Carregando o mapa', atraso = 500, classe = '' } = {}) {
+// Espera "atraso" ms antes de aparecer (o que chega rápido nem mostra nada); a função devolvida a tira.
+export function aguardar(alvo, { texto = 'Carregando o mapa', atraso = 500, modo = 'area' } = {}) {
   if (!alvo) return () => {};
   let el = null;
   const t = setTimeout(() => {
     el = document.createElement('div');
-    el.className = 'espera-selo ' + classe;
+    el.className = modo === 'barra' ? 'esq-barra' : 'esq-area';
     el.setAttribute('role', 'status');
-    el.innerHTML = `<span class="espera-anel pequeno" aria-hidden="true">${CESTA}</span><span>${texto}</span>`;
+    el.innerHTML = `<span class="so-leitor">${texto}</span>`;
     alvo.append(el);
     requestAnimationFrame(() => el?.classList.add('on'));
   }, atraso);

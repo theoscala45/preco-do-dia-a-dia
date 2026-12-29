@@ -925,19 +925,26 @@ button,.quieto,.botao,.menu-botao,.topo nav a,.aba,summary{-webkit-user-select:n
 /* textos que mudam entre o computador (com mapa nos capítulos) e o celular (sem mapa) */
 .so-estreito{display:none}
 
-/* ---------- espera (opção A, 27/11/2026): um anel laranja girando em volta da cesta do logo ---------- */
-/* tela inteira ao abrir a página: invisível nos primeiros 0,8 s (se a página abre rápido, ninguém vê) e some quando ela fica pronta.
-   Se o script falhar, ela some sozinha depois de 30 s. */
-.espera-tela{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
-  background:var(--fundo);opacity:0;visibility:hidden;pointer-events:none;animation:espera-entra .3s ease .8s forwards,espera-sai .3s ease 30s forwards}
-html.pronto .espera-tela{display:none}
-/* os preços não carregaram (base.js, naoCarregou): a tela fica, o anel para e vira um aviso com o botão de tentar de novo */
-html.falhou .espera-tela{display:flex;animation:none;opacity:1;visibility:visible;pointer-events:auto;padding:24px;text-align:center}
+/* ---------- espera ---------- */
+/* Esqueleto (28/12/2026, pedido do Theo: "em vez do anel, o esqueleto"): enquanto os preços chegam, a página aparece desenhada
+   em blocos cinza no lugar de cada parte (títulos, textos, caixas, mapa), com um brilho passando. Fica embaixo do topo (o menu
+   já funciona). Aparece depois de 0,12 s (quem tem internet boa quase não vê) e some com um esmaecer quando a página fica
+   pronta (classe "pronto" no <html>, ver base.js), enquanto a página de verdade entra. */
+.espera-tela{position:fixed;inset:0;z-index:25;background:var(--fundo);pointer-events:none;overflow:hidden;
+  opacity:1;visibility:visible;transition:opacity .28s ease,visibility 0s linear .28s}
+html.pronto .espera-tela{opacity:0;visibility:hidden}
+.esq-pagina{opacity:0;animation:esq-entra .25s ease .12s forwards}
+@keyframes esq-entra{to{opacity:1}}
+.espera-tela>.espera-anel,.espera-tela>.espera-texto{display:none}
+/* os preços não carregaram (base.js, naoCarregou): o esqueleto sai e fica o anel parado com o aviso e o botão de tentar de novo */
+html.falhou .espera-tela{z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  opacity:1;visibility:visible;pointer-events:auto;padding:24px;text-align:center;transition:none}
+html.falhou .esq-pagina{display:none}
+html.falhou .espera-tela>.espera-anel{display:block}
+html.falhou .espera-tela>.espera-texto{display:block}
 html.falhou .espera-anel::before{animation:none;border-color:rgba(22,22,26,.12)}
 html.falhou .espera-texto{max-width:320px;line-height:1.45}
 html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;font:700 18px/1.3 var(--corpo);color:var(--texto)}
-@keyframes espera-entra{from{opacity:0;visibility:visible}to{opacity:1;visibility:visible}}
-@keyframes espera-sai{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
 .espera-texto{margin:0;font:500 15px/1.3 var(--corpo);color:var(--texto-2);letter-spacing:.01em}
 .espera-anel{position:relative;display:block;flex:none;width:64px;height:64px}
 .espera-anel.pequeno{width:26px;height:26px}
@@ -945,18 +952,63 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .espera-anel.pequeno::before{border-width:2.5px}
 .espera-anel svg{position:absolute;inset:24%;width:52%;height:52%}
 @keyframes espera-gira{to{transform:rotate(360deg)}}
-/* símbolo pequeno: um selo branco com o anel pequeno e o texto */
-.espera-selo{position:absolute;z-index:6;left:50%;top:50%;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:999px;
-  background:#fff;border:1px solid var(--linha);box-shadow:0 8px 24px rgba(22,22,26,.10);font:500 14px/1.2 var(--corpo);color:var(--texto-2);
-  transform:translate(-50%,-50%) translateY(6px);opacity:0;transition:opacity .25s ease,transform .25s var(--curva);pointer-events:none;white-space:nowrap}
-.espera-selo.on{opacity:1;transform:translate(-50%,-50%)}
+
+/* os blocos: <i> com largura (--w), altura (--h) e canto (--r) no próprio HTML de cada página */
+.esq-pagina{padding:calc(var(--aviso-h) + clamp(120px,17vh,170px)) var(--margem) 0;max-width:1500px;margin:0 auto}
+.esq-pagina i,.esq-area{display:block;position:relative;overflow:hidden;background:var(--sup-2);border-radius:var(--r,8px);
+  width:var(--w,100%);height:var(--h,14px);max-width:100%;flex:none}
+.esq-pagina i::after,.esq-area::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);animation:esq-brilho 1.5s ease-in-out infinite}
+@keyframes esq-brilho{to{transform:translateX(100%)}}
+.esq-pagina .e-sobre{--h:12px;margin-bottom:22px}
+.esq-pagina .e-tit{--h:clamp(38px,5vw,72px);--r:12px;margin-bottom:12px}
+.esq-pagina .e-sub{--h:clamp(26px,2.6vw,36px);--r:10px;margin:46px 0 18px}
+.esq-pagina .e-txt{margin-top:12px}
+.esq-pagina .e-caixa{--r:20px;margin-top:30px}
+.esq-pagina .e-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.esq-pagina .e-cep{--w:46px;--h:56px;--r:12px}
+.esq-pagina .e-botao{--h:54px;--r:14px}
+.esq-pagina .e-cresce{flex:1 1 auto;width:auto}
+.esq-pagina .e-colunas{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:22px;margin-top:30px}
+.esq-pagina .e-colunas>i{margin:0}
+.esq-pagina .e-bolas{--h:110px;--r:0;margin-top:12px;background:radial-gradient(circle at 10px 10px,var(--sup-2) 8.5px,transparent 9px) 0 0/22px 22px}
+.esq-pagina .e-tabela{margin-top:8px}
+.esq-pagina .e-tabela .e-linha{gap:18px;padding:14px 0;border-bottom:1px solid var(--linha)}
+/* página inicial: o texto à esquerda e o mapa ocupando o lado direito (no celular, a faixa de mapa vem em cima) */
+.esq-inicio{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);max-width:none;min-height:100vh;padding:0}
+.esq-inicio .e-abre{padding:clamp(108px,15.5vh,154px) var(--margem) 56px}
+.esq-inicio .e-mapa{--h:100%;--r:0;opacity:.6}
+.esq-inicio .e-traco{width:10px;height:2px;background:var(--sup-3);border-radius:2px}
+.pg-texto .esq-pagina{max-width:calc(820px + 2 * var(--margem))}   /* a mesma coluna das páginas de texto */
+.pg-produtos .esq-pagina{max-width:calc(980px + 2 * var(--margem))}
+.esq-inicio .e-linha{gap:6px}
+.esq-pagina .e-so-cel{display:none}
+.esq-inicio .e-cep{--w:43px;--h:51px}
+.esq-inicio .e-botao{--w:163px}
+@media (max-width:1100px){.esq-pagina{padding-top:calc(var(--aviso-h) + 104px)}}
+@media (max-width:860px){
+  .esq-inicio{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0}
+  .esq-inicio .e-mapa{grid-row:1;--h:27svh}
+  .esq-pagina .e-so-cel{display:block}
+  .esq-inicio .e-abre{grid-row:2;padding:22px var(--margem) 0}
+  .esq-pagina .e-colunas{--cols:var(--cols-celular,1)}
+  .esq-inicio .e-cep{--w:calc((100% - 64px) / 8);--h:52px}
+  .esq-inicio .e-botao{--w:75%;margin-top:8px}
+}
 @media (prefers-reduced-motion:reduce){
   .espera-anel::before{animation-duration:2.4s}
-  .espera-tela{animation:espera-entra .01s linear .8s forwards,espera-sai .01s linear 30s forwards}
+  .esq-pagina,.esq-pagina i::after,.esq-area::after{animation:none}
+  .esq-pagina{opacity:1}
 }
-.espera-selo.a-direita{left:73%}   /* página inicial no computador: o mapa fica à direita do texto */
-@media (max-width:860px){.espera-selo.a-direita{left:50%}.espera-selo.no-bairro{top:19svh}}   /* celular: no meio da faixa de mapa acima da lista */
-
+/* um mapa que ainda carrega: a área dele em esqueleto (aguardar() em espera.js) */
+.esq-area{position:absolute;inset:0;z-index:5;width:auto;height:auto;border-radius:inherit;background:var(--sup);opacity:0;transition:opacity .25s ease}
+.esq-area.on{opacity:1}
+.esq-barra{position:absolute;z-index:6;left:0;right:0;top:0;height:3px;overflow:hidden;background:rgba(242,106,15,.14);opacity:0;transition:opacity .2s ease}
+.esq-barra.on{opacity:1}
+.esq-barra::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,var(--laranja),transparent);
+  transform:translateX(-100%);animation:esq-corre 1.1s ease-in-out infinite}
+@keyframes esq-corre{to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.esq-barra::after{animation:none;width:100%;transform:none;opacity:.5}}
 /* ---------- Minha lista: trocas que baixam a conta ---------- */
 .trocas h2{font-size:clamp(24px,2.3vw,32px);margin-bottom:4px}
 .trocas-lista[hidden]{display:none}
@@ -1149,3 +1201,12 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .bol-dica b{display:block;font-weight:700}
 .bol-dica span{display:block;color:#C9C9CF;font-size:12.5px}
 .bolinhas .bol-nota{margin-top:14px}
+
+/* Botão ocupado (28/12/2026, pedido do Theo: resposta na hora): ao ser apertado, uma rodinha e o que está fazendo ("Buscando",
+   "Preparando"); quando termina, "✓ Salva" por um instante (ocupado() em base.js). A rodinha usa a cor do texto do botão. */
+button.ocupado,button.feito{cursor:default}
+.bt-ocupado{display:inline-block;width:15px;height:15px;margin-right:9px;border-radius:50%;border:2.2px solid currentColor;
+  border-right-color:transparent;vertical-align:-2px;animation:ct-gira .7s linear infinite}
+.bt-feito{display:inline-block;margin-right:7px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.bt-ocupado{animation-duration:1.6s}}
+

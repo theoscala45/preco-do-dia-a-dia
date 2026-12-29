@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito, distritoDoPonto } from './base.js?v=20261226d';
-import { caixasDoCep, espera } from './cep-caixas.js?v=20261226d';
-import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261226d';
-import { aoAparecer } from './aparecer.js?v=20261226d';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261226d';
+import { $, gsap, ScrollTrigger, calmo, ocupado, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito, distritoDoPonto } from './base.js?v=20261228a';
+import { caixasDoCep, espera } from './cep-caixas.js?v=20261228a';
+import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261228a';
+import { aoAparecer } from './aparecer.js?v=20261228a';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261228a';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 // rotas-lojas: só a lista das lojas; os caminhos vêm do arquivo do distrito (pedido em 26/12/2026: site mais leve)
@@ -46,7 +46,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261226d').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261228a').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {
@@ -269,6 +269,7 @@ $('vCompartilhar')?.addEventListener('click', () => {
 });
 $('vFoto')?.addEventListener('click', () => {
   if (!ultimo) return;
+  const solta = ocupado($('vFoto'), 'Preparando');   // na hora do toque (a imagem leva um instante para ficar pronta)
   const { melhor, itens, bairro, produtos } = ultimo;
   const dia = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR');
   salvarFoto({
@@ -276,5 +277,5 @@ $('vFoto')?.addEventListener('click', () => {
     loja: nomes[melhor.k], total: reais(melhor.soma),   // na foto, a soma dos preços que aparecem nela
     itens: produtos.map(p => ({ nome: p.nome, tam: p.tam, valor: p.v == null ? null : reais(p.v) })),
     rodape: melhor.faltam ? `${melhor.faltam} ${melhor.faltam === 1 ? 'item' : 'itens'} sem preço nesta rede` : `Preços no ${nomes[melhor.k]}`,
-  }, `minha-lista-${semAcento(bairro).replace(/[^a-z0-9]+/g, '-')}.png`, desenharLista);
+  }, `minha-lista-${semAcento(bairro).replace(/[^a-z0-9]+/g, '-')}.png`, desenharLista).then(r => solta(r === 'salva' ? 'Salva' : ''), () => solta());
 });

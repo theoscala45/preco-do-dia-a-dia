@@ -165,18 +165,20 @@ export async function desenharLista(dados) {
 }
 
 // no celular, abre o menu do sistema com a imagem (que tem "Salvar imagem"); no computador, baixa o arquivo
+// Devolve "salva" (baixou), "pronta" (abriu o menu do sistema) ou "" (cancelou ou não deu); o botão mostra "Preparando" enquanto isso
+// (ocupado() em base.js, quem chama)
 export async function salvarFoto(dados, nomeArquivo, desenhar = desenharCartao) {
-  toast('Preparando a imagem...');
   const blob = await desenhar(dados);
-  if (!blob) { toast('Não deu para criar a imagem neste navegador.'); return; }
+  if (!blob) { toast('Não deu para criar a imagem neste navegador.'); return ''; }
   const arquivo = new File([blob], nomeArquivo, { type: 'image/png' });
   const toque = matchMedia('(pointer: coarse)').matches;
   if (toque && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
-    try { await navigator.share({ files: [arquivo], title: dados.titulo }); return; }
-    catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [arquivo], title: dados.titulo }); return 'pronta'; }
+    catch (e) { if (e && e.name === 'AbortError') return ''; }
   }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = nomeArquivo; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
   toast('Imagem salva na pasta de downloads');
+  return 'salva';
 }

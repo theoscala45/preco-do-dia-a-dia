@@ -580,7 +580,7 @@ export function criarMapa(el, geo, rotas, valores, { calmo = false, foto = null 
     // (conta pelo tempo do voo: o "moveend" também dispara quando o mapa muda de tamanho, antes de a câmera chegar)
     if (!calmo) setTimeout(() => {
       if (est.foco !== i || mapa.areTilesLoaded()) return;
-      const fim = aguardar(el, { texto: 'Carregando o mapa do bairro', classe: 'a-direita no-bairro', atraso: 250 });
+      const fim = aguardar(el, { texto: 'Carregando o mapa do bairro', modo: 'barra', atraso: 250 });
       mapa.once('idle', fim); setTimeout(fim, 15000);
     }, (celular() ? 900 : 2600) + 80);
     aoMudar({ fase: 'rotas', foco: i, melhor });
