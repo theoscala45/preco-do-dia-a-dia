@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, ocupado, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261229b';
-import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261229b';
-import { pulo } from './cards.js?v=20261229b';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261229b';
+import { $, gsap, ScrollTrigger, calmo, ocupado, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261229c';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261229c';
+import { pulo } from './cards.js?v=20261229c';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261229c';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261229b';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261229b';
+import { aoAparecer } from './aparecer.js?v=20261229c';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261229c';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -115,12 +115,19 @@ const redesDe = i => (estado.cepDado && i === estado.ponto ? redesNoLugar(i, est
 
   const porBairro = cestas.map((v, i) => ({ i, v })).sort((a, b) => a.v - b.v);
   const linhaBairro = ({ i, v }) => `<li><span>${curto(geo.pontos[i].bairro)}<small>${geo.pontos[i].zona}</small></span><span class="v">${reais(v)}</span></li>`;
-  $('hojeBarato').innerHTML = porBairro.slice(0, 3).map(linhaBairro).join('');
-  $('hojeCaro').innerHTML = porBairro.slice(-3).reverse().map(linhaBairro).join('');
+  // cinco de cada lado (eram três: o cartão ficava com muito espaço vazio ao lado do de Mercados, 29/12/2026)
+  $('hojeBarato').innerHTML = porBairro.slice(0, 5).map(linhaBairro).join('');
+  $('hojeCaro').innerHTML = porBairro.slice(-5).reverse().map(linhaBairro).join('');
 
-  const zonas = [...new Set(geo.pontos.map(p => p.zona))].map(z => ({ z, v: mediaDe(cestas.filter((_, i) => geo.pontos[i].zona === z)) })).sort((a, b) => a.v - b.v);
-  const maiorZ = Math.max(...zonas.map(z => z.v));
-  $('hojeZonas').innerHTML = zonas.map((z, pos) => `<li${pos ? '' : ' class="melhor"'}><span>${z.z}</span>${barra(z.v / maiorZ)}<span class="v">${reais(z.v)}</span></li>`).join('');
+  // zonas: a cesta média, e embaixo de cada uma de quanto a quanto vai nos bairros dela; no fim, a distância entre a zona
+  // mais barata e a mais cara (29/12/2026: as barras saíram, as cinco zonas ficam a poucos reais umas das outras)
+  const zonas = [...new Set(geo.pontos.map(p => p.zona))].map(z => {
+    const v = cestas.filter((_, i) => geo.pontos[i].zona === z);
+    return { z, v: mediaDe(v), min: Math.min(...v), max: Math.max(...v), n: v.length };
+  }).sort((a, b) => a.v - b.v);
+  $('hojeZonas').innerHTML = zonas.map((z, pos) => `<li${pos ? '' : ' class="melhor"'}><span>${z.z}<small>${z.n} bairros, ${z.max - z.min < 0.005 ? 'todos com o mesmo preço' : `de ${reais(z.min)} a ${reais(z.max)}`}</small></span><span class="v">${reais(z.v)}</span></li>`).join('');
+  const zb = zonas[0], zc = zonas.at(-1), dz = zc.v - zb.v, naZona = z => (z === 'Centro' ? 'no Centro' : `na zona ${z}`);
+  $('hojeZonasDif').innerHTML = `<span>Entre a zona mais barata e a mais cara</span><b>${reais(dz)}</b><small>A cesta custa ${pct(100 * dz / zb.v, 1)}% a mais ${naZona(zc.z)} que ${naZona(zb.z)}.</small>`;
   const dia = new Date(dados.datas.at(-1) + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
   $('hojeSub').textContent = `Preços lidos até ${dia}, na mesma cesta de ${n} itens.`;
   // placar: de bairro em bairro, do mais barato ao mais caro, vira o nome do bairro e o preço da cesta dali (os mesmos números do resto da página)
@@ -171,7 +178,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261229b').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261229c').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })), lojas: lojasNoMapa(rotas, dados),
       var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
@@ -218,7 +225,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261229b');
+  l('modulepreload', 'assets/js/mapa.js?v=20261229c');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }

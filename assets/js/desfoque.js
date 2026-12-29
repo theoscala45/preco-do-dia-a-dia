@@ -1,7 +1,7 @@
 // Texto que entra palavra por palavra, aparecendo e descendo um pouco (era o BlurText, do React Bits: o desfoque saiu em
 // 26/12/2026, versão leve escolhida pelo Theo; animar desfoque é um dos efeitos mais caros).
 // Hoje vale para os títulos grandes (data-titulo). Roda toda vez que o título aparece na tela e volta ao início quando ele sai.
-import { aoAparecer } from './aparecer.js?v=20261229b';
+import { aoAparecer } from './aparecer.js?v=20261229c';
 
 export function desfocarFrases(gsap, calmo, seletor = '[data-titulo]:not([data-junto])', { y = -30, blur = 12, duracao = 0.45, passo = 0.04, atraso = 0, margem = '0px 0px -10% 0px' } = {}) {
   const toque = matchMedia('(pointer: coarse)').matches;
