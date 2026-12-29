@@ -14,9 +14,13 @@ Contas:
 - Preco de referencia de um produto num ponto = mediana dos precos das redes naquele ponto.
 - Cesta do ponto = soma dos precos de referencia dos produtos do indice (carnes e hortifruti ficam fora).
   So entram produtos com preco em todos os pontos e em todas as datas, para a comparacao ser justa.
-- Indice local = media ponderada da variacao de preco de cada produto desde a primeira data, x 100. A variacao de
-  um produto num ponto e a mediana da variacao de cada rede que tinha preco nas duas datas: cada rede e comparada
-  com ela mesma. Assim, uma rede que entra ou sai da coleta nao vira inflacao falsa.
+- Indice local = media ponderada da variacao de preco de cada produto desde a primeira semana, x 100. Cada rede entra
+  com o preco tipico da semana (a mediana dos precos dela nos ultimos JANELA dias), comparado com o preco tipico dela
+  na primeira semana da serie: cada rede e comparada com ela mesma, e uma promocao de um ou dois dias nao mexe no
+  indice. A variacao do produto num ponto e a mediana das variacoes das redes. Num dia em que o produto tem menos de
+  MIN_REDES redes para comparar, ele repete a variacao do dia anterior (comeca em 1). Escolha do Theo em 29/12/2026:
+  antes o indice comparava o preco de cada dia com o de 19/11, e as promocoes que entravam e saiam em produtos com
+  uma ou duas redes faziam a cesta pular ate 3 pontos de um dia para o outro (mostrava +3% em seis semanas).
 - IPCA acumulado = produto das variacoes mensais dos meses depois do mes da primeira data, ate o mes de cada data.
   Os meses que o IBGE ainda nao publicou contam como zero (o campo "ipca_ate" diz o ultimo mes publicado).
 - Real: so entram as coletas a partir do "inicio" de data/site.txt (o primeiro dia com todas as redes).
@@ -129,15 +133,28 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     if not completos:
         print("aviso: nenhum produto do indice tem preco em todos os pontos e datas; a cesta e o indice ficam vazios")
         total_w = 1
-    def variacao(d, cep, prod):
-        # cada rede contra ela mesma; sem nenhuma rede com preco nas duas datas, usa a mediana do ponto
-        rs = [b / a for r in redes for a, b in [(no_ponto(datas[0], r, cep, prod), no_ponto(d, r, cep, prod))] if a and b]
-        return statistics.median(rs) if rs else ref[d, cep, prod] / ref[datas[0], cep, prod]
+    # preco tipico da semana de cada rede (ver "Indice local" no comeco do arquivo)
+    janela = {d: [x for x in datas if 0 <= (dia(d) - dia(x)).days < JANELA] for d in datas}
+    primeira = [x for x in datas if (dia(x) - dia(datas[0])).days < JANELA]
+    def tipico(dias, rede, cep, prod):
+        v = [x for x in (no_ponto(x, rede, cep, prod) for x in dias) if x]
+        return statistics.median(v) if v else None
+    def serie_do_ponto(cep):
+        base = {(r, p): tipico(primeira, r, cep, p) for r in redes for p in completos}
+        antes, serie = {p: 1.0 for p in completos}, []
+        for d in datas:
+            tot = 0.0
+            for p in completos:
+                rs = [b / a for r in redes for a in [base[r, p]] if a for b in [tipico(janela[d], r, cep, p)] if b]
+                v = statistics.median(rs) if len(rs) >= MIN_REDES else antes[p]
+                antes[p] = v; tot += w[p] * v
+            serie.append(100 * tot / total_w if completos else 100.0)
+        return serie
     pontos = []
     for c in ceps:
         cid = c["cep_id"]
         cesta = sum(ref[datas[-1], cid, p] for p in completos)
-        serie = [100 * sum(w[p] * variacao(d, cid, p) for p in completos) / total_w if completos else 100.0 for d in datas]
+        serie = serie_do_ponto(cid)
         pontos.append({"id": cid, "cesta": round(cesta, 2), "serie": [round(v, 2) for v in serie], "var": round(serie[-1] - 100, 2)})
     # IPCA acumulado, base 100 na primeira data: cada mes entra uma vez, a partir do mes seguinte ao da base
     meses = {l["mes"]: float(l["ipca_mensal_pct"]) for l in ler(pasta + "/ipca.csv") if l["ipca_mensal_pct"]}
@@ -178,6 +195,8 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     if sem: print(f"fora da cesta por falta de preco em algum ponto: {len(sem)} produtos ({', '.join(sem[:12])}{'...' if len(sem) > 12 else ''})")
     print("variacao 12m por ponto: de", min(p["var"] for p in pontos), "a", max(p["var"] for p in pontos), "| ipca", ipca[-1])
 
+JANELA = 7         # dias do preco tipico da semana, no indice (29/12/2026)
+MIN_REDES = 3      # redes que precisam ter preco para a variacao de um produto contar no dia (29/12/2026)
 DIAS_ATRAS = 3     # ponto sem leitura numa noite (revezamento do Nagumo, a cada 4 noites, ou falha) usa a leitura de ate 3 dias antes
 DIAS_EXTRAS = 14   # leitura de loja nova mais velha que isso fica de fora (o Nagumo reveza: cada loja a cada 3 noites)
 

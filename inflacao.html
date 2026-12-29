@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261229a">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261229a">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261229a" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261229b">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261229b">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261229b" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-inflacao">
@@ -94,7 +94,7 @@
 
   <section class="infl-dupla">
     <div class="cartao mapa-cartao" data-surge>
-      <h2>Onde a cesta mais subiu</h2>
+      <h2>A cesta em cada bairro</h2>
       <div class="mapa-caixa"><div id="mapaInfl"></div><div class="dica" id="mapaDica"></div></div>
       <p class="mapa-toque" id="mapaToque" aria-live="polite"></p>
       <div class="escala"><span id="escMin"></span><i></i><span id="escMax"></span></div>
@@ -102,7 +102,7 @@
       <details class="abre-lista">
         <summary>Ver os 25 bairros em lista</summary>
         <div class="dentro">
-          <p class="nota" id="rankNota">Alta da cesta em 12 meses. A linha marca o IPCA.</p>
+          <p class="nota" id="rankNota">Variação da cesta. A linha marca o IPCA.</p>
           <ol class="rank-infl" id="rankInfl"></ol>
         </div>
       </details>
@@ -113,6 +113,7 @@
     <summary>Limites e premissas do índice</summary>
     <ul class="lista-limites dentro">
       <li><b>Não é o IPCA do bairro.</b> O IBGE não publica IPCA por bairro. Este é um índice do projeto, com a cesta do projeto.</li>
+      <li><b>Conta o preço da semana.</b> Cada rede entra com o preço do meio dos últimos 7 dias, comparado com o da primeira semana da coleta, e cada produto precisa estar em pelo menos três redes. Uma promoção de um ou dois dias não mexe no índice; uma que dura a semana, sim.</li>
       <li><b>Os pesos são do Brasil.</b> Cada produto pesa como o seu item no IPCA nacional. Seis produtos sem item parecido recebem o peso médio.</li>
       <li><b>Carnes, frutas e verduras ficam fora.</b> Cortes e qualidade variam entre lojas, e a comparação deixaria de ser do mesmo produto.</li>
       <li><b>A renda é a do distrito inteiro.</b> A faixa vem do Censo 2022 do IBGE: o rendimento médio do responsável pelo domicílio no distrito do bairro, comparado com os outros distritos da cidade. Dentro de um distrito há ruas mais ricas e mais pobres.</li>
@@ -141,6 +142,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="assets/js/inflacao.js?v=20261229a"></script>
+<script type="module" src="assets/js/inflacao.js?v=20261229b"></script>
 </body>
 </html>

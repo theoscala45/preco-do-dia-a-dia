@@ -1,8 +1,8 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261229a';
+import { aoAparecer } from './aparecer.js?v=20261229b';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo, periodoDaSerie, ipcaDoPeriodo } from './base.js?v=20261229a';
-import { caixasDoCep } from './cep-caixas.js?v=20261229a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo, periodoDaSerie, ipcaDoPeriodo } from './base.js?v=20261229b';
+import { caixasDoCep } from './cep-caixas.js?v=20261229b';
 
 const [dados, geo] = await carregar('dados', 'geo');
 iniciar(dados);
@@ -15,7 +15,8 @@ const salvo = lugarSalvo(geo);
 estado.ponto = salvo.ponto >= 0 ? salvo.ponto : vars.indexOf(Math.max(...vars));
 $('cep').value = guarda.ler('cep', '');
 
-const sinal = (v, casas = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + pct(Math.abs(v), casas);
+// sinal pelo valor arredondado: −0,04 aparece como 0,0, não como −0,0
+const sinal = (v, casas = 1) => { const r = Number(v.toFixed(casas)); return (r > 0 ? '+' : r < 0 ? '−' : '') + pct(Math.abs(r), casas); };
 const mesCurto = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
 const mesLongo = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
 // preços reais (25/12/2026): um ponto por dia de coleta, não por mês. Aí o eixo mostra cada mês uma vez, no primeiro
@@ -151,7 +152,7 @@ addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() 
 
 // ---------- os 25 pontos em ordem
 const maior = Math.max(...vars, IPCA.saiu ? ipcaVar : 0) * 1.04;
-$('rankNota').textContent = `Alta da cesta ${PERIODO}.` + (IPCA.saiu ? ' A linha marca o IPCA.' : '');
+$('rankNota').textContent = `Variação da cesta ${PERIODO}.` + (IPCA.saiu ? ' A linha marca o IPCA.' : '');
 const ordem = vars.map((_, i) => i).sort((a, b) => vars[b] - vars[a]);
 $('rankInfl').innerHTML = ordem.map((i, pos) => {
   const p = geo.pontos[i];
@@ -175,7 +176,7 @@ $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) +
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261229a');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261229b');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido em 08/12/2026).

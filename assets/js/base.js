@@ -1,8 +1,8 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador e as animações. A rolagem é a do navegador (a
 // rolagem suave do computador, Lenis, saiu em 26/12/2026: a página seguia a roda do mouse com atraso; escolha do Theo)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261229a';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261229a';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261229b';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261229b';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -13,10 +13,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261229a';
-import { registrar } from './contagem.js?v=20261229a';
-import './teclado.js?v=20261229a';
-import './abrir.js?v=20261229a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261229b';
+import { registrar } from './contagem.js?v=20261229b';
+import './teclado.js?v=20261229b';
+import './abrir.js?v=20261229b';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.

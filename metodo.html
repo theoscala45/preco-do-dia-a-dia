@@ -22,9 +22,9 @@
 <link rel="preload" href="assets/fonts/red-hat-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/logo/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/estilo.css?v=20261229a">
-<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261229a">
-<link rel="stylesheet" href="assets/css/celular.css?v=20261229a" media="(max-width:860px)">
+<link rel="stylesheet" href="assets/css/estilo.css?v=20261229b">
+<link rel="stylesheet" href="assets/css/etiqueta.css?v=20261229b">
+<link rel="stylesheet" href="assets/css/celular.css?v=20261229b" media="(max-width:860px)">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');try{var nv=performance.getEntriesByType('navigation')[0],sb=location.href.replace(/[?#].*$/,'').replace(/[^/]*$/,'');if((nv&&nv.type==='reload')||document.referrer.indexOf(sb)!==0)document.documentElement.classList.add('logo-intro')}catch(e){}setTimeout(function(){document.documentElement.classList.add('mostra')},5000)}</script>
 </head>
 <body class="pg-metodo">
@@ -82,7 +82,7 @@
         <div class="prosa" data-surge>
           <p>A cesta tem 200 produtos de supermercado. Cada um tem marca e tamanho definidos, por exemplo "Arroz branco tipo 1, Camil, 5 kg". Assim o site compara sempre o mesmo produto entre redes e entre meses, e não "um arroz qualquer".</p>
           <p>Os produtos se dividem em cinco grupos. Carnes, frutas e verduras entram no comparador de listas, mas ficam fora do índice de preços: o corte, o peso e a qualidade mudam de uma loja para outra, e a comparação deixaria de ser do mesmo produto.</p>
-          <p>A cesta começou com 100 produtos, lidos desde 19/11/2026, e ganhou outros 100 em dezembro de 2026. Os 100 novos aparecem em Sua lista, na página Produtos e na página de cada produto. Eles ficam fora do índice, que mede quanto cada preço mudou desde o primeiro dia da série, porque só são lidos desde dezembro. A comparação entre os mercados, no início, usa os mesmos produtos do índice.</p>
+          <p>A cesta começou com 100 produtos, lidos desde 19/11/2026, e ganhou outros 100 em dezembro de 2026. Os 100 novos aparecem em Sua lista, na página Produtos e na página de cada produto. Eles ficam fora do índice, que mede quanto cada preço mudou desde a primeira semana da série, porque só são lidos desde dezembro. A comparação entre os mercados, no início, usa os mesmos produtos do índice.</p>
         </div>
         <ul class="grupos" id="grupos" data-surge></ul>
         <details class="abre-lista" data-surge>
@@ -200,7 +200,7 @@
         <dl class="contas" data-fila>
           <div><dt>Preço de referência</dt><dd>Para cada produto e cada ponto, o site usa a mediana dos preços das redes naquele ponto. A mediana é o valor do meio: metade das redes cobra mais, metade cobra menos. Uma rede muito cara ou muito barata não puxa o número.</dd></div>
           <div><dt>Cesta do ponto</dt><dd>É a soma dos preços de referência dos produtos do índice. Só entram produtos que têm preço em todos os pontos e em todas as datas. Hoje são <span id="nCesta">78</span>.</dd></div>
-          <div><dt>Índice local</dt><dd>Para cada produto, o site calcula quanto o preço mudou desde o primeiro dia. A mudança é medida em cada rede contra ela mesma, e vale a mediana dessas mudanças: assim, uma rede que entra ou sai da coleta não aparece como inflação. O índice é a média das mudanças dos produtos, com os pesos do IPCA, vezes 100. O primeiro dia vale 100. Um índice de 105 quer dizer que a cesta ficou 5% mais cara.</dd></div>
+          <div><dt>Índice local</dt><dd>Para cada produto, o site calcula quanto o preço mudou desde a primeira semana da coleta. Cada rede entra com o preço típico da semana, o do meio dos últimos 7 dias, comparado com o preço típico dela na primeira semana: assim, uma promoção de um ou dois dias não mexe no índice, e uma rede que entra ou sai da coleta não aparece como inflação. Vale a mediana das mudanças das redes, e só quando pelo menos três redes têm o produto; num dia com menos, o produto repete a mudança do dia anterior. O índice é a média das mudanças dos produtos, com os pesos do IPCA, vezes 100. A primeira semana vale 100. Um índice de 105 quer dizer que a cesta ficou 5% mais cara.</dd></div>
         </dl>
         <details class="abre-lista" data-surge>
           <summary>Pesos, IPCA, trocas e mapa do início</summary>
@@ -306,6 +306,6 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="assets/js/metodo.js?v=20261229a"></script>
+<script type="module" src="assets/js/metodo.js?v=20261229b"></script>
 </body>
 </html>
