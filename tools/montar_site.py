@@ -160,6 +160,9 @@ def main(modo, arquivo_saida="assets/dados.json", arquivos_precos=None, inicio=N
     distritos, extras = lojas_dos_distritos(tab, datas, ceps, produtos, [r for r in redes if isinstance(ult[r][0], list)]) if modo == "real" else ({}, {})
     nomes = {r["rede_id"]: r["nome"] for r in redes_tab}
     saida = {"exemplo": modo == "exemplo", "datas": datas, "itens_na_cesta": len(completos), "ipca": ipca, "ipca_ate": max(meses) if meses else None,
+             # o mes mais recente publicado e a variacao dele: aparece como referencia enquanto o IPCA do periodo da cesta
+             # nao sai (escolha do Theo em 29/12/2026: "novembro como referencia")
+             "ipca_ultimo": {"mes": max(meses), "pct": meses[max(meses)]} if meses else None,
              "pesos": {"com_peso": len(com_peso), "sem_peso": len(completos) - len(com_peso), "fonte": "IBGE, SIDRA tabela 7060"} if com_peso else None,
              "pontos": pontos,
              "produtos": [{"id": p["produto_id"], "nome": p["produto"], "marca": p["marca"], "tam": p["tamanho"],

@@ -1,11 +1,11 @@
 // Página inicial: o mapa, o CEP, as cenas do scroll e a lista de compras.
-import { $, gsap, ScrollTrigger, calmo, ocupado, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261228a';
-import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261228a';
-import { pulo } from './cards.js?v=20261228a';
-import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261228a';
+import { $, gsap, ScrollTrigger, calmo, ocupado, reais, pct, curto, rolar, zerarRolagem, carregar, guarda, ligarCep, iniciar, irPara, semAcento, tipoDe, GRUPOS, lojasNoMapa, registrar, lugarSalvo, nomeDoLugar, distritoDoPonto, rotasDoDistrito, ipcaDoPeriodo } from './base.js?v=20261229a';
+import { criarLista, calcular, linhaDe, fonteDe, lojasDoLugar, ligarBusca, ligarItens, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261229a';
+import { pulo } from './cards.js?v=20261229a';
+import { caixasDoCep, espera, chacoalhar } from './cep-caixas.js?v=20261229a';
 import { criarPlacar } from './placar.js?v=20261124v';
-import { aoAparecer } from './aparecer.js?v=20261228a';
-import { compartilhar, salvarFoto } from './compartilhar.js?v=20261228a';
+import { aoAparecer } from './aparecer.js?v=20261229a';
+import { compartilhar, salvarFoto } from './compartilhar.js?v=20261229a';
 // celular (até 860 px): a rolagem tem de ser lisa, então nada entra animado ao rolar (ver base.js, "leve")
 const celularLeve = matchMedia('(max-width: 860px)').matches;
 // Remede as posições do scroll (depois que a abertura muda de altura). No celular, só se a pessoa ainda não começou a rolar:
@@ -171,7 +171,7 @@ const mapa = {
 };
 const soFoto = $('mapa').clientWidth < 860 && !calmo;   // o mesmo teste de mapa.js (FOTO); a foto da cidade já vem no HTML (.mapa-fotos)
 function abrirMapa() {
-  buscando ??= import('./mapa.js?v=20261228a').then(({ criarMapa }) => {
+  buscando ??= import('./mapa.js?v=20261229a').then(({ criarMapa }) => {
     vivo = criarMapa($('mapa'), geo, rotas, {
       redes: dados.redes.map((r, k) => ({ id: r.id, nome: nomes[k] })), lojas: lojasNoMapa(rotas, dados),
       var: normal(vars), ordem: i => redesDe(i).ordem, preco: (i, k) => (redesDe(i).totais[k] == null ? null : reais(redesDe(i).totais[k])),
@@ -218,7 +218,7 @@ function baixarMapa() {
   const l = (rel, href, as, cors) => { const e = document.createElement('link'); e.rel = rel; e.href = href; if (as) e.as = as; if (cors) e.crossOrigin = 'anonymous'; document.head.append(e); };
   l('preconnect', 'https://tiles.openfreemap.org', '', 1);
   l('preload', 'assets/vendor/maplibre-gl.js', 'script');
-  l('modulepreload', 'assets/js/mapa.js?v=20261228a');
+  l('modulepreload', 'assets/js/mapa.js?v=20261229a');
   l('preload', 'assets/mapa-estilo.json', 'fetch', 1);
 }
 function montarDepois() { clearTimeout(parado); abrirMapa(); }
@@ -302,7 +302,7 @@ ScrollTrigger.create({ trigger: '.cena', start: 'top bottom', end: 'bottom top',
 const svg = $('grafico'), L = 6, R = 432, T = 16, B = 262;
 const series = dados.pontos.map(p => p.serie);
 const ipcaSaiu = ipcaDoPeriodo(dados).saiu;
-if (!ipcaSaiu && $('ipcaFalta')) $('ipcaFalta').textContent = ` O IPCA de ${ipcaDoPeriodo(dados).falta} ainda não saiu.`;   // sem nenhum mês do IPCA publicado no período, a linha dele não aparece (25/12/2026)
+if (!ipcaSaiu && $('ipcaFalta')) { const I = ipcaDoPeriodo(dados); $('ipcaFalta').textContent = ` O IPCA de ${I.falta} ainda não saiu` + (I.ultimo ? `; o mais recente, de ${I.ultimo.mes}, foi de ${I.ultimo.pct > 0 ? '+' : ''}${pct(I.ultimo.pct, 2)}%.` : '.'); }   // sem nenhum mês do IPCA publicado no período, a linha dele não aparece (25/12/2026)
 const tudo = [...series.flat(), ...(ipcaSaiu ? dados.ipca : [])], y0 = Math.floor(Math.min(...tudo)) - 0.5, y1 = Math.ceil(Math.max(...tudo)) + 0.5;
 const X = i => L + (R - L) * i / Math.max(1, dados.datas.length - 1), Y = v => B - (B - T) * (v - y0) / (y1 - y0);
 const caminho = s => s.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');

@@ -1,8 +1,8 @@
 // Página "Inflação por bairro": índice local contra o IPCA, por ponto, por zona e por faixa de renda.
-import { aoAparecer } from './aparecer.js?v=20261228a';
+import { aoAparecer } from './aparecer.js?v=20261229a';
 import { segmentoElastico } from './segmento.js?v=20261205h';
-import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo, periodoDaSerie, ipcaDoPeriodo } from './base.js?v=20261228a';
-import { caixasDoCep } from './cep-caixas.js?v=20261228a';
+import { $, gsap, ScrollTrigger, calmo, reais, pct, curto, contar, carregar, guarda, ligarCep, iniciar, bonito, distritoDoPonto, lugarSalvo, periodoDaSerie, ipcaDoPeriodo } from './base.js?v=20261229a';
+import { caixasDoCep } from './cep-caixas.js?v=20261229a';
 
 const [dados, geo] = await carregar('dados', 'geo');
 iniciar(dados);
@@ -175,7 +175,7 @@ $('escMin').textContent = sinal(mn) + '%'; $('escMax').textContent = sinal(mx) +
 let mapa = null, mapaPronto = false;
 async function abrirMapa() {
 try {
-  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261228a');
+  const { novoMapa, LARANJA, ruasSoDePerto } = await import('./mapa.js?v=20261229a');
   const cid = geo.cidade;
   mapa = novoMapa($('mapaInfl'), { bounds: [[cid.oeste, cid.sul], [cid.leste, cid.norte]], fitBoundsOptions: { padding: 18 }, clickTolerance: 8 });
   // no celular este mapa anda com o dedo: arrastar move o mapa e dois dedos aproximam (pedido em 08/12/2026).
@@ -289,8 +289,18 @@ function escolher(i, guardar = true, distrito = null) {
   desenharGrafico();
 }
 if (!IPCA.saiu) {
-  for (const id of ['nIpca', 'nDif']) { $(id).textContent = '—'; $(id).nextElementSibling.hidden = true; }
-  $('nIpcaNota').textContent = `O IPCA de ${IPCA.falta} ainda não saiu. O IBGE publica cada mês no começo do mês seguinte.`;
-  $('nDifNota').textContent = 'Aparece quando o IPCA do período sair.';
+  // o IPCA do período ainda não saiu: o cartão mostra o mais recente (novembro) como referência, com o período que ele mede;
+  // a diferença espera o do período, porque comparar meses diferentes daria uma conta errada
+  const inicio = new Date(dados.datas[0] + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  if (IPCA.ultimo) {
+    $('nIpca').closest('.cartao').querySelector('dt').textContent = `IPCA de ${IPCA.ultimo.mes}`;
+    $('nIpca').textContent = sinal(IPCA.ultimo.pct, 2);
+    $('nIpcaNota').textContent = `O mais recente do IBGE, de ${IPCA.ultimo.nome}. Ele mede o mês inteiro, quase todo antes do início da coleta (${inicio}), por isso não entra na comparação. O de ${IPCA.falta} sai no começo de ${IPCA.saiEm}.`;
+  } else {
+    $('nIpca').textContent = '—'; $('nIpca').nextElementSibling.hidden = true;
+    $('nIpcaNota').textContent = `O IPCA de ${IPCA.falta} ainda não saiu. O IBGE publica cada mês no começo do mês seguinte.`;
+  }
+  $('nDif').textContent = '—'; $('nDif').nextElementSibling.hidden = true;
+  $('nDifNota').textContent = `Aparece quando sair o IPCA de ${IPCA.falta}, o mês que bate com o período da cesta.`;
 } else if (IPCA.ate) $('nIpcaNota').textContent = `Inflação oficial do país, até ${IPCA.ate}.`;
 escolher(estado.ponto, false, salvo.ponto >= 0 ? salvo.distrito : null);
