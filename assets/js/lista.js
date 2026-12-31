@@ -1,9 +1,9 @@
 // Página "Sua lista": loja única mais barata, economia, trocas por produtos mais baratos, rota e tabela por produto.
-import { $, gsap, ScrollTrigger, calmo, ocupado, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito, distritoDoPonto } from './base.js?v=20261229c';
-import { caixasDoCep, espera } from './cep-caixas.js?v=20261229c';
-import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261229c';
-import { aoAparecer } from './aparecer.js?v=20261229c';
-import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261229c';
+import { $, gsap, ScrollTrigger, calmo, ocupado, reais, curto, rolar, carregar, guarda, ligarCep, iniciar, PREVIA, semAcento, tipoDe, GRUPOS, registrar, irPara, lugarSalvo, nomeDoLugar, rotasDoDistrito, distritoDoPonto } from './base.js?v=20261230a';
+import { caixasDoCep, espera } from './cep-caixas.js?v=20261230a';
+import { criarLista, calcular, lojasDoLugar, ligarBusca, ligarItens, trocas, meuMercado, estrela, ligarEstrelas, contraMeu } from './cesta.js?v=20261230a';
+import { aoAparecer } from './aparecer.js?v=20261230a';
+import { compartilhar, salvarFoto, desenharLista, toast, SITE } from './compartilhar.js?v=20261230a';
 let gatilhoRanking = null, ultimo = null, trocasAtuais = [], calcAtual = null, melhorAtual = null;
 
 // rotas-lojas: só a lista das lojas; os caminhos vêm do arquivo do distrito (pedido em 26/12/2026: site mais leve)
@@ -46,7 +46,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // site mais leve e rápido). O cartão começa escondido enquanto a lista está vazia. Quando o mapa chega, desenha o último pedido.
 let mapaRota = null, pedirMapa = () => {};
 function abrirMapaRota() {
-  import('./mapa-rota.js?v=20261229c').then(({ criarMapaDeRota }) => {
+  import('./mapa-rota.js?v=20261230a').then(({ criarMapaDeRota }) => {
     mapaRota = criarMapaDeRota($('mapaRota'), geo, rotas, { calmo });
     pedirMapa();
   }).catch(erro => {

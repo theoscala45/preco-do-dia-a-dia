@@ -47,6 +47,8 @@ python3 tools/atualizar_site.py       # o que os fluxos rodam: prévia e site, c
 python3 tools/baixar_ibge.py          # atualiza data/ipca.csv e data/pesos_ipca.csv (IBGE, SIDRA)
 ```
 
+O esqueleto que cada página mostra enquanto os preços chegam é uma cópia da própria página pronta: `python3 tools/fazer_esqueletos.py` (precisa de `pip install playwright` e do Google Chrome). Rode de novo quando o desenho de uma página mudar.
+
 O mapa arredondado sai de `python3 tools/arredondar_mapa.py` (precisa de `pip install shapely`). Rode depois de `tools/preparar_mapa.py`.
 
 Lojas, pontos e rotas do mapa real (precisa de internet, um pedido por segundo):

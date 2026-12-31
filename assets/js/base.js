@@ -1,8 +1,8 @@
 // O que todas as páginas usam: dados, CEP e lista guardados no navegador e as animações. A rolagem é a do navegador (a
 // rolagem suave do computador, Lenis, saiu em 26/12/2026: a página seguia a roda do mouse com atraso; escolha do Theo)
 // e as animações comuns (GSAP): cabeçalho, títulos que sobem por linha e blocos que surgem ao rolar.
-import { ligarCards, ETIQUETAS } from './cards.js?v=20261229c';
-import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261229c';
+import { ligarCards, ETIQUETAS } from './cards.js?v=20261230a';
+import { desfocarFrases, desfocarJunto } from './desfoque.js?v=20261230a';
 import { esticarBordas } from './mola.js?v=20261124wa';
 import { proximidade } from './proximidade.js?v=20261125a';
 
@@ -13,10 +13,10 @@ import { proximidade } from './proximidade.js?v=20261125a';
   addEventListener('keydown', e => { if (e.key === 'Tab') raiz.dataset.teclado = ''; }, true);
   addEventListener('pointerdown', () => { delete raiz.dataset.teclado; }, true);
 }
-import { aoAparecer } from './aparecer.js?v=20261229c';
-import { registrar } from './contagem.js?v=20261229c';
-import './teclado.js?v=20261229c';
-import './abrir.js?v=20261229c';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
+import { aoAparecer } from './aparecer.js?v=20261230a';
+import { registrar } from './contagem.js?v=20261230a';
+import './teclado.js?v=20261230a';
+import './abrir.js?v=20261230a';   // o produto abre a partir do card tocado   // celular: a página sobe quando o teclado cobre o campo
 export { registrar };
 // botões com data-evento="foto" (por exemplo) registram um evento quando clicados (ver contagem.js).
 // Não usar data-conta: esse é dos números que sobem contando.
@@ -391,7 +391,31 @@ export function subirTitulo(el, { atraso = 0, duracao = 1.05, passo = 0.09, inic
   });
 }
 
+// Esqueleto (30/12/2026): a tela de espera traz uma cópia do começo da página pronta, em cinza (tools/fazer_esqueletos.py).
+// Ela acompanha a rolagem enquanto os preços chegam. Quando eles chegam, a cópia sai do documento enquanto o código liga a
+// página de verdade (assim nenhuma busca por classe acha a cópia no lugar da página) e volta em seguida, no fim do <body>,
+// só para esmaecer por cima da página que entra. Se os preços chegarem antes de o esqueleto aparecer, ele não volta.
+const telaEspera = document.querySelector('.espera-tela');
+const rolarEspera = () => { telaEspera.scrollTop = scrollY; };
+if (telaEspera) { addEventListener('scroll', rolarEspera, { passive: true }); rolarEspera(); }
+function soltarEsqueleto() {
+  const copias = [...(telaEspera?.querySelectorAll('.esq-pagina') || [])];
+  if (!copias.length) return;
+  const esq = copias.find(c => c.getClientRects().length);   // a da tela atual (computador ou celular)
+  const opacidade = esq ? +getComputedStyle(esq).opacity : 0;
+  copias.forEach(c => c.remove());
+  setTimeout(() => removeEventListener('scroll', rolarEspera), 450);
+  if (opacidade < 0.05) return;
+  document.body.append(telaEspera);
+  getComputedStyle(telaEspera).opacity;   // o esmaecer (html.pronto, no CSS) parte da tela inteira
+  esq.classList.add('solta');
+  esq.style.opacity = opacidade;
+  queueMicrotask(() => { telaEspera.prepend(esq); rolarEspera(); });
+  setTimeout(() => esq.remove(), 450);
+}
+
 export function iniciar(dados) {
+  soltarEsqueleto();
   gsap.registerPlugin(ScrollTrigger, SplitText);
   // Celular: o ScrollTrigger remede a página quando ela termina de carregar e quando as fontes chegam. Se isso acontece
   // enquanto a pessoa já está rolando (a primeira rolagem), o iPhone perde o embalo e a página para. Lá ele só mede no começo.

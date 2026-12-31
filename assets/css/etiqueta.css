@@ -926,10 +926,10 @@ button,.quieto,.botao,.menu-botao,.topo nav a,.aba,summary{-webkit-user-select:n
 .so-estreito{display:none}
 
 /* ---------- espera ---------- */
-/* Esqueleto (28/12/2026, pedido do Theo: "em vez do anel, o esqueleto"): enquanto os preços chegam, a página aparece desenhada
-   em blocos cinza no lugar de cada parte (títulos, textos, caixas, mapa), com um brilho passando. Fica embaixo do topo (o menu
-   já funciona). Aparece depois de 0,12 s (quem tem internet boa quase não vê) e some com um esmaecer quando a página fica
-   pronta (classe "pronto" no <html>, ver base.js), enquanto a página de verdade entra. */
+/* Esqueleto (28/12/2026, pedido do Theo: "em vez do anel, o esqueleto"; desde 30/12/2026 tirado da própria página, ver abaixo):
+   enquanto os preços chegam, a página aparece desenhada em cinza no lugar de cada parte, com um brilho passando. Fica embaixo do
+   topo (o menu já funciona). Aparece depois de 0,12 s (quem tem internet boa quase não vê) e some com um esmaecer quando a
+   página fica pronta (classe "pronto" no <html>, ver base.js), enquanto a página de verdade entra. */
 .espera-tela{position:fixed;inset:0;z-index:25;background:var(--fundo);pointer-events:none;overflow:hidden;
   opacity:1;visibility:visible;transition:opacity .28s ease,visibility 0s linear .28s}
 html.pronto .espera-tela{opacity:0;visibility:hidden}
@@ -953,53 +953,52 @@ html.falhou .espera-texto b{display:block;margin-bottom:4px;text-wrap:balance;fo
 .espera-anel svg{position:absolute;inset:24%;width:52%;height:52%}
 @keyframes espera-gira{to{transform:rotate(360deg)}}
 
-/* os blocos: <i> com largura (--w), altura (--h) e canto (--r) no próprio HTML de cada página */
-.esq-pagina{padding:calc(var(--aviso-h) + clamp(120px,17vh,170px)) var(--margem) 0;max-width:1500px;margin:0 auto}
-.esq-pagina i,.esq-area{display:block;position:relative;overflow:hidden;background:var(--sup-2);border-radius:var(--r,8px);
-  width:var(--w,100%);height:var(--h,14px);max-width:100%;flex:none}
-.esq-pagina i::after,.esq-area::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);animation:esq-brilho 1.5s ease-in-out infinite}
-@keyframes esq-brilho{to{transform:translateX(100%)}}
-.esq-pagina .e-sobre{--h:12px;margin-bottom:22px}
-.esq-pagina .e-tit{--h:clamp(38px,5vw,72px);--r:12px;margin-bottom:12px}
-.esq-pagina .e-sub{--h:clamp(26px,2.6vw,36px);--r:10px;margin:46px 0 18px}
-.esq-pagina .e-txt{margin-top:12px}
-.esq-pagina .e-caixa{--r:20px;margin-top:30px}
-.esq-pagina .e-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.esq-pagina .e-cep{--w:46px;--h:56px;--r:12px}
-.esq-pagina .e-botao{--h:54px;--r:14px}
-.esq-pagina .e-cresce{flex:1 1 auto;width:auto}
-.esq-pagina .e-colunas{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:22px;margin-top:30px}
-.esq-pagina .e-colunas>i{margin:0}
-.esq-pagina .e-bolas{--h:110px;--r:0;margin-top:12px;background:radial-gradient(circle at 10px 10px,var(--sup-2) 8.5px,transparent 9px) 0 0/22px 22px}
-.esq-pagina .e-tabela{margin-top:8px}
-.esq-pagina .e-tabela .e-linha{gap:18px;padding:14px 0;border-bottom:1px solid var(--linha)}
-/* página inicial: o texto à esquerda e o mapa ocupando o lado direito (no celular, a faixa de mapa vem em cima) */
-.esq-inicio{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);max-width:none;min-height:100vh;padding:0}
-.esq-inicio .e-abre{padding:clamp(108px,15.5vh,154px) var(--margem) 56px}
-.esq-inicio .e-mapa{--h:100%;--r:0;opacity:.6}
-.esq-inicio .e-traco{width:10px;height:2px;background:var(--sup-3);border-radius:2px}
-.pg-texto .esq-pagina{max-width:calc(820px + 2 * var(--margem))}   /* a mesma coluna das páginas de texto */
-.pg-produtos .esq-pagina{max-width:calc(980px + 2 * var(--margem))}
-.esq-inicio .e-linha{gap:6px}
-.esq-pagina .e-so-cel{display:none}
-.esq-inicio .e-cep{--w:43px;--h:51px}
-.esq-inicio .e-botao{--w:163px}
-@media (max-width:1100px){.esq-pagina{padding-top:calc(var(--aviso-h) + 104px)}}
-@media (max-width:860px){
-  .esq-inicio{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0}
-  .esq-inicio .e-mapa{grid-row:1;--h:27svh}
-  .esq-pagina .e-so-cel{display:block}
-  .esq-inicio .e-abre{grid-row:2;padding:22px var(--margem) 0}
-  .esq-pagina .e-colunas{--cols:var(--cols-celular,1)}
-  .esq-inicio .e-cep{--w:calc((100% - 64px) / 8);--h:52px}
-  .esq-inicio .e-botao{--w:75%;margin-top:8px}
+/* A cópia da página (tools/fazer_esqueletos.py, 30/12/2026): o começo da página pronta, com as mesmas classes e o mesmo CSS,
+   então cada parte fica no lugar certo em qualquer largura de tela. Aqui ela vira esqueleto: cada texto vira uma barra cinza do
+   tamanho das suas linhas, campos e botões viram blocos, cartões ficam com o fundo claro, as bordas ficam cinza-claro e o mapa
+   vira uma área cinza. Um brilho atravessa a tela. A cópia sai quando os preços chegam (base.js, soltarEsqueleto). */
+.esq-pagina{position:relative;--esq-barra:var(--sup-2)}
+.esq-pagina *,.esq-pagina *::placeholder,.esq-pagina *::marker{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.esq-pagina *:not(.esq-branco){background:none!important}   /* fundo branco (e o degradê branco sobre o mapa) fica */
+.esq-pagina *{box-shadow:none!important;border-color:var(--sup-3)!important;outline:0!important;filter:none!important;
+  animation:none!important;transition:none!important;-webkit-appearance:none;appearance:none}
+.esq-pagina *::before,.esq-pagina *::after{visibility:hidden!important}
+.esq-pagina .palco::after{visibility:visible!important}   /* o degradê branco que clareia o mapa atrás do texto da página inicial */
+.esq-pagina .esq-t{-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:.5em;
+  background:linear-gradient(var(--esq-barra),var(--esq-barra)) 0 50%/100% 62% no-repeat!important}
+.esq-pagina .esq-quadro{background:var(--sup)!important;--esq-barra:var(--sup-3)}
+.esq-pagina .esq-quadro .esq-quadro,.esq-pagina .esq-quadro .esq-cheio{background:var(--sup-3)!important}
+.esq-pagina .esq-cheio{background:var(--sup-2)!important;border-color:transparent!important}
+.esq-pagina .esq-cheio *{visibility:hidden!important}
+.esq-pagina .esq-mapa{background:var(--sup-2)!important;opacity:.6}
+/* o título da página inicial: as letras em caixas no peso 650, como faz o proximidade.js (só no computador com mouse) */
+@media (prefers-reduced-motion:no-preference) and (pointer:fine) and (min-width:861px){
+  .esq-pagina .esq-junto .esq-p{display:inline-block;white-space:nowrap}
+  .esq-pagina .esq-junto .esq-l{display:inline-block;font-weight:650}
 }
+/* duas cópias: a do computador e a do celular (no celular, partes da página são montadas de outro jeito) */
+@media (max-width:860px){.esq-pc{display:none}}
+@media (min-width:861px){.esq-cel{display:none}}
+.esq-pagina::after{content:"";position:fixed;z-index:50;top:0;bottom:0;left:0;width:50vw;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.7) 50%,rgba(255,255,255,0));
+  transform:translateX(-50vw);animation:esq-varre 1.7s ease-in-out infinite}
+@keyframes esq-varre{to{transform:translateX(100vw)}}
+.esq-pagina.solta{animation:none}   /* volta só para esmaecer (base.js): sem entrar de novo */
+/* o logo, que só entra quando a página fica pronta (logo-intro), fica em esqueleto enquanto isso */
+.logo-intro:not(.pronto):not(.mostra) .marca-cesta{opacity:1;border-radius:9px;background:var(--sup-2)}
+.logo-intro:not(.pronto):not(.mostra) .marca-cesta svg{visibility:hidden}
+.logo-intro:not(.pronto):not(.mostra) .marca-nome{opacity:1;color:transparent;border-radius:.5em;
+  background:linear-gradient(var(--sup-2),var(--sup-2)) 0 50%/100% 62% no-repeat}
 @media (prefers-reduced-motion:reduce){
   .espera-anel::before{animation-duration:2.4s}
-  .esq-pagina,.esq-pagina i::after,.esq-area::after{animation:none}
+  .esq-pagina,.esq-area::after{animation:none}
   .esq-pagina{opacity:1}
+  .esq-pagina::after{display:none}
 }
+.esq-area{display:block;overflow:hidden;background:var(--sup-2)}
+.esq-area::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);animation:esq-brilho 1.5s ease-in-out infinite}
+@keyframes esq-brilho{to{transform:translateX(100%)}}
 /* um mapa que ainda carrega: a área dele em esqueleto (aguardar() em espera.js) */
 .esq-area{position:absolute;inset:0;z-index:5;width:auto;height:auto;border-radius:inherit;background:var(--sup);opacity:0;transition:opacity .25s ease}
 .esq-area.on{opacity:1}
