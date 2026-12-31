@@ -1115,7 +1115,7 @@ P013,oba,,nao_achado,O site não tem macarrão Renata.
 P014,oba,,nao_achado,O site não tem macarrão Barilla.
 P015,oba,,nao_achado,O site não tem molho Pomarola.
 P016,oba,,nao_achado,Em 23/12/2026 a página antiga dá 404 e a busca do site não acha mais nenhum produto Elefante: o Oba deixou de vender pela internet. Antes: Extrato de Tomate Elefante 300g.
-P017,oba,https://www.obahortifruti.com.br/sal-cisne-refinado-1-kg-5463/p,achado,Sal Refinado Extra Iodado Cisne 1kg.
+P017,oba,,nao_achado,"Em 31/12/2026 a página antiga (sal-cisne-refinado-1-kg-5463) dá 404, também de dia, e o mapa do site (sitemap) só tem Cisne para churrasco e light."
 P018,oba,,nao_achado,O site não tem fubá Yoki.
 P019,oba,,nao_achado,O site não tem aveia Quaker.
 P020,oba,,tamanho_diferente,Só o Nescau 2.0 de 370 g.
@@ -1123,13 +1123,13 @@ P021,oba,,nao_achado,O site não tem biscoito Vitarella.
 P022,oba,,nao_achado,O site não tem biscoito Passatempo.
 P023,oba,,nao_achado,Da Pullman só há bisnaguinha e pães Artesano.
 P024,oba,https://www.obahortifruti.com.br/margarina-qualy-com-sal-500g-100009083/p,achado,Margarina Qualy Com Sal 500g.
-P025,oba,https://www.obahortifruti.com.br/maionese-hellmann-s-tradicional-500-g-4536/p,achado,Maionese Tradicional Hellmann's 500g.
+P025,oba,,nao_achado,"Em 31/12/2026 a página antiga (maionese-hellmann-s-tradicional-500-g-4536) dá 404, também de dia, e o mapa do site (sitemap) só tem a Hellmann's tradicional de 250 g e a light de 500 g."
 P026,oba,https://www.obahortifruti.com.br/ketchup-heinz-tradicional--397g-100001926/p,achado,Ketchup Tradicional Heinz 397g.
 P027,oba,https://www.obahortifruti.com.br/sardinha-em-oleo-gomes-da-costa-125-g-11665/p,achado,Sardinha em Óleo Gomes da Costa 125g.
 P028,oba,,tamanho_diferente,Só o atum ralado em óleo de 120 g.
 P029,oba,https://www.obahortifruti.com.br/milho-verde-em-conserva--quero-170-g-63/p,achado,Milho Verde em Conserva Quero 170g.
 P030,oba,https://www.obahortifruti.com.br/ervilha-em-conserva-quero-170g-1791/p,achado,Ervilha Em Conserva Quero 170g.
-P031,oba,https://www.obahortifruti.com.br/vinagre-de-alcool-castelo-750-ml-7246/p,achado,Vinagre de Álcool Incolor Castelo 750ml.
+P031,oba,,nao_achado,"Em 31/12/2026 a página antiga (vinagre-de-alcool-castelo-750-ml-7246) dá 404, também de dia, e o mapa do site (sitemap) só tem Castelo colorido, de frutas, de arroz e de vinho."
 P032,oba,,nao_achado,O site não tem Sazón.
 P033,oba,,nao_achado,O site não tem caldo Knorr.
 P034,oba,https://www.obahortifruti.com.br/lata-de-leite-condensado-moca-395-g-11428/p,achado,Leite Condensado Moça Nestlé Lata 395g.
@@ -1524,7 +1524,7 @@ P120,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada de
 P120,barbosa,https://www.barbosasupermercados.com.br/?produto=Refrigerante_Fanta_Laranja2l,achado,
 P120,carrefour,https://mercado.carrefour.com.br/refrigerante-fanta-laranja-2l-157201/p,achado,
 P120,hirota,,nao_achado,Não procurado: em 19/12/2026 o site do Hirota recusou o leitor (erro 403).
-P120,hortifruti,https://www.naturaldaterra.com.br/refrigerante-fanta-laranja-2l/p,achado,
+P120,hortifruti,https://www.naturaldaterra.com.br/refrigerante-fanta-laranja-2l-1/p,achado,Endereço trocado em 31/12/2026: a página antiga (sem o -1) dá 404 desde 29/12.
 P120,mambo,https://www.mambo.com.br/refrigerante-laranja-fanta-garrafa-2l/p,achado,
 P120,nagumo,https://www.nagumo.com.br/categoria/departamentos/bebidas/nao-alcoolicas/refrigerante/refrigerante-de-laranja-fanta-2l-284592.html,achado,
 P120,oba,https://www.obahortifruti.com.br/refrigerante-fanta-laranja-2-litros/p,achado,
@@ -1683,7 +1683,7 @@ P132,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 
 P132,hortifruti,https://www.naturaldaterra.com.br/leite-condensado-piracanjuba-395g/p,achado,
 P132,mambo,https://www.mambo.com.br/leite-condensado-piracanjuba-395g/p,achado,
 P132,nagumo,https://www.nagumo.com.br/categoria/mercearia-salgada/confeitaria-e-preparo/leite-condensado/leite-condensado-piracanjuba-tetra-pak-395g-401166.html,achado,
-P132,oba,https://www.obahortifruti.com.br/leite-condensado-piracanjuba-395-g/p,achado,
+P132,oba,,nao_achado,"Em 31/12/2026 a página antiga (leite-condensado-piracanjuba-395-g) dá 404, também de dia, e o mapa do site (sitemap) não tem outro leite condensado Piracanjuba."
 P132,pao-de-acucar,https://www.paodeacucar.com/produto/27515/leite-condensado-semidesnatado-piracanjuba-395g,achado,
 P132,santa-luzia,https://www.santaluzia.com.br/leite-condensado-semidesnatado-piracanjuba-395g-3007855/p,achado,
 P132,sonda,https://www.sondadelivery.com.br/delivery/produto/leite-condensado-piracanjuba-395g/1000024156,achado,
@@ -1784,7 +1784,7 @@ P140,atacadao,,nao_achado,Não procurado: a coleta do Atacadão está pausada de
 P140,barbosa,https://www.barbosasupermercados.com.br/?produto=Req_Catupiry_Trad200g,achado,
 P140,carrefour,https://mercado.carrefour.com.br/requeijao-cremoso-catupiry-200g-9818103/p,achado,
 P140,hirota,,nao_achado,"Não procurado: a coleta do Hirota está pausada desde 19/12/2026 (o site recusou o leitor, erro 403)."
-P140,hortifruti,https://www.naturaldaterra.com.br/requeijao-catupiry-tradicional-copo-200g/p,achado,
+P140,hortifruti,https://www.naturaldaterra.com.br/requeijao-cremoso-catupiry-tradicional-200g/p,achado,Endereço trocado em 31/12/2026: a página antiga (requeijao-catupiry-tradicional-copo-200g) dá 404 desde 29/12.
 P140,mambo,https://www.mambo.com.br/requeijao-tradicional-catupiry-200g/p,achado,
 P140,nagumo,https://www.nagumo.com.br/categoria/departamentos/frios-e-laticinios/passadores/requeijao/requeij%C3%A3o-cream-tradicional-catupiry-200g-716819.html,achado,
 P140,oba,https://www.obahortifruti.com.br/requeijao-cremoso-tradicional-catupiry-200-g/p,achado,
